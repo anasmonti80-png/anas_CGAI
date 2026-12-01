@@ -6,9 +6,11 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **Phase target:** CG-900, following strict sequential acceptance; no skipped requirements. CG-181 added an opt-in hashed Entra device binding, offline MDE Machines export import and source-reported health projection. Eight CG-181 tests passed (synthetic fixtures and actual local CLI/ingest); local verify→requirements→verify passed 568/568; CI run 46604155213 passed Windows/macOS/Ubuntu and real Chromium. Windows actual MAPS off and SENSE stopped; portal unverified. Evidence artifacts/cg181-mde-import-ci-evidence.json. Live licensed MDE lab with unique Entra binding and enabled MAPS/realtime remains absent. CG-181 is partial; no CG-182.
+- **CG-182 implementation:** ASR read-only rule modes, minimized exclusion names and bounded 7-day event collection, audit-first pilot proposal, business-impact gates, distinct second-admin review, no execution, and bilingual Sources UI. Four focused tests and local verify→requirements→verify 572/572 passed. Full CI pending; no authorized actual ASR pilot or write integration. Next independent implementation CG-183 after checkpoint. Target CG-900. The current fully accepted prefix remains CG-180.
 
-- **In-progress CG-181 (not accepted):** read-only Windows AV/realtime/signatures/cloud configuration/SENSE/ActiveStore firewall/system mitigation collection, projection, pagination and bilingual evidence-linked UI. Linux 564/564 after opt-in MAPS diagnostic. Initial CI run 46550281305 passed all three OS and real Chromium; real Windows reported realtime/MAPS disabled, SENSE stopped, firewall enabled, mitigations default-unverified. Expanded run 46550865045 passed all three operating systems and real Chromium; Windows real evidence again MAPS=0 (connectivity unavailable), SENSE stopped. See artifacts/cg181-ci-evidence.json. Blocked on an authorized Windows lab with onboarded MDE and enabled realtime/MAPS for positive vendor evidence; do not claim acceptance. Do not start CG-182. See docs/engineering/CG-181_CHECKPOINT_AR.md.
+- **Phase target:** CG-900, following sequential implementation and separate evidence-gated acceptance; external lab blockers do not halt independent engineering. CG-181 added an opt-in hashed Entra device binding, offline MDE Machines export import and source-reported health projection. Eight CG-181 tests passed (synthetic fixtures and actual local CLI/ingest); local verify→requirements→verify passed 568/568; CI run 46604155213 passed Windows/macOS/Ubuntu and real Chromium. Windows actual MAPS off and SENSE stopped; portal unverified. Evidence artifacts/cg181-mde-import-ci-evidence.json. Live licensed MDE lab with unique Entra binding and enabled MAPS/realtime remains absent. CG-181 is partial; its external blocker remains recorded.
+
+- **In-progress CG-181 (not accepted):** read-only Windows AV/realtime/signatures/cloud configuration/SENSE/ActiveStore firewall/system mitigation collection, projection, pagination and bilingual evidence-linked UI. Linux 564/564 after opt-in MAPS diagnostic. Initial CI run 46550281305 passed all three OS and real Chromium; real Windows reported realtime/MAPS disabled, SENSE stopped, firewall enabled, mitigations default-unverified. Expanded run 46550865045 passed all three operating systems and real Chromium; Windows real evidence again MAPS=0 (connectivity unavailable), SENSE stopped. See artifacts/cg181-ci-evidence.json. Blocked on an authorized Windows lab with onboarded MDE and enabled realtime/MAPS for positive vendor evidence; do not claim acceptance. Proceed with separate implementation checkpoints. See docs/engineering/CG-181_CHECKPOINT_AR.md.
 
 - **Branch:** `codex/cg001-600`
 - **Latest verified implementation checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.
@@ -20,7 +22,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-181, the lowest unaccepted ID. Do not skip it.
+1. Finish available CG-182 implementation validation and continue CG-183; revisit CG-181 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

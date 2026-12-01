@@ -47,6 +47,8 @@ for (const file of files) {
         if(Object.values(row.firewall).every(c=>c.state==='unknown'))throw new Error('CG-181 no active firewall profile evidence');
         if(Object.values(row.exploit).every(c=>c.state==='unknown'))throw new Error('CG-181 no system exploit mitigation evidence');
         if(row.prevention_verified||row.compromise_proven||row.edr_portal_verified||(row.cloud_connectivity_verified&&row.cloud.detail.connectivity!=='validated'))throw new Error('CG-181 unsupported security claim');
+        if(!event.details.windows_protection.asr_policy||row.asr.visibility!=='reporting'||row.asr.execution_allowed)throw new Error('CG-182 ASR source or safety boundary missing');
+        console.log('CG-182 REAL Windows ASR read-only evidence:',JSON.stringify({rule_status:row.asr.rule_status,rules:row.asr.rules.length,global_exclusion_status:row.asr.global_exclusion_status,global_exclusions:row.asr.global_exclusions.length,per_rule_exclusion_status:row.asr.per_rule_exclusion_status,per_rule_exclusions:row.asr.per_rule_exclusions.length,audit_status:row.asr.audit_window?.status,events:row.asr.audit_window?.events.length,unassigned_count:row.asr.audit_window?.unassigned_count,execution_allowed:row.asr.execution_allowed}));
         console.log('CG-181 REAL Windows read-only evidence:',JSON.stringify({antivirus:row.antivirus,realtime:row.realtime,signatures:row.signatures,cloud:row.cloud,edr:row.edr,firewall:row.firewall,exploit:row.exploit,prevention_verified:row.prevention_verified}));
       }
     }

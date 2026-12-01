@@ -59,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -131,6 +131,99 @@ try {
     $windowsProtection.exploit_mitigations.SEHOP = Get-MitigationState $m.SEHOP.Enable
     $windowsProtection.exploit_mitigations.HeapIntegrity = Get-MitigationState $m.Heap.TerminateOnError
 } catch {}
+# CG-182 ASR inventory, redacted exclusion names and bounded audit events. Read only.
+function Get-AsrExclusion($value, $ruleId = $null) {
+    if ([string]::IsNullOrWhiteSpace([string]$value)) { return $null }
+    $raw = ([string]$value).Trim()
+    # Do not export full paths, user directory names, or raw event messages.
+    $name = ($raw.TrimEnd([char[]]@('\','/')) -split '[\\/]')[-1]
+    $name = Get-SafeText ([string]$name)
+    if (-not $name -or $name.Length -gt 255 -or $name -match '[\\/:]') { $name = 'redacted' }
+    $hs = [System.Security.Cryptography.SHA256]::Create()
+    try { $hex = (($hs.ComputeHash([System.Text.Encoding]::UTF8.GetBytes('cg-asr-exclusion/v1|' + $raw)) | ForEach-Object { $_.ToString('x2') }) -join '') } finally { $hs.Dispose() }
+    $item = [ordered]@{ name = $name; path_sha256 = $hex }
+    if ($ruleId) { $item.rule_id = $ruleId }
+    return $item
+}
+$asrStart = $now.AddDays(-7)
+$asr = [ordered]@{
+    rule_status = 'unavailable'; rules = @(); global_exclusion_status = 'unavailable'; global_exclusions = @()
+    per_rule_exclusion_status = 'unavailable'; per_rule_exclusions = @()
+    audit_window = [ordered]@{ status = 'unavailable'; start = (Get-Iso $asrStart); end = (Get-Iso $now); events = @(); unassigned_count = 0 }
+}
+$guidRegex = '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+try {
+    $p = Get-MpPreference -ErrorAction Stop
+    if ($p.PSObject.Properties['AttackSurfaceReductionRules_Ids'] -and $p.PSObject.Properties['AttackSurfaceReductionRules_Actions']) {
+        $ruleIds = @($p.AttackSurfaceReductionRules_Ids | Where-Object { $null -ne $_ })
+        $actions = @($p.AttackSurfaceReductionRules_Actions | Where-Object { $null -ne $_ })
+        $asr.rule_status = 'incomplete'
+        if ($ruleIds.Count -eq $actions.Count -and $ruleIds.Count -le 256) {
+            $seen = @{}; $valid = $true
+            for ($i=0; $i -lt $ruleIds.Count; $i++) {
+                $id = ([string]$ruleIds[$i]).ToLowerInvariant()
+                if ($id -notmatch $guidRegex -or $seen.ContainsKey($id)) { $valid = $false; continue }
+                $seen[$id] = $true
+                $mode = switch ([int]$actions[$i]) { 0 {'disabled'}; 1 {'block'}; 2 {'audit'}; 5 {'not-configured'}; 6 {'warn'}; default {'unknown'} }
+                $asr.rules += [ordered]@{ id=$id; mode=$mode }
+            }
+            if ($valid) { $asr.rule_status = 'collected' }
+        }
+    }
+    if ($p.PSObject.Properties['AttackSurfaceReductionOnlyExclusions']) {
+        $items = @($p.AttackSurfaceReductionOnlyExclusions | Where-Object { $_ })
+        $asr.global_exclusion_status = if ($items.Count -le 512) {'collected'} else {'incomplete'}
+        $seen = @{}
+        foreach ($x in @($items | Select-Object -First 512)) {
+            $item = Get-AsrExclusion $x
+            if ($item -and -not $seen.ContainsKey($item.path_sha256)) { $seen[$item.path_sha256]=$true; $asr.global_exclusions += $item }
+        }
+    }
+    if ($p.PSObject.Properties['AttackSurfaceReductionRules_RuleSpecificExclusions_Id'] -and $p.PSObject.Properties['AttackSurfaceReductionRules_RuleSpecificExclusions']) {
+        $ids = @($p.AttackSurfaceReductionRules_RuleSpecificExclusions_Id | Where-Object { $_ })
+        $exclusions = @($p.AttackSurfaceReductionRules_RuleSpecificExclusions | Where-Object { $_ })
+        $asr.per_rule_exclusion_status = 'incomplete'
+        if ($ids.Count -eq $exclusions.Count -and $ids.Count -le 512) {
+            $seen = @{}; $valid = $true
+            for ($i=0; $i -lt $ids.Count; $i++) {
+                $id = ([string]$ids[$i]).ToLowerInvariant()
+                if ($id -notmatch $guidRegex) { $valid=$false; continue }
+                # Multiple paths serialized as a pipe or semicolon list are not parsed without vendor evidence.
+                if ([string]$exclusions[$i] -match '[|;]') { $valid=$false; continue }
+                $item=Get-AsrExclusion $exclusions[$i] $id
+                if ($item) { $key=$id+':'+$item.path_sha256; if (-not $seen.ContainsKey($key)) { $seen[$key]=$true; $asr.per_rule_exclusions += $item } }
+            }
+            if ($valid) { $asr.per_rule_exclusion_status='collected' }
+        }
+    }
+} catch {}
+try {
+    $logName = 'Microsoft-Windows-Windows Defender/Operational'
+    $log = Get-WinEvent -ListLog $logName -ErrorAction Stop
+    if ($log.IsEnabled) {
+        $asr.audit_window.status='incomplete'
+        $oldest = Get-WinEvent -LogName $logName -Oldest -MaxEvents 1 -ErrorAction Stop
+        if ($oldest.TimeCreated -le $asrStart) { $asr.audit_window.status='collected' }
+        $asrEvents = @()
+        try { $asrEvents = @(Get-WinEvent -FilterHashtable @{LogName=$logName; Id=@(1121,1122); StartTime=$asrStart; EndTime=$now} -MaxEvents 2001 -ErrorAction Stop) }
+        catch { if ($_.FullyQualifiedErrorId -notmatch 'NoMatchingEventsFound') { $asr.audit_window.status='incomplete' } }
+        if ($asrEvents.Count -gt 2000) { $asr.audit_window.status='incomplete' }
+        $counts=@{}
+        foreach ($evt in @($asrEvents | Select-Object -First 2000)) {
+            try {
+                [xml]$xml=$evt.ToXml()
+                $ids=@($xml.Event.EventData.Data | Where-Object { $_.Name -in @('ID','RuleId','Rule ID') -and ([string]$_.'#text') -match $guidRegex } | ForEach-Object { ([string]$_.'#text').ToLowerInvariant() } | Select-Object -Unique)
+                if ($ids.Count -ne 1) { $asr.audit_window.unassigned_count++; continue }
+                $id=$ids[0]
+                if (-not $counts.ContainsKey($id)) { if ($counts.Count -ge 256) { $asr.audit_window.unassigned_count++; continue }; $counts[$id]=[ordered]@{rule_id=$id;audit=0;block=0} }
+                if ($evt.Id -eq 1122) { $counts[$id].audit++ } else { $counts[$id].block++ }
+            } catch { $asr.audit_window.unassigned_count++ }
+        }
+        $asr.audit_window.events=@($counts.Values)
+        if ($asr.audit_window.unassigned_count -gt 0) { $asr.audit_window.status='incomplete' }
+    }
+} catch {}
+$windowsProtection.asr_policy=$asr
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {
@@ -171,5 +264,5 @@ $export = [ordered]@{
         }
     })
 }
-[System.IO.File]::WriteAllText($destination, ($export | ConvertTo-Json -Depth 8 -Compress), (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($destination, ($export | ConvertTo-Json -Depth 12 -Compress), (New-Object System.Text.UTF8Encoding($false)))
 Write-Output ('Agent report written: {0} services, {1} processes, {2} protection products. No upload performed.' -f $services.Count, $processes.Count, $products.Count)

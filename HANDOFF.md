@@ -11,7 +11,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 5. Never claim "implemented" without passing tests (see AGENTS.md).
 6. Do not put secrets, customer data or private inventories in this file.
 7. `HANDOFF.md` is the single canonical coordination notebook for Codex and Claude. Record the active owner, exact CG range, validation result, commit and push state here; do not create agent-specific handoff files.
-9. No skipping (owner rule, 2026-11-13): never start a new CG number while any lower number is not `acceptance-verified`. Always resume from the LOWEST unaccepted ID in `docs/engineering/TRACEABILITY.jsonl`. Nothing is "deferred": if a requirement needs a real lab, build the full contract, UI and tests, run whatever can run for real, and state the remaining lab limit in its restrictions.
+9. Owner update 2026-12-01: target CG-900; continue implementation sequentially even when a completed engineering step lacks an externally licensed/authorized lab. Distinguish implementation/test progress from full acceptance. Finish all available code, UI, tests and evidence for each number; document external blockers as partially-implemented and revisit them. Never invent acceptance, skip unfinished available implementation, or execute production changes. Resume from the next unfinished implementation ID; acceptance remains evidence-gated. Preserve the prior 2026-11-13 strict acceptance rule as historical context, superseded only for external blockers.
 8. After every verified checkpoint, commit with an agent prefix (`[Codex]` or `[Claude]`) and push `codex/cg001-600`. The next agent pulls this branch and resumes the first unfinished item without duplicating completed work.
 
 ## Current state
@@ -20,8 +20,8 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Last updated: 2026-12-01
 - Accepted: CG-001..CG-180; CG-001..CG-600 semantically triaged.
 - Completed CG-180: actual all-1440 traceability dashboard, exact ID search, metadata and evidence gaps, and execution prompt gate. Local Linux 560/560 passed. GitHub Actions run 46548429242 passed Linux, Windows and macOS, including actual Chromium browser checks. Evidence: artifacts/cg180-browser-qa.json and docs/engineering/CG-180_CHECKPOINT_AR.md.
-- Phase target: CG-900; no skipping. Added MDE Machines export import with exact hashed Entra binding, freshness, fail-closed ambiguous identity handling and bilingual reported-state UI; 8 focused tests and 568/568 local tests passed; real CI 46604155213 passed all three OS and Chromium. Actual Windows MAPS off, SENSE stopped; no authorized live MDE export. See artifacts/cg181-mde-import-ci-evidence.json.
-- Next: finish CG-181 (partial implementation checkpoint, local 564/564; initial Windows/Ubuntu/macOS/Chromium CI complete, real Windows realtime/MAPS disabled and SENSE stopped; opt-in MAPS diagnostic added and expanded CI run 46550865045 passed; no licensed onboarded MDE or enabled MAPS available; evidence artifacts/cg181-ci-evidence.json). Review docs/engineering/CG-181_CHECKPOINT_AR.md and verify an authorized onboarded MDE sensor/tenant and cloud connectivity before acceptance. Do not start CG-182.
+- Phase target: CG-900; sequential implementation, independent full acceptance. Added MDE Machines export import with exact hashed Entra binding, freshness, fail-closed ambiguous identity handling and bilingual reported-state UI; 8 focused tests and 568/568 local tests passed; real CI 46604155213 passed all three OS and Chromium. Actual Windows MAPS off, SENSE stopped; no authorized live MDE export. See artifacts/cg181-mde-import-ci-evidence.json.
+- Next: finish CG-181 (partial implementation checkpoint, local 564/564; initial Windows/Ubuntu/macOS/Chromium CI complete, real Windows realtime/MAPS disabled and SENSE stopped; opt-in MAPS diagnostic added and expanded CI run 46550865045 passed; no licensed onboarded MDE or enabled MAPS available; evidence artifacts/cg181-ci-evidence.json). Review docs/engineering/CG-181_CHECKPOINT_AR.md and verify an authorized onboarded MDE sensor/tenant and cloud connectivity before acceptance. CG-181 external validation stays open; CG-182 implementation is underway per updated owner direction.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -33,7 +33,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue actual implementation from CG-181, the lowest unaccepted requirement. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Continue sequential implementation from CG-182; preserve CG-181 external acceptance blocker. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

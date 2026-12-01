@@ -434,12 +434,35 @@
       "tests/mde-health-evidence.test.js"
     ],
     "remaining": [
-      "Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; do not advance CG-182."
+      "Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial; continue independent implementation."
     ],
     "evidence": [
       "artifacts/cg181-ci-evidence.json",
       "artifacts/cg181-mde-import-ci-evidence.json",
       "docs/engineering/CG-181_CHECKPOINT_AR.md"
+    ]
+  },
+  "CG-182": {
+    "reason": "Read-only ASR rule/exclusion and bounded audit evidence collection, projection, staged pilot recommendation, independent administrator review and bilingual UI. Four focused tests passed; expanded actual CI pending. No endpoint policy write.",
+    "code": [
+      "lib/asr-rollout.js",
+      "lib/windows-protection.js",
+      "lib/store.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/CyberGuard-Agent.ps1"
+    ],
+    "tests": [
+      "tests/asr-rollout.test.js",
+      "scripts/ci-collector-check.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Review actual Windows and Chromium CI.",
+      "Authorized real ASR pilot with measured business impact and separately authorized external policy execution; no production claim."
+    ],
+    "evidence": [
+      "docs/engineering/CG-182_CHECKPOINT_AR.md"
     ]
   }
 }
