@@ -1,0 +1,121 @@
+{
+  "requirement": "CG-193",
+  "acceptance": "partial",
+  "engineering_status": "under-verification",
+  "source_commit": "a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0",
+  "run_id": 46647767644,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46647767644",
+  "run_conclusion": null,
+  "jobs": [
+    {
+      "job_id": 142643463681,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 227,
+        "passed": true
+      }
+    },
+    {
+      "job_id": 142643464206,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 227,
+        "passed": true
+      }
+    },
+    {
+      "job_id": 142643464158,
+      "name": "verify (macos-latest)",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-01T12:37:10.243Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0",
+      "source": {
+        "sha256": "0078ff3e4dcbf15fec3a25aa7db4568ef01b55091c3d5df32bf5d39b27dfb83a",
+        "files": 517,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 621,
+      "pass": 620,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T12:37:26.235Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "cg186_credential_guard_ui": "pass",
+        "cg187_platform_security_ui": "pass",
+        "cg188_policy_drift_ui": "pass",
+        "cg189_control_plane_ui": "pass",
+        "cg190_paw_policy_ui": "pass",
+        "cg191_native_laps_ui": "pass",
+        "cg192_mfa_migration_ui": "pass",
+        "cg193_conditional_access_risk_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "at": "2026-12-01T12:37:41.169Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0",
+      "source": {
+        "sha256": "0078ff3e4dcbf15fec3a25aa7db4568ef01b55091c3d5df32bf5d39b27dfb83a",
+        "files": 517,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 621,
+      "pass": 620,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    }
+  ],
+  "remaining": [
+    "Actual macOS job 142643464158; inspect exact-source CI run before CG-194.",
+    "Authorized licensed Entra risk policy and actual sign-in/CA evaluation, license coverage, tested independent emergency accounts and report-only pilot evidence. No provider writes."
+  ],
+  "provenance": "GitHub Actions job metadata and decoded exact-source logs; local source fingerprint match. macOS status was queued when checked; requery."
+}

@@ -12,6 +12,8 @@
 - emergency_accounts: principal_sha256, cloud_only, global_admin, independent, monitored, tested_at (UTC أو null), evidence_sha256. احسب معرف الحساب SHA256 من SHA256(tenant GUID lowercase) + ':principal:' + lower-case ID. احفظ خريطة الأسماء لدى المشغل فقط. لا تُدخل أسرارًا. كل هذه إشارات بحسب المصدر ولا تثبت الإنفاذ.
 ## التحقق
 ستة اختبارات CG-193 مركزة + اختبارا النطاق. تم اختبار فشل الميزة قبل التنفيذ، ثم فشل حالة غياب تعريف شروط الخطورة وتم إصلاحها. ثمانية اختبارات مركزة 8/8 وفحص تشغيل 227/227؛ المجموعة الشاملة على المصدر النهائي مرتين 620 ناجحًا و1 متخطى خاص بمنصة وصفر فشل. البصمة 0078ff3e4dcbf15fec3a25aa7db4568ef01b55091c3d5df32bf5d39b27dfb83a. لا نعلن تحقق CI قبل تشغيل المصدر المنشور نفسه. الدليل artifacts/cg193-local-evidence.json. Chromium المحلي غير متاح بسبب الملف التنفيذي الناقص؛ مطلوب CI حقيقي على Ubuntu وWindows وmacOS وChromium.
+## دليل CI الفعلي إلى الآن
+التزام المصدر a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0، التشغيل 46647767644: Windows وUbuntu انتهيا بنجاح كامل، 620 ناجحًا و1 متخطّى خاص بمنصة وصفر فشل لكل منهما، 227/227 فحص تشغيل لكل منهما. Chromium الحقيقي على Ubuntu أظهر نجاح cg193_conditional_access_risk_ui بالعربية والإنجليزية دون أخطاء صفحة، وبصمة المصدر مطابقة للتحقق المحلي. macOS في قائمة الانتظار (الوظيفة 142643464158). لا ترقية لحالة الاعتماد، ولا CG-194 قبل استكمال macOS والتحقق من سجله. الدليل artifacts/cg193-ci-evidence.json.
 ## مراجع Microsoft الرسمية
 - https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies
 - https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-policy-risk
@@ -20,4 +22,4 @@
 - https://learn.microsoft.com/en-us/graph/api/signin-get?view=graph-rest-1.0
 - https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
 ## المتبقي
-قيد التحقق وفق السجل: اختبارات CI الفعلية وChromium على نفس بصمة المصدر. لا انتقال إلى CG-194 قبل إنهاء التحقق الهندسي المتاح. تحقق خارجي ناقص: مختبر Entra مرخص ومخول مع إشارات دخول فعلية، تقييم CA من المورد، تغطية ترخيص موثقة واستثناءات/اختبارات طوارئ مستقلة وتجربة report-only. لا كتابة إنتاجية ولا اعتماد كامل من بيانات اصطناعية.
+قيد التحقق وفق السجل: macOS في تشغيل CI 46647767644 على نفس بصمة المصدر؛ Windows وUbuntu وChromium مثبتة. لا انتقال إلى CG-194 قبل إنهاء التحقق الهندسي المتاح. تحقق خارجي ناقص: مختبر Entra مرخص ومخول مع إشارات دخول فعلية، تقييم CA من المورد، تغطية ترخيص موثقة واستثناءات/اختبارات طوارئ مستقلة وتجربة report-only. لا كتابة إنتاجية ولا اعتماد كامل من بيانات اصطناعية.
