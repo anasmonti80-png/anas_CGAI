@@ -20,7 +20,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Last updated: 2026-12-01
 - Accepted: CG-001..CG-180; CG-001..CG-600 semantically triaged.
 - Completed CG-180: actual all-1440 traceability dashboard, exact ID search, metadata and evidence gaps, and execution prompt gate. Local Linux 560/560 passed. GitHub Actions run 46548429242 passed Linux, Windows and macOS, including actual Chromium browser checks. Evidence: artifacts/cg180-browser-qa.json and docs/engineering/CG-180_CHECKPOINT_AR.md.
-- Next: finish CG-181 (partial implementation checkpoint, local 563/563; actual Windows and Chromium CI pending). Review docs/engineering/CG-181_CHECKPOINT_AR.md and verify an authorized onboarded MDE sensor/tenant and cloud connectivity before acceptance. Do not start CG-182.
+- Next: finish CG-181 (partial implementation checkpoint, local 564/564; initial Windows/Ubuntu/macOS/Chromium CI complete, real Windows realtime/MAPS disabled and SENSE stopped; opt-in MAPS diagnostic added, revalidation pending). Review docs/engineering/CG-181_CHECKPOINT_AR.md and verify an authorized onboarded MDE sensor/tenant and cloud connectivity before acceptance. Do not start CG-182.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:

@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **In-progress CG-181 (not accepted):** read-only Windows AV/realtime/signatures/cloud configuration/SENSE/ActiveStore firewall/system mitigation collection, projection, pagination and bilingual evidence-linked UI. Linux tests 563/563 passed. Real Windows and Chromium CI pending; enrolled MDE health/cloud effectiveness not verified. Do not start CG-182. See docs/engineering/CG-181_CHECKPOINT_AR.md.
+- **In-progress CG-181 (not accepted):** read-only Windows AV/realtime/signatures/cloud configuration/SENSE/ActiveStore firewall/system mitigation collection, projection, pagination and bilingual evidence-linked UI. Linux 564/564 after opt-in MAPS diagnostic. Initial CI run 46550281305 passed all three OS and real Chromium; real Windows reported realtime/MAPS disabled, SENSE stopped, firewall enabled, mitigations default-unverified. Revalidation for added MAPS test pending. Enrolled MDE health and enabled cloud connectivity not verified. Do not start CG-182. See docs/engineering/CG-181_CHECKPOINT_AR.md.
 
 - **Branch:** `codex/cg001-600`
 - **Latest verified implementation checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.

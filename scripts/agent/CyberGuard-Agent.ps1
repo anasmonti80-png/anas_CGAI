@@ -1,15 +1,16 @@
 <#
 CG-010 optional read-only Windows agent. Explicitly invoked (or scheduled by an administrator) on a
 managed device. Collects: Windows Event Log channel health, Sysmon presence, services, processes
-(names only, no command lines) and AV/EDR/firewall status. Changes nothing, opens no network
-connection and stores no credential. Output: a cg.telemetry/1 file with one agent.inventory_report
+(names only, no command lines) and AV/EDR/firewall status. Changes no security settings and stores no credential. By default opens no network connection;
+-ValidateCloudConnectivity explicitly permits the official Defender MAPS connectivity test. Output: a cg.telemetry/1 file with one agent.inventory_report
 event. No upload performed.
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$OutputPath,
     [Parameter(Mandatory = $true)][ValidateLength(3, 200)][string]$EnrolledBy,
-    [ValidateRange(1, 1440)][int]$ReportIntervalMinutes = 60
+    [ValidateRange(1, 1440)][int]$ReportIntervalMinutes = 60,
+    [switch]$ValidateCloudConnectivity
 )
 $ErrorActionPreference = 'Stop'
 $destination = [System.IO.Path]::GetFullPath($OutputPath)
@@ -55,7 +56,7 @@ function Get-OptionalBool($value) { if ($value -is [bool]) { return $value }; re
 function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $null }; try { $n = [int]$value; if ($allowed -contains $n) { return $n } } catch {}; return $null }
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
-    av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null
+    av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
     edr_sense_service = $null; edr_onboarding_state = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
@@ -69,6 +70,30 @@ try {
     if ($null -ne $status.AntivirusSignatureAge -and [long]$status.AntivirusSignatureAge -ge 0 -and [long]$status.AntivirusSignatureAge -le 100000) { $windowsProtection.signatures_age_days = [int]$status.AntivirusSignatureAge }
 } catch {}
 try { $pref = Get-MpPreference -ErrorAction Stop; $windowsProtection.maps_reporting = Get-OptionalEnum $pref.MAPSReporting @(0,1,2) } catch {}
+# Opt-in diagnostic ONLY. No protection settings change, no scan or file submission.
+if ($ValidateCloudConnectivity) {
+    $windowsProtection.cloud_connectivity = 'unavailable'
+    if ($windowsProtection.maps_reporting -in @(1,2)) {
+        try {
+            $platformDir = Join-Path $env:ProgramData 'Microsoft\Windows Defender\Platform'
+            $exe = Get-ChildItem -LiteralPath $platformDir -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName 'MpCmdRun.exe' } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+            if (-not $exe) { $exe = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe' }
+            if (Test-Path -LiteralPath $exe -PathType Leaf) {
+                $info = New-Object System.Diagnostics.ProcessStartInfo
+                $info.FileName = $exe; $info.Arguments = '-ValidateMapsConnection'
+                $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+                $info.RedirectStandardOutput = $true; $info.RedirectStandardError = $true
+                $process = [System.Diagnostics.Process]::Start($info)
+                try {
+                    $out = $process.StandardOutput.ReadToEndAsync(); $err = $process.StandardError.ReadToEndAsync()
+                    if ($process.WaitForExit(60000)) { $windowsProtection.cloud_connectivity = if ($process.ExitCode -eq 0) { 'validated' } else { 'failed' } }
+                    else { $windowsProtection.cloud_connectivity = 'timeout'; $process.Kill(); $process.WaitForExit() }
+                } finally { $process.Dispose() }
+            }
+        } catch { $windowsProtection.cloud_connectivity = 'unavailable' }
+    }
+}
+
 try { $sense = Get-Service -Name Sense -ErrorAction Stop; $windowsProtection.edr_sense_service = switch ([string]$sense.Status) { 'Running' { 'running' }; 'Stopped' { 'stopped' }; default { 'other' } } } catch { if ($_.FullyQualifiedErrorId -match 'NoServiceFoundForGivenName') { $windowsProtection.edr_sense_service = 'not-present' } }
 try { $onboard = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows Advanced Threat Protection\Status' -Name OnboardingState -ErrorAction Stop; $windowsProtection.edr_onboarding_state = Get-OptionalEnum $onboard.OnboardingState @(0,1) } catch {}
 try { foreach ($profile in @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop)) { if ($windowsProtection.firewall_profiles.Contains([string]$profile.Name)) { switch ([string]$profile.Enabled) { 'True' { $windowsProtection.firewall_profiles[[string]$profile.Name] = $true }; 'False' { $windowsProtection.firewall_profiles[[string]$profile.Name] = $false } } } } } catch {}

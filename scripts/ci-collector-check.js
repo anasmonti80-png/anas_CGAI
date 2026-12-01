@@ -46,7 +46,7 @@ for (const file of files) {
         if(row.antivirus.state==='unknown'||row.realtime.state==='unknown')throw new Error('CG-181 no Windows Defender status evidence on Windows runner');
         if(Object.values(row.firewall).every(c=>c.state==='unknown'))throw new Error('CG-181 no active firewall profile evidence');
         if(Object.values(row.exploit).every(c=>c.state==='unknown'))throw new Error('CG-181 no system exploit mitigation evidence');
-        if(row.prevention_verified||row.compromise_proven||row.edr_portal_verified||row.cloud_connectivity_verified)throw new Error('CG-181 unsupported security claim');
+        if(row.prevention_verified||row.compromise_proven||row.edr_portal_verified||(row.cloud_connectivity_verified&&row.cloud.detail.connectivity!=='validated'))throw new Error('CG-181 unsupported security claim');
         console.log('CG-181 REAL Windows read-only evidence:',JSON.stringify({antivirus:row.antivirus,realtime:row.realtime,signatures:row.signatures,cloud:row.cloud,edr:row.edr,firewall:row.firewall,exploit:row.exploit,prevention_verified:row.prevention_verified}));
       }
     }

@@ -30,3 +30,12 @@ test('CG-181 Windows assets join current source event; stale and missing reports
  ingest(evt('w3','A','agent.inventory_report',{...report,windows_protection:{...sample,av_enabled:false}}));
  assert.equal(d.windowsProtection().items[0].antivirus.state,'reported-off');assert.notEqual(d.windowsProtection().items[0].event_id,a.event_id);
 });
+
+test('CG-181 opt-in cloud connectivity is verified only by successful current test and enabled MAPS',()=>{
+ for(const [state,expected] of [['validated','connectivity-validated'],['failed','connection-test-failed'],['timeout','connection-test-timeout'],['unavailable','configured']]){
+  const report={windows_protection:normalizeWindowsProtection({...sample,cloud_connectivity:state})};
+  const x=protectionCoverage(report);assert.equal(x.cloud.state,expected);assert.equal(x.cloud_connectivity_verified,state==='validated');assert.equal(x.prevention_verified,false);
+  assert.equal(protectionCoverage(report,{stale:true}).cloud_connectivity_verified,false);
+ }
+ assert.equal(protectionCoverage({windows_protection:normalizeWindowsProtection({...sample,maps_reporting:0,cloud_connectivity:'validated'})}).cloud_connectivity_verified,false);
+});

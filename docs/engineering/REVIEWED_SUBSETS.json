@@ -417,7 +417,7 @@
     ]
   },
   "CG-181": {
-    "reason": "Read-only Windows protection evidence collection, strict normalization, latest device coverage API and bilingual UI implemented; actual Windows / Chromium CI pending and enrolled MDE portal effectiveness not yet verified.",
+    "reason": "Read-only Windows protection evidence collection, projection, bilingual UI and opt-in official MAPS connectivity diagnostic implemented. Linux 564 tests passed. Initial real Windows (realtime and MAPS disabled, SENSE stopped), macOS, Ubuntu and Chromium run passed; expanded CI pending. Enrolled MDE portal effectiveness remains unverified.",
     "code": [
       "lib/windows-protection.js",
       "lib/domain.js",
@@ -431,8 +431,8 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Real Windows collector and Chromium CI results must be checked.",
-      "Authorized enrolled Microsoft Defender for Endpoint test device / tenant evidence needed for EDR sensor health and cloud connectivity; no live portal or production validation claimed."
+      "Review expanded Windows and Chromium CI results after optional MAPS diagnostic.",
+      "Authorized test device with Defender Realtime and MAPS enabled and onboarded MDE sensor/tenant for positive evidence of cloud connectivity and EDR sensor health; no production claim."
     ]
   }
 }
