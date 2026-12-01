@@ -516,7 +516,7 @@
     ]
   },
   "CG-185": {
-    "reason": "Read-only Windows DeviceGuard Code Integrity and optional CiTool policies, HVCI and driver blocklist configuration flag, bounded code audit/block and MSI records, linked received software additions without authorization reference, scope-specific audit-first pilot with compatibility/legacy/rollback references, two-admin review, bilingual UI. Four focused tests passed; two local full runs each 586 pass/1 Windows-only skip, zero fail; 218/218 smoke passed. Actual Windows collector test awaits platform CI. No execution or prevention claim.",
+    "reason": "Read-only Windows DeviceGuard Code Integrity and CiTool policies, configuration flag, bounded Code Integrity and MSI activity, linked software review candidates; audit-first scope-specific pilot with compatibility/legacy/rollback and independent review. Local 586 pass/1 skip; actual Windows, Ubuntu, macOS and Chromium CI 46610632847 passed. Windows kernel enforced/user off, HVCI false, blocklist flag true, 4 policies, zero Audit/Block, three policy-load records, zero MSI records. No positive driver proof.",
     "code": [
       "lib/app-control.js",
       "lib/domain.js",
@@ -530,12 +530,33 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Run actual Windows collector and Chromium CI.",
       "Authorized representative test estate including legacy apps, actual audit and validated rollback, separate enterprise policy deployment authorization and positive vulnerable-driver blocking evidence."
     ],
     "evidence": [
       "docs/engineering/CG-185_CHECKPOINT_AR.md",
-      "artifacts/cg185-local-evidence.json"
+      "artifacts/cg185-local-evidence.json",
+      "artifacts/cg185-ci-evidence.json"
+    ]
+  },
+  "CG-186": {
+    "reason": "Read-only Credential Guard/VBS runtime, configured vs running, hypervisor and Secure Boot indications, memory integrity, OS version/build/SKU/domain role, stale/inconsistent evidence, bilingual limits; three focused tests passed; local full verification twice 589 pass/1 Windows-only skip, zero fail; 218/218 operational smoke. Actual Windows collector and Chromium CI pending. No secrets read or policy change.",
+    "code": [
+      "lib/credential-guard.js",
+      "lib/windows-protection.js",
+      "scripts/agent/CyberGuard-Agent.ps1",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/credential-guard.test.js",
+      "scripts/ci-collector-check.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Review actual Windows source and Chromium CI; promote only if requirement-specific support/enforcement status is proven and no acceptance boundary missing. No secret extraction or production configuration."
+    ],
+    "evidence": [
+      "docs/engineering/CG-186_CHECKPOINT_AR.md",
+      "artifacts/cg186-local-evidence.json"
     ]
   }
 }

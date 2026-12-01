@@ -59,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null; credential_guard = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -257,6 +257,23 @@ try {
     }
 } catch {}
 $windowsProtection.cfa_policy=$cfa
+# CG-186: read-only effective VBS/Credential Guard status; never inspect secrets or change policy.
+$cg = [ordered]@{status='unavailable';vbs='unknown';configured=$null;running=$null;hardware=[ordered]@{hypervisor_support=$null;secure_boot_support=$null;secure_boot_enabled=$null;memory_integrity_running=$null};os=[ordered]@{caption=$null;version=$null;build=$null;sku=$null};domain_role=$null}
+try {
+    $dg=Get-CimInstance -ClassName Win32_DeviceGuard -Namespace 'root\Microsoft\Windows\DeviceGuard' -ErrorAction Stop
+    if ($dg) {
+        $cg.status='incomplete'
+        if ($null -ne $dg.VirtualizationBasedSecurityStatus) { $cg.vbs=switch([int]$dg.VirtualizationBasedSecurityStatus){0{'off'};1{'configured-not-running'};2{'running'};default{'unknown'}} }
+        if ($null -ne $dg.SecurityServicesConfigured) {$cg.configured=([int[]]$dg.SecurityServicesConfigured -contains 1)}
+        if ($null -ne $dg.SecurityServicesRunning) {$cg.running=([int[]]$dg.SecurityServicesRunning -contains 1);$cg.hardware.memory_integrity_running=([int[]]$dg.SecurityServicesRunning -contains 2)}
+        if ($null -ne $dg.AvailableSecurityProperties) {$cg.hardware.hypervisor_support=([int[]]$dg.AvailableSecurityProperties -contains 1);$cg.hardware.secure_boot_support=([int[]]$dg.AvailableSecurityProperties -contains 2)}
+        if ($cg.vbs -ne 'unknown' -and $null -ne $cg.configured -and $null -ne $cg.running) {$cg.status='collected'}
+    }
+} catch {}
+try {$cg.hardware.secure_boot_enabled=[bool](Confirm-SecureBootUEFI -ErrorAction Stop)} catch {}
+try {$os=Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop;$cg.os.caption=Get-SafeText ([string]$os.Caption);if ([string]$os.Version -match '^\d+(\.\d+){1,3}$'){$cg.os.version=[string]$os.Version};if ([string]$os.BuildNumber -match '^\d+$'){$cg.os.build=[int]$os.BuildNumber};if ($null -ne $os.OperatingSystemSKU){$cg.os.sku=[int]$os.OperatingSystemSKU}} catch {}
+try {$cs=Get-CimInstance -ClassName Win32_ComputerSystem -ErrorAction Stop;if ($null -ne $cs.DomainRole -and [int]$cs.DomainRole -in (0..5)){$cg.domain_role=[int]$cs.DomainRole}}catch{}
+$windowsProtection.credential_guard=$cg
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {

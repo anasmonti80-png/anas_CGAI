@@ -1,0 +1,140 @@
+{
+  "requirement": "CG-185",
+  "acceptance": "partial",
+  "source_commit": "450329fd461833b625b5ead11e16178ed4d34b70",
+  "run_id": 46610632847,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46610632847",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 142514655293,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142514655797,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142514655858,
+      "name": "verify (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-01T08:51:18.333Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "450329fd461833b625b5ead11e16178ed4d34b70",
+      "source": {
+        "sha256": "28bc63ef52d4edafb076511d55f337be1de13d84b9eb2c340ce87b17e0761fd0",
+        "files": 498,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 587,
+      "pass": 586,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T08:51:25.877Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "kernel": "enforced",
+      "user": "off",
+      "memory_integrity": false,
+      "driver_blocklist_flag": true,
+      "policies_status": "collected",
+      "policies": 4,
+      "code_window_status": "collected",
+      "audit": 0,
+      "block": 0,
+      "policy_load": 3,
+      "installer_window_status": "collected",
+      "msi": 0,
+      "prevention_verified": false
+    },
+    {
+      "at": "2026-12-01T08:51:59.708Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "450329fd461833b625b5ead11e16178ed4d34b70",
+      "source": {
+        "sha256": "28bc63ef52d4edafb076511d55f337be1de13d84b9eb2c340ce87b17e0761fd0",
+        "files": 498,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 587,
+      "pass": 586,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T08:51:42.356Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "450329fd461833b625b5ead11e16178ed4d34b70",
+      "source": {
+        "sha256": "28bc63ef52d4edafb076511d55f337be1de13d84b9eb2c340ce87b17e0761fd0",
+        "files": 498,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 587,
+      "pass": 585,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    }
+  ],
+  "remaining": "Authorized compatibility and rollback pilot, positive vulnerable-driver block evidence, separate policy deployment. Actual kernel enforced/user off, no audit or block events."
+}

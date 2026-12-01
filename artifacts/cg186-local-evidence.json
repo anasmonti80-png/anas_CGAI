@@ -1,0 +1,35 @@
+{
+  "requirement": "CG-186",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T08:54:51.973Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "1d473793d5a3c4a1dedd5c2a3edb052f70efffc1",
+    "source": {
+      "sha256": "c5f420dd96757dbe8c3585b5fce34f7edb2fa0f2b07b29e9ca7669783aa456a4",
+      "files": 500,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 590,
+    "pass": 589,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "command": "node scripts/smoke.js",
+    "passed": true,
+    "total": 218
+  },
+  "remaining": "Actual Windows collector and Chromium CI; no credential extraction or policy modification."
+}
