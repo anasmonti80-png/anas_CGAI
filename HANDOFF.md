@@ -15,7 +15,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 8. After every verified checkpoint, commit with an agent prefix (`[Codex]` or `[Claude]`) and push `codex/cg001-600`. The next agent pulls this branch and resumes the first unfinished item without duplicating completed work.
 
 ## Current state
-- Last agent: Codex
+- Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
 - Last updated: 2026-12-01
 - Accepted: contiguous CG-001..CG-180 plus independent read-only CG-186 (181 IDs total); CG-001..CG-600 semantically triaged.
@@ -31,7 +31,26 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-189 partial: classification, identity/device/target paths, generic response boundary and persistent hold. Recovered exact published source 9d6e48e passed real Windows and Ubuntu CI run 46615866690 (600 pass/1 platform-only skip each; zero fail), 221/221 Ubuntu smoke, Chromium with both languages and no page errors. macOS completed successfully (599 pass/2 platform-only skips, zero failures). Local executor unavailable; source fingerprint matched CI reports. Reconstructed traceability from prior 1440 rows and actual CI TAP/verification using ledger rules; rerun generator when executor available. No authorized enterprise source/provider path. See artifacts/cg189-ci-evidence.json.
 - CG-190 partial: source-reported privileged workstation policy, separate account/corporate managed dedicated hardened device, tightly scoped planned/emergency exceptions, observed violation alert and bilingual UI, no personal/unmanaged/shared-account exception. Initial CI 46617764226 failed only CG-110 missing alert mapping; corrected 190e1ee. All 12 focused tests, two local full runs 604 pass/1 platform-only skip and 222/222 smoke succeeded after restoring executor. Actual CI 46618141976 passed Windows, Ubuntu and macOS (603 pass/2 platform-only skips on macOS), and Chromium. Enterprise sign-in and enforcement evidence absent. See artifacts/cg190-ci-evidence.json.
 - CG-191 partial: native Windows LAPS policy precedence and bounded metadata-only events; independent sanitized AD/Entra authority inventory, source expiry/revocation, bilingual UI. 11 focused tests, two local full runs 609 pass/1 platform-only skip, 223/223 smoke. Actual CI 46621395426 all three platform jobs plus Chromium succeeded (macOS 608 pass/2 skips); real Windows native policy not configured, event channel read with zero events, no credentials. Authorized positive AD/Entra evidence absent. See artifacts/cg191-ci-evidence.json and docs/engineering/CG-191_CHECKPOINT_AR.md. CG-191 engineering checkpoint complete; keep CG-181..CG-185 and CG-187..CG-191 acceptance gaps open.
-- CG-192 in progress: restored after executor disconnection from the current GitHub checkpoint, offline minimized MFA usage and registration matrix + recommendation, bilingual UI and focused tests. Earlier local 9/9 passed before workspace loss; not proof for restored source. Restored source commit a26b9fee21f8c406ba09e1754a3247cac6e8089c published. Four pure-logic groups pass on V8 with deterministic digest test double; not Node/SQLite/browser validation. Executor unavailable; authorized GitHub connector only returns PR-triggered runs and no combined statuses for this push. Resume CG-192 actual CI (list Actions by exact source SHA using authorized environment), repair failures and regenerate traceability; only then CG-193. Existing hourly task remains enabled. See docs/engineering/CG-192_CHECKPOINT_AR.md.
+- CG-192 engineering verified on recovered source a26b9fee21f8c406ba09e1754a3247cac6e8089c; identical source fingerprint b8e612a9651e8e15076053b6bb58d80f84138c58bd14f6e8d3ad102d9dbd10c7. Actual local Linux Node/SQLite: 614 pass, 1 platform-only skip, zero fail; 225/225 smoke; actual GitHub Actions 46624126171 Windows and Ubuntu 614 pass/1 skip, macOS 613 pass/2 skips, each 225/225 smoke, real Chromium Arabic/English and no page errors. Local Chromium executable is incomplete; actual CI browser evidence is authoritative. Authorized live Entra sign-in/registration/CA and emergency/legacy pilot evidence absent. Acceptance partial; do not promote. See artifacts/cg192-ci-evidence.json and docs/engineering/CG-192_CHECKPOINT_AR.md. Next sequential available engineering: CG-193.
+
+## External verification register (CG-181..CG-192)
+
+Engineering verification is distinct from requirement acceptance. All available engineering for CG-192 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
+
+| Requirement | Acceptance state | Exact remaining evidence / limitation | Checkpoint |
+|---|---|---|---|
+| CG-181 | External verification missing / تحقق خارجي ناقص | Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial; continue independent implementation. | docs/engineering/CG-181_CHECKPOINT_AR.md |
+| CG-182 | External verification missing / تحقق خارجي ناقص | Authorized real ASR pilot with measured business impact and separately authorized external policy execution; no production claim. | docs/engineering/CG-182_CHECKPOINT_AR.md |
+| CG-183 | External verification missing / تحقق خارجي ناقص | Authorized enterprise-managed CFA pilot, positive Audit events, validated allowed-app/business/backup reviews and separate authorized external deployment. Never claim backup replacement. | docs/engineering/CG-183_CHECKPOINT_AR.md |
+| CG-184 | External verification missing / تحقق خارجي ناقص | Licensed authorized isolated Windows/macOS positive block observations, Linux supported preview audit, authentic bound Advanced Hunting export; review prevention versus audit and sensor-file/registry/exclusion attempt outcomes. No production tampering. | docs/engineering/CG-184_CHECKPOINT_AR.md |
+| CG-185 | External verification missing / تحقق خارجي ناقص | Authorized representative test estate including legacy apps, actual audit and validated rollback, separate enterprise policy deployment authorization and positive vulnerable-driver blocking evidence. | docs/engineering/CG-185_CHECKPOINT_AR.md |
+| CG-186 | Accepted — read-only posture only | No enabled protection, licensing or prevention claim. | artifacts/cg186-ci-evidence.json |
+| CG-187 | External verification missing / تحقق خارجي ناقص | Authorized encrypted device with independently verified escrow and recovery procedure; no production change or raw recovery keys. | docs/engineering/CG-187_CHECKPOINT_AR.md |
+| CG-188 | External verification missing / تحقق خارجي ناقص | Live authorized enterprise policy sources and real delivery failure/drift comparison; no vendor policy changes. | docs/engineering/CG-188_CHECKPOINT_AR.md |
+| CG-189 | External verification missing / تحقق خارجي ناقص | Authorized enterprise inventory and independent privileged identity/device/target path and separate provider authorization remain absent; no external enforcement or provider writes. | docs/engineering/CG-189_CHECKPOINT_AR.md |
+| CG-190 | External verification missing / تحقق خارجي ناقص | Authorized enterprise sign-in and policy enforcement evidence. No granting or modifying provider policy. | docs/engineering/CG-190_CHECKPOINT_AR.md |
+| CG-191 | External verification missing / تحقق خارجي ناقص | Authorized positive AD/Entra LAPS deployment and rotation/backup evidence plus independently reviewed directory retrieval authority inventory. No credential retrieval. | docs/engineering/CG-191_CHECKPOINT_AR.md |
+| CG-192 | External verification missing / تحقق خارجي ناقص | Authorized live Entra registration/actual sign-in/conditional access and emergency/legacy pilot evidence; no provider writes. | docs/engineering/CG-192_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -43,13 +62,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Implement CG-192. CG-190 and CG-191 actual all-platform CI succeeded. Preserve CG-181..CG-185 and CG-187..CG-191 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Implement CG-193 only after recording the CG-192 recovered-source verification checkpoint. Preserve CG-181..CG-185 and CG-187..CG-192 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-01 | Codex / ChatGPT | CG-192 recovered-source verification completed in Node/SQLite and actual three-platform CI; 225/225 smoke and real Chromium pass; external gap still open. | a26b9fe (tested source), current checkpoint |
 | 2026-12-01 | Codex | CG-187 boot/TPM/BitLocker metadata and recovery review only; four focused tests pass, CI pending. CG-186 actual Windows/Ubuntu/macOS/Chromium passed, expanded licensing UI recheck pending. | current checkpoint |
 | 2026-12-01 | Codex | CG-186 read-only Credential Guard/VBS runtime, limitations and device constraints; three focused tests pass, CI pending. CG-185 actual Windows/Ubuntu/macOS and Chromium passed. | current checkpoint |
 | 2026-12-01 | Codex | CG-185 partial Windows App Control, four focused local tests pass, actual Windows CI pending. CG-184 all OS and Chromium CI passed, real vendor protection absent/disabled. | current checkpoint |

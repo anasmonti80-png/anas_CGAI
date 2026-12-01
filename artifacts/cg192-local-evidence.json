@@ -1,0 +1,47 @@
+{
+  "requirement": "CG-192",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T12:24:28.570Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "05675b1d4180c931fd4eba29f3e950ecc120429a",
+    "source": {
+      "sha256": "b8e612a9651e8e15076053b6bb58d80f84138c58bd14f6e8d3ad102d9dbd10c7",
+      "files": 514,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 615,
+    "pass": 614,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "platform": "linux-x64",
+    "node": "v24.22.3",
+    "failures": [],
+    "counts": {
+      "alerts": 22,
+      "assets": 18,
+      "events": 27
+    },
+    "passed": true,
+    "total": 225,
+    "seconds": 3.1
+  },
+  "browser": {
+    "status": "local-unavailable",
+    "reason": "Chromium wrapper points at missing /usr/lib/chromium/chromium; real browser passed during exact-source CI run 46624126171, see cg192-ci-evidence.json"
+  },
+  "scope": "Local isolated synthetic fixtures and DB; no enterprise sign-in or policy enforcement proof."
+}
