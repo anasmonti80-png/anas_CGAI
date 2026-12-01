@@ -1,0 +1,20 @@
+{
+  "requirement": "CG-190",
+  "acceptance": "unverified-wip",
+  "v8_pure_checks": [
+    {
+      "name": "CG-190 verified reported separate account plus corporate managed dedicated hardened device is compliant; evidence is not provider authorization",
+      "passed": true
+    },
+    {
+      "name": "CG-190 personal, unmanaged, shared identity, unknown evidence and denied outcomes remain distinct and cannot be exempted",
+      "passed": true
+    },
+    {
+      "name": "CG-190 bounded planned and emergency exceptions require exact scope and independent review; emergency needs incident/recovery and post-review",
+      "passed": true
+    }
+  ],
+  "scope": "Actual pure JavaScript module and original common validation functions loaded into a V8 isolate; a minimal assertion harness ran the first three pure cases. Source parse checks are not node --check. No Node SQLite, actual browser, or external provider validation.",
+  "remaining": "Exact published source Node.js multi-platform CI, SQLite tests, Chromium, operational smoke; authorized enterprise sign-in evidence and provider policy enforcement."
+}

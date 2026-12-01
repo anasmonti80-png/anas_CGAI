@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-190 WIP (actual CI pending):** read-only administrative workstation policy, separate identity and corporate managed dedicated hardened device, observed violation alerts, tightly bounded independent planned/emergency exceptions and no personal/unmanaged/shared account exemptions. V8 pure checks 3/3, source parse checks passed; actual Node.js/SQLite/Chromium CI not yet verified. Next action inspect exact commit CI and fix errors before CG-191.
+
 - **CG-189 implementation (partial):** after recovery, exact source 9d6e48e CI 46615866690 Windows/Ubuntu passed (600 pass/1 skip each, 0 failures), 221/221 Ubuntu smoke and real Chromium both languages. macOS completed successfully (599 pass/2 skips, zero failures). General response boundary and persistent hold verified internally; no authorized enterprise source or privilege grant. Next CG-190; rerun the requirements generator once local environment returns. See docs/engineering/CG-189_CHECKPOINT_AR.md.
 
 - **CG-188 implementation:** approved normalized policy mapping, actual protection vs desired state, delivery and freshness status, conflict and overlapping authority gates for ASR/CFA/platform independent reviews, bilingual dashboard, no execution. Four focused tests; two local full runs 597 pass/1 Windows-only skip and 220/220 smoke. Actual CI 46613954625 passed all three OS and Chromium. Live authorized enterprise source remains absent. Next CG-189; target CG-900.
@@ -36,7 +38,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-190; CG-189 CI 46615866690 passed all platforms. Rerun generator when executor available. Revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
+1. Complete CG-190 real CI and evidence before CG-191; CG-189 CI 46615866690 passed all platforms. Rerun generator when executor available. Revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 
