@@ -1,3 +1,4 @@
+import { PlatformRecoveryReview } from './lib/platform-security.js';
 import { AppControlReview } from './lib/app-control.js';
 import http from 'node:http';
 import { EvidenceVault, MAX_EVIDENCE_BYTES } from './lib/evidence-vault.js';
@@ -576,6 +577,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/identity-attack-correlations'&&method==='GET') return send(res,200,domain.identityAttackCorrelations(page(url.searchParams)));
       if(p==='/api/helpdesk-resets'&&method==='GET') return send(res,200,domain.helpdeskResets(page(url.searchParams)));
       if(p==='/api/process-causality'&&method==='GET') return send(res,200,domain.processCausality(page(url.searchParams)));
+      if(p==='/api/platform-recovery'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'platform_recovery_full_scope_required');return send(res,200,new PlatformRecoveryReview(store,domain,{clock}).list());}
+      if(p==='/api/platform-recovery'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'platform_recovery_full_scope_required');return send(res,201,new PlatformRecoveryReview(store,domain,{clock}).request(user.id,await body(req)));}
+      {const m=p.match(/^\/api\/platform-recovery\/([a-f0-9-]{36})\/(approve|reject)$/);if(m&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'platform_recovery_full_scope_required');return send(res,200,new PlatformRecoveryReview(store,domain,{clock}).decide(user.id,m[1],m[2]));}}
       if(p==='/api/app-control'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'app_control_full_scope_required');return send(res,200,domain.appControl(page(url.searchParams)));}
       if(p==='/api/app-control/reviews'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'app_control_full_scope_required');return send(res,200,new AppControlReview(store,domain,{clock}).list());}
       if(p==='/api/app-control/reviews'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'app_control_full_scope_required');return send(res,201,new AppControlReview(store,domain,{clock}).request(user.id,await body(req)));}

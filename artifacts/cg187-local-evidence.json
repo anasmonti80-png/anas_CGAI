@@ -1,0 +1,35 @@
+{
+  "requirement": "CG-187",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T09:01:29.071Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "1d473793d5a3c4a1dedd5c2a3edb052f70efffc1",
+    "source": {
+      "sha256": "21f7bd7ffc70e4b035d9adeb37307c566ca4da2a01e1b76318b63a2068502680",
+      "files": 502,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 594,
+    "pass": 593,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "command": "node scripts/smoke.js",
+    "passed": true,
+    "total": 219
+  },
+  "remaining": "Actual Windows collector, Chromium and authorized recovery escrow/restore evidence; no raw secrets or changes."
+}

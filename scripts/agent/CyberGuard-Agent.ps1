@@ -59,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null; credential_guard = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null; credential_guard = $null; platform_security = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -274,6 +274,34 @@ try {$cg.hardware.secure_boot_enabled=[bool](Confirm-SecureBootUEFI -ErrorAction
 try {$os=Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop;$cg.os.caption=Get-SafeText ([string]$os.Caption);if ([string]$os.Version -match '^\d+(\.\d+){1,3}$'){$cg.os.version=[string]$os.Version};if ([string]$os.BuildNumber -match '^\d+$'){$cg.os.build=[int]$os.BuildNumber};if ($null -ne $os.OperatingSystemSKU){$cg.os.sku=[int]$os.OperatingSystemSKU}} catch {}
 try {$cs=Get-CimInstance -ClassName Win32_ComputerSystem -ErrorAction Stop;if ($null -ne $cs.DomainRole -and [int]$cs.DomainRole -in (0..5)){$cg.domain_role=[int]$cs.DomainRole}}catch{}
 $windowsProtection.credential_guard=$cg
+# CG-187: boot and OS-volume protection metadata; no recovery-password query, key ID, or TPM auth output.
+$psb=[ordered]@{secure_boot=[ordered]@{enabled=$cg.hardware.secure_boot_enabled;status='unavailable'};tpm=[ordered]@{status='unavailable';present=$null;ready=$null;enabled=$null;activated=$null;spec_version='unknown'};bitlocker=[ordered]@{status='unavailable';conversion='unknown';protection='unknown';percentage=$null;recovery_protector_count=$null;external_key_protectors=$null}}
+if ($null -ne $psb.secure_boot.enabled) {$psb.secure_boot.status='collected'}
+try {
+    $t=Get-Tpm -ErrorAction Stop
+    if ($t) {
+        $psb.tpm.status='incomplete'
+        foreach($pair in @(@{field='present';property='TpmPresent'},@{field='ready';property='TpmReady'},@{field='enabled';property='TpmEnabled'},@{field='activated';property='TpmActivated'})) {if ($null -ne $t.($pair.property)) {$psb.tpm[$pair.field]=[bool]$t.($pair.property)}}
+        if ($null -ne $psb.tpm.present) {$psb.tpm.status='collected'}
+    }
+} catch {}
+try {$tpmInfo=Get-CimInstance -ClassName Win32_Tpm -Namespace 'root\CIMV2\Security\MicrosoftTpm' -ErrorAction Stop;if ($tpmInfo -and ([string]$tpmInfo.SpecVersion) -match '^(1\.2|2\.0)(,|$)') {$psb.tpm.spec_version=$Matches[1]}}catch{}
+try {
+    $systemDrive=([string]$env:SystemDrive).ToUpperInvariant()
+    if ($systemDrive -match '^[A-Z]:$') {
+        $vol=Get-CimInstance -Namespace 'root\CIMV2\Security\MicrosoftVolumeEncryption' -ClassName Win32_EncryptableVolume -Filter "DriveLetter='$systemDrive'" -ErrorAction Stop
+        if ($vol) {
+            $psb.bitlocker.status='incomplete'
+            try {$p=Invoke-CimMethod -InputObject $vol -MethodName GetProtectionStatus -ErrorAction Stop;if($p.ReturnValue -eq 0){$psb.bitlocker.protection=switch([int]$p.ProtectionStatus){0{'off'};1{'on'};default{'unknown'}}}}catch{}
+            try {$c=Invoke-CimMethod -InputObject $vol -MethodName GetConversionStatus -ErrorAction Stop;if($c.ReturnValue -eq 0){$psb.bitlocker.conversion=switch([int]$c.ConversionStatus){0{'fully-decrypted'};1{'fully-encrypted'};2{'encrypting'};3{'decrypting'};4{'encryption-paused'};5{'decryption-paused'};default{'unknown'}};if($null -ne $c.EncryptionPercentage -and [int]$c.EncryptionPercentage -in (0..100)){$psb.bitlocker.percentage=[int]$c.EncryptionPercentage};if(($psb.bitlocker.conversion -eq 'fully-encrypted' -and $psb.bitlocker.percentage -ne 100) -or ($psb.bitlocker.conversion -eq 'fully-decrypted' -and $psb.bitlocker.percentage -ne 0)){$psb.bitlocker.conversion='unknown'}}}catch{}
+            foreach($pair in @(@{type=3;field='recovery_protector_count'},@{type=2;field='external_key_protectors'})){
+                try{$k=Invoke-CimMethod -InputObject $vol -MethodName GetKeyProtectors -Arguments @{KeyProtectorType=[uint32]$pair.type} -ErrorAction Stop;if($k.ReturnValue -eq 0){$n=@($k.VolumeKeyProtectorID | Where-Object {$_}).Count;if($n -le 64){$psb.bitlocker[$pair.field]=$n}}}catch{}
+            }
+            if ($psb.bitlocker.conversion -ne 'unknown' -and $psb.bitlocker.protection -ne 'unknown' -and $null -ne $psb.bitlocker.percentage -and $null -ne $psb.bitlocker.recovery_protector_count -and $null -ne $psb.bitlocker.external_key_protectors){$psb.bitlocker.status='collected'}
+        }
+    }
+} catch {}
+$windowsProtection.platform_security=$psb
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {

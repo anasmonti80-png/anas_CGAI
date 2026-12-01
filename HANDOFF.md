@@ -25,8 +25,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-183 partial: CFA read-only inventory/audit, independent policy recommendation review, bilingual UI and explicit backup limitation; local 575/575 passed twice; real Windows and Ubuntu/Chromium CI 46607965104 successful (CFA disabled, zero events), macOS queued. No authorized enterprise pilot. See docs/engineering/CG-183_CHECKPOINT_AR.md.
 - CG-184 partial: cross-platform tamper posture and source-reported attempts, bounded Windows 5013/5007 and macOS samples, Linux audit-only preview, review alert, hash-bound offline portal import, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual local Linux Defender absent. All three OS and Chromium CI 46609475811 succeeded, actual Windows mode disabled, zero blocked events, nine config changes; Linux/macOS Defender absent. See artifacts/cg184-ci-evidence.json.
 - CG-185 partial: read-only Windows App Control posture, optional CiTool, Code Integrity event audit/block, MSI records linked to received software-change review candidates, scoped audit-first pilot, compatibility/legacy/rollback refs and independent admin review, bilingual UI. Four focused local tests passed; two full local runs 586 pass/1 Windows-only skip, zero fail; 218/218 smoke passed. All three platform CI 46610632847 and Chromium passed; Windows kernel enforced/user off, four policies, zero audit/block, no vulnerable-driver prevention proof. See artifacts/cg185-ci-evidence.json.
-- CG-186 partial: VBS/Credential Guard read-only runtime and OS/hardware/version/role, limitations, no secret extraction, bilingual UI; three focused tests passed, local full runs 589 pass/1 Windows-only skip, 218/218 smoke; Windows/Chromium CI pending. See docs/engineering/CG-186_CHECKPOINT_AR.md.
-- Next independent implementation: CG-187. Keep CG-181 through CG-186 acceptance gaps open; review CG-186 actual Windows and browser evidence for independent acceptance.
+- CG-186 partial: VBS/Credential Guard read-only runtime and OS/hardware/version/role, limitations, no secret extraction, bilingual UI; three focused tests passed, local full runs 589 pass/1 Windows-only skip, 218/218 smoke; All three OS CI 46611512654 and Chromium passed; actual Windows VBS running but Credential Guard not configured/not running, license unverified. Supplemental license/version/VM UI expanded within CG-187; recheck its CI before posture-scope acceptance. See artifacts/cg186-ci-evidence.json.
+- CG-187 partial: Secure Boot, TPM and OS disk metadata only; recovery protector counts, escrow unverified, review-only recovery procedure/restore test/rollback, second admin and key-value rejection. Four focused tests passed, two local full runs 593 pass/1 Windows-only skip; 219/219 smoke; actual Windows CI pending. See docs/engineering/CG-187_CHECKPOINT_AR.md.
+- Next independent implementation: CG-188. Keep CG-181 through CG-187 acceptance gaps open; review CG-186 expanded UI CI for independent read-only posture acceptance.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -38,13 +39,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue sequential implementation from CG-187; preserve CG-181..CG-186 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Continue sequential implementation from CG-188; preserve CG-181..CG-187 acceptance gaps and review CG-186 expanded UI CI. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-01 | Codex | CG-187 boot/TPM/BitLocker metadata and recovery review only; four focused tests pass, CI pending. CG-186 actual Windows/Ubuntu/macOS/Chromium passed, expanded licensing UI recheck pending. | current checkpoint |
 | 2026-12-01 | Codex | CG-186 read-only Credential Guard/VBS runtime, limitations and device constraints; three focused tests pass, CI pending. CG-185 actual Windows/Ubuntu/macOS and Chromium passed. | current checkpoint |
 | 2026-12-01 | Codex | CG-185 partial Windows App Control, four focused local tests pass, actual Windows CI pending. CG-184 all OS and Chromium CI passed, real vendor protection absent/disabled. | current checkpoint |
 | 2026-12-01 | Codex | CG-184 partial tamper resilience: seven focused and 582 local tests pass, actual local Linux Defender absent. CG-182 all OS CI green; CG-183 Windows/Ubuntu/Chromium green, macOS queued. | current checkpoint |

@@ -539,7 +539,7 @@
     ]
   },
   "CG-186": {
-    "reason": "Read-only Credential Guard/VBS runtime, configured vs running, hypervisor and Secure Boot indications, memory integrity, OS version/build/SKU/domain role, stale/inconsistent evidence, bilingual limits; three focused tests passed; local full verification twice 589 pass/1 Windows-only skip, zero fail; 218/218 operational smoke. Actual Windows collector and Chromium CI pending. No secrets read or policy change.",
+    "reason": "Read-only Credential Guard/VBS runtime and hardware, OS/version/SKU/role, limitations, local 589 pass/1 skip, 218/218 smoke; real Windows, Ubuntu, macOS and Chromium CI 46611512654 passed. Actual Windows Server 2025: VBS running, Credential Guard not configured/not running, license unverified. Supplemental explicit version/licensing and Hyper-V constraints added; Chromium recheck pending. No secret extraction or policy change.",
     "code": [
       "lib/credential-guard.js",
       "lib/windows-protection.js",
@@ -552,11 +552,35 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Review actual Windows source and Chromium CI; promote only if requirement-specific support/enforcement status is proven and no acceptance boundary missing. No secret extraction or production configuration."
+      "Verify expanded edition/licensing/VM limits in Chromium after CG-187 checkpoint. Accept only the posture-check scope if real platform and UI evidence match; no claim of enabled protection."
     ],
     "evidence": [
       "docs/engineering/CG-186_CHECKPOINT_AR.md",
-      "artifacts/cg186-local-evidence.json"
+      "artifacts/cg186-local-evidence.json",
+      "artifacts/cg186-ci-evidence.json"
+    ]
+  },
+  "CG-187": {
+    "reason": "Read-only Secure Boot, TPM and system-volume conversion/protection, recovery protector counts only, no raw keys or IDs. Separate encrypted/unencrypted/protection-off/unknown; escrow remains unverified. Review-only proposals require documented recovery procedure, restore test, rollback, independent admin review and external escrow reference for encrypted disks; reject recovery-key values. Four focused tests passed; two local full runs 593 pass/1 Windows-only skip, zero fail; 219/219 smoke. Actual Windows CI pending.",
+    "code": [
+      "lib/platform-security.js",
+      "lib/windows-protection.js",
+      "lib/store.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/CyberGuard-Agent.ps1"
+    ],
+    "tests": [
+      "tests/platform-security.test.js",
+      "scripts/ci-collector-check.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Actual Windows/Chromium CI, authorized encrypted device with recoverable escrow evidence and tested recovery procedure; no production change or raw recovery keys."
+    ],
+    "evidence": [
+      "docs/engineering/CG-187_CHECKPOINT_AR.md",
+      "artifacts/cg187-local-evidence.json"
     ]
   }
 }

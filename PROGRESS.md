@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-186 implementation:** read-only Credential Guard and VBS configured/running evidence, hardware/Secure Boot/OS build/SKU/domain role, platform limits, no secrets and no settings change, bilingual UI. Three focused tests passed; two full local runs 589 pass/1 Windows-only skip, 218/218 smoke; actual Windows and Chromium CI pending. Next CG-187; target CG-900; accepted prefix CG-180.
+- **CG-187 implementation:** Secure Boot, TPM, system disk encryption/protection, recovery counts only and no keys; escrow remains unverified. Review-only documented procedure, restore test, rollback, independent admin and no execution. Four focused tests passed; two local full runs 593 pass/1 Windows-only skip and 219/219 smoke; actual Windows/Chromium CI pending. Next CG-188; target CG-900; accepted prefix CG-180.
+
+- **CG-186 implementation:** read-only Credential Guard and VBS configured/running evidence, hardware/Secure Boot/OS build/SKU/domain role, platform limits, no secrets and no settings change, bilingual UI. Three focused tests passed; two full local runs 589 pass/1 Windows-only skip, 218/218 smoke; all three OS CI 46611512654 and Chromium passed. Actual Windows VBS running, CG disabled/not running; expanded edition/license/VM UI recheck pending. target CG-900; accepted prefix CG-180.
 
 - **CG-185 implementation:** Read-only Windows App Control posture and optional CiTool, bounded Code Integrity and MSI evidence, software review candidates, audit-first kernel/user pilot, compatibility/legacy/rollback and independent review, bilingual UI. Four focused local tests passed; two local runs 586 pass/1 Windows-only skip and 218/218 smoke; Actual CI 46610632847 all three OS and Chromium passed. Real Windows kernel enforced/user off, four policies, no audit/block events or vulnerable-driver prevention proof. No authorized positive pilot. Next CG-186; target CG-900; fully accepted prefix CG-180.
 
@@ -30,7 +32,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-187 after CG-186 checkpoint; review CG-186 actual CI and revisit CG-181..CG-185 when authorized evidence is available. Do not promote partial work.
+1. Continue CG-188 after CG-187 checkpoint; review CG-186 expanded UI CI and revisit CG-181..CG-185 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

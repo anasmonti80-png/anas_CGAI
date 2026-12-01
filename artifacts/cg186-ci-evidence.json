@@ -1,0 +1,148 @@
+{
+  "requirement": "CG-186",
+  "acceptance": "read-only-scope-reviewed",
+  "source_commit": "7850c25bcb7f1df2e4594d246de7bac7922bf7a2",
+  "run_id": 46611512654,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46611512654",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 142517661016,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142517661301,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142517661400,
+      "name": "verify (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-01T08:57:33.865Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "7850c25bcb7f1df2e4594d246de7bac7922bf7a2",
+      "source": {
+        "sha256": "c5f420dd96757dbe8c3585b5fce34f7edb2fa0f2b07b29e9ca7669783aa456a4",
+        "files": 500,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 590,
+      "pass": 589,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "status": "collected",
+      "state": "reported-not-running",
+      "vbs": "running",
+      "configured": false,
+      "running": false,
+      "hardware": {
+        "hypervisor_support": true,
+        "secure_boot_support": false,
+        "secure_boot_enabled": false,
+        "memory_integrity_running": false
+      },
+      "os": {
+        "caption": "Microsoft Windows Server 2025 Datacenter",
+        "version": "10.0.26100",
+        "build": 26100,
+        "sku": 8
+      },
+      "domain_controller": false,
+      "license_verified": false,
+      "all_identity_abuse_prevented": false
+    },
+    {
+      "at": "2026-12-01T08:56:38.145Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "7850c25bcb7f1df2e4594d246de7bac7922bf7a2",
+      "source": {
+        "sha256": "c5f420dd96757dbe8c3585b5fce34f7edb2fa0f2b07b29e9ca7669783aa456a4",
+        "files": 500,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 590,
+      "pass": 589,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T08:56:51.323Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "cg186_credential_guard_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "at": "2026-12-01T08:57:19.453Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "7850c25bcb7f1df2e4594d246de7bac7922bf7a2",
+      "source": {
+        "sha256": "c5f420dd96757dbe8c3585b5fce34f7edb2fa0f2b07b29e9ca7669783aa456a4",
+        "files": 500,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 590,
+      "pass": 588,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    }
+  ],
+  "remaining": "Actual real Windows VBS running but Credential Guard not configured or running. Supplemental explicit licensing and version UI added in CG-187; verify its CI before ledger promotion."
+}
