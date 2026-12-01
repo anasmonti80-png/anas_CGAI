@@ -69,16 +69,22 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   assert.equal((await req('/api/oauth-lifecycle',{user:idn})).data.error,'oauth_lifecycle_full_scope_required');
   // CG-195 service-account metadata requires all-sites and all-domains, and analyst/admin role.
   for(const [username,role] of [['full-analyst','analyst'],['full-viewer','viewer']])await app.auth.createUser(adminId,{username,password,role});
-  assert.equal((await req('/api/service-account-secrets',{user:await login('full-analyst')})).status,200);
-  assert.equal((await req('/api/service-account-secrets',{user:await login('full-viewer')})).status,403);
+  const fullAnalyst=await login('full-analyst'),fullViewer=await login('full-viewer');
+  assert.equal((await req('/api/service-account-secrets',{user:fullAnalyst})).status,200);
+  assert.equal((await req('/api/service-account-secrets',{user:fullViewer})).status,403);
   assert.equal((await req('/api/service-account-secrets',{user:admin})).status,200);
   assert.equal((await req('/api/service-account-secrets',{user:ryd})).status,403);
   assert.equal((await req('/api/service-account-secrets',{user:idn})).data.error,'service_secret_full_scope_required');
   assert.equal((await req('/api/emergency-access',{user:admin})).status,200);
   assert.equal((await req('/api/emergency-access',{user:ryd})).status,403);
   assert.equal((await req('/api/emergency-access',{user:idn})).data.error,'emergency_access_full_scope_required');
-  assert.equal((await req('/api/emergency-access',{user:await login('full-viewer')})).status,403);
-  assert.equal((await req('/api/emergency-access',{user:await login('full-analyst')})).status,200);
+  assert.equal((await req('/api/emergency-access',{user:fullViewer})).status,403);
+  assert.equal((await req('/api/emergency-access',{user:fullAnalyst})).status,200);
+  assert.equal((await req('/api/protective-dns',{user:admin})).status,200);
+  assert.equal((await req('/api/protective-dns',{user:ryd})).status,403);
+  assert.equal((await req('/api/protective-dns',{user:idn})).status,403);
+  assert.equal((await req('/api/protective-dns',{user:fullViewer})).status,403);
+  assert.equal((await req('/api/protective-dns',{user:fullAnalyst})).status,200);
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');
   const audit = app.store.all("SELECT details FROM audit WHERE action='user.scope.set'").map(r => JSON.parse(r.details)); assert.equal(audit.length, 3);

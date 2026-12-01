@@ -32,6 +32,11 @@ jobs:
             npx playwright install chromium --with-deps
           fi
           CHROME_PATH="$CHROME_PATH" node scripts/qa-requirement-traceability.js
+      - name: Validate CG-197 on an actual isolated loopback BIND RPZ resolver
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y -qq bind9 bind9-utils dnsutils >/dev/null
+          node scripts/verify-protective-dns-bind.js
       - name: Validate Windows exporter syntax
         if: runner.os == 'Windows'
         shell: pwsh

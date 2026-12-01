@@ -1,0 +1,61 @@
+{
+  "requirement": "CG-197",
+  "status": "under-verification",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T13:43:45.956Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "5ed3ca108d0a474a1121aa0f1ea7723691f6cdff",
+    "source": {
+      "sha256": "091c45e7bd46f16c732635b849c60e9986f961df982d4b5d68589a795a7066d2",
+      "files": 530,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 651,
+    "pass": 650,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "platform": "linux-x64",
+    "node": "v24.22.3",
+    "failures": [],
+    "counts": {
+      "alerts": 24,
+      "assets": 23,
+      "events": 32
+    },
+    "passed": true,
+    "total": 235,
+    "seconds": 3.4
+  },
+  "focused": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "scope": "Eight CG-197 tests and two access-scope tests. Red tests for missing module, unknown threat reason count, and absent resolver policy; fixed repeated access-scope login hitting the existing rate limiter by reusing real sessions. Final full suite passed twice."
+  },
+  "browser": {
+    "status": "pending-real-CI",
+    "local_blocker": "Chromium wrapper executable dependency missing in local executor."
+  },
+  "actual_bind": {
+    "status": "pending-real-CI",
+    "local_blocker": "named/dig not installed in local executor; added isolated CI test using reserved synthetic .test zones only."
+  },
+  "remaining": [
+    "Actual Windows, Ubuntu, macOS CI, real Chromium and actual isolated Linux BIND on exact published source.",
+    "Authorized actual Azure DNSQueryLogs and external local resolver inventory, policy/list decision, client routing and test-domain evidence; no provider writes or malicious queries."
+  ]
+}

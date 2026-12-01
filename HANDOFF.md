@@ -41,7 +41,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 
 - CG-196 engineering verified / تحقق خارجي ناقص: offline metadata-only emergency accounts, 90-day drill and independent recovery paths, persistent sign-in/factor/privilege alerts, dual reported independent approval authority and fail-closed withdrawal review, no provider writes, execution or credential retrieval. Local focused 9/9, CG-110 mapping and feature 15/15, two full runs 642 pass/1 platform-only skip, zero fail after correcting missing rule mappings, 233/233 smoke; Exact source ccac536 CI 46657036904 passed all three platforms (Windows/Ubuntu 642 pass/1 skip; macOS 641 pass/2 skips; zero failures), 233/233 smoke each and actual Chromium Arabic/English with no page errors. Matching fingerprints. External evidence absent. See artifacts/cg196-local-evidence.json and artifacts/cg196-ci-evidence.json. See docs/engineering/CG-196_CHECKPOINT_AR.md.
 
-## External verification register (CG-181..CG-196)
+- CG-197 under verification / قيد التحقق: offline BIND RPZ and Azure DNSQueryLogs metadata ingestion, exact resolver-policy/list binding, explicit DNS action vs RCODE and threat reason, no source-reported decision as infection, bilingual Network Map, no external resolution or policy changes. Local focused 10/10, full twice 650 pass/1 platform-only skip, zero fail, 235/235 smoke; exact-source CI including actual isolated BIND pending; external evidence absent. See artifacts/cg197-local-evidence.json. See docs/engineering/CG-197_CHECKPOINT_AR.md.
+
+## External verification register (CG-181..CG-197)
 
 Engineering verification is distinct from requirement acceptance. All available engineering through CG-196 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
@@ -67,6 +69,8 @@ Engineering verification is distinct from requirement acceptance. All available 
 
 | CG-196 | External verification missing / تحقق خارجي ناقص | Exact-source CI 46657036904 passed Ubuntu/Windows/macOS and Chromium; authorized actual emergency accounts, independent outage drill and alert delivery, authentic dual approvals and isolated impact/withdrawal evidence absent; no provider writes. | docs/engineering/CG-196_CHECKPOINT_AR.md |
 
+| CG-197 | Under verification / قيد التحقق; external verification missing | Local verified; complete exact-source three-platform CI/Chromium and actual isolated BIND; authorized actual Azure DNSQueryLogs and external resolver coverage and test-domain decisions absent. No provider writes. | docs/engineering/CG-197_CHECKPOINT_AR.md |
+
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
 1. `docs/adr/ADR-0001-architecture.md` (+ ADR template).
@@ -77,7 +81,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Implement CG-197. CG-196 engineering verified: exact-source CI 46657036904 passed three platforms and actual Chromium. Preserve CG-181..CG-185 and CG-187..CG-196 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Finish CG-197 exact published-source Ubuntu/Windows/macOS CI, Chromium and actual isolated BIND before CG-198; local verified. Preserve CG-181..CG-185 and CG-187..CG-197 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
