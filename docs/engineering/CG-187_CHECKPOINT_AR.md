@@ -7,7 +7,7 @@
 - استكمال عرض CG-186 بقيود Windows Enterprise/Education، Pro، إصدارات Server، Hyper-V Generation 2 وIOMMU، TPM الموصى به؛ لا استنتاج ترخيص من SKU.
 
 ## التحقق
-- أربعة اختبارات CG-187 ناجحة: فصل التشفير والحماية، غياب ومفاتيح الاسترداد، ضوابط المراجع والتغيير، SQLite ومراجعة مستقلة، وقراءة الكود دون أوامر جلب المفتاح أو تعديل السياسات. التحقق الشامل المحلي مرتين: 594 اختبارًا، 593 ناجحًا وواحد خاص بـWindows متخطى، بلا فشل. فحص التشغيل 219/219 ناجح. CI الفعلي قيد الانتظار. الدليل artifacts/cg187-local-evidence.json.
+- أربعة اختبارات CG-187 ناجحة: فصل التشفير والحماية، غياب ومفاتيح الاسترداد، ضوابط المراجع والتغيير، SQLite ومراجعة مستقلة، وقراءة الكود دون أوامر جلب المفتاح أو تعديل السياسات. التحقق الشامل المحلي مرتين: 594 اختبارًا، 593 ناجحًا وواحد خاص بـWindows متخطى، بلا فشل. فحص التشغيل 219/219 ناجح. CI 46612624987 ناجح على Windows وLinux وmacOS وChromium. Windows الفعلي: Secure Boot متوقف، TPM غير موجود، قرص النظام مفكوك التشفير بالكامل والحماية متوقفة، صفر واقيات استرداد؛ لا جمع لمفاتيح. الدليل artifacts/cg187-local-evidence.json وartifacts/cg187-ci-evidence.json.
 
 ## مراجع رسمية
 - https://learn.microsoft.com/en-us/windows/win32/secprov/getkeyprotectors-win32-encryptablevolume
@@ -16,4 +16,4 @@
 - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
 
 ## مانع الاعتماد
-التحقق الفعلي من Windows وChromium، وبيئة مرخصة ومصرح بها تثبت قرصًا مشفرًا وبيانات recovery escrow واختبار استعادة آمن. لا تغيير إقلاع أو TPM أو تشفير إنتاجي. التالي CG-188 بعد نقطة التحقق.
+بيئة مرخصة ومصرح بها تثبت قرصًا مشفرًا وبيانات recovery escrow واختبار استعادة آمن. لا تغيير إقلاع أو TPM أو تشفير إنتاجي. التالي CG-188 بعد نقطة التحقق.

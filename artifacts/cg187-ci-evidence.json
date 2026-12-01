@@ -1,0 +1,155 @@
+{
+  "requirement": "CG-187",
+  "acceptance": "partial",
+  "source_commit": "bd9b5e8d5949623ae4ef7f9eea3b871a9ddb867d",
+  "run_id": 46612624987,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46612624987",
+  "run_conclusion": "success",
+  "observations": [
+    {
+      "at": "2026-12-01T09:04:28.738Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "bd9b5e8d5949623ae4ef7f9eea3b871a9ddb867d",
+      "source": {
+        "sha256": "21f7bd7ffc70e4b035d9adeb37307c566ca4da2a01e1b76318b63a2068502680",
+        "files": 502,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 594,
+      "pass": 593,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "status": "collected",
+      "state": "reported-not-running",
+      "vbs": "running",
+      "configured": false,
+      "running": false,
+      "hardware": {
+        "hypervisor_support": true,
+        "secure_boot_support": false,
+        "secure_boot_enabled": false,
+        "memory_integrity_running": false
+      },
+      "os": {
+        "caption": "Microsoft Windows Server 2025 Datacenter",
+        "version": "10.0.26100",
+        "build": 26100,
+        "sku": 8
+      },
+      "domain_controller": false,
+      "license_verified": false,
+      "all_identity_abuse_prevented": false
+    },
+    {
+      "secure_boot": {
+        "enabled": false,
+        "status": "collected"
+      },
+      "tpm": {
+        "status": "collected",
+        "present": false,
+        "ready": false,
+        "enabled": false,
+        "activated": false,
+        "spec_version": "unknown"
+      },
+      "bitlocker": {
+        "status": "collected",
+        "conversion": "fully-decrypted",
+        "protection": "off",
+        "percentage": 0,
+        "recovery_protector_count": 0,
+        "external_key_protectors": 0
+      },
+      "system_disk_state": "not-encrypted",
+      "recovery_material_present": "no-local-password-protector-reported",
+      "escrow_verified": false,
+      "key_material_collected": false
+    },
+    {
+      "at": "2026-12-01T09:04:25.972Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "bd9b5e8d5949623ae4ef7f9eea3b871a9ddb867d",
+      "source": {
+        "sha256": "21f7bd7ffc70e4b035d9adeb37307c566ca4da2a01e1b76318b63a2068502680",
+        "files": 502,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 594,
+      "pass": 592,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T09:03:41.360Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1018-aws",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "bd9b5e8d5949623ae4ef7f9eea3b871a9ddb867d",
+      "source": {
+        "sha256": "21f7bd7ffc70e4b035d9adeb37307c566ca4da2a01e1b76318b63a2068502680",
+        "files": 502,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 594,
+      "pass": 593,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T09:04:03.131Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "cg186_credential_guard_ui": "pass",
+        "cg187_platform_security_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    }
+  ],
+  "remaining": "Actual Windows system disk fully decrypted, no TPM present, Secure Boot disabled; no authorized encrypted device, independently verified escrow or restore exercise. No key material collected."
+}

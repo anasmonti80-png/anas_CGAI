@@ -1283,6 +1283,29 @@
       "restrictions": [
         "The dashboard implements the evidence linkage and approval gate; missing data for other requirements is marked unknown/not documented, never fabricated or counted as acceptance. No production security validation or external provider action is claimed."
       ]
+    },
+    "CG-186": {
+      "reason": "Read-only assessment of VBS and Credential Guard support, configured/running state, hardware and OS edition/version/SKU/domain role, bilingual constraints and explicit limitations of secret isolation. CI 46611512654 and 46612624987 passed all three OS and Chromium; actual Windows Server 2025 reported VBS running and Credential Guard not configured/not running, a valid assessed negative. Expanded licensing and Hyper-V limits validated in Chromium. Fixture cases distinguish positive runtime state and stale/conflicting evidence.",
+      "code": [
+        "lib/credential-guard.js",
+        "lib/windows-protection.js",
+        "scripts/agent/CyberGuard-Agent.ps1",
+        "public/app.js"
+      ],
+      "tests": [
+        "tests/credential-guard.test.js",
+        "scripts/ci-collector-check.js",
+        "scripts/qa-requirement-traceability.js"
+      ],
+      "evidence": [
+        "docs/engineering/CG-186_CHECKPOINT_AR.md",
+        "artifacts/cg186-local-evidence.json",
+        "artifacts/cg186-ci-evidence.json",
+        "artifacts/cg187-ci-evidence.json"
+      ],
+      "restrictions": [
+        "Assessment only: no actual enabled Credential Guard protection, verified license, secret extraction, prevention test or policy change claimed."
+      ]
     }
   }
 }

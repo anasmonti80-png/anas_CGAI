@@ -6,9 +6,11 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-187 implementation:** Secure Boot, TPM, system disk encryption/protection, recovery counts only and no keys; escrow remains unverified. Review-only documented procedure, restore test, rollback, independent admin and no execution. Four focused tests passed; two local full runs 593 pass/1 Windows-only skip and 219/219 smoke; actual Windows/Chromium CI pending. Next CG-188; target CG-900; accepted prefix CG-180.
+- **CG-188 implementation:** approved normalized policy mapping, actual protection vs desired state, delivery and freshness status, conflict and overlapping authority gates for ASR/CFA/platform independent reviews, bilingual dashboard, no execution. Four focused tests; two local full runs 597 pass/1 Windows-only skip and 220/220 smoke. Live authorized enterprise source and actual CI pending. Next CG-189; target CG-900.
 
-- **CG-186 implementation:** read-only Credential Guard and VBS configured/running evidence, hardware/Secure Boot/OS build/SKU/domain role, platform limits, no secrets and no settings change, bilingual UI. Three focused tests passed; two full local runs 589 pass/1 Windows-only skip, 218/218 smoke; all three OS CI 46611512654 and Chromium passed. Actual Windows VBS running, CG disabled/not running; expanded edition/license/VM UI recheck pending. target CG-900; accepted prefix CG-180.
+- **CG-187 implementation:** Secure Boot, TPM, system disk encryption/protection, recovery counts only; escrow unverified. Review-only recovery procedure/restore/rollback and independent admin. Local 593 pass/1 Windows-only skip, 219/219 smoke; CI 46612624987 all three OS and Chromium passed. Actual Windows Secure Boot off, TPM absent, unencrypted disk, zero recovery protectors and no keys collected.
+
+- **CG-186 accepted (read-only assessment scope):** actual VBS/Credential Guard and hardware/OS/role status, limitations; CI 46611512654 and 46612624987 all three OS and Chromium passed including expanded edition/license/VM UI. Actual VBS running, CG disabled/not running; no license or prevention claim.
 
 - **CG-185 implementation:** Read-only Windows App Control posture and optional CiTool, bounded Code Integrity and MSI evidence, software review candidates, audit-first kernel/user pilot, compatibility/legacy/rollback and independent review, bilingual UI. Four focused local tests passed; two local runs 586 pass/1 Windows-only skip and 218/218 smoke; Actual CI 46610632847 all three OS and Chromium passed. Real Windows kernel enforced/user off, four policies, no audit/block events or vulnerable-driver prevention proof. No authorized positive pilot. Next CG-186; target CG-900; fully accepted prefix CG-180.
 
@@ -24,7 +26,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 - **Branch:** `codex/cg001-600`
 - **Latest fully accepted checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.
-- **Latest requirements checkpoint:** CG-001..CG-600 have semantic scope/delivery triage. CG-001..CG-180 have current requirement-specific acceptance evidence and are the only rows labelled `acceptance-verified`.
+- **Latest requirements checkpoint:** CG-001..CG-600 have semantic scope/delivery triage. CG-001..CG-180 plus independent CG-186 have current requirement-specific acceptance evidence (181 IDs, contiguous prefix 180).
 - **Validation:** Linux local 560/560 passed; GitHub Actions run 46548429242 passed Windows, Ubuntu and macOS; actual Chromium checks passed with no page errors. See CG-180_CHECKPOINT_AR.md and artifacts/cg180-browser-qa.json. Not production validated.
 - **Current integration:** the live UI includes every required CG-002 sidebar destination, a shared Achievements/traceability dashboard for CG-001..CG-1440, a central asset record with evidence-linked governance context, an evidence-readiness score, a Discover view for authorized observations, and a Settings view that states actual PC/collector/lab visibility boundaries. Unsupported integrations render an explicit evidence/visibility status instead of a simulated result.
 - **Running preview:** `http://127.0.0.1:4313` from this worktree; first-run setup is required. QA data stays in an ignored, isolated data directory.
@@ -32,7 +34,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-188 after CG-187 checkpoint; review CG-186 expanded UI CI and revisit CG-181..CG-185 when authorized evidence is available. Do not promote partial work.
+1. Continue CG-189 after CG-188 checkpoint; inspect CG-188 CI and revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

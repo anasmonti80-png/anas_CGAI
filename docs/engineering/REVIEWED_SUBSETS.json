@@ -538,30 +538,8 @@
       "artifacts/cg185-ci-evidence.json"
     ]
   },
-  "CG-186": {
-    "reason": "Read-only Credential Guard/VBS runtime and hardware, OS/version/SKU/role, limitations, local 589 pass/1 skip, 218/218 smoke; real Windows, Ubuntu, macOS and Chromium CI 46611512654 passed. Actual Windows Server 2025: VBS running, Credential Guard not configured/not running, license unverified. Supplemental explicit version/licensing and Hyper-V constraints added; Chromium recheck pending. No secret extraction or policy change.",
-    "code": [
-      "lib/credential-guard.js",
-      "lib/windows-protection.js",
-      "scripts/agent/CyberGuard-Agent.ps1",
-      "public/app.js"
-    ],
-    "tests": [
-      "tests/credential-guard.test.js",
-      "scripts/ci-collector-check.js",
-      "scripts/qa-requirement-traceability.js"
-    ],
-    "remaining": [
-      "Verify expanded edition/licensing/VM limits in Chromium after CG-187 checkpoint. Accept only the posture-check scope if real platform and UI evidence match; no claim of enabled protection."
-    ],
-    "evidence": [
-      "docs/engineering/CG-186_CHECKPOINT_AR.md",
-      "artifacts/cg186-local-evidence.json",
-      "artifacts/cg186-ci-evidence.json"
-    ]
-  },
   "CG-187": {
-    "reason": "Read-only Secure Boot, TPM and system-volume conversion/protection, recovery protector counts only, no raw keys or IDs. Separate encrypted/unencrypted/protection-off/unknown; escrow remains unverified. Review-only proposals require documented recovery procedure, restore test, rollback, independent admin review and external escrow reference for encrypted disks; reject recovery-key values. Four focused tests passed; two local full runs 593 pass/1 Windows-only skip, zero fail; 219/219 smoke. Actual Windows CI pending.",
+    "reason": "Read-only Secure Boot, TPM and system-volume conversion/protection, recovery protector counts only, no raw keys or IDs. Separate encrypted/unencrypted/protection-off/unknown; escrow remains unverified. Review-only proposals require documented recovery procedure, restore test, rollback, independent admin review and external escrow reference for encrypted disks; reject recovery-key values. Four focused tests passed; two local full runs 593 pass/1 Windows-only skip, zero fail; 219/219 smoke. Actual CI 46612624987 passed all three platforms and Chromium; Windows Secure Boot disabled, TPM absent, system disk fully decrypted, no recovery protector.",
     "code": [
       "lib/platform-security.js",
       "lib/windows-protection.js",
@@ -576,11 +554,36 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Actual Windows/Chromium CI, authorized encrypted device with recoverable escrow evidence and tested recovery procedure; no production change or raw recovery keys."
+      "Authorized encrypted device with independently verified escrow and recovery procedure; no production change or raw recovery keys."
     ],
     "evidence": [
       "docs/engineering/CG-187_CHECKPOINT_AR.md",
-      "artifacts/cg187-local-evidence.json"
+      "artifacts/cg187-local-evidence.json",
+      "artifacts/cg187-ci-evidence.json"
+    ]
+  },
+  "CG-188": {
+    "reason": "Read-only Windows actual state vs approved Intune/GPO/EDR/Config Manager policy mapping, delivery status and freshness, unknown/failed/pending/drift/matched/conflict/overlap, evidence-linked bilingual UI. Offline hash-bound normalized approved mapping, not live vendor API. Independent ASR/CFA/platform review gates refuse policy collision, including late conflict; no push or execution. Four focused tests pass and full local suite 597 pass/1 platform-only skip.",
+    "code": [
+      "lib/endpoint-policy-drift.js",
+      "lib/domain.js",
+      "lib/asr-rollout.js",
+      "lib/cfa-policy.js",
+      "lib/platform-security.js",
+      "server.js",
+      "public/app.js",
+      "scripts/import-endpoint-protection-policy.js"
+    ],
+    "tests": [
+      "tests/endpoint-policy-drift.test.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Live authorized enterprise policy sources and real delivery failure/drift comparison; actual Chromium/CI for this checkpoint. No vendor policy changes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-188_CHECKPOINT_AR.md",
+      "artifacts/cg188-local-evidence.json"
     ]
   }
 }

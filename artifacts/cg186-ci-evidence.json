@@ -1,6 +1,6 @@
 {
   "requirement": "CG-186",
-  "acceptance": "read-only-scope-reviewed",
+  "acceptance": "acceptance-verified-read-only-assessment",
   "source_commit": "7850c25bcb7f1df2e4594d246de7bac7922bf7a2",
   "run_id": 46611512654,
   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46611512654",
@@ -144,5 +144,12 @@
       "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
     }
   ],
-  "remaining": "Actual real Windows VBS running but Credential Guard not configured or running. Supplemental explicit licensing and version UI added in CG-187; verify its CI before ledger promotion."
+  "remaining": "Protection was not enabled; actual license and prevention are not verified. This is not a blocker to the specified read-only assessment.",
+  "supplemental_run": {
+    "run_id": 46612624987,
+    "source_commit": "bd9b5e8d5949623ae4ef7f9eea3b871a9ddb867d",
+    "conclusion": "success",
+    "browser": "cg186_credential_guard_ui: pass",
+    "evidence": "artifacts/cg187-ci-evidence.json"
+  }
 }
