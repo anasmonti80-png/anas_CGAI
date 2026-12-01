@@ -613,5 +613,30 @@
       "artifacts/cg189-pre-recovery-evidence.json",
       "artifacts/cg189-ci-evidence.json"
     ]
+  },
+  "CG-190": {
+    "reason": "Source-reported PAW policy check: separate privileged account, corporate managed dedicated hardened device; scoped independent approval and bounded planned/emergency exceptions; personal/unmanaged/shared account cannot be exempted. High observed violation alert is mapped to ATT&CK/D3FEND as posture, no proof of intrusion. All four focused tests and initial local corrected full suite 604 pass/1 skip; CI 46618141976 Ubuntu and Windows (604 pass/1 skip), macOS (603 pass/2 skips) and Chromium all successful.",
+    "code": [
+      "lib/paw-policy.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/paw-policy.test.js",
+      "tests/attack-mapping.test.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Authorized enterprise sign-in and policy enforcement evidence; MACOS checkpoint CI pending. No granting or modifying provider policy."
+    ],
+    "evidence": [
+      "docs/engineering/CG-190_CHECKPOINT_AR.md",
+      "artifacts/cg190-pre-ci-evidence.json",
+      "artifacts/cg190-ci-evidence.json",
+      "artifacts/cg190-local-evidence.json"
+    ]
   }
 }

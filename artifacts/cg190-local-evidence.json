@@ -1,0 +1,41 @@
+{
+  "requirement": "CG-190",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T09:40:26.449Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "190e1eeb6bfd9bc11b98782fb34f71edc6c65f34",
+    "source": {
+      "sha256": "4f568f1154249455d0b51bca95b7e0e21441df1ada28f35dcf7e5eafd8ea70ce",
+      "files": 509,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 605,
+    "pass": 604,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "focused": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "scope": "paw-policy + attack-mapping"
+  },
+  "smoke": {
+    "command": "node scripts/smoke.js",
+    "passed": true,
+    "total": 222
+  },
+  "remaining": "Authorized enterprise sign-in evidence and provider enforcement proof; no provider writes."
+}

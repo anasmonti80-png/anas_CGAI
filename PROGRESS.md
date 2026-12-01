@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-190 WIP (actual CI pending):** read-only administrative workstation policy, separate identity and corporate managed dedicated hardened device, observed violation alerts, tightly bounded independent planned/emergency exceptions and no personal/unmanaged/shared account exemptions. V8 pure checks 3/3, source parse checks passed; initial Ubuntu CI 46617764226 passed all four CG-190 tests but failed the global CG-110 ATT&CK/D3FEND mapping test; mapping added, fresh full CI required. Next action inspect exact commit CI and fix errors before CG-191.
+- **CG-190 implementation (partial):** source-reported PAW policy, separate identity and corporate managed dedicated hardened device, bounded scoped independent exceptions; no exceptions for personal/unmanaged/shared account, no provider writes. Four focused tests passed; first CI failed global CG-110 missing mapping, corrected. 12/12 focused, two local full runs 604 pass/1 skip, 222/222 smoke; CI 46618141976 Windows, Ubuntu, macOS (603 pass/2 skips) and Chromium succeeded; actual enterprise enforcement unverified. Next CG-191.
 
 - **CG-189 implementation (partial):** after recovery, exact source 9d6e48e CI 46615866690 Windows/Ubuntu passed (600 pass/1 skip each, 0 failures), 221/221 Ubuntu smoke and real Chromium both languages. macOS completed successfully (599 pass/2 skips, zero failures). General response boundary and persistent hold verified internally; no authorized enterprise source or privilege grant. Next CG-190; rerun the requirements generator once local environment returns. See docs/engineering/CG-189_CHECKPOINT_AR.md.
 
@@ -38,7 +38,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Complete CG-190 real CI and evidence before CG-191; CG-189 CI 46615866690 passed all platforms. Rerun generator when executor available. Revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
+1. Implement CG-191 Native Windows LAPS hygiene (metadata only); CG-190 CI 46618141976 passed all platforms; CG-189 CI 46615866690 passed all platforms. Generator restored and rerun. Revisit CG-181..CG-185 and CG-187..CG-190 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 
