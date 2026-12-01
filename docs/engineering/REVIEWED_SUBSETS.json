@@ -630,13 +630,38 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Authorized enterprise sign-in and policy enforcement evidence; MACOS checkpoint CI pending. No granting or modifying provider policy."
+      "Authorized enterprise sign-in and policy enforcement evidence. No granting or modifying provider policy."
     ],
     "evidence": [
       "docs/engineering/CG-190_CHECKPOINT_AR.md",
       "artifacts/cg190-pre-ci-evidence.json",
       "artifacts/cg190-ci-evidence.json",
       "artifacts/cg190-local-evidence.json"
+    ]
+  },
+  "CG-191": {
+    "reason": "Native Windows LAPS read-only policy precedence and bounded event IDs/timestamps, rotation/cycle/backup projection, distinct minimized AD/Entra retrieval authority inventories with scope, stale and revoked evidence, bilingual UI. 11 focused tests pass; local full verification 609 pass/1 platform-only skip, 223/223 smoke; actual CI pending. No credential retrieval/storage, provider or registry changes.",
+    "code": [
+      "lib/laps-hygiene.js",
+      "lib/windows-protection.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/CyberGuard-Agent.ps1"
+    ],
+    "tests": [
+      "tests/laps-hygiene.test.js",
+      "tests/access-scope.test.js",
+      "scripts/ci-collector-check.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Actual Windows native collection, three-platform CI and Chromium evidence pending.",
+      "Authorized positive AD/Entra LAPS deployment and rotation/backup evidence plus independently reviewed directory retrieval authority inventory. No credential retrieval."
+    ],
+    "evidence": [
+      "docs/engineering/CG-191_CHECKPOINT_AR.md",
+      "artifacts/cg191-local-evidence.json"
     ]
   }
 }

@@ -59,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null; credential_guard = $null; platform_security = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null; credential_guard = $null; platform_security = $null; laps_hygiene = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -302,6 +302,59 @@ try {
     }
 } catch {}
 $windowsProtection.platform_security=$psb
+# CG-191 Native LAPS: evaluate highest-precedence policy only; never retrieve credentials.
+$lapsPolicy=[ordered]@{status='unavailable';source='unknown';backup_target='unknown';age_days=$null}
+try {
+    $lapsRoots=@(
+        @{source='csp';path='HKLM:\Software\Microsoft\Policies\LAPS'},
+        @{source='gpo';path='HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS'},
+        @{source='local';path='HKLM:\Software\Microsoft\Windows\CurrentVersion\LAPS\Config'},
+        @{source='legacy';path='HKLM:\Software\Policies\Microsoft Services\AdmPwd'}
+    )
+    $lapsPolicy.status='not-configured';$lapsPolicy.source='none'
+    foreach($root in $lapsRoots){
+        # A provider/permission error stops evaluation; do not fall through to weaker policy.
+        if (-not (Test-Path -LiteralPath $root.path -ErrorAction Stop)){continue}
+        $key=Get-Item -LiteralPath $root.path -ErrorAction Stop
+        $names=@($key.GetValueNames())
+        if($names.Count -eq 0){continue}
+        $lapsPolicy.source=$root.source
+        if($root.source -eq 'legacy'){$lapsPolicy.status='legacy-only';break}
+        $lapsPolicy.status='incomplete'
+        $target=0
+        if($names -contains 'BackupDirectory'){$target=$key.GetValue('BackupDirectory')}
+        if($target -isnot [int] -or $target -notin (0..2)){break}
+        if($target -eq 0){$lapsPolicy.backup_target='disabled';$lapsPolicy.status='collected';break}
+        $age=30
+        if($names -contains 'PasswordAgeDays'){$age=$key.GetValue('PasswordAgeDays')}
+        if($age -isnot [int] -or $age -lt 1 -or $age -gt 365 -or ($target -eq 1 -and $age -lt 7)){break}
+        $lapsPolicy.backup_target=$(if($target -eq 1){'entra'}else{'ad'})
+        $lapsPolicy.age_days=$age;$lapsPolicy.status='collected';break
+    }
+} catch {$lapsPolicy=[ordered]@{status='unavailable';source='unknown';backup_target='unknown';age_days=$null}}
+$lapsEnd=$now.ToUniversalTime();$lapsStart=$lapsEnd.AddDays(-90)
+$lapsWindow=[ordered]@{status='unavailable';start=$lapsStart.ToString('yyyy-MM-ddTHH:mm:ss.fffZ');end=$lapsEnd.ToString('yyyy-MM-ddTHH:mm:ss.fffZ');events=@()}
+$lapsIds=@(10003,10004,10005,10018,10020,10021,10022,10023,10029)
+try {
+    $channel=Get-WinEvent -ListLog 'Microsoft-Windows-LAPS/Operational' -ErrorAction Stop
+    if($channel.IsEnabled){
+        $hits=@()
+        try {
+            # Do not evaluate Message, ToXml() or Properties (can carry identity/credential details).
+            $hits=@(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-LAPS/Operational';Id=$lapsIds;StartTime=$lapsStart;EndTime=$lapsEnd} -MaxEvents 2000 -ErrorAction Stop | ForEach-Object {
+                [pscustomobject]@{id=[int]$_.Id;at=$_.TimeCreated.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')}
+            })
+            $lapsWindow.status=$(if($hits.Count -ge 2000){'incomplete'}else{'collected'})
+        } catch {
+            if($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*'){$lapsWindow.status='collected'}else{$lapsWindow.status='unavailable'}
+            $hits=@()
+        }
+        foreach($group in @($hits | Group-Object id)){
+            $lapsWindow.events+=@{id=[int]$group.Name;count=[int]$group.Count;latest_at=($group.Group | Sort-Object at -Descending | Select-Object -First 1).at}
+        }
+    }
+} catch {}
+$windowsProtection.laps_hygiene=@{policy=$lapsPolicy;event_window=$lapsWindow}
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {

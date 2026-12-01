@@ -51,6 +51,10 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   const idn = await login('identity-analyst');
   assert.equal((await req('/api/cloud-posture', { user: idn })).data.error, 'domain_out_of_scope'); assert.equal((await req('/api/identity-directories', { user: idn })).status, 200);
   assert.equal((await req('/api/alerts', { user: idn })).data.total, 3, 'all sites');
+  // CG-191 directory recovery inventory requires a full-scope administrator/analyst.
+  assert.equal((await req('/api/laps-retrieval-authority',{user:admin})).status,200);
+  assert.equal((await req('/api/laps-retrieval-authority',{user:ryd})).status,403);
+  assert.equal((await req('/api/laps-retrieval-authority',{user:idn})).data.error,'laps_authority_full_scope_required');
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');
   const audit = app.store.all("SELECT details FROM audit WHERE action='user.scope.set'").map(r => JSON.parse(r.details)); assert.equal(audit.length, 3);

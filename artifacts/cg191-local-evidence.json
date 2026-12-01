@@ -1,0 +1,74 @@
+{
+  "requirement": "CG-191",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T09:52:09.978Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "5ec878e56e2a101df545b006506e52111c11ff4c",
+    "source": {
+      "sha256": "170e09e20cccc188aea14536614d61aaeeef2a881253bddb8537517b09a5128d",
+      "files": 511,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 610,
+    "pass": 609,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "focused": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "scope": "Native LAPS and identity scope API and Windows projection"
+  },
+  "smoke": {
+    "platform": "linux-x64",
+    "node": "v24.22.3",
+    "failures": [],
+    "counts": {
+      "alerts": 22,
+      "assets": 17,
+      "events": 26
+    },
+    "passed": true,
+    "total": 223,
+    "seconds": 2.5
+  },
+  "remaining": "Actual CI and authorized positive AD/Entra policy/rotation/backup and retrieval authority evidence; no credential retrieval.",
+  "second_verification": {
+    "at": "2026-12-01T09:53:35.330Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "5ec878e56e2a101df545b006506e52111c11ff4c",
+    "source": {
+      "sha256": "170e09e20cccc188aea14536614d61aaeeef2a881253bddb8537517b09a5128d",
+      "files": 511,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 610,
+    "pass": 609,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  }
+}
