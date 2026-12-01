@@ -21,7 +21,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Accepted: CG-001..CG-180; CG-001..CG-600 semantically triaged.
 - Completed CG-180: actual all-1440 traceability dashboard, exact ID search, metadata and evidence gaps, and execution prompt gate. Local Linux 560/560 passed. GitHub Actions run 46548429242 passed Linux, Windows and macOS, including actual Chromium browser checks. Evidence: artifacts/cg180-browser-qa.json and docs/engineering/CG-180_CHECKPOINT_AR.md.
 - Phase target: CG-900; sequential implementation, independent full acceptance. Added MDE Machines export import with exact hashed Entra binding, freshness, fail-closed ambiguous identity handling and bilingual reported-state UI; 8 focused tests and 568/568 local tests passed; real CI 46604155213 passed all three OS and Chromium. Actual Windows MAPS off, SENSE stopped; no authorized live MDE export. See artifacts/cg181-mde-import-ci-evidence.json.
-- Next: finish CG-181 (partial implementation checkpoint, local 564/564; initial Windows/Ubuntu/macOS/Chromium CI complete, real Windows realtime/MAPS disabled and SENSE stopped; opt-in MAPS diagnostic added and expanded CI run 46550865045 passed; no licensed onboarded MDE or enabled MAPS available; evidence artifacts/cg181-ci-evidence.json). Review docs/engineering/CG-181_CHECKPOINT_AR.md and verify an authorized onboarded MDE sensor/tenant and cloud connectivity before acceptance. CG-181 external validation stays open; CG-182 implementation is underway per updated owner direction.
+- CG-182 partial: local 572/572, real Windows and Ubuntu CI 46606761765 successful, Chromium successful; macOS queued. Real Windows ASR inventory collected zero rules/events; no authorized positive pilot. See artifacts/cg182-ci-evidence.json.
+- CG-183 partial: CFA read-only inventory/audit, independent policy recommendation review, bilingual UI and explicit backup limitation; three focused tests and local full suite 575/575 passed; actual CI pending. No authorized enterprise pilot. See docs/engineering/CG-183_CHECKPOINT_AR.md.
+- Next independent implementation: CG-184. Keep CG-181 through CG-183 external validation gaps open; never promote without real evidence.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -33,13 +35,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue sequential implementation from CG-182; preserve CG-181 external acceptance blocker. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Continue sequential implementation from CG-184; preserve CG-181..CG-183 external acceptance blockers. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-01 | Codex | CG-183 partial CFA implementation; three targeted tests and local 575/575 passed, actual CI pending; preserve external pilot gap. CG-182 Windows and Ubuntu/Chromium CI passed; macOS queued. | current checkpoint |
 | 2026-12-01 | Codex | Completed CG-180 evidence-to-requirement traceability; 560 local tests and real Chromium passed, CI green across three OS. | 1e9be60 (tested source) |
 | 2026-11-13 | Claude | Completed CG-179 crypto-agility inventory (legacy crypto alerts, quantum-vulnerable reliance, ML-KEM/ML-DSA/SLH-DSA readiness, nothing forced on unsupported products); 556/556 Unit Tested and Chromium checked. | current checkpoint |
 | 2026-11-13 | Claude | Completed CG-178 CIS Benchmark evidence mapping (platform and version match, source, date, per-control evidence, stale and failed flags, CC BY-NC-SA licence warning); 554/554 Unit Tested and Chromium checked. | current checkpoint |

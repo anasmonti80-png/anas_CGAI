@@ -1,0 +1,108 @@
+{
+  "requirement": "CG-182",
+  "acceptance": "partial",
+  "source_commit": "c8a8cc94e9227858f4d4caf78cfc18777c17a1a8",
+  "run_id": 46606761765,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46606761765",
+  "jobs": [
+    {
+      "job_id": 142501401912,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142501402523,
+      "name": "verify (macos-latest)",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "job_id": 142501402579,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-01T08:26:07.675Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "c8a8cc94e9227858f4d4caf78cfc18777c17a1a8",
+      "source": {
+        "sha256": "b1201a354542bf3c0c4740caf28915f8129ca3f1a7eeabc995a56b6e16fa9437",
+        "files": 489,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 572,
+      "pass": 572,
+      "fail": 0,
+      "skipped": 0,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T08:26:24.937Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "at": "2026-12-01T08:27:06.882Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "c8a8cc94e9227858f4d4caf78cfc18777c17a1a8",
+      "source": {
+        "sha256": "b1201a354542bf3c0c4740caf28915f8129ca3f1a7eeabc995a56b6e16fa9437",
+        "files": 489,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 572,
+      "pass": 571,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "rule_status": "collected",
+      "rules": 0,
+      "global_exclusion_status": "collected",
+      "global_exclusions": 0,
+      "per_rule_exclusion_status": "collected",
+      "per_rule_exclusions": 0,
+      "audit_status": "collected",
+      "events": 0,
+      "unassigned_count": 0,
+      "execution_allowed": false
+    }
+  ],
+  "remaining": "Real authorized ASR pilot, measured business impact and separately authorized enterprise policy execution. macOS job queued at observation time."
+}

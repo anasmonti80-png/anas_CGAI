@@ -78,6 +78,7 @@ import { SecretStore } from './lib/secret-store.js';
 import { TenantPolicy } from './lib/tenancy.js';
 import { Rollout } from './lib/rollout.js';
 import { AsrRollout } from './lib/asr-rollout.js';
+import { CfaPolicy } from './lib/cfa-policy.js';
 import { Hypotheses } from './lib/hypotheses.js';
 import { ThreatIntelligence } from './lib/threat-intelligence.js';
 import { Sandbox } from './lib/sandbox.js';
@@ -584,6 +585,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/asr-rollout'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'asr_full_scope_required');return send(res,201,new AsrRollout(store,domain,{clock}).request(user.id,await body(req)));}
       const asrDecision=p.match(/^\/api\/asr-rollout\/([0-9a-f-]{36})\/(approve|reject)$/);
       if(asrDecision&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'asr_full_scope_required');return send(res,200,new AsrRollout(store,domain,{clock}).decide(user.id,asrDecision[1],asrDecision[2]));}
+      if(p==='/api/cfa-policy'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'cfa_full_scope_required');return send(res,200,new CfaPolicy(store,domain,{clock}).list());}
+      if(p==='/api/cfa-policy'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'cfa_full_scope_required');return send(res,201,new CfaPolicy(store,domain,{clock}).request(user.id,await body(req)));}
+      const cfaDecision=p.match(/^\/api\/cfa-policy\/([0-9a-f-]{36})\/(approve|reject)$/);
+      if(cfaDecision&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'cfa_full_scope_required');return send(res,200,new CfaPolicy(store,domain,{clock}).decide(user.id,cfaDecision[1],cfaDecision[2]));}
       if(p==='/api/sensitive-changes'&&method==='GET') return send(res,200,domain.sensitiveChanges(page(url.searchParams)));
       if(p==='/api/detection-rules'&&method==='GET') return send(res,200,domain.detectionRulesStatus());
       if(p==='/api/device-capabilities'&&method==='GET') return send(res,200,domain.deviceCapabilities());

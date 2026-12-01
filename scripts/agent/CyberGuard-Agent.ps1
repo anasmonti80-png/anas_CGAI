@@ -59,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null; asr_policy = $null; cfa_policy = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -224,6 +224,39 @@ try {
     }
 } catch {}
 $windowsProtection.asr_policy=$asr
+# CG-183: configured (additional) protected folders and allowed applications, not a full default-folder list.
+$cfa = [ordered]@{mode='unknown';folders_status='unavailable';protected_folders=@();apps_status='unavailable';allowed_apps=@();audit_window=[ordered]@{status='unavailable';start=(Get-Iso $asrStart);end=(Get-Iso $now);audit=0;block=0}}
+try {
+    $p = Get-MpPreference -ErrorAction Stop
+    if ($null -ne $p.EnableControlledFolderAccess) { $cfa.mode = switch ([int]$p.EnableControlledFolderAccess) {0 {'disabled'};1 {'block'};2 {'audit'};3 {'block-disk-only'};4 {'audit-disk-only'};default {'unknown'}} }
+    foreach ($pair in @(@{property='ControlledFolderAccessProtectedFolders';status='folders_status';field='protected_folders'},@{property='ControlledFolderAccessAllowedApplications';status='apps_status';field='allowed_apps'})) {
+        if ($p.PSObject.Properties[$pair.property]) {
+            $items=@($p.($pair.property) | Where-Object { $_ })
+            $cfa[$pair.status]=if($items.Count -le 512){'collected'}else{'incomplete'}
+            $seen=@{}
+            foreach($x in @($items | Select-Object -First 512)) {
+                $item=Get-AsrExclusion $x
+                if (-not $item) { $cfa[$pair.status]='incomplete'; continue }
+                if (-not $seen.ContainsKey($item.path_sha256)) { $seen[$item.path_sha256]=$true; $cfa[$pair.field]+=$item }
+            }
+        }
+    }
+} catch {}
+try {
+    $logName='Microsoft-Windows-Windows Defender/Operational'
+    $log=Get-WinEvent -ListLog $logName -ErrorAction Stop
+    if ($log.IsEnabled) {
+        $cfa.audit_window.status='incomplete'
+        $oldest=Get-WinEvent -LogName $logName -Oldest -MaxEvents 1 -ErrorAction Stop
+        if ($oldest.TimeCreated -le $asrStart) { $cfa.audit_window.status='collected' }
+        $cfaEvents=@()
+        try { $cfaEvents=@(Get-WinEvent -FilterHashtable @{LogName=$logName;Id=@(1123,1124);StartTime=$asrStart;EndTime=$now} -MaxEvents 2001 -ErrorAction Stop) }
+        catch { if ($_.FullyQualifiedErrorId -notmatch 'NoMatchingEventsFound') { $cfa.audit_window.status='incomplete' } }
+        if ($cfaEvents.Count -gt 2000) { $cfa.audit_window.status='incomplete' }
+        foreach ($evt in @($cfaEvents | Select-Object -First 2000)) { if ($evt.Id -eq 1124){$cfa.audit_window.audit++}else{$cfa.audit_window.block++} }
+    }
+} catch {}
+$windowsProtection.cfa_policy=$cfa
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {
