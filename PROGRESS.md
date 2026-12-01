@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-192 implementation in progress (partial):** restored after executor outage using GitHub; offline minimized FIDO2/OTP/SMS matrix, actual-use vs registration and policy, emergency and legacy staged recommendations, bilingual UI. Earlier 9 focused tests passed before workspace loss; revalidate restored source through actual CI. Resume CG-192 before CG-193, rerun requirements generator when executor restored.
+
 - **CG-191 implementation (partial):** Native Windows LAPS policy precedence and bounded event metadata, rotation/backup projection, source-bound AD/Entra authority inventory, bilingual UI. 11/11 focused, two local full runs 609 pass/1 skip, 223/223 smoke. Actual CI 46621395426 Windows/Ubuntu/macOS and Chromium succeeded. Real Windows native policy not configured, log collected zero events, no credential collected. No authorized positive AD/Entra evidence. Next CG-192.
 
 - **CG-190 implementation (partial):** source-reported PAW policy, separate identity and corporate managed dedicated hardened device, bounded scoped independent exceptions; no exceptions for personal/unmanaged/shared account, no provider writes. Four focused tests passed; first CI failed global CG-110 missing mapping, corrected. 12/12 focused, two local full runs 604 pass/1 skip, 222/222 smoke; CI 46618141976 Windows, Ubuntu, macOS (603 pass/2 skips) and Chromium succeeded; actual enterprise enforcement unverified. Next CG-191.

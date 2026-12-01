@@ -55,6 +55,10 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   assert.equal((await req('/api/laps-retrieval-authority',{user:admin})).status,200);
   assert.equal((await req('/api/laps-retrieval-authority',{user:ryd})).status,403);
   assert.equal((await req('/api/laps-retrieval-authority',{user:idn})).data.error,'laps_authority_full_scope_required');
+  // CG-192 matrix requires full scope and never exposes aggregate data to a restricted user.
+  assert.equal((await req('/api/mfa-migration',{user:admin})).status,200);
+  assert.equal((await req('/api/mfa-migration',{user:ryd})).status,403);
+  assert.equal((await req('/api/mfa-migration',{user:idn})).data.error,'mfa_migration_full_scope_required');
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');
   const audit = app.store.all("SELECT details FROM audit WHERE action='user.scope.set'").map(r => JSON.parse(r.details)); assert.equal(audit.length, 3);
