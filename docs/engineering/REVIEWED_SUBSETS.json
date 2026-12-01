@@ -763,5 +763,32 @@
       "artifacts/cg195-local-evidence.json",
       "artifacts/cg195-ci-evidence.json"
     ]
+  },
+  "CG-196": {
+    "reason": "Offline read-only emergency account inventory, periodic drill/independent recovery path validation, persistent deduplicated high-priority sign-in/factor/privilege-change alerts, source-reported dual independent authorized approval and surviving-path review hold; no provider writes, execution or credential retrieval. Local focused tests 9/9, mapped alert tests 15/15, and full suite 642 passed, 1 platform-only skip, zero failures after adding CG-110 mapping; exact-source CI pending; external evidence missing.",
+    "code": [
+      "lib/emergency-access.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "scripts/emergency-access.js",
+      "server.js",
+      "public/app.js",
+      "lib/attack-mapping.js"
+    ],
+    "tests": [
+      "tests/emergency-access.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js",
+      "tests/attack-mapping.test.js"
+    ],
+    "remaining": [
+      "Exact published-source Ubuntu, Windows, macOS and real Chromium CI.",
+      "Authorized actual emergency account inventory, independent outage drill and alert delivery, independent authenticated dual approvals bound to target/role/request and isolated impact/withdrawal evidence with separate authorization; no credential values or provider writes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-196_CHECKPOINT_AR.md",
+      "artifacts/cg196-local-evidence.json"
+    ]
   }
 }

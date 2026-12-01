@@ -74,6 +74,11 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   assert.equal((await req('/api/service-account-secrets',{user:admin})).status,200);
   assert.equal((await req('/api/service-account-secrets',{user:ryd})).status,403);
   assert.equal((await req('/api/service-account-secrets',{user:idn})).data.error,'service_secret_full_scope_required');
+  assert.equal((await req('/api/emergency-access',{user:admin})).status,200);
+  assert.equal((await req('/api/emergency-access',{user:ryd})).status,403);
+  assert.equal((await req('/api/emergency-access',{user:idn})).data.error,'emergency_access_full_scope_required');
+  assert.equal((await req('/api/emergency-access',{user:await login('full-viewer')})).status,403);
+  assert.equal((await req('/api/emergency-access',{user:await login('full-analyst')})).status,200);
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');
   const audit = app.store.all("SELECT details FROM audit WHERE action='user.scope.set'").map(r => JSON.parse(r.details)); assert.equal(audit.length, 3);
