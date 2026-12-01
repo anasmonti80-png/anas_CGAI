@@ -1,0 +1,74 @@
+{
+  "requirement": "CG-197",
+  "status": "failed-real-bind-first-ci",
+  "source_commit": "5940c711918f8d5836b9e3f5da447ad1fb84c785",
+  "run_id": 46659614070,
+  "job_id": 142685297031,
+  "observations": [
+    {
+      "at": "2026-12-01T13:45:47.135Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "5940c711918f8d5836b9e3f5da447ad1fb84c785",
+      "source": {
+        "sha256": "091c45e7bd46f16c732635b849c60e9986f961df982d4b5d68589a795a7066d2",
+        "files": 530,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 651,
+      "pass": 650,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T13:45:55.598Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "cg186_credential_guard_ui": "pass",
+        "cg187_platform_security_ui": "pass",
+        "cg188_policy_drift_ui": "pass",
+        "cg189_control_plane_ui": "pass",
+        "cg190_paw_policy_ui": "pass",
+        "cg191_native_laps_ui": "pass",
+        "cg192_mfa_migration_ui": "pass",
+        "cg193_conditional_access_risk_ui": "pass",
+        "cg194_oauth_lifecycle_ui": "pass",
+        "cg195_service_account_secret_ui": "pass",
+        "cg196_emergency_access_ui": "pass",
+        "cg197_protective_dns_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    }
+  ],
+  "smoke_log_excerpt": [
+    "2026-12-01T13:45:49.9334079Z   \"failures\": [],",
+    "2026-12-01T13:45:49.9335733Z   \"passed\": true,",
+    "2026-12-01T13:45:49.9335990Z   \"total\": 235,"
+  ],
+  "bind_failure": [
+    "2026-12-01T13:46:03.7571360Z AssertionError [ERR_ASSERTION]: isolated BIND did not become ready"
+  ],
+  "decision": "Do not promote engineering or acceptance. Retry using a BIND-compatible isolated work directory and bounded startup diagnostics; actual startup cause not yet proven."
+}

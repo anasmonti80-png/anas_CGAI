@@ -2,7 +2,7 @@
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import net from 'node:net';import {spawn,spawnSync} from 'node:child_process';import assert from 'node:assert/strict';
 import {importProtectiveDns,assessProtectiveDns} from '../lib/protective-dns.js';
 import {digest} from '../lib/common.js';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms)),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cg197-bind-'));let named,logs='',exit=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),tmp=fs.mkdtempSync(path.join(process.env.CG197_BIND_WORK_DIR||os.tmpdir(),'cg197-bind-'));let named,logs='',exit=null;
 try{
  const socket=net.createServer();await new Promise((res,rej)=>socket.once('error',rej).listen(0,'127.0.0.1',res));const port=socket.address().port;await new Promise(r=>socket.close(r));
  const zone='cg197.test',rpz='rpz.cg197.test',quote=s=>JSON.stringify(s);
@@ -24,10 +24,12 @@ controls {};
 zone "${zone}" { type master; file "zone"; };
 zone "${rpz}" { type master; file "rpz"; };
 `);
- const check=spawnSync('named-checkconf',['-z',conf],{encoding:'utf8'});assert.equal(check.status,0,'isolated BIND configuration or binary unavailable');
+ const check=spawnSync('named-checkconf',['-z',conf],{encoding:'utf8'});assert.equal(check.status,0,'isolated BIND configuration or binary unavailable: '+String(check.stderr||check.stdout||'').slice(0,600));
  named=spawn('named',['-g','-c',conf,'-n','1','-U','1'],{stdio:['ignore','pipe','pipe']});named.on('error',e=>{exit=e.code||'spawn-failed';});named.on('exit',c=>{exit=c??'signal';});for(const pipe of [named.stdout,named.stderr])pipe.on('data',b=>{logs=(logs+b.toString()).slice(-200000);});
  const query=name=>{const r=spawnSync('dig',['@127.0.0.1','-p',String(port),name,'A','+time=1','+tries=1','+noall','+comments','+answer'],{encoding:'utf8',timeout:3000});return {status:r.status,rcode:r.stdout?.match(/status: ([A-Z]+),/)?.[1]??null,output:r.stdout||''};};
- let ready=false;for(let n=0;n<30&&exit===null;n++){await sleep(250);const r=query('allow.'+zone);if(r.status===0&&r.rcode==='NOERROR'){ready=true;break;}}assert.ok(ready,'isolated BIND did not become ready');
+ let ready=false,lastRcode=null;for(let n=0;n<30&&exit===null;n++){await sleep(250);const r=query('ns.'+zone);lastRcode=r.rcode;if(r.status===0&&r.rcode==='NOERROR'){ready=true;break;}}
+ if(!ready){const diagnostics=logs.split('\n').filter(l=>/fatal|error|failed|denied|loading configuration|working directory|zone .*loaded|not found|unknown option|exiting/i.test(l)).slice(-20).join('\n').replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,'<ip>');console.error(JSON.stringify({requirement:'CG-197',stage:'isolated-bind-start',exit,lastRcode,diagnostics:diagnostics.slice(-3500)}));}
+ assert.ok(ready,'isolated BIND did not become ready');
  const allowed=query('allow.'+zone),blocked=query('block.'+zone),missing=query('absent.'+zone);assert.equal(allowed.rcode,'NOERROR');assert.match(allowed.output,/192\.0\.2\.3/);assert.equal(blocked.rcode,'NXDOMAIN');assert.equal(missing.rcode,'NXDOMAIN');await sleep(300);
  const blockLog=logs.split('\n').reverse().find(l=>/rpz QNAME NXDOMAIN rewrite block\.cg197\.test\//i.test(l));assert.ok(blockLog,'actual RPZ rewrite evidence absent');
  assert.ok(!logs.split('\n').some(l=>/rpz QNAME .* rewrite absent\.cg197\.test\//i.test(l)),'ordinary NXDOMAIN must not have RPZ hit');

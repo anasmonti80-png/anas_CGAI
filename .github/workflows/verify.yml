@@ -36,7 +36,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get install -y -qq bind9 bind9-utils dnsutils >/dev/null
-          node scripts/verify-protective-dns-bind.js
+          BIND_WORK="$(sudo mktemp -d /var/cache/bind/cg197-run-XXXXXX)"
+          sudo chown "$(id -u):$(id -g)" "$BIND_WORK"
+          trap 'sudo rm -rf "$BIND_WORK"' EXIT
+          CG197_BIND_WORK_DIR="$BIND_WORK" node scripts/verify-protective-dns-bind.js
       - name: Validate Windows exporter syntax
         if: runner.os == 'Windows'
         shell: pwsh

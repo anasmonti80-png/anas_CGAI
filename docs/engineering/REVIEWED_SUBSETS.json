@@ -792,7 +792,7 @@
     ]
   },
   "CG-197": {
-    "reason": "Offline local BIND RPZ QNAME rewrite and Azure DNSQueryLogs metadata ingestion, explicit action vs RCODE, exact policy/list and resolver binding, source-reported threat reason/coverage and DNS failure separation, no raw DNS names or client data, no external DNS or policy changes; actual isolated BIND CI check pending. Local focused tests 10/10 and full suite 650 passed, 1 platform-only skip, zero failures; exact-source CI pending; external evidence missing.",
+    "reason": "Offline local BIND RPZ QNAME rewrite and Azure DNSQueryLogs metadata ingestion, explicit action vs RCODE, exact policy/list and resolver binding, source-reported threat reason/coverage and DNS failure separation, no raw DNS names or client data, no external DNS or policy changes; initial CI 46659614070 Ubuntu tests/smoke/Chromium passed; actual isolated BIND startup failed; recovery isolated work directory and diagnostics added. Local focused tests 10/10 and full suite 650 passed, 1 platform-only skip, zero failures; exact-source CI pending; external evidence missing.",
     "code": [
       "lib/protective-dns.js",
       "lib/domain.js",
@@ -815,7 +815,9 @@
     ],
     "evidence": [
       "docs/engineering/CG-197_CHECKPOINT_AR.md",
-      "artifacts/cg197-local-evidence.json"
+      "artifacts/cg197-local-evidence.json",
+      "artifacts/cg197-first-ci-evidence.json",
+      "artifacts/cg197-recovery-local-evidence.json"
     ]
   }
 }
