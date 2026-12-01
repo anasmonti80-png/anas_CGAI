@@ -664,7 +664,7 @@
     ]
   },
   "CG-192": {
-    "reason": "Restored implementation of source-reported FIDO2/passkey registration and observed successful method matrix (no claim reuse), explicit policy strength/conditions, scoped emergency and legacy migration proposal, minimized hashed offline Graph imports, bilingual read-only UI. Executor lost before publishing; actual CI of restored source pending.",
+    "reason": "Restored implementation of source-reported FIDO2/passkey registration and observed successful method matrix (no claim reuse), explicit policy strength/conditions, scoped emergency and legacy migration proposal, minimized hashed offline Graph imports, bilingual read-only UI. Executor lost before publishing; actual CI of restored source pending. Four pure-logic checks on reconstructed source pass in V8 with test-double digest, no actual Node/SQLite/browser claim. Published a26b9fee21f8c406ba09e1754a3247cac6e8089c; push-triggered CI listing blocked through available connection.",
     "code": [
       "lib/mfa-migration.js",
       "lib/domain.js",
@@ -684,7 +684,8 @@
       "Authorized live Entra registration/actual sign-in/conditional access and emergency/legacy pilot evidence; no provider writes."
     ],
     "evidence": [
-      "docs/engineering/CG-192_CHECKPOINT_AR.md"
+      "docs/engineering/CG-192_CHECKPOINT_AR.md",
+      "artifacts/cg192-recovery-evidence.json"
     ]
   }
 }

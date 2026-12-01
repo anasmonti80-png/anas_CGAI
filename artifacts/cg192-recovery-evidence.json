@@ -1,0 +1,39 @@
+{
+  "requirement": "CG-192",
+  "acceptance": "partial",
+  "source_commit": "a26b9fee21f8c406ba09e1754a3247cac6e8089c",
+  "ci_status": "not-observed; exact source CI run ID requires authorized GitHub Actions listing when executor resumes",
+  "previous_local": {
+    "focused": 9,
+    "pass": 9,
+    "note": "Prior unpublished scratch source before executor loss; not evidence for reconstructed source."
+  },
+  "reconstructed_source_tests": {
+    "parse": "10 JavaScript files parsed in transformed V8 syntax check (imports/exports adjusted); not Node.js module/system tests.",
+    "logic": [
+      {
+        "name": "CG-192 strict method capability matrix does not treat arbitrary passkey names, certificate or push as phishing-resistant MFA",
+        "pass": true
+      },
+      {
+        "name": "CG-192 observed uses require explicit successful step and final success; token claims, failures, unknown and legacy client distinct",
+        "pass": true
+      },
+      {
+        "name": "CG-192 conditional policy name or OR alternative cannot prove required resistant method; partial export not rollout-ready",
+        "pass": true
+      },
+      {
+        "name": "CG-192 pilot proposal gated by independent tested emergency accounts and owner-reviewed legacy transition, never executes",
+        "pass": true
+      }
+    ],
+    "digest": "Deterministic test double, not Node crypto SHA-256 validation.",
+    "scope": "Actual implementation methods and original choice/fail/object/timestamp validators, four logical groups only. SQLite, CLI, HTTP, PowerShell, smoke and real Chromium not validated on reconstructed source by this check."
+  },
+  "remaining": [
+    "Exact reconstructed source GitHub Actions run and results across Ubuntu, Windows and macOS, including actual offline converter/SQLite/HTTP/browser and smoke.",
+    "Regenerate traceability via node scripts/requirements.js after current source verification; no promotion based on stale artifacts.",
+    "Authorized positive Entra enterprise export and rollout/emergency evidence; no provider writes."
+  ]
+}
