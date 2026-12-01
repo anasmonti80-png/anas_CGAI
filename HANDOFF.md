@@ -37,11 +37,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 
 - CG-194 engineering verified / تحقق خارجي ناقص: metadata-only OAuth issuer, audience, signing-key/expiry, replay and separate token, SSO, API/application and support session revocation-state inventory, offline importer, scoped API and bilingual UI. No provider enforcement or execution. Local focused tests 10/10, two full runs 628 pass/1 platform-only skip, zero fail, 229/229 smoke; Exact source 9e6b7df CI 46652702879 passed all three platforms (Windows/Ubuntu 628 pass/1 skip; macOS 627 pass/2 skips; zero failures), 229/229 smoke each and actual Chromium Arabic/English with no page errors. Matched source fingerprints. See artifacts/cg194-local-evidence.json and artifacts/cg194-ci-evidence.json; authorized provider evidence absent. See docs/engineering/CG-194_CHECKPOINT_AR.md.
 
-- CG-195 under verification / قيد التحقق: offline metadata-only service-account/application secret inventory, hashed identities/credentials/role assignments, expiry/lifetime policy, explicit incomplete counts, role breadth and support-evidenced managed identity/workload federation review; no provider writes, raw material or migration. Local focused 9/9, full twice 635 pass/1 platform-only skip, zero fail, 231/231 smoke; exact-source CI pending; external evidence absent. See artifacts/cg195-local-evidence.json. See docs/engineering/CG-195_CHECKPOINT_AR.md.
+- CG-195 engineering verified / تحقق خارجي ناقص: offline metadata-only service-account/application secret inventory, hashed identities/credentials/role assignments, expiry/lifetime policy, explicit incomplete counts, role breadth and support-evidenced managed identity/workload federation review; no provider writes, raw material or migration. Local focused 9/9, full twice 635 pass/1 platform-only skip, zero fail, 231/231 smoke; Exact source bfb9779 CI 46654612814 passed all three platforms (Windows/Ubuntu 635 pass/1 skip; macOS 634 pass/2 skips; zero failures), 231/231 smoke each and actual Chromium Arabic/English with no page errors. Matching fingerprints. External evidence absent. See artifacts/cg195-local-evidence.json and artifacts/cg195-ci-evidence.json. See docs/engineering/CG-195_CHECKPOINT_AR.md.
 
 ## External verification register (CG-181..CG-195)
 
-Engineering verification is distinct from requirement acceptance. All available engineering through CG-194 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
+Engineering verification is distinct from requirement acceptance. All available engineering through CG-195 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
 | Requirement | Acceptance state | Exact remaining evidence / limitation | Checkpoint |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 
 | CG-194 | External verification missing / تحقق خارجي ناقص | Exact-source CI 46652702879 passed Ubuntu/Windows/macOS and Chromium; authorized provider metadata, actual validation/expiry/replay/revocation, separate SSO/application/support session evidence absent. No provider writes. | docs/engineering/CG-194_CHECKPOINT_AR.md |
 
-| CG-195 | Under verification / قيد التحقق; external verification missing | Local verified; complete exact-source three-platform CI/Chromium; authorized live IAM metadata, effective role review, feasible managed/federated identity and isolated authentication/rollback evidence absent. No provider writes. | docs/engineering/CG-195_CHECKPOINT_AR.md |
+| CG-195 | External verification missing / تحقق خارجي ناقص | Exact-source CI 46654612814 passed Ubuntu/Windows/macOS and Chromium; authorized live IAM metadata, effective role review, feasible managed/federated identity and isolated authentication/rollback evidence absent. No provider writes. | docs/engineering/CG-195_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -73,7 +73,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Finish CG-195 exact published-source Ubuntu/Windows/macOS CI and Chromium before CG-196; local verified. Preserve CG-181..CG-185 and CG-187..CG-195 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Implement CG-196. CG-195 engineering verified: exact-source CI 46654612814 passed three platforms and actual Chromium. Preserve CG-181..CG-185 and CG-187..CG-195 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
