@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-188 implementation:** approved normalized policy mapping, actual protection vs desired state, delivery and freshness status, conflict and overlapping authority gates for ASR/CFA/platform independent reviews, bilingual dashboard, no execution. Four focused tests; two local full runs 597 pass/1 Windows-only skip and 220/220 smoke. Live authorized enterprise source and actual CI pending. Next CG-189; target CG-900.
+- **CG-189 recovered WIP (not verified):** environment disconnected during final validation. Code and tests reconstructed from CG-188 base and the prior patches; previous local suite 600 pass/1 platform-only skip and 221/221 smoke before persistent hold enhancement, five focused tests after enhancement passed. On the exact reconstructed tree run verify→requirements→verify→smoke and actual multi-platform/Chromium CI before starting CG-190. No acceptance claim. See docs/engineering/CG-189_CHECKPOINT_AR.md.
+
+- **CG-188 implementation:** approved normalized policy mapping, actual protection vs desired state, delivery and freshness status, conflict and overlapping authority gates for ASR/CFA/platform independent reviews, bilingual dashboard, no execution. Four focused tests; two local full runs 597 pass/1 Windows-only skip and 220/220 smoke. Actual CI 46613954625 passed all three OS and Chromium. Live authorized enterprise source remains absent. Next CG-189; target CG-900.
 
 - **CG-187 implementation:** Secure Boot, TPM, system disk encryption/protection, recovery counts only; escrow unverified. Review-only recovery procedure/restore/rollback and independent admin. Local 593 pass/1 Windows-only skip, 219/219 smoke; CI 46612624987 all three OS and Chromium passed. Actual Windows Secure Boot off, TPM absent, unencrypted disk, zero recovery protectors and no keys collected.
 
@@ -34,7 +36,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-189 after CG-188 checkpoint; inspect CG-188 CI and revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
+1. Resume recovered CG-189 and verify the exact recovered source before moving to CG-190. Revisit CG-181..CG-185 and CG-187..CG-188 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

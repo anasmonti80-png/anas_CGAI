@@ -563,7 +563,7 @@
     ]
   },
   "CG-188": {
-    "reason": "Read-only Windows actual state vs approved Intune/GPO/EDR/Config Manager policy mapping, delivery status and freshness, unknown/failed/pending/drift/matched/conflict/overlap, evidence-linked bilingual UI. Offline hash-bound normalized approved mapping, not live vendor API. Independent ASR/CFA/platform review gates refuse policy collision, including late conflict; no push or execution. Four focused tests pass and full local suite 597 pass/1 platform-only skip.",
+    "reason": "Read-only Windows actual state vs approved Intune/GPO/EDR/Config Manager policy mapping, delivery status and freshness, unknown/failed/pending/drift/matched/conflict/overlap, evidence-linked bilingual UI. Offline hash-bound normalized approved mapping, not live vendor API. Independent ASR/CFA/platform review gates refuse policy collision, including late conflict; no push or execution. Four focused tests pass and full local suite 597 pass/1 platform-only skip. Actual CI 46613954625 succeeded on Windows, Ubuntu, macOS and real Chromium for source-reported synthetic fixtures.",
     "code": [
       "lib/endpoint-policy-drift.js",
       "lib/domain.js",
@@ -579,11 +579,12 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Live authorized enterprise policy sources and real delivery failure/drift comparison; actual Chromium/CI for this checkpoint. No vendor policy changes."
+      "Live authorized enterprise policy sources and real delivery failure/drift comparison; no vendor policy changes."
     ],
     "evidence": [
       "docs/engineering/CG-188_CHECKPOINT_AR.md",
-      "artifacts/cg188-local-evidence.json"
+      "artifacts/cg188-local-evidence.json",
+      "artifacts/cg188-ci-evidence.json"
     ]
   }
 }

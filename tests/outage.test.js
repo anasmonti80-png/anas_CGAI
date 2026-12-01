@@ -74,7 +74,7 @@ test('response jobs stale after an outage expire for re-approval while rollbacks
   // Reconciliation report over HTTP for an analyst; metrics count the expiry separately from failures.
   const login = await fetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify({ username: 'admin', password }) }), cookie = login.headers.get('set-cookie').split(';')[0];
   const rec = await (await fetch(`${base}/api/reconciliation`, { headers: { Cookie: cookie } })).json();
-  assert.deepEqual(rec.summary, { awaiting_connector: 1, rollbacks_pending: 0, expired_before_execution: 1, rollback_failed: 0, rollbacks_verified: 1, sources_with_backlog: 0 });
+  assert.deepEqual(rec.summary, { awaiting_connector: 1, control_plane_held: 0, rollbacks_pending: 0, expired_before_execution: 1, rollback_failed: 0, rollbacks_verified: 1, sources_with_backlog: 0 });
   assert.equal(rec.rollbacks_verified[0].evidence_ref, 'SYNTHETIC-FW-ROLLBACK-060'); assert.match(rec.rollbacks_verified[0].verified_state, /reachable again/); assert.equal(rec.job_max_age_minutes, 60);
   assert.ok(rec.claim_ar.includes('الانقطاع'));
   const m = app.domain.qualityMetrics(); const c = m.response_failures.by_connector[0]; assert.equal(c.failed, 0); assert.equal(c.expired, 1);

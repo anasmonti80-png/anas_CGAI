@@ -1,0 +1,40 @@
+{
+  "requirement": "CG-189",
+  "acceptance": "unverified-recovered-worktree",
+  "prior_local_validation": {
+    "first_focused": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "scope": "CG-189 and regression CG-117/177"
+    },
+    "initial_full": {
+      "tests": 601,
+      "pass": 600,
+      "fail": 0,
+      "skipped": 1,
+      "source_sha256": "68fdb1d454a866106cd97d2bc7e18fdffa18e6ac6cbf338db7d710ab287dfbcb",
+      "subsequent_smoke": {
+        "passed": true,
+        "total": 221
+      },
+      "scope": "Before persistent hold enhancement; local isolated synthetic tests."
+    },
+    "persistent_hold_focused": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "scope": "CG-189 plus CG-060 with persistent hold and reconciliation"
+    },
+    "browser": {
+      "passed": false,
+      "reason": "Local Chromium wrapper exists but Chromium executable absent; requires actual CI."
+    }
+  },
+  "recovery": {
+    "environment": "unavailable",
+    "reason": "Execution transport disconnected while final verification running; result unknown",
+    "reconstructed_files": "Integration code and tests reconstructed via exact substitutions from published CG-188 base and prior commands. V8 parse check after stripping module import/export succeeded; not equivalent to node --check or runtime verification.",
+    "required": "Run full verification, regenerate requirements, verify again, smoke, and actual CI on recovered exact commit; inspect browser and migration results. Do not count CG-189 accepted or completed until verified."
+  }
+}
