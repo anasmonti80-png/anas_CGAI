@@ -588,7 +588,7 @@
     ]
   },
   "CG-189": {
-    "reason": "Explicit source-reported control-plane role classification, identity/device/target path, cross-environment reuse and stale/unverified evidence. Typed general-admin response boundary rejects preview, later approval/dispatch and queued handout across source aliases; retained minimal hold after evidence expiry and visible reconciliation. No provider authorization. Actual recovered source CI 46615866690 Ubuntu and Windows both 600 pass/1 platform-only skip; real Chromium and smoke 221/221 passed; macOS queued.",
+    "reason": "Explicit source-reported control-plane role classification, identity/device/target path, cross-environment reuse and stale/unverified evidence. Typed general-admin response boundary rejects preview, later approval/dispatch and queued handout across source aliases; retained minimal hold after evidence expiry and visible reconciliation. No provider authorization. Actual recovered source CI 46615866690 Ubuntu and Windows both 600 pass/1 platform-only skip; real Chromium and smoke 221/221 passed; macOS 599 pass/2 platform-only skips, no failures; all three platforms completed successfully.",
     "code": [
       "lib/control-plane.js",
       "lib/domain.js",
@@ -606,7 +606,7 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "macOS checkpoint CI still queued. Authorized enterprise inventory and independent privileged identity/device/target path and separate provider authorization remain absent; no external enforcement or provider writes."
+      "Authorized enterprise inventory and independent privileged identity/device/target path and separate provider authorization remain absent; no external enforcement or provider writes."
     ],
     "evidence": [
       "docs/engineering/CG-189_CHECKPOINT_AR.md",

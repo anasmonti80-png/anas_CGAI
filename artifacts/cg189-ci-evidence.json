@@ -4,7 +4,7 @@
   "source_commit": "9d6e48e56c2056e3e28271b1d2f3c1eb1f1bef1d",
   "run_id": 46615866690,
   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46615866690",
-  "run_conclusion": "pending-macos",
+  "run_conclusion": "success",
   "jobs": [
     {
       "job_id": 142532667548,
@@ -15,8 +15,8 @@
     {
       "job_id": 142532667838,
       "name": "verify (macos-latest)",
-      "status": "queued",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "job_id": 142532667926,
@@ -98,6 +98,31 @@
       "fail": 0,
       "skipped": 1,
       "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T09:29:12.907Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "9d6e48e56c2056e3e28271b1d2f3c1eb1f1bef1d",
+      "source": {
+        "sha256": "fb9fcd369b576b12f9fbd14bffc0f473a4d1ada19d4ab911462b2bf7e9167112",
+        "files": 507,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 601,
+      "pass": 599,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
     }
   ],
   "smoke": {
@@ -105,5 +130,5 @@
     "passed": true,
     "total": 221
   },
-  "remaining": "MacOS job queued at observed checkpoint. Authorized independent enterprise source and privileged path/provider authorization remain missing. No external action."
+  "remaining": "Authorized independently evidenced enterprise inventory and privileged identity/device/target path/provider authorization are absent. Internal guard, actual CI and browser verified. No external actions."
 }
