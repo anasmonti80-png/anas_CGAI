@@ -417,7 +417,7 @@
     ]
   },
   "CG-181": {
-    "reason": "Read-only Windows protection coverage and optional MAPS diagnostic verified by CI 46550865045; additional offline MDE Machines export ingestion and hashed Entra binding are now implemented and eight focused tests passed. Expanded CI pending, authorized enrolled MDE positive evidence still absent.",
+    "reason": "Read-only Windows protection and optional MAPS diagnostic; offline MDE Machines export ingestion and hashed unique Entra binding implemented. Local 568/568 passed; actual CI 46604155213 all platforms and Chromium passed. Real runner MAPS and realtime off, SENSE stopped, no live MDE portal export. Positive authorized evidence remains absent.",
     "code": [
       "lib/windows-protection.js",
       "lib/domain.js",
@@ -434,11 +434,11 @@
       "tests/mde-health-evidence.test.js"
     ],
     "remaining": [
-      "Inspect expanded CI for the new MDE importer and UI.",
-      "Authorized Windows lab with enabled realtime and MAPS, enrolled MDE sensor, and actual authorized Machines API export matching Entra binding. No production claim. No CG-182 until acceptance."
+      "Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; do not advance CG-182."
     ],
     "evidence": [
       "artifacts/cg181-ci-evidence.json",
+      "artifacts/cg181-mde-import-ci-evidence.json",
       "docs/engineering/CG-181_CHECKPOINT_AR.md"
     ]
   }

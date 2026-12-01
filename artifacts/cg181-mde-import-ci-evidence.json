@@ -1,0 +1,207 @@
+{
+  "requirement": "CG-181",
+  "acceptance": "partial",
+  "phase_target": "CG-900",
+  "source_commit": "a8c55eeb9cff132b6f7a0c456b8e804d68c54ec6",
+  "run_id": 46604155213,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46604155213",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 142492553355,
+      "unit": {
+        "at": "2026-12-01T08:09:35.018Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "win32",
+          "arch": "x64",
+          "os_release": "10.0.26100",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "a8c55eeb9cff132b6f7a0c456b8e804d68c54ec6",
+        "source": {
+          "sha256": "12fc05ec10bdea5d6d0066132cc1f4ec879a8e23556154ff388dd613885ab185",
+          "files": 487,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 568,
+        "pass": 567,
+        "fail": 0,
+        "skipped": 1,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "real_windows_protection": {
+        "antivirus": {
+          "state": "reported-on",
+          "source": "Get-MpComputerStatus",
+          "detail": "Normal"
+        },
+        "realtime": {
+          "state": "reported-off",
+          "source": "Get-MpComputerStatus",
+          "detail": null
+        },
+        "signatures": {
+          "state": "reported-current",
+          "source": "Get-MpComputerStatus",
+          "detail": 0
+        },
+        "cloud": {
+          "state": "reported-off",
+          "source": "Get-MpPreference (MAPSReporting); optional MpCmdRun -ValidateMapsConnection",
+          "detail": {
+            "maps_reporting": 0,
+            "connectivity": "unavailable"
+          }
+        },
+        "edr": {
+          "state": "sensor-stopped",
+          "source": "Local SENSE service + OnboardingState registry",
+          "detail": {
+            "sense_service": "stopped",
+            "onboarding_state": null,
+            "portal_health": "not-verified",
+            "portal_evidence": {
+              "status": "not-verified",
+              "health_status": null,
+              "onboarding_status": null,
+              "last_seen": null,
+              "exported_at": null,
+              "binding": null
+            }
+          }
+        },
+        "firewall": {
+          "Domain": {
+            "state": "reported-on",
+            "source": "Get-NetFirewallProfile -PolicyStore ActiveStore",
+            "detail": null
+          },
+          "Private": {
+            "state": "reported-on",
+            "source": "Get-NetFirewallProfile -PolicyStore ActiveStore",
+            "detail": null
+          },
+          "Public": {
+            "state": "reported-on",
+            "source": "Get-NetFirewallProfile -PolicyStore ActiveStore",
+            "detail": null
+          }
+        },
+        "exploit": {
+          "DEP": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          },
+          "CFG": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          },
+          "BottomUpASLR": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          },
+          "HighEntropyASLR": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          },
+          "SEHOP": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          },
+          "HeapIntegrity": {
+            "state": "default-unverified",
+            "source": "Get-ProcessMitigation -System",
+            "detail": null
+          }
+        },
+        "prevention_verified": false
+      }
+    },
+    {
+      "job_id": 142492553377,
+      "unit": {
+        "at": "2026-12-01T08:08:39.939Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "linux",
+          "arch": "x64",
+          "os_release": "7.0.0-1020-azure",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "a8c55eeb9cff132b6f7a0c456b8e804d68c54ec6",
+        "source": {
+          "sha256": "12fc05ec10bdea5d6d0066132cc1f4ec879a8e23556154ff388dd613885ab185",
+          "files": 487,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 568,
+        "pass": 568,
+        "fail": 0,
+        "skipped": 0,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "chromium": {
+        "at": "2026-12-01T08:08:46.592Z",
+        "level": "Actual local Chromium inspection",
+        "checks": {
+          "arabic_rtl": "pass",
+          "english_ltr": "pass",
+          "all_1440": "pass",
+          "verified_unverified_details": "pass",
+          "prompt_blocked": "pass",
+          "mobile_390": "pass",
+          "cg181_windows_coverage_ui": "pass",
+          "page_errors": []
+        },
+        "scope": "Isolated local app, repository evidence and synthetic credentials only"
+      }
+    },
+    {
+      "job_id": 142492552957,
+      "unit": {
+        "at": "2026-12-01T08:09:19.397Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "darwin",
+          "arch": "arm64",
+          "os_release": "25.6.0",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "a8c55eeb9cff132b6f7a0c456b8e804d68c54ec6",
+        "source": {
+          "sha256": "12fc05ec10bdea5d6d0066132cc1f4ec879a8e23556154ff388dd613885ab185",
+          "files": 487,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 568,
+        "pass": 567,
+        "fail": 0,
+        "skipped": 1,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      }
+    }
+  ],
+  "restrictions": [
+    "MDE offline importer and UI positive-state fixtures are explicitly synthetic; no live licensed tenant export was obtained.",
+    "Windows CI is disposable; realtime/MAPS off, SENSE stopped, portal unverified. No positive real MDE/cloud/attack prevention claim.",
+    "Entra join and a unique matching MDE aadDeviceId are required for the offline binding path."
+  ]
+}
