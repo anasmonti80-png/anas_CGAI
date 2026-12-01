@@ -83,6 +83,7 @@ import { Sandbox } from './lib/sandbox.js';
 import { OtSafety } from './lib/ot-safety.js';
 import { RuleSigner } from './lib/rule-signing.js';
 import { evidenceKinds } from './lib/domain.js';
+import { traceability, traceabilitySummary, TRACE_STATES } from './lib/requirement-traceability.js';
 import { readiness as developmentPromptReadiness } from './scripts/development-prompt.js';
 import { Domain } from './lib/domain.js';
 import { localObservation } from './lib/local-collector.js';
@@ -657,6 +658,17 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];return send(res,200,domain[fn](user.id,action[1]));}
       if(p==='/api/audit/verify'&&method==='GET') {roles(['admin']);return send(res,200,store.verifyAudit());}
       if(p==='/api/coverage'&&method==='GET') return send(res,200,{...coverage,support:readJson('docs/engineering/SUPPORT_MATRIX.json'),capabilities:readJson('docs/engineering/CAPABILITIES.json')});
+      // CG-180: all 1,440 original IDs, explicit unknowns, no invented acceptance.
+      if(p==='/api/requirement-traceability'&&method==='GET') {
+        fail(!scope.restricted,403,'traceability_requires_full_scope');
+        const {limit,offset,q}=page(url.searchParams), query=q.toLowerCase();
+        const state=url.searchParams.get('state')||'all';
+        choice(state,['all',...TRACE_STATES],'traceability_state');
+        const rows=traceability(ROOT,requirements);
+        const matching=rows.filter(r=>(state==='all'||r.traceability.state===state)&&(!query||(/^cg-\d{3,4}$/.test(query)?r.id.toLowerCase()===query:[r.id,r.raw_requirement,r.area,r.status,r.traceability.state,r.traceability.priority.value,...r.traceability.research.map(x=>x.title)].join(' ').toLowerCase().includes(query))));
+        const dp=developmentPromptReadiness(ROOT);
+        return send(res,200,{scope:{from:1,to:1440,total:rows.length},summary:{...traceabilitySummary(rows),completed:rows.filter(r=>r.traceability.state==='verified').length,partial:rows.filter(r=>['partially-implemented','implemented-unverified'].includes(r.status)).length},next_requirement:rows.find(r=>r.status!=='acceptance-verified')?.id||null,development_prompt:{ready:dp.ready,blockers:dp.blockers},items:matching.slice(offset,offset+limit),total:matching.length,limit,offset});
+      }
       if(p==='/api/accomplishments'&&method==='GET') {
         const from=Number(url.searchParams.get('from')||1),to=Number(url.searchParams.get('to')||600);
         fail(Number.isInteger(from)&&Number.isInteger(to)&&from>=1&&to<=600&&from<=to,400,'invalid_accomplishment_range');

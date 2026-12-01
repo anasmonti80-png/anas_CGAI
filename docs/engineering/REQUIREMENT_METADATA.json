@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "CG-180": {
+      "security_question": "هل يمكن تتبع كل متطلب إلى مصدره وأدلته واختباراته وتكلفته وأولويته وقيوده دون اعتماد نتيجة غير مثبتة؟ / Can every requirement be traced to its source, evidence, tests, cost, priority and restrictions without approving unsupported results?",
+      "source_reviewed_at": "2026-12-01",
+      "connector_api": "Local read-only GET /api/requirement-traceability; canonical V3.0 requirement ledger and research register; no external provider or outbound requests.",
+      "operating_cost": {
+        "status": "documented",
+        "basis": "Local filesystem reads and CPU/memory for a paginated view. No paid external API, licence or cloud service is required for this module. Host resource cost depends on deployment and has not been priced."
+      },
+      "priority": "P1"
+    }
+  }
+}

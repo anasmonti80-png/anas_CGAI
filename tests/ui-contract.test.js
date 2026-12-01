@@ -922,3 +922,8 @@ test('the policies page shows the crypto-agility inventory with legacy findings,
   const app=read('app.js');assert.ok(app.includes("optionalApi('/api/crypto-inventory')"));
   for(const marker of ['Crypto-agility and post-quantum readiness','Quantum-vulnerable','Ready to migrate','Do not force — not supported','Wait for vendor','CG-179']) assert.ok(app.includes(marker),marker);
 });
+
+test('Achievements dashboard displays all CG traceability states and requirement detail fields (CG-180)',()=>{
+  const app=read('app.js');
+  for(const marker of ['requirement-traceability','data-traceability-detail','1,440 requirements','Security question','Source and review date','Research sources','Connector / API','Verification and tests','Operating cost','Priority','Restrictions','Gaps','Deferred','Unsupported','Not reviewed','incomplete traceability records','CG-180'])assert.ok(app.includes(marker),marker);
+});

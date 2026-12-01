@@ -305,3 +305,16 @@ test('login attempts are bounded and unknown accounts use the same public failur
   for(let i=0;i<9;i++) assert.equal((await f.req('/api/auth/login',{method:'POST',data:{username:'missing',password:f.password}})).status,401);
   assert.equal((await f.req('/api/auth/login',{method:'POST',data:{username:'admin',password:f.password}})).status,429);
 });
+
+test('authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)',async t=>{
+  const f=await fixture(t);
+  assert.equal((await f.req('/api/requirement-traceability')).status,401);
+  await f.setup();const admin=await f.login();
+  const first=await f.req('/api/requirement-traceability?limit=25',{user:admin});assert.equal(first.status,200);
+  assert.equal(first.data.scope.total,1440);assert.equal(first.data.total,1440);assert.equal(first.data.items.length,25);
+  assert.equal(first.data.development_prompt.ready,false);assert.ok(first.data.development_prompt.blockers.traceability_incomplete>0);
+  const last=await f.req('/api/requirement-traceability?q=CG-1440',{user:admin});assert.equal(last.data.total,1);assert.equal(last.data.items[0].id,'CG-1440');
+  const own=await f.req('/api/requirement-traceability?q=CG-180',{user:admin});assert.equal(own.data.total,1);assert.equal(own.data.items[0].traceability.operating_cost.status,'documented');
+  const unsupported=await f.req('/api/requirement-traceability?state=unsupported',{user:admin});assert.ok(unsupported.data.total>0);assert.ok(unsupported.data.items.every(r=>r.traceability.state==='unsupported'));
+  assert.equal((await f.req('/api/requirement-traceability?state=bogus',{user:admin})).status,400);
+});

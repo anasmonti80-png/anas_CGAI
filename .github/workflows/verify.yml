@@ -23,6 +23,15 @@ jobs:
       - run: node scripts/requirements.js
       - name: Operational smoke check (every connector, page and API)
         run: node scripts/smoke.js
+      - name: Validate CG-180 in a real headless Chromium browser
+        if: runner.os == 'Linux'
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            npx playwright install chromium --with-deps
+          fi
+          CHROME_PATH="$CHROME_PATH" node scripts/qa-requirement-traceability.js
       - name: Validate Windows exporter syntax
         if: runner.os == 'Windows'
         shell: pwsh
