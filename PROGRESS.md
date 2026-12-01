@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-191 in progress (partial):** native Windows LAPS policy precedence and bounded metadata-only event evidence, AD/Entra retrieval authority inventory, bilingual UI; 11/11 focused tests passed. Local full verification 609 pass/1 platform-only skip; 223/223 smoke. Real Windows and Chromium CI pending. Resume CG-191 before CG-192. No credential retrieval or external change.
+- **CG-191 implementation (partial):** Native Windows LAPS policy precedence and bounded event metadata, rotation/backup projection, source-bound AD/Entra authority inventory, bilingual UI. 11/11 focused, two local full runs 609 pass/1 skip, 223/223 smoke. Actual CI 46621395426 Windows/Ubuntu/macOS and Chromium succeeded. Real Windows native policy not configured, log collected zero events, no credential collected. No authorized positive AD/Entra evidence. Next CG-192.
 
 - **CG-190 implementation (partial):** source-reported PAW policy, separate identity and corporate managed dedicated hardened device, bounded scoped independent exceptions; no exceptions for personal/unmanaged/shared account, no provider writes. Four focused tests passed; first CI failed global CG-110 missing mapping, corrected. 12/12 focused, two local full runs 604 pass/1 skip, 222/222 smoke; CI 46618141976 Windows, Ubuntu, macOS (603 pass/2 skips) and Chromium succeeded; actual enterprise enforcement unverified. Next CG-191.
 
@@ -22,7 +22,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 - **CG-184 implementation:** Cross-platform read-only tamper mode, bounded evidence, Windows 5013/5007 separated, macOS sample, Linux preview Audit only, reported attempts and hash-bound offline Advanced Hunting export, review-only alert, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual CI 46609475811 all three platforms and Chromium passed. Real Windows tamper mode disabled; Linux/macOS Defender not installed. Authorized positive lab evidence absent. Next CG-185; target CG-900; fully accepted prefix CG-180.
 
-- **CG-183 implementation:** CFA read-only mode, custom protected folders, allowed application inventory and bounded audit evidence; bilingual UI, independent admin review, Audit before Block, no execution, backup limitation. Three focused tests and local 575/575 passed twice; actual Windows and Ubuntu/Chromium CI 46607965104 green, CFA disabled/zero events; macOS queued. No enterprise pilot. Next independent implementation CG-184; target CG-900, accepted prefix CG-180.
+- **CG-183 implementation:** CFA read-only mode, custom protected folders, allowed application inventory and bounded audit evidence; bilingual UI, independent admin review, Audit before Block, no execution, backup limitation. Three focused tests and local 575/575 passed twice; actual Windows and Ubuntu/Chromium CI 46607965104 green, CFA disabled/zero events; original macOS cancelled, subsequent integrated macOS CI 46609475811 passed CG-183 targeted tests. No enterprise pilot. Next independent implementation CG-184; target CG-900, accepted prefix CG-180.
 
 - **CG-182 implementation:** ASR read-only rule modes, minimized exclusion names and bounded 7-day event collection, audit-first pilot proposal, business-impact gates, distinct second-admin review, no execution, and bilingual Sources UI. Four focused tests and local verify→requirements→verify 572/572 passed. Actual all three OS CI 46606761765 and Chromium passed. Real collected rule and event count zero; no authorized actual ASR pilot or write integration. Target CG-900. The current fully accepted prefix remains CG-180.
 
@@ -40,7 +40,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Implement CG-191 Native Windows LAPS hygiene (metadata only); CG-190 CI 46618141976 passed all platforms; CG-189 CI 46615866690 passed all platforms. Generator restored and rerun. Revisit CG-181..CG-185 and CG-187..CG-190 when authorized evidence is available. Do not promote partial work.
+1. Implement CG-192; CG-191 CI 46621395426 passed all platforms; CG-190 CI 46618141976 passed all platforms; CG-189 CI 46615866690 passed all platforms. Generator restored and rerun. Revisit CG-181..CG-185 and CG-187..CG-191 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

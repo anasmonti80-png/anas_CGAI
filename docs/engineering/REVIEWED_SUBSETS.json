@@ -466,7 +466,7 @@
     ]
   },
   "CG-183": {
-    "reason": "Read-only CFA policy mode, custom protected folders and allowed applications with minimized names/hashes, bounded audit/block events, two-admin review and audit-first proposal. Local 575/575; real Windows and Ubuntu CI/Chromium passed, actual CFA disabled and zero observed events; macOS queued. No endpoint execution.",
+    "reason": "Read-only CFA policy mode, custom protected folders and allowed applications with minimized names/hashes, bounded audit/block events, two-admin review and audit-first proposal. Local 575/575; real Windows and Ubuntu CI/Chromium passed, actual CFA disabled and zero observed events; Original macOS job cancelled; subsequent CG-184 CI 46609475811 passed all three CG-183 targeted tests on macOS. No endpoint execution.",
     "code": [
       "lib/cfa-policy.js",
       "lib/windows-protection.js",
@@ -481,7 +481,6 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Review queued macOS CI.",
       "Authorized enterprise-managed CFA pilot, positive Audit events, validated allowed-app/business/backup reviews and separate authorized external deployment. Never claim backup replacement."
     ],
     "evidence": [
@@ -640,7 +639,7 @@
     ]
   },
   "CG-191": {
-    "reason": "Native Windows LAPS read-only policy precedence and bounded event IDs/timestamps, rotation/cycle/backup projection, distinct minimized AD/Entra retrieval authority inventories with scope, stale and revoked evidence, bilingual UI. 11 focused tests pass; local full verification 609 pass/1 platform-only skip, 223/223 smoke; actual CI pending. No credential retrieval/storage, provider or registry changes.",
+    "reason": "Native Windows LAPS read-only policy precedence and bounded event IDs/timestamps, rotation/cycle/backup projection, distinct minimized AD/Entra retrieval authority inventories with scope, stale and revoked evidence, bilingual UI. 11 focused tests pass; local full verification 609 pass/1 platform-only skip, 223/223 smoke; Actual normalized source CI 46621395426 passed all three OS and Chromium; actual Windows policy not configured and collected zero LAPS log events, no credential material. No credential retrieval/storage, provider or registry changes.",
     "code": [
       "lib/laps-hygiene.js",
       "lib/windows-protection.js",
@@ -656,12 +655,12 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Actual Windows native collection, three-platform CI and Chromium evidence pending.",
       "Authorized positive AD/Entra LAPS deployment and rotation/backup evidence plus independently reviewed directory retrieval authority inventory. No credential retrieval."
     ],
     "evidence": [
       "docs/engineering/CG-191_CHECKPOINT_AR.md",
-      "artifacts/cg191-local-evidence.json"
+      "artifacts/cg191-local-evidence.json",
+      "artifacts/cg191-ci-evidence.json"
     ]
   }
 }

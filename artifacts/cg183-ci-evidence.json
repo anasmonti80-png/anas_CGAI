@@ -8,8 +8,8 @@
     {
       "job_id": 142505488812,
       "name": "verify (macos-latest)",
-      "status": "queued",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "cancelled"
     },
     {
       "job_id": 142505489048,
@@ -105,5 +105,19 @@
       "execution_allowed": false
     }
   ],
-  "remaining": "Actual macOS CI queued at observation; authorized enterprise CFA pilot and separately authorized policy management absent."
+  "remaining": "Original-source macOS job cancelled; subsequent CG-184 integrated macOS verification passed all three CG-183 targeted tests (no live CFA pilot). Authorized enterprise CFA pilot and separately authorized policy management absent.",
+  "subsequent_integration_macos": {
+    "run_id": 46609475811,
+    "job_id": 142510680758,
+    "conclusion": "success",
+    "logs": [
+      "2026-12-01T08:43:58.9698050Z # Subtest: CG-183 CFA inventory distinguishes custom/default folders, partial events, and disk-only modes; backup never replaced",
+      "2026-12-01T08:43:58.9699080Z ok 55 - CG-183 CFA inventory distinguishes custom/default folders, partial events, and disk-only modes; backup never replaced",
+      "2026-12-01T08:43:58.9700600Z # Subtest: CG-183 block requires full audit, all exception reviews and business/backup evidence; no direct execution",
+      "2026-12-01T08:43:58.9701400Z ok 56 - CG-183 block requires full audit, all exception reviews and business/backup evidence; no direct execution",
+      "2026-12-01T08:43:58.9702780Z # Subtest: CG-183 actual domain projection and SQLite independent review, changed evidence fails closed",
+      "2026-12-01T08:43:58.9703570Z ok 57 - CG-183 actual domain projection and SQLite independent review, changed evidence fails closed",
+      "2026-12-01T08:43:59.0721060Z {\"at\":\"2026-12-01T08:43:58.905Z\",\"level\":\"Unit Tested\",\"environment\":{\"platform\":\"darwin\",\"arch\":\"arm64\",\"os_release\":\"25.6.0\",\"node\":\"v24.21.0\",\"sqlite\":\"3.53.4\"},\"base_commit\":\"f6963a5e4f7d850d9f6b98e4c5a22a89ebc543e1\",\"source\":{\"sha256\":\"eafc26ae2baa868bed15aa5b2d9ff525b6a5b9b9e26c98b4c67d6fd24227d7a6\",\"files\":495,\"normalization\":\"UTF-8 text with LF\"},\"includes_uncommitted_work\":true,\"command\":\"node scripts/verify.js\",\"passed\":true,\"tests\":582,\"pass\":581,\"fail\":0,\"skipped\":1,\"coverage_scope\":\"Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation\"}"
+    ]
+  }
 }
