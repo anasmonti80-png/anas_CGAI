@@ -713,5 +713,30 @@
       "artifacts/cg193-local-evidence.json",
       "artifacts/cg193-ci-evidence.json"
     ]
+  },
+  "CG-194": {
+    "reason": "Metadata-only offline OAuth lifecycle inventory, exact hashed issuer/app/surface binding, lifetime and signing-key metadata, replay and duplicate signals, explicit token versus SSO/app/support-session revocation matrix, no provider writes; bilingual UI. Local focused tests 10/10 and full suite 628 passed, 1 platform-only skip, zero failures; exact-source CI pending; external evidence missing.",
+    "code": [
+      "lib/oauth-lifecycle.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "server.js",
+      "scripts/oauth-lifecycle.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/oauth-lifecycle.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact published-source Ubuntu, Windows, macOS and real Chromium CI.",
+      "Authorized provider SSO/API/support metadata and actual validation/expiry/replay/revocation evidence with independent active application and support session rechecks, no production writes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-194_CHECKPOINT_AR.md",
+      "artifacts/cg194-local-evidence.json"
+    ]
   }
 }

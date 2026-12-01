@@ -1,0 +1,57 @@
+{
+  "requirement": "CG-194",
+  "status": "under-verification",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T13:04:28.284Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "1ac4a1c7341d8fc51949e24bfaf13771cbbc9151",
+    "source": {
+      "sha256": "ba376cd61097bc4cd299823d5f77aa60ec0a20c1e54992bdf79ea1c14f08dbba",
+      "files": 520,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 629,
+    "pass": 628,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "platform": "linux-x64",
+    "node": "v24.22.3",
+    "failures": [],
+    "counts": {
+      "alerts": 22,
+      "assets": 20,
+      "events": 29
+    },
+    "passed": true,
+    "total": 229,
+    "seconds": 2.9
+  },
+  "focused": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "scope": "Eight CG-194 tests and two scoped-access tests. Red failures for missing module, exact surface binding, stale report and minimized asset scope were observed before correction."
+  },
+  "browser": {
+    "status": "pending-real-CI",
+    "local_blocker": "Chromium wrapper executable dependency missing in local executor."
+  },
+  "remaining": [
+    "Actual Windows, Ubuntu, macOS CI and real Chromium on exact published source.",
+    "Authorized actual provider SSO/API/support inventory, specific validation, expiry, replay and revocation recheck evidence; no provider writes."
+  ]
+}

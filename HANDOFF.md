@@ -35,9 +35,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 
 - CG-193 engineering verified (partial acceptance): offline risk-adaptive Conditional Access import and bilingual UI, distinct sign-in and user risk policies, risk signals and provider-reported results, hidden/unknown handling, P2/Entra Suite licensing coverage and break-glass evidence/direct exclusions. Review-only, no provider writes or automatic broad block. Six focused CG-193 tests plus two access-scope tests passed 8/8; actual local full suite 620 pass/1 platform-only skip, zero failures, twice on final source; 227/227 smoke;  Exact source a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0, CI run 46647767644: Ubuntu and Windows completed successfully (620 pass/1 platform-only skip each, 227/227 smoke, matched source fingerprint); actual Ubuntu Chromium passed CG-193 Arabic/English with no page errors. macOS job 142643464158 completed successfully (619 pass/2 platform-only skips, zero failures, 227/227 smoke), matching exact source. Engineering checkpoint verified; external acceptance remains partial. See artifacts/cg193-ci-evidence.json. Next independent engineering CG-194. Authorized Entra risk/CA and emergency evidence missing. See docs/engineering/CG-193_CHECKPOINT_AR.md.
 
-## External verification register (CG-181..CG-193)
+- CG-194 under verification / قيد التحقق: metadata-only OAuth issuer, audience, signing-key/expiry, replay and separate token, SSO, API/application and support session revocation-state inventory, offline importer, scoped API and bilingual UI. No provider enforcement or execution. Local focused tests 10/10, two full runs 628 pass/1 platform-only skip, zero fail, 229/229 smoke; exact-source three-platform and Chromium CI pending. See artifacts/cg194-local-evidence.json; authorized provider evidence absent. See docs/engineering/CG-194_CHECKPOINT_AR.md.
 
-Engineering verification is distinct from requirement acceptance. All available engineering for CG-192 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
+## External verification register (CG-181..CG-194)
+
+Engineering verification is distinct from requirement acceptance. All available engineering through CG-193 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
 | Requirement | Acceptance state | Exact remaining evidence / limitation | Checkpoint |
 |---|---|---|---|
@@ -55,6 +57,8 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-192 | External verification missing / تحقق خارجي ناقص | Authorized live Entra registration/actual sign-in/conditional access and emergency/legacy pilot evidence; no provider writes. | docs/engineering/CG-192_CHECKPOINT_AR.md |
 | CG-193 | External verification missing / تحقق خارجي ناقص | Ubuntu/Windows/macOS and real Chromium passed CI 46647767644; authorized licensed Entra risk/CA evaluations, covered users, tested independent emergency accounts and report-only pilot evidence absent. No provider writes. | docs/engineering/CG-193_CHECKPOINT_AR.md |
 
+| CG-194 | Under verification / قيد التحقق; external verification missing | Local tests verified; complete exact-source three-platform CI and Chromium; authorized provider metadata, actual validation/expiry/replay/revocation, separate SSO/application/support session evidence absent. No provider writes. | docs/engineering/CG-194_CHECKPOINT_AR.md |
+
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
 1. `docs/adr/ADR-0001-architecture.md` (+ ADR template).
@@ -65,7 +69,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Implement CG-194; CG-193 exact-source CI 46647767644 passed all three platforms and real Chromium. Preserve CG-181..CG-185 and CG-187..CG-193 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Finish CG-194 published-source Ubuntu/Windows/macOS CI and Chromium validation before CG-195; local tests verified. Preserve CG-181..CG-185 and CG-187..CG-194 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

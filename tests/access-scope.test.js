@@ -63,6 +63,10 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   assert.equal((await req('/api/conditional-access-risk',{user:admin})).status,200);
   assert.equal((await req('/api/conditional-access-risk',{user:ryd})).status,403);
   assert.equal((await req('/api/conditional-access-risk',{user:idn})).data.error,'conditional_access_risk_full_scope_required');
+  // CG-194 OAuth lifecycle inventory is full-scope read-only.
+  assert.equal((await req('/api/oauth-lifecycle',{user:admin})).status,200);
+  assert.equal((await req('/api/oauth-lifecycle',{user:ryd})).status,403);
+  assert.equal((await req('/api/oauth-lifecycle',{user:idn})).data.error,'oauth_lifecycle_full_scope_required');
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');
   const audit = app.store.all("SELECT details FROM audit WHERE action='user.scope.set'").map(r => JSON.parse(r.details)); assert.equal(audit.length, 3);
