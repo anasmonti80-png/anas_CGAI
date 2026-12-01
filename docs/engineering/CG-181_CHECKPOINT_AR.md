@@ -7,7 +7,21 @@
 - تطبيع مقيد للبيانات في `lib/windows-protection.js`؛ عرض أحدث تقرير لكل جهاز Windows مع مصدر ووقت الدليل وحدثه عبر `GET /api/windows-protection`. الجهاز بلا تقرير أو بتقرير قديم لا يثبت اختراقًا. وجود منتج لا يثبت تفعيل الحماية.
 - شاشة ثنائية اللغة في المصادر مع صفحات وروابط للأدلة. إعداد MAPS ليس دليل اتصال بالخدمة؛ الحساس المحلي ليس دليل سلامة بوابة EDR؛ حالة الإعداد لا تثبت صد الهجمات.
 
-## نتائج الاختبار
+## مسار دليل MDE الإضافي (2026-12-01)
+- في Windows مُصرح به، أضيف الخيار `-CollectMdeBinding`: يقرأ `dsregcmd /status` بمهلة 20 ثانية؛ لا يصدّر معرّف Entra الخام أو بيانات المستخدم/الـtenant. يحفظ فقط SHA-256 مفصول النطاق لمعرف الجهاز، عند Entra join مثبت.
+- المسؤول المخول يمكنه تصدير نتيجة GET Machines API للقراءة فقط (Machine.Read/All بحسب التفويض) من tenant المختبر، دون مشاركة توكن أو نسخ المخرجات الخام في GitHub. سجل وقت الاسترجاع UTC عند الحصول على الملف. يجب أن تكون النتيجة صفحة مكتملة، ويفضل تصدير الجهاز المعني عن طريق مرشح Entra ID المصرح به.
+- قبل أول ingest، استخدم تقريرًا جديدًا من الوكيل:
+
+```powershell
+./scripts/agent/CyberGuard-Agent.ps1 -OutputPath '<PRIVATE_DIR>/agent.json' -EnrolledBy 'authorized-lab' -CollectMdeBinding -ValidateCloudConnectivity
+node scripts/import-mde-health.js '<PRIVATE_DIR>/agent.json' '<PRIVATE_DIR>/mde-machines.json' '<ACTUAL_EXPORT_TIME_UTC>' '<PRIVATE_DIR>/enriched.json'
+```
+
+لا ترفع هذه الملفات الخاصة إلى المستودع العام. الاستيراد المحلي يتطلب تطابق SHA-256 لمعرف Entra فريدًا، ولا يستخدم اسم الجهاز/IP للمطابقة؛ يرفض التكرار والصفحات الناقصة والمدخلات غير المعروفة. لا يتصل بالبوابة ولا يثبت أصالة الملف استقلاليًا. يربط حالة HealthStatus/onboarding وآخر ظهور (حد حداثة محلي 24 ساعة) بمصدر الدليل الموجود؛ يحتفظ ببصمات فقط. تقرير بوابة نشط + حساس محلي يعمل ≠ إثبات المنع. إذا كان الجهاز أو البوابة قديمين فلا يصير المركب إيجابيًا.
+- اختبارات الوحدة والCLI والتكامل الثمانية لـCG-181 نجحت ببيانات اختبار اصطناعية صريحة؛ نجح التحقق الشامل المحلي مرتين (568/568 بلا فشل)، وينتظر Chromium وWindows الفعليان في تشغيل CI الجديد. لا يوجد tenant MDE مفوض متصل بهذه البيئة.
+- مرجع Microsoft: https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines ؛ https://learn.microsoft.com/en-us/defender-endpoint/api/machine ؛ https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd.
+
+## نتائج الاختبار السابقة
 - Linux قبل اختبار السحابة: 563/563 اختبارات ناجحة، منها 3 جديدة لـ CG-181 (حالات تشغيل/إيقاف/مجهول/قديم، التحقق من المدخلات، الربط بالحدث والتصفح). بيانات الاختبارات اصطناعية مصنفة.
 - أضيف فحص أدلة جهاز Windows الحقيقي في GitHub Actions، وفحص Chromium لشاشة عربية وإنجليزية باستخدام سجلات اختبار اصطناعية. التشغيل 46550281305: Windows وUbuntu وmacOS ناجحة، بما في ذلك Chromium الحقيقي. [التشغيل](https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46550281305)؛ [Windows job](https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46550281305/job/142311528895). تم التحقق مجددًا بعد إضافة اختبار MAPS الاختياري، في [التشغيل الثاني](https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46550865045) على المصدر `2d23bfaaeaf1abac576beadcc0ef7cb05241b960`: كل الوظائف ناجحة. Linux 564/564؛ Windows وmacOS 563 ناجحة و1 متجاوزة بسبب البيئة في كل منهما؛ صفر فشل. Chromium الحقيقي اجتاز الشاشة وربط الدليل واللغة، بلا أخطاء صفحة. نتائج Windows الثانية أكدت الحالة المعطلة السابقة (MAPS=0، تشخيص الاتصال unavailable، SENSE متوقف). دليل مقروء آليًا: `artifacts/cg181-ci-evidence.json`.
 - بيانات Windows الفعلية: AV في Normal ومفعّل، الحماية الفورية متوقفة، التواقيع عمرها 0 يوم، MAPS=0 (معطل)، SENSE متوقف وOnboardingState غير معلوم؛ ملفات Domain وPrivate وPublic مفعّلة؛ إعدادات الاستغلال الستة NotSet (افتراضية غير مثبتة). هذه حالة جهاز CI فقط، ولا تعني اختراقًا.

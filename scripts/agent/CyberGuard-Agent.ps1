@@ -2,7 +2,8 @@
 CG-010 optional read-only Windows agent. Explicitly invoked (or scheduled by an administrator) on a
 managed device. Collects: Windows Event Log channel health, Sysmon presence, services, processes
 (names only, no command lines) and AV/EDR/firewall status. Changes no security settings and stores no credential. By default opens no network connection;
--ValidateCloudConnectivity explicitly permits the official Defender MAPS connectivity test. Output: a cg.telemetry/1 file with one agent.inventory_report
+-ValidateCloudConnectivity explicitly permits the official Defender MAPS connectivity test.
+-CollectMdeBinding permits read-only dsregcmd identity collection (only hashed Entra device ID is retained). Output: a cg.telemetry/1 file with one agent.inventory_report
 event. No upload performed.
 #>
 [CmdletBinding()]
@@ -10,7 +11,8 @@ param(
     [Parameter(Mandatory = $true)][string]$OutputPath,
     [Parameter(Mandatory = $true)][ValidateLength(3, 200)][string]$EnrolledBy,
     [ValidateRange(1, 1440)][int]$ReportIntervalMinutes = 60,
-    [switch]$ValidateCloudConnectivity
+    [switch]$ValidateCloudConnectivity,
+    [switch]$CollectMdeBinding
 )
 $ErrorActionPreference = 'Stop'
 $destination = [System.IO.Path]::GetFullPath($OutputPath)
@@ -57,7 +59,7 @@ function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $nu
 function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
 $windowsProtection = [ordered]@{
     av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null; cloud_connectivity = $null
-    edr_sense_service = $null; edr_onboarding_state = $null
+    edr_sense_service = $null; edr_onboarding_state = $null; entra_device_sha256 = $null
     firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
     exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
 }
@@ -69,6 +71,29 @@ try {
     if ($status.AMRunningMode) { $windowsProtection.av_mode = Get-SafeText ([string]$status.AMRunningMode) }
     if ($null -ne $status.AntivirusSignatureAge -and [long]$status.AntivirusSignatureAge -ge 0 -and [long]$status.AntivirusSignatureAge -le 100000) { $windowsProtection.signatures_age_days = [int]$status.AntivirusSignatureAge }
 } catch {}
+# Opt-in Entra device identity only; do not export raw dsregcmd output, tenant IDs or user info.
+if ($CollectMdeBinding) {
+    try {
+        $ds = New-Object System.Diagnostics.ProcessStartInfo
+        $ds.FileName = Join-Path $env:SystemRoot 'System32\dsregcmd.exe'; $ds.Arguments = '/status'
+        $ds.UseShellExecute = $false; $ds.CreateNoWindow = $true
+        $ds.RedirectStandardOutput = $true; $ds.RedirectStandardError = $true
+        $dp = [System.Diagnostics.Process]::Start($ds)
+        try {
+            $stdout = $dp.StandardOutput.ReadToEndAsync(); $stderr = $dp.StandardError.ReadToEndAsync()
+            if ($dp.WaitForExit(20000)) { if ($dp.ExitCode -eq 0) { $registration = $stdout.GetAwaiter().GetResult() } }
+            else { $dp.Kill(); $dp.WaitForExit() }
+        } finally { $dp.Dispose(); $stdout = $null; $stderr = $null }
+        if ($registration -match '(?im)^\s*AzureAdJoined\s*:\s*YES\s*$') {
+            $ids = [regex]::Matches($registration, '(?im)^\s*DeviceId\s*:\s*([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$')
+            if ($ids.Count -eq 1 -and $ids[0].Groups[1].Value -ne '00000000-0000-0000-0000-000000000000') {
+                $deviceId = $ids[0].Groups[1].Value.ToLowerInvariant()
+                $hasher = [System.Security.Cryptography.SHA256]::Create()
+                try { $windowsProtection.entra_device_sha256 = (($hasher.ComputeHash([System.Text.Encoding]::UTF8.GetBytes('cg-mde-entra/v1|' + $deviceId)) | ForEach-Object { $_.ToString('x2') }) -join '') } finally { $hasher.Dispose() }
+            }
+        }
+    } catch {} finally { $registration = $null; $deviceId = $null; $ids = $null }
+}
 try { $pref = Get-MpPreference -ErrorAction Stop; $windowsProtection.maps_reporting = Get-OptionalEnum $pref.MAPSReporting @(0,1,2) } catch {}
 # Opt-in diagnostic ONLY. No protection settings change, no scan or file submission.
 if ($ValidateCloudConnectivity) {

@@ -46,13 +46,19 @@ try{
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
  const report={agent_id:'CG-181-TEST',agent_version:'1',platform:'windows',enrollment:{mode:'optional',enrolled_by_ref:'test',report_interval_minutes:60},channels:[{channel:'windows-system',status:'collected',events_last_hour:0,last_event_at:null,reason:null}],services:{total:0,running:0,items:[]},processes:{total:0,items:[]},protection:[],windows_protection:{av_service:true,av_enabled:true,av_mode:'Normal',realtime:true,signatures_age_days:1,maps_reporting:2,edr_sense_service:'running',edr_onboarding_state:1,firewall_profiles:{Domain:true,Private:false,Public:null},exploit_mitigations:{DEP:'on',CFG:'off',BottomUpASLR:'default',HighEntropyASLR:null,SEHOP:'on',HeapIntegrity:'on'}}};
  app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{event_id:'CG-181-UI',kind:'agent.inventory_report',observed_at:new Date().toISOString(),asset:{external_id:'CG-181-SYNTHETIC',hostname:'CG-181-SYNTHETIC',os_family:'windows',device_type:'workstation',addresses:[]},details:report}]});
+ // Second synthetic row tests explicit imported portal-reported evidence and identity binding.
+ const imported=structuredClone(report);
+ const stamp=new Date().toISOString(), hash='a'.repeat(64);
+ imported.agent_id='CG-181-PORTAL-SYNTHETIC';imported.windows_protection.entra_device_sha256=hash;
+ imported.windows_protection.edr_portal_evidence={source:'mde-machines-export',entra_device_sha256:hash,mde_machine_sha256:'b'.repeat(64),export_sha256:'c'.repeat(64),health_status:'Active',onboarding_status:'onboarded',last_seen:stamp,exported_at:stamp};
+ app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{event_id:'CG-181-PORTAL-UI',kind:'agent.inventory_report',observed_at:stamp,asset:{external_id:'CG-181-PORTAL-SYNTHETIC',hostname:'CG-181-PORTAL-SYNTHETIC',os_family:'windows',device_type:'workstation',addresses:[]},details:imported}]});
  await page.locator('.sidebar [data-action="nav"][data-id="sources"]').click();
  const win=page.locator('[data-windows-protection]');await win.waitFor();
- for(const phrase of ['CG-181-SYNTHETIC','Reported on','Configured, connection unverified','Portal health unverified','Default unverified'])assert.ok((await win.innerText()).includes(phrase),phrase);
- await win.locator('[data-action="event"]').click();await page.locator('#dialog-content').waitFor();assert.ok((await page.locator('#dialog-content').innerText()).includes('windows_protection'));
+ for(const phrase of ['CG-181-SYNTHETIC','Reported on','Configured, connection unverified','Portal health unverified','Default unverified','Portal report: active','Source export; not independently authenticated'])assert.ok((await win.innerText()).includes(phrase),phrase);
+ await win.locator('tr').filter({hasText:'CG-181-PORTAL-SYNTHETIC'}).locator('[data-action="event"]').click();await page.locator('#dialog-content').waitFor();assert.ok((await page.locator('#dialog-content').innerText()).includes('windows_protection'));
  await page.locator('#dialog-content [data-action="close"]').click();
  await page.locator('.sidebar [data-action="language"]').click();await win.waitFor();
- assert.ok((await win.innerText()).includes('سلامة البوابة غير مثبتة'));
+ assert.ok((await win.innerText()).includes('سلامة البوابة غير مثبتة'));assert.ok((await win.innerText()).includes('تقرير البوابة: نشط'));
  await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
  await page.setViewportSize({width:390,height:844});
  await page.locator('[data-requirement-traceability]').waitFor();

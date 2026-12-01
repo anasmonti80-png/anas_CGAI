@@ -417,21 +417,25 @@
     ]
   },
   "CG-181": {
-    "reason": "Read-only Windows protection collection, projection, bilingual UI and opt-in official MAPS connectivity diagnostic implemented. Local 564/564 passed; CI run 46550865045 all OS and real Chromium passed. Real Windows reports realtime and MAPS off, SENSE stopped; positive enrolled MDE/cloud evidence not available.",
+    "reason": "Read-only Windows protection coverage and optional MAPS diagnostic verified by CI 46550865045; additional offline MDE Machines export ingestion and hashed Entra binding are now implemented and eight focused tests passed. Expanded CI pending, authorized enrolled MDE positive evidence still absent.",
     "code": [
       "lib/windows-protection.js",
       "lib/domain.js",
       "server.js",
       "public/app.js",
-      "scripts/agent/CyberGuard-Agent.ps1"
+      "scripts/agent/CyberGuard-Agent.ps1",
+      "lib/mde-health-evidence.js",
+      "scripts/import-mde-health.js"
     ],
     "tests": [
       "tests/windows-protection.test.js",
       "scripts/ci-collector-check.js",
-      "scripts/qa-requirement-traceability.js"
+      "scripts/qa-requirement-traceability.js",
+      "tests/mde-health-evidence.test.js"
     ],
     "remaining": [
-      "Authorized test device with Defender Realtime and MAPS enabled and onboarded MDE sensor/tenant for positive cloud connectivity and EDR sensor health evidence. No production claim; no CG-182 before acceptance."
+      "Inspect expanded CI for the new MDE importer and UI.",
+      "Authorized Windows lab with enabled realtime and MAPS, enrolled MDE sensor, and actual authorized Machines API export matching Entra binding. No production claim. No CG-182 until acceptance."
     ],
     "evidence": [
       "artifacts/cg181-ci-evidence.json",

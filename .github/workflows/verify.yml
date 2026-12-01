@@ -56,7 +56,7 @@ jobs:
         shell: pwsh
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'cg-collectors'; New-Item -ItemType Directory -Force $out | Out-Null
-          ./scripts/agent/CyberGuard-Agent.ps1 -OutputPath "$out/agent.json" -EnrolledBy 'github-actions' -ValidateCloudConnectivity
+          ./scripts/agent/CyberGuard-Agent.ps1 -OutputPath "$out/agent.json" -EnrolledBy 'github-actions' -ValidateCloudConnectivity -CollectMdeBinding
           ./scripts/Export-SoftwareInventory.ps1 -OutputPath "$out/software.json"
           ./scripts/Export-IdentitySnapshot.ps1 -OutputPath "$out/identity.json"
           ./scripts/Export-AccountPosture.ps1 -OutputPath "$out/posture.json"
