@@ -1,0 +1,167 @@
+{
+  "requirement": "CG-196",
+  "acceptance": "partial",
+  "engineering_status": "verified",
+  "source_commit": "ccac536eb82db8e79d2a86212baea2e493b0d414",
+  "run_id": 46657036904,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46657036904",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 142676184048,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 233,
+        "passed": true
+      },
+      "smoke_log_excerpt": [
+        "2026-12-01T13:32:07.8990901Z   \"failures\": [],\r",
+        "2026-12-01T13:32:07.8992528Z   \"passed\": true,\r",
+        "2026-12-01T13:32:07.8992692Z   \"total\": 233,\r"
+      ]
+    },
+    {
+      "job_id": 142676183384,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 233,
+        "passed": true
+      },
+      "smoke_log_excerpt": [
+        "2026-12-01T13:31:24.8482640Z   \"failures\": [],",
+        "2026-12-01T13:31:24.8484817Z   \"passed\": true,",
+        "2026-12-01T13:31:24.8485116Z   \"total\": 233,"
+      ]
+    },
+    {
+      "job_id": 142676183858,
+      "name": "verify (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 233,
+        "passed": true
+      },
+      "smoke_log_excerpt": [
+        "2026-12-01T13:31:07.9732040Z   \"failures\": [],",
+        "2026-12-01T13:31:07.9733180Z   \"passed\": true,",
+        "2026-12-01T13:31:07.9733350Z   \"total\": 233,"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-01T13:32:02.918Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "ccac536eb82db8e79d2a86212baea2e493b0d414",
+      "source": {
+        "sha256": "27f28a2866749ba2ce57335782ad3ad51ec18869de03fc5218ce0c1d5f55cc1b",
+        "files": 526,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 643,
+      "pass": 642,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T13:31:22.052Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "ccac536eb82db8e79d2a86212baea2e493b0d414",
+      "source": {
+        "sha256": "27f28a2866749ba2ce57335782ad3ad51ec18869de03fc5218ce0c1d5f55cc1b",
+        "files": 526,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 643,
+      "pass": 642,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T13:31:35.894Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "cg185_app_control_ui": "pass",
+        "cg186_credential_guard_ui": "pass",
+        "cg187_platform_security_ui": "pass",
+        "cg188_policy_drift_ui": "pass",
+        "cg189_control_plane_ui": "pass",
+        "cg190_paw_policy_ui": "pass",
+        "cg191_native_laps_ui": "pass",
+        "cg192_mfa_migration_ui": "pass",
+        "cg193_conditional_access_risk_ui": "pass",
+        "cg194_oauth_lifecycle_ui": "pass",
+        "cg195_service_account_secret_ui": "pass",
+        "cg196_emergency_access_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "at": "2026-12-01T13:31:06.118Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "ccac536eb82db8e79d2a86212baea2e493b0d414",
+      "source": {
+        "sha256": "27f28a2866749ba2ce57335782ad3ad51ec18869de03fc5218ce0c1d5f55cc1b",
+        "files": 526,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 643,
+      "pass": 641,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    }
+  ],
+  "source_fingerprint": "27f28a2866749ba2ce57335782ad3ad51ec18869de03fc5218ce0c1d5f55cc1b",
+  "external_evidence_missing": [
+    "Authorized actual emergency accounts, independent outage drills and alert delivery, authenticated independent dual approvals bound to exact request/target/role and isolated impact/withdrawal evidence with separate authorization; no credential collection or provider writes."
+  ]
+}
