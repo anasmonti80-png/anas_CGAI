@@ -2,7 +2,7 @@
 
 ## Read this first
 
-> Updated checkpoint (2026-12-01): see HANDOFF.md and PROGRESS.md for the canonical current state. 181 accepted IDs (CG-001..CG-180 plus read-only CG-186); CG-192 verified engineering / external verification missing; CG-193 under verification (exact source a7a9cd0, CI 46647767644 Ubuntu/Windows/Chromium passed, macOS queued); do not advance CG-194 until verified. CG-192 CI run 46624126171 passed three platforms and Chromium. Shared branch codex/cg001-600. Historical numbers below describe the original handoff, not present progress.
+> Updated checkpoint (2026-12-01): see HANDOFF.md and PROGRESS.md for the canonical current state. 181 accepted IDs (CG-001..CG-180 plus read-only CG-186); CG-192 verified engineering / external verification missing; CG-193 engineering verified (exact source a7a9cd0, CI 46647767644 all three platforms and Chromium passed), external acceptance partial; CG-194 next. CG-192 CI run 46624126171 passed three platforms and Chromium. Shared branch codex/cg001-600. Historical numbers below describe the original handoff, not present progress.
 
 This repository is an **engineering preview**, not a production cybersecurity platform. Preserve the 1,440 historical requirements verbatim and do not claim they are fully complete. The original handoff full-acceptance count was **0**; current acceptance and evidence are in HANDOFF.md and PROGRESS.md.
 

@@ -690,7 +690,7 @@
     ]
   },
   "CG-193": {
-    "reason": "Offline read-only Entra risk-based Conditional Access policy and sign-in import, explicit hidden/unknown and source-reported evaluation states, separated user/sign-in conditions, licensing scope evidence, direct break-glass exclusions and two independently evidenced recent emergency tests, no provider evaluation or writes; bilingual UI. Engineering under verification, actual CI pending.",
+    "reason": "Offline read-only Entra risk-based Conditional Access policy and sign-in import, explicit hidden/unknown and source-reported evaluation states, separated user/sign-in conditions, licensing scope evidence, direct break-glass exclusions and two independently evidenced recent emergency tests, no provider evaluation or writes; bilingual UI. Engineering verified on exact source a7a9cd0: all three OS CI 46647767644 and actual Chromium; external evidence remains missing.",
     "code": [
       "lib/conditional-access-risk.js",
       "lib/domain.js",
@@ -706,12 +706,12 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Actual three-platform CI and real Chromium against exact source before advancing to CG-194.",
       "Authorized licensed Entra risk-policy, actual sign-in and CA evaluation, covered users, tested independent emergency accounts and report-only pilot evidence; no provider writes."
     ],
     "evidence": [
       "docs/engineering/CG-193_CHECKPOINT_AR.md",
-      "artifacts/cg193-local-evidence.json"
+      "artifacts/cg193-local-evidence.json",
+      "artifacts/cg193-ci-evidence.json"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "requirement": "CG-193",
   "acceptance": "partial",
-  "engineering_status": "under-verification",
+  "engineering_status": "verified",
   "source_commit": "a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0",
   "run_id": 46647767644,
   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46647767644",
-  "run_conclusion": null,
+  "run_conclusion": "success",
   "jobs": [
     {
       "job_id": 142643463681,
@@ -30,8 +30,12 @@
     {
       "job_id": 142643464158,
       "name": "verify (macos-latest)",
-      "status": "queued",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success",
+      "smoke": {
+        "total": 227,
+        "passed": true
+      }
     }
   ],
   "observations": [
@@ -111,11 +115,35 @@
       "fail": 0,
       "skipped": 1,
       "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T12:42:37.074Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "a7a9cd0d19723cbd842d3547b4a9b8e3bd36a4b0",
+      "source": {
+        "sha256": "0078ff3e4dcbf15fec3a25aa7db4568ef01b55091c3d5df32bf5d39b27dfb83a",
+        "files": 517,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 621,
+      "pass": 619,
+      "fail": 0,
+      "skipped": 2,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
     }
   ],
   "remaining": [
-    "Actual macOS job 142643464158; inspect exact-source CI run before CG-194.",
     "Authorized licensed Entra risk policy and actual sign-in/CA evaluation, license coverage, tested independent emergency accounts and report-only pilot evidence. No provider writes."
   ],
-  "provenance": "GitHub Actions job metadata and decoded exact-source logs; local source fingerprint match. macOS status was queued when checked; requery."
+  "provenance": "GitHub Actions job metadata and decoded exact-source logs for all three OS, matched source fingerprint; Chromium actual check."
 }
