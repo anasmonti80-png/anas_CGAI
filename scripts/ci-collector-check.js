@@ -37,6 +37,20 @@ for (const file of files) {
     const result = batch.schema_version === 'cg.windows-export/1' ? domain.ingest('ci-admin', source.id, normalizeWindowsExport(batch).batch) : domain.ingest('ci-admin', source.id, batch);
     const kinds = batch.schema_version === 'cg.windows-export/1' ? 'windows security events' : [...new Set(batch.events.map(e => e.kind))].join(', ');
     console.log(`ACCEPTED ${path.basename(file)}: ${batch.events.length} event(s) [${kinds}]`, JSON.stringify(result).slice(0, 200));
+    const windows=batch.events.filter(e=>e.kind==='agent.inventory_report'&&e.details.platform==='windows');
+    if(windows.length){
+      for(const event of windows){
+        if(!event.details.windows_protection)throw new Error('CG-181 Windows protection evidence is missing');
+        const row=domain.windowsProtection({limit:100,q:event.asset.external_id}).items.find(r=>r.external_id===event.asset.external_id);
+        if(!row||row.visibility!=='reporting'||!row.event_id)throw new Error('CG-181 Windows evidence not projected');
+        if(row.antivirus.state==='unknown'||row.realtime.state==='unknown')throw new Error('CG-181 no Windows Defender status evidence on Windows runner');
+        if(Object.values(row.firewall).every(c=>c.state==='unknown'))throw new Error('CG-181 no active firewall profile evidence');
+        if(Object.values(row.exploit).every(c=>c.state==='unknown'))throw new Error('CG-181 no system exploit mitigation evidence');
+        if(row.prevention_verified||row.compromise_proven||row.edr_portal_verified||row.cloud_connectivity_verified)throw new Error('CG-181 unsupported security claim');
+        console.log('CG-181 REAL Windows read-only evidence:',JSON.stringify({antivirus:row.antivirus,realtime:row.realtime,signatures:row.signatures,cloud:row.cloud,edr:row.edr,firewall:row.firewall,exploit:row.exploit,prevention_verified:row.prevention_verified}));
+      }
+    }
+
   } catch (error) {
     failed++;
     console.error(`REJECTED ${path.basename(file)}: ${error.code || error.message}`);

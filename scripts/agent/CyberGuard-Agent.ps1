@@ -50,6 +50,37 @@ $serviceItems = @($services | Select-Object -First 1000 | ForEach-Object { [orde
 $processes = @(Get-Process | Sort-Object ProcessName, Id)
 $processItems = @($processes | Select-Object -First 2000 | ForEach-Object { [ordered]@{ name = (Get-SafeText ([string]$_.ProcessName)); pid = [int]$_.Id } })
 
+# CG-181: independent, optional read-only evidence. A missing cmdlet or unrecognized value stays null.
+function Get-OptionalBool($value) { if ($value -is [bool]) { return $value }; return $null }
+function Get-OptionalEnum($value, $allowed) { if ($null -eq $value) { return $null }; try { $n = [int]$value; if ($allowed -contains $n) { return $n } } catch {}; return $null }
+function Get-MitigationState($value) { switch (([string]$value).ToUpperInvariant()) { 'ON' { return 'on' }; 'OFF' { return 'off' }; 'NOTSET' { return 'default' }; 'NOT SET' { return 'default' }; default { return $null } } }
+$windowsProtection = [ordered]@{
+    av_service = $null; av_enabled = $null; av_mode = $null; realtime = $null; signatures_age_days = $null; maps_reporting = $null
+    edr_sense_service = $null; edr_onboarding_state = $null
+    firewall_profiles = [ordered]@{ Domain = $null; Private = $null; Public = $null }
+    exploit_mitigations = [ordered]@{ DEP = $null; CFG = $null; BottomUpASLR = $null; HighEntropyASLR = $null; SEHOP = $null; HeapIntegrity = $null }
+}
+try {
+    $status = Get-MpComputerStatus -ErrorAction Stop
+    $windowsProtection.av_service = Get-OptionalBool $status.AMServiceEnabled
+    $windowsProtection.av_enabled = Get-OptionalBool $status.AntivirusEnabled
+    $windowsProtection.realtime = Get-OptionalBool $status.RealTimeProtectionEnabled
+    if ($status.AMRunningMode) { $windowsProtection.av_mode = Get-SafeText ([string]$status.AMRunningMode) }
+    if ($null -ne $status.AntivirusSignatureAge -and [long]$status.AntivirusSignatureAge -ge 0 -and [long]$status.AntivirusSignatureAge -le 100000) { $windowsProtection.signatures_age_days = [int]$status.AntivirusSignatureAge }
+} catch {}
+try { $pref = Get-MpPreference -ErrorAction Stop; $windowsProtection.maps_reporting = Get-OptionalEnum $pref.MAPSReporting @(0,1,2) } catch {}
+try { $sense = Get-Service -Name Sense -ErrorAction Stop; $windowsProtection.edr_sense_service = switch ([string]$sense.Status) { 'Running' { 'running' }; 'Stopped' { 'stopped' }; default { 'other' } } } catch { if ($_.FullyQualifiedErrorId -match 'NoServiceFoundForGivenName') { $windowsProtection.edr_sense_service = 'not-present' } }
+try { $onboard = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows Advanced Threat Protection\Status' -Name OnboardingState -ErrorAction Stop; $windowsProtection.edr_onboarding_state = Get-OptionalEnum $onboard.OnboardingState @(0,1) } catch {}
+try { foreach ($profile in @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop)) { if ($windowsProtection.firewall_profiles.Contains([string]$profile.Name)) { switch ([string]$profile.Enabled) { 'True' { $windowsProtection.firewall_profiles[[string]$profile.Name] = $true }; 'False' { $windowsProtection.firewall_profiles[[string]$profile.Name] = $false } } } } } catch {}
+try {
+    $m = Get-ProcessMitigation -System -ErrorAction Stop
+    $windowsProtection.exploit_mitigations.DEP = Get-MitigationState $m.DEP.Enable
+    $windowsProtection.exploit_mitigations.CFG = Get-MitigationState $m.CFG.Enable
+    $windowsProtection.exploit_mitigations.BottomUpASLR = Get-MitigationState $m.ASLR.BottomUp
+    $windowsProtection.exploit_mitigations.HighEntropyASLR = Get-MitigationState $m.ASLR.HighEntropy
+    $windowsProtection.exploit_mitigations.SEHOP = Get-MitigationState $m.SEHOP.Enable
+    $windowsProtection.exploit_mitigations.HeapIntegrity = Get-MitigationState $m.Heap.TerminateOnError
+} catch {}
 # Protection status from Windows Security Center and Defender.
 $products = @()
 try {
@@ -86,6 +117,7 @@ $export = [ordered]@{
             services = [ordered]@{ total = $services.Count; running = @($services | Where-Object { $_.State -eq 'Running' }).Count; items = $serviceItems }
             processes = [ordered]@{ total = $processes.Count; items = $processItems }
             protection = $products
+            windows_protection = $windowsProtection
         }
     })
 }

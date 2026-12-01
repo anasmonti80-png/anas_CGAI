@@ -415,5 +415,24 @@
     "remaining": [
       "External IT Twin/NCC integration is not implemented."
     ]
+  },
+  "CG-181": {
+    "reason": "Read-only Windows protection evidence collection, strict normalization, latest device coverage API and bilingual UI implemented; actual Windows / Chromium CI pending and enrolled MDE portal effectiveness not yet verified.",
+    "code": [
+      "lib/windows-protection.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/CyberGuard-Agent.ps1"
+    ],
+    "tests": [
+      "tests/windows-protection.test.js",
+      "scripts/ci-collector-check.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Real Windows collector and Chromium CI results must be checked.",
+      "Authorized enrolled Microsoft Defender for Endpoint test device / tenant evidence needed for EDR sensor health and cloud connectivity; no live portal or production validation claimed."
+    ]
   }
 }
