@@ -443,7 +443,7 @@
     ]
   },
   "CG-182": {
-    "reason": "Read-only ASR rule/exclusion and bounded audit evidence collection, projection, staged pilot recommendation, independent administrator review and bilingual UI. Local 572/572, actual Ubuntu and Windows CI completed, real Chromium passed; macOS queued. Actual Windows collected zero configured rules and zero observed events; no positive pilot or endpoint policy write.",
+    "reason": "Read-only ASR rule/exclusion and bounded audit evidence collection, projection, staged pilot recommendation, independent administrator review and bilingual UI. Local 572/572, actual Ubuntu, Windows and macOS CI completed, real Chromium passed. Actual Windows collected zero configured rules and zero observed events; no positive pilot or endpoint policy write.",
     "code": [
       "lib/asr-rollout.js",
       "lib/windows-protection.js",
@@ -458,7 +458,6 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Review macOS CI when its queued job runs.",
       "Authorized real ASR pilot with measured business impact and separately authorized external policy execution; no production claim."
     ],
     "evidence": [
@@ -467,7 +466,7 @@
     ]
   },
   "CG-183": {
-    "reason": "Read-only CFA policy mode, custom protected folders and allowed applications with minimized names/hashes, bounded audit/block event counts, separate two-admin review and audit-first recommendation, explicit backup limitation. Three focused tests and local 575/575 passed; actual platform CI pending; no endpoint execution.",
+    "reason": "Read-only CFA policy mode, custom protected folders and allowed applications with minimized names/hashes, bounded audit/block events, two-admin review and audit-first proposal. Local 575/575; real Windows and Ubuntu CI/Chromium passed, actual CFA disabled and zero observed events; macOS queued. No endpoint execution.",
     "code": [
       "lib/cfa-policy.js",
       "lib/windows-protection.js",
@@ -482,11 +481,38 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Verify actual Windows collection and Chromium CI.",
+      "Review queued macOS CI.",
       "Authorized enterprise-managed CFA pilot, positive Audit events, validated allowed-app/business/backup reviews and separate authorized external deployment. Never claim backup replacement."
     ],
     "evidence": [
-      "docs/engineering/CG-183_CHECKPOINT_AR.md"
+      "docs/engineering/CG-183_CHECKPOINT_AR.md",
+      "artifacts/cg183-ci-evidence.json"
+    ]
+  },
+  "CG-184": {
+    "reason": "Cross-platform read-only Microsoft Defender tamper mode, bounded Windows 5013/5007 and macOS tagged-log evidence; Linux preview audit-only. Bilingual UI, source-reported attempts, hash-bound offline Advanced Hunting import, review-only alert and ATT&CK mapping. Seven focused and two local full suites 582/582 passed; 216/216 operational smoke checks passed. Real local Linux MDE not installed; full CI pending.",
+    "code": [
+      "lib/tamper-resilience.js",
+      "lib/domain.js",
+      "lib/detection-rules.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/collect-tamper-resilience.js",
+      "scripts/import-tamper-export.js"
+    ],
+    "tests": [
+      "tests/tamper-resilience.test.js",
+      "scripts/qa-requirement-traceability.js",
+      "scripts/ci-collector-check.js"
+    ],
+    "remaining": [
+      "Review actual cross-platform CI and Chromium.",
+      "Licensed authorized isolated Windows/macOS positive block observations, Linux supported preview audit, authentic bound Advanced Hunting export; review prevention versus audit and sensor-file/registry/exclusion attempt outcomes. No production tampering."
+    ],
+    "evidence": [
+      "docs/engineering/CG-184_CHECKPOINT_AR.md",
+      "artifacts/cg184-local-evidence.json"
     ]
   }
 }

@@ -1,0 +1,5 @@
+// Operator-authorized local export only; no live tenant credentials or upload.
+import fs from 'node:fs';import {importTamperExport} from '../lib/tamper-resilience.js';
+const [reportFile,rawFile,out,windowsAgentFile,...extra]=process.argv.slice(2);
+if(!reportFile||!rawFile||!out||extra.length){console.error('Usage: node scripts/import-tamper-export.js <local-tamper-report> <authorized-advanced-hunting-export> <new-private-output> [CG-181-enriched-Windows-agent-report]');process.exit(2);}
+try{if(fs.statSync(rawFile).size>20*1024*1024)throw Error('tamper_export_size');const parse=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''));const result=importTamperExport(parse(reportFile),fs.readFileSync(rawFile,'utf8'),{windowsAgent:windowsAgentFile?parse(windowsAgentFile):null});fs.writeFileSync(out,JSON.stringify(result)+'\n',{flag:'wx',mode:0o600});console.log('CG-184 minimized source-reported export imported; no outcome inferred, no upload.');}catch(e){console.error('CG-184 import rejected:',e.code||(/^[a-z0-9_]+$/.test(e.message)?e.message:'invalid_input_or_output'));process.exitCode=1;}

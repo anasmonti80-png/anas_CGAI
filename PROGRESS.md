@@ -6,16 +6,18 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-183 implementation:** CFA read-only mode, custom protected folders, allowed application inventory and bounded audit evidence; bilingual UI, independent admin review, Audit before Block, no execution, backup limitation. Three focused tests and local 575/575 passed; actual CI pending. No enterprise pilot. Next independent implementation CG-184; target CG-900, accepted prefix CG-180.
+- **CG-184 implementation:** Cross-platform read-only tamper mode, bounded evidence, Windows 5013/5007 separated, macOS sample, Linux preview Audit only, reported attempts and hash-bound offline Advanced Hunting export, review-only alert, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual local Linux Defender not installed; full CI pending. Authorized positive lab evidence absent. Next CG-185; target CG-900; fully accepted prefix CG-180.
 
-- **CG-182 implementation:** ASR read-only rule modes, minimized exclusion names and bounded 7-day event collection, audit-first pilot proposal, business-impact gates, distinct second-admin review, no execution, and bilingual Sources UI. Four focused tests and local verify→requirements→verify 572/572 passed. Actual Windows and Ubuntu/Chromium CI 46606761765 passed; macOS queued. Real collected rule and event count zero; no authorized actual ASR pilot or write integration. Target CG-900. The current fully accepted prefix remains CG-180.
+- **CG-183 implementation:** CFA read-only mode, custom protected folders, allowed application inventory and bounded audit evidence; bilingual UI, independent admin review, Audit before Block, no execution, backup limitation. Three focused tests and local 575/575 passed twice; actual Windows and Ubuntu/Chromium CI 46607965104 green, CFA disabled/zero events; macOS queued. No enterprise pilot. Next independent implementation CG-184; target CG-900, accepted prefix CG-180.
+
+- **CG-182 implementation:** ASR read-only rule modes, minimized exclusion names and bounded 7-day event collection, audit-first pilot proposal, business-impact gates, distinct second-admin review, no execution, and bilingual Sources UI. Four focused tests and local verify→requirements→verify 572/572 passed. Actual all three OS CI 46606761765 and Chromium passed. Real collected rule and event count zero; no authorized actual ASR pilot or write integration. Target CG-900. The current fully accepted prefix remains CG-180.
 
 - **Phase target:** CG-900, following sequential implementation and separate evidence-gated acceptance; external lab blockers do not halt independent engineering. CG-181 added an opt-in hashed Entra device binding, offline MDE Machines export import and source-reported health projection. Eight CG-181 tests passed (synthetic fixtures and actual local CLI/ingest); local verify→requirements→verify passed 568/568; CI run 46604155213 passed Windows/macOS/Ubuntu and real Chromium. Windows actual MAPS off and SENSE stopped; portal unverified. Evidence artifacts/cg181-mde-import-ci-evidence.json. Live licensed MDE lab with unique Entra binding and enabled MAPS/realtime remains absent. CG-181 is partial; its external blocker remains recorded.
 
 - **In-progress CG-181 (not accepted):** read-only Windows AV/realtime/signatures/cloud configuration/SENSE/ActiveStore firewall/system mitigation collection, projection, pagination and bilingual evidence-linked UI. Linux 564/564 after opt-in MAPS diagnostic. Initial CI run 46550281305 passed all three OS and real Chromium; real Windows reported realtime/MAPS disabled, SENSE stopped, firewall enabled, mitigations default-unverified. Expanded run 46550865045 passed all three operating systems and real Chromium; Windows real evidence again MAPS=0 (connectivity unavailable), SENSE stopped. See artifacts/cg181-ci-evidence.json. Blocked on an authorized Windows lab with onboarded MDE and enabled realtime/MAPS for positive vendor evidence; do not claim acceptance. Proceed with separate implementation checkpoints. See docs/engineering/CG-181_CHECKPOINT_AR.md.
 
 - **Branch:** `codex/cg001-600`
-- **Latest verified implementation checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.
+- **Latest fully accepted checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.
 - **Latest requirements checkpoint:** CG-001..CG-600 have semantic scope/delivery triage. CG-001..CG-180 have current requirement-specific acceptance evidence and are the only rows labelled `acceptance-verified`.
 - **Validation:** Linux local 560/560 passed; GitHub Actions run 46548429242 passed Windows, Ubuntu and macOS; actual Chromium checks passed with no page errors. See CG-180_CHECKPOINT_AR.md and artifacts/cg180-browser-qa.json. Not production validated.
 - **Current integration:** the live UI includes every required CG-002 sidebar destination, a shared Achievements/traceability dashboard for CG-001..CG-1440, a central asset record with evidence-linked governance context, an evidence-readiness score, a Discover view for authorized observations, and a Settings view that states actual PC/collector/lab visibility boundaries. Unsupported integrations render an explicit evidence/visibility status instead of a simulated result.
@@ -24,7 +26,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-184 after CG-183 checkpoint; revisit CG-181..CG-183 when authorized evidence is available. Do not promote partial work.
+1. Continue CG-185 after CG-184 checkpoint; revisit CG-181..CG-184 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

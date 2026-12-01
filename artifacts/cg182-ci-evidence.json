@@ -14,8 +14,8 @@
     {
       "job_id": 142501402523,
       "name": "verify (macos-latest)",
-      "status": "queued",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "job_id": 142501402579,
@@ -102,7 +102,33 @@
       "events": 0,
       "unassigned_count": 0,
       "execution_allowed": false
+    },
+    {
+      "at": "2026-12-01T08:31:15.080Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "c8a8cc94e9227858f4d4caf78cfc18777c17a1a8",
+      "source": {
+        "sha256": "b1201a354542bf3c0c4740caf28915f8129ca3f1a7eeabc995a56b6e16fa9437",
+        "files": 489,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 572,
+      "pass": 571,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
     }
   ],
-  "remaining": "Real authorized ASR pilot, measured business impact and separately authorized enterprise policy execution. macOS job queued at observation time."
+  "remaining": "Real authorized ASR pilot, measured business impact and separately authorized enterprise policy execution.",
+  "run_conclusion": "success"
 }

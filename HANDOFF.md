@@ -21,9 +21,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Accepted: CG-001..CG-180; CG-001..CG-600 semantically triaged.
 - Completed CG-180: actual all-1440 traceability dashboard, exact ID search, metadata and evidence gaps, and execution prompt gate. Local Linux 560/560 passed. GitHub Actions run 46548429242 passed Linux, Windows and macOS, including actual Chromium browser checks. Evidence: artifacts/cg180-browser-qa.json and docs/engineering/CG-180_CHECKPOINT_AR.md.
 - Phase target: CG-900; sequential implementation, independent full acceptance. Added MDE Machines export import with exact hashed Entra binding, freshness, fail-closed ambiguous identity handling and bilingual reported-state UI; 8 focused tests and 568/568 local tests passed; real CI 46604155213 passed all three OS and Chromium. Actual Windows MAPS off, SENSE stopped; no authorized live MDE export. See artifacts/cg181-mde-import-ci-evidence.json.
-- CG-182 partial: local 572/572, real Windows and Ubuntu CI 46606761765 successful, Chromium successful; macOS queued. Real Windows ASR inventory collected zero rules/events; no authorized positive pilot. See artifacts/cg182-ci-evidence.json.
-- CG-183 partial: CFA read-only inventory/audit, independent policy recommendation review, bilingual UI and explicit backup limitation; three focused tests and local full suite 575/575 passed; actual CI pending. No authorized enterprise pilot. See docs/engineering/CG-183_CHECKPOINT_AR.md.
-- Next independent implementation: CG-184. Keep CG-181 through CG-183 external validation gaps open; never promote without real evidence.
+- CG-182 partial: local 572/572, all three OS CI 46606761765 successful, Chromium successful. Real Windows ASR inventory collected zero rules/events; no authorized positive pilot. See artifacts/cg182-ci-evidence.json.
+- CG-183 partial: CFA read-only inventory/audit, independent policy recommendation review, bilingual UI and explicit backup limitation; local 575/575 passed twice; real Windows and Ubuntu/Chromium CI 46607965104 successful (CFA disabled, zero events), macOS queued. No authorized enterprise pilot. See docs/engineering/CG-183_CHECKPOINT_AR.md.
+- CG-184 partial: cross-platform tamper posture and source-reported attempts, bounded Windows 5013/5007 and macOS samples, Linux audit-only preview, review alert, hash-bound offline portal import, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual local Linux Defender absent. Full CI pending; see docs/engineering/CG-184_CHECKPOINT_AR.md.
+- Next independent implementation: CG-185. Keep CG-181 through CG-184 external validation gaps open; never promote without real evidence.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -35,13 +36,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue sequential implementation from CG-184; preserve CG-181..CG-183 external acceptance blockers. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Continue sequential implementation from CG-185; preserve CG-181..CG-184 external acceptance blockers. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-01 | Codex | CG-184 partial tamper resilience: seven focused and 582 local tests pass, actual local Linux Defender absent. CG-182 all OS CI green; CG-183 Windows/Ubuntu/Chromium green, macOS queued. | current checkpoint |
 | 2026-12-01 | Codex | CG-183 partial CFA implementation; three targeted tests and local 575/575 passed, actual CI pending; preserve external pilot gap. CG-182 Windows and Ubuntu/Chromium CI passed; macOS queued. | current checkpoint |
 | 2026-12-01 | Codex | Completed CG-180 evidence-to-requirement traceability; 560 local tests and real Chromium passed, CI green across three OS. | 1e9be60 (tested source) |
 | 2026-11-13 | Claude | Completed CG-179 crypto-agility inventory (legacy crypto alerts, quantum-vulnerable reliance, ML-KEM/ML-DSA/SLH-DSA readiness, nothing forced on unsupported products); 556/556 Unit Tested and Chromium checked. | current checkpoint |

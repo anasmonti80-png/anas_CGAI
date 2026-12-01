@@ -37,6 +37,12 @@ for (const file of files) {
     const result = batch.schema_version === 'cg.windows-export/1' ? domain.ingest('ci-admin', source.id, normalizeWindowsExport(batch).batch) : domain.ingest('ci-admin', source.id, batch);
     const kinds = batch.schema_version === 'cg.windows-export/1' ? 'windows security events' : [...new Set(batch.events.map(e => e.kind))].join(', ');
     console.log(`ACCEPTED ${path.basename(file)}: ${batch.events.length} event(s) [${kinds}]`, JSON.stringify(result).slice(0, 200));
+    for(const event of batch.events.filter(e=>e.kind==='endpoint.tamper_resilience')){
+      const row=domain.tamperResilience({limit:100,q:event.asset.external_id}).items.find(r=>r.external_id===event.asset.external_id);
+      if(!row||row.platform!==event.details.platform||row.prevention_verified||row.execution_allowed||row.platform==='linux'&&row.reported_block_mode)throw new Error('CG-184 projection/safety boundary missing');
+      if(row.platform==='windows'&&row.status==='error')throw new Error('CG-184 Windows read-only status command failed');
+      console.log('CG-184 REAL read-only evidence:',JSON.stringify({platform:row.platform,mode:row.effective_mode,status:row.status,sample_status:row.sample.status,blocked_settings:row.sample.blocked_settings,configuration_changes:row.sample.configured_changes,tagged_entries:row.sample.tagged_entries,platform_limit:row.platform_limit,prevention_verified:row.prevention_verified}));
+    }
     const windows=batch.events.filter(e=>e.kind==='agent.inventory_report'&&e.details.platform==='windows');
     if(windows.length){
       for(const event of windows){

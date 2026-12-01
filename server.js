@@ -575,6 +575,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/identity-attack-correlations'&&method==='GET') return send(res,200,domain.identityAttackCorrelations(page(url.searchParams)));
       if(p==='/api/helpdesk-resets'&&method==='GET') return send(res,200,domain.helpdeskResets(page(url.searchParams)));
       if(p==='/api/process-causality'&&method==='GET') return send(res,200,domain.processCausality(page(url.searchParams)));
+      if(p==='/api/tamper-resilience'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'tamper_full_scope_required');return send(res,200,domain.tamperResilience(page(url.searchParams)));}
       if(p==='/api/defense-tamper'&&method==='GET') return send(res,200,domain.defenseTamper(page(url.searchParams)));
       if(p==='/api/ransomware-posture'&&method==='GET') return send(res,200,domain.ransomwarePosture(page(url.searchParams)));
       if(p==='/api/discovery-sequences'&&method==='GET') return send(res,200,domain.discoverySequences(page(url.searchParams)));
