@@ -7,16 +7,16 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 ## Current checkpoint
 
 - **Branch:** `codex/cg001-600`
-- **Latest verified implementation checkpoint:** CG-179 (Claude) remains the last accepted checkpoint. CG-180 (Codex) is implemented and undergoing validation; do not accept or skip it until actual browser evidence passes.
-- **Latest requirements checkpoint:** CG-001..CG-600 have semantic scope/delivery triage. CG-001..CG-179 have current requirement-specific acceptance evidence and are the only rows labelled `acceptance-verified`.
-- **Validation:** Linux local initial full run 560/560 passed, 0 fail, 0 skipped. CG-180 browser QA could not run locally: Chromium executable absent; sanctioned download HTTP 403. See CG-180_CHECKPOINT_AR.md and CI browser check.
+- **Latest verified implementation checkpoint:** CG-180 (Codex) completed evidence-to-requirement traceability and prompt gating; validated in actual Chromium and all three CI platforms.
+- **Latest requirements checkpoint:** CG-001..CG-600 have semantic scope/delivery triage. CG-001..CG-180 have current requirement-specific acceptance evidence and are the only rows labelled `acceptance-verified`.
+- **Validation:** Linux local 560/560 passed; GitHub Actions run 46548429242 passed Windows, Ubuntu and macOS; actual Chromium checks passed with no page errors. See CG-180_CHECKPOINT_AR.md and artifacts/cg180-browser-qa.json. Not production validated.
 - **Current integration:** the live UI includes every required CG-002 sidebar destination, a shared Achievements/traceability dashboard for CG-001..CG-1440, a central asset record with evidence-linked governance context, an evidence-readiness score, a Discover view for authorized observations, and a Settings view that states actual PC/collector/lab visibility boundaries. Unsupported integrations render an explicit evidence/visibility status instead of a simulated result.
 - **Running preview:** `http://127.0.0.1:4313` from this worktree; first-run setup is required. QA data stays in an ignored, isolated data directory.
 - **Published state:** `codex/cg001-600` is published on `origin` and is the shared Codex/Claude handoff branch. `HANDOFF.md` is the single canonical coordination notebook.
 
 ## Safe next work
 
-1. Finish CG-180 browser/CI validation and only then promote it. Do not start CG-181.
+1. Continue CG-181, the lowest unaccepted ID. Do not skip it.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

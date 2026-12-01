@@ -18,10 +18,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Last agent: Codex
 - Branch: codex/cg001-600
 - Last updated: 2026-12-01
-- Accepted: CG-001..CG-179; CG-001..CG-600 semantically triaged.
-- In progress: CG-180 only. Implemented all-1440 evidence dashboard, exact ID search, linked research, explicit missing metadata, and execution prompt gate. Initial Linux unit/HTTP suite 560/560 passed. Chromium binary missing locally and official download refused HTTP 403; CI browser QA is required before acceptance.
-- Next: inspect actual CI browser result, fix any failure, and promote CG-180 only after success. **Do not start CG-181** before that.
-- Details: docs/engineering/CG-180_CHECKPOINT_AR.md. Operational vendor integrations still require authorized labs; no production claim.
+- Accepted: CG-001..CG-180; CG-001..CG-600 semantically triaged.
+- Completed CG-180: actual all-1440 traceability dashboard, exact ID search, metadata and evidence gaps, and execution prompt gate. Local Linux 560/560 passed. GitHub Actions run 46548429242 passed Linux, Windows and macOS, including actual Chromium browser checks. Evidence: artifacts/cg180-browser-qa.json and docs/engineering/CG-180_CHECKPOINT_AR.md.
+- Next: CG-181, the lowest unaccepted requirement. Do not start CG-182 until verified. Operational vendor integrations still require authorized labs; no production claim.
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -33,14 +32,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Finish CG-180, the lowest unaccepted requirement; validate actual browser before acceptance. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Continue actual implementation from CG-181, the lowest unaccepted requirement. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-01 | Codex | CG-180 implementation and initial 560 passing tests; browser validation outstanding; not accepted. | current checkpoint |
+| 2026-12-01 | Codex | Completed CG-180 evidence-to-requirement traceability; 560 local tests and real Chromium passed, CI green across three OS. | 1e9be60 (tested source) |
 | 2026-11-13 | Claude | Completed CG-179 crypto-agility inventory (legacy crypto alerts, quantum-vulnerable reliance, ML-KEM/ML-DSA/SLH-DSA readiness, nothing forced on unsupported products); 556/556 Unit Tested and Chromium checked. | current checkpoint |
 | 2026-11-13 | Claude | Completed CG-178 CIS Benchmark evidence mapping (platform and version match, source, date, per-control evidence, stale and failed flags, CC BY-NC-SA licence warning); 554/554 Unit Tested and Chromium checked. | current checkpoint |
 | 2026-11-13 | Claude | Completed CG-177 least-privilege connector grants (read-only default, second-approved expiring write grants per tenant, cloud account or site with explicit target IDs, token inventory); 552/552 Unit Tested and Chromium checked. | current checkpoint |

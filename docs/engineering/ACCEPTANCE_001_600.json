@@ -1257,6 +1257,32 @@
       "tests": ["tests/crypto-inventory.test.js: endpoints are inventoried for legacy and quantum-vulnerable cryptography with post-quantum readiness, and nothing is forced on products that do not support it (CG-179)", "tests/ui-contract.test.js: the policies page shows the crypto-agility inventory with legacy findings, post-quantum readiness and FIPS references (CG-179)"],
       "evidence": ["artifacts/verification.json", "artifacts/tests.tap", "artifacts/browser-qa.json", "docs/engineering/BROWSER_QA_AR.md"],
       "restrictions": ["CyberGuard does not scan endpoints itself and stores no deprecation dates; the IR 8547 timeline is applied by the owner."]
+    },
+    "CG-180": {
+      "reason": "CG-180 implements the live read-only evidence-to-requirement traceability dashboard across all 1,440 original IDs. Each row carries a security question, canonical source line/hash and documented review date, linked research citations and review dates, connector/API and code references, verification state and specific tests/evidence, operating-cost basis and priority, restrictions and explicit missing metadata. Exact-ID search and state pagination preserve the full register. The final prompt refuses generation until acceptance and traceability metadata are complete. Actual Chromium browser QA succeeded in GitHub Actions on the exact source fingerprint; all three OS jobs succeeded.",
+      "code": [
+        "lib/requirement-traceability.js",
+        "public/app.js",
+        "server.js",
+        "scripts/development-prompt.js",
+        "docs/engineering/REQUIREMENT_METADATA.json"
+      ],
+      "tests": [
+        "tests/requirement-traceability.test.js: all 1440 requirements and explicit evidence states",
+        "tests/http.test.js: authenticated requirement traceability dashboard (CG-180)",
+        "tests/development-prompt.test.js: CG-180 metadata approval gate",
+        "tests/ui-contract.test.js: Achievements dashboard displays all CG traceability states",
+        "scripts/qa-requirement-traceability.js: actual Chromium on GitHub Actions run 46548429242"
+      ],
+      "evidence": [
+        "artifacts/verification.json",
+        "artifacts/tests.tap",
+        "artifacts/cg180-browser-qa.json",
+        "docs/engineering/CG-180_CHECKPOINT_AR.md"
+      ],
+      "restrictions": [
+        "The dashboard implements the evidence linkage and approval gate; missing data for other requirements is marked unknown/not documented, never fabricated or counted as acceptance. No production security validation or external provider action is claimed."
+      ]
     }
   }
 }

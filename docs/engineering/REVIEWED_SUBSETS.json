@@ -415,23 +415,5 @@
     "remaining": [
       "External IT Twin/NCC integration is not implemented."
     ]
-  },
-  "CG-180": {
-    "reason": "A read-only, paginated all-1440-ID evidence projection, source and research links, explicit unknown fields and an execution-prompt gate are implemented and exercised by local HTTP and unit tests.",
-    "code": [
-      "lib/requirement-traceability.js",
-      "server.js",
-      "public/app.js",
-      "scripts/development-prompt.js"
-    ],
-    "tests": [
-      "tests/requirement-traceability.test.js: all CG IDs and evidence states",
-      "tests/http.test.js: authenticated requirement traceability dashboard",
-      "tests/development-prompt.test.js: metadata gate",
-      "tests/ui-contract.test.js: dashboard detail contract"
-    ],
-    "remaining": [
-      "Real Chromium interaction verification is required before full CG-180 acceptance. Local Chromium executable is missing and its sanctioned download was blocked. No transition to CG-181 until browser evidence passes."
-    ]
   }
 }

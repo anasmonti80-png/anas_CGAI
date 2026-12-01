@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-01T00:51:11.962Z",
+  "level": "Actual Chromium inspection in GitHub Actions",
+  "source_sha256": "4efb519767e0ce61f208d683c5e74d82a2ed5502838d3e3f11eb7b16bd133598",
+  "tested_commit": "1e9be604d73511dcf33c8485e9ec0fe74b1f2eb0",
+  "workflow_run": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46548429242",
+  "job": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46548429242/job/142305195900",
+  "conclusion": "success",
+  "checks": {
+    "arabic_rtl": "pass",
+    "english_ltr": "pass",
+    "all_1440": "pass",
+    "verified_unverified_details": "pass",
+    "prompt_blocked": "pass",
+    "mobile_390": "pass",
+    "page_errors": []
+  },
+  "ci": {
+    "linux": {"tests": 560, "pass": 560, "fail": 0, "skipped": 0},
+    "windows": {"tests": 560, "pass": 559, "fail": 0, "skipped": 1},
+    "macos": {"tests": 560, "pass": 559, "fail": 0, "skipped": 1}
+  },
+  "scope": "Isolated local app, repository evidence and synthetic credentials only; not production validation"
+}

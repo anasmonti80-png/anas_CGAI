@@ -2,6 +2,8 @@
 
 ## Read this first
 
+> Updated checkpoint (2026-12-01): see HANDOFF.md and PROGRESS.md for the canonical current state. CG-001..CG-180 accepted, CG-181 next, 560 tests passing locally and actual Chromium CI on run 46548429242. Historical numbers below describe the original handoff, not present progress.
+
 This repository is an **engineering preview**, not a production cybersecurity platform. Preserve the 1,440 historical requirements verbatim and do not claim they are fully complete. Current full-acceptance count is **0**; implemented components only have the evidence stated below.
 
 ## Current branch and checkpoints

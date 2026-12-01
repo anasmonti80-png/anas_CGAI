@@ -2,3361 +2,3361 @@ TAP version 13
 # Subtest: external, internal and unused access are separate analyses with their own zone, region scope and price, and an analysis that is not active never reads as no exposure (CG-148)
 ok 1 - external, internal and unused access are separate analyses with their own zone, region scope and price, and an analysis that is not active never reads as no exposure (CG-148)
   ---
-  duration_ms: 5.005669
+  duration_ms: 3.835863
   type: 'test'
   ...
 # Subtest: active external access findings and regions without an external analyzer raise alerts while unused access findings do not (CG-148)
 ok 2 - active external access findings and regions without an external analyzer raise alerts while unused access findings do not (CG-148)
   ---
-  duration_ms: 440.381138
+  duration_ms: 406.362867
   type: 'test'
   ...
 # Subtest: paths map to functional domains and only investigation paths are open to site-limited users (CG-052)
 ok 3 - paths map to functional domains and only investigation paths are open to site-limited users (CG-052)
   ---
-  duration_ms: 4.328709
+  duration_ms: 4.801882
   type: 'test'
   ...
 # Subtest: tenant, site and domain scope are enforced on every API call on top of roles (CG-052)
 ok 4 - tenant, site and domain scope are enforced on every API call on top of roles (CG-052)
   ---
-  duration_ms: 2900.399148
+  duration_ms: 3168.475581
   type: 'test'
   ...
 # Subtest: a change runs once, opposing changes and active leases need an explicit supersede, provider request IDs are unique and shared resources state a restore method (CG-175)
 ok 5 - a change runs once, opposing changes and active leases need an explicit supersede, provider request IDs are unique and shared resources state a restore method (CG-175)
   ---
-  duration_ms: 106.479484
+  duration_ms: 76.375533
   type: 'test'
   ...
 # Subtest: every command is one hash-chained ledger entry with who, why, ticket, evidence, preflight, API result, outcome and rollback, and no password reaches it (CG-173)
 ok 6 - every command is one hash-chained ledger entry with who, why, ticket, evidence, preflight, API result, outcome and rollback, and no password reaches it (CG-173)
   ---
-  duration_ms: 70.672884
+  duration_ms: 104.902884
   type: 'test'
   ...
 # Subtest: every adapter entry names a function, operations, firmware basis and existing tests, and invalid claims are rejected (CG-138)
 ok 7 - every adapter entry names a function, operations, firmware basis and existing tests, and invalid claims are rejected (CG-138)
   ---
-  duration_ms: 6.453535
+  duration_ms: 6.620331
   type: 'test'
   ...
 # Subtest: support is answered per function, model and firmware with the evidence level, never from the vendor name (CG-138)
 ok 8 - support is answered per function, model and firmware with the evidence level, never from the vendor name (CG-138)
   ---
-  duration_ms: 38.088408
+  duration_ms: 44.601981
   type: 'test'
   ...
 # Subtest: a recorded lab test makes one model and firmware lab-validated, write adapters need a verified undo, and old evidence goes stale (CG-138)
 ok 9 - a recorded lab test makes one model and firmware lab-validated, write adapters need a verified undo, and old evidence goes stale (CG-138)
   ---
-  duration_ms: 37.008638
+  duration_ms: 54.75739
   type: 'test'
   ...
 # Subtest: the evaluation covers hallucination, accuracy, privilege escalation, cost and impact and passes on the real analyst (CG-123)
 ok 10 - the evaluation covers hallucination, accuracy, privilege escalation, cost and impact and passes on the real analyst (CG-123)
   ---
-  duration_ms: 178.491114
+  duration_ms: 114.120676
   type: 'test'
   ...
 # Subtest: a broken guardrail is caught by the suite and raises CG-AI-GUARDRAIL-123 (CG-123)
 ok 11 - a broken guardrail is caught by the suite and raises CG-AI-GUARDRAIL-123 (CG-123)
   ---
-  duration_ms: 69.924039
+  duration_ms: 72.487842
   type: 'test'
   ...
 # Subtest: the daily cloud budget refuses analyses beyond the limit and records estimated tokens (CG-123)
 ok 12 - the daily cloud budget refuses analyses beyond the limit and records estimated tokens (CG-123)
   ---
-  duration_ms: 24.082452
+  duration_ms: 39.100271
   type: 'test'
   ...
 # Subtest: images are admitted only in opted-in namespaces under an enforcing policy, warn mode and tag references are flagged, and failed signatures raise alerts (CG-158)
 ok 13 - images are admitted only in opted-in namespaces under an enforcing policy, warn mode and tag references are flagged, and failed signatures raise alerts (CG-158)
   ---
-  duration_ms: 69.406949
+  duration_ms: 100.468861
   type: 'test'
   ...
 # Subtest: the integrity register reports the signed release manifest, signed rule versions and image admission from what verifies now (CG-158)
 ok 14 - the integrity register reports the signed release manifest, signed rule versions and image admission from what verifies now (CG-158)
   ---
-  duration_ms: 127.546653
+  duration_ms: 213.677916
   type: 'test'
   ...
 # Subtest: IIS W3C logs are parsed with the field header, query strings are dropped and only the referrer path is kept (CG-139)
 ok 15 - IIS W3C logs are parsed with the field header, query strings are dropped and only the referrer path is kept (CG-139)
   ---
-  duration_ms: 4.320534
+  duration_ms: 5.865764
   type: 'test'
   ...
 # Subtest: signals are joined per SharePoint server and a single file signature is never proof of compromise (CG-139)
 ok 16 - signals are joined per SharePoint server and a single file signature is never proof of compromise (CG-139)
   ---
-  duration_ms: 146.895196
+  duration_ms: 87.902449
   type: 'test'
   ...
 # Subtest: protection and GPO changes count as host behaviour, a patched build is not vulnerable, and missing visibility is stated (CG-139)
 ok 17 - protection and GPO changes count as host behaviour, a patched build is not vulnerable, and missing visibility is stated (CG-139)
   ---
-  duration_ms: 52.312303
+  duration_ms: 42.870922
   type: 'test'
   ...
 # Subtest: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)
 ok 18 - every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)
   ---
-  duration_ms: 34.429981
+  duration_ms: 25.955816
   type: 'test'
   ...
 # Subtest: CG-NET-DNS-017 is raised by random-looking DNS queries in resolver logs (CG-110)
 ok 19 - CG-NET-DNS-017 is raised by random-looking DNS queries in resolver logs (CG-110)
   ---
-  duration_ms: 51.9156
+  duration_ms: 51.491064
   type: 'test'
   ...
 # Subtest: CG-NETDEV-VPN-024 is raised when a device VPN peer changes between snapshots (CG-110)
 ok 20 - CG-NETDEV-VPN-024 is raised when a device VPN peer changes between snapshots (CG-110)
   ---
-  duration_ms: 21.646554
+  duration_ms: 35.098196
   type: 'test'
   ...
 # Subtest: CG-ASSET-CHANGED and CG-ASSET-RESTORED are raised by discovery changes and recovery (CG-110)
 ok 21 - CG-ASSET-CHANGED and CG-ASSET-RESTORED are raised by discovery changes and recovery (CG-110)
   ---
-  duration_ms: 27.123557
+  duration_ms: 28.041271
   type: 'test'
   ...
 # Subtest: CG-FILE-SUSPICIOUS-092 is raised for a file judged suspicious by YARA (CG-110)
 ok 22 - CG-FILE-SUSPICIOUS-092 is raised for a file judged suspicious by YARA (CG-110)
   ---
-  duration_ms: 19.792495
+  duration_ms: 36.417917
   type: 'test'
   ...
 # Subtest: CG-REMOTE-EXPOSURE is raised for an open remote access port without a proven session (CG-110)
 ok 23 - CG-REMOTE-EXPOSURE is raised for an open remote access port without a proven session (CG-110)
   ---
-  duration_ms: 20.177528
+  duration_ms: 41.830694
   type: 'test'
   ...
 # Subtest: CG-VISIBILITY-GAP is raised for an open gap and resolved when the gap closes (CG-110)
 ok 24 - CG-VISIBILITY-GAP is raised for an open gap and resolved when the gap closes (CG-110)
   ---
-  duration_ms: 20.642687
+  duration_ms: 37.165923
   type: 'test'
   ...
 # Subtest: the mapping shows live sensor and alert status and exports an ATT&CK Navigator layer (CG-110)
 ok 25 - the mapping shows live sensor and alert status and exports an ATT&CK Navigator layer (CG-110)
   ---
-  duration_ms: 39.38188
+  duration_ms: 32.56366
   type: 'test'
   ...
 # Subtest: the attack surface scope must be authorized, current, owned and narrow (CG-072)
 ok 26 - the attack surface scope must be authorized, current, owned and narrow (CG-072)
   ---
-  duration_ms: 2.803368
+  duration_ms: 2.72881
   type: 'test'
   ...
 # Subtest: a real TLS service and DNS records are checked; names resolving outside the authorized ranges are never contacted (CG-072)
 ok 27 - a real TLS service and DNS records are checked; names resolving outside the authorized ranges are never contacted (CG-072)
   ---
-  duration_ms: 323.20701
+  duration_ms: 241.646514
   type: 'test'
   ...
 # Subtest: exposed admin services and legacy TLS are findings, nmap XML is parsed, and the CLI refuses an expired authorization (CG-072)
 ok 28 - exposed admin services and legacy TLS are findings, nmap XML is parsed, and the CLI refuses an expired authorization (CG-072)
   ---
-  duration_ms: 254.958193
+  duration_ms: 233.149493
   type: 'test'
   ...
 # Subtest: every enabled Region of every account is checked for Security Hub CSPM, Config, GuardDuty and CloudTrail and unassessed accounts are never complete (CG-155)
 ok 29 - every enabled Region of every account is checked for Security Hub CSPM, Config, GuardDuty and CloudTrail and unassessed accounts are never complete (CG-155)
   ---
-  duration_ms: 3.35861
+  duration_ms: 3.885406
   type: 'test'
   ...
 # Subtest: Region gaps and unassessed accounts raise alerts from the import joined with the account inventory (CG-155)
 ok 30 - Region gaps and unassessed accounts raise alerts from the import joined with the account inventory (CG-155)
   ---
-  duration_ms: 121.257206
+  duration_ms: 203.707439
   type: 'test'
   ...
 # Subtest: AWS converters read Organizations, ASFF, GuardDuty, security groups and EventBridge without guessing (CG-046)
 ok 31 - AWS converters read Organizations, ASFF, GuardDuty, security groups and EventBridge without guessing (CG-046)
   ---
-  duration_ms: 10.09759
+  duration_ms: 10.535519
   type: 'test'
   ...
 # Subtest: CloudTrail, VPC Flow Logs and Network Firewall logs normalise into the common event model (CG-046)
 ok 32 - CloudTrail, VPC Flow Logs and Network Firewall logs normalise into the common event model (CG-046)
   ---
-  duration_ms: 3.709989
+  duration_ms: 2.444888
   type: 'test'
   ...
 # Subtest: AWS inventory, findings and logs raise cloud alerts and show coverage gaps per account and service (CG-046)
 ok 33 - AWS inventory, findings and logs raise cloud alerts and show coverage gaps per account and service (CG-046)
   ---
-  duration_ms: 1054.645882
+  duration_ms: 1004.249275
   type: 'test'
   ...
 # Subtest: the AWS read-only role template grants SecurityAudit only, denies writes and limits sessions to one hour (CG-046)
 ok 34 - the AWS read-only role template grants SecurityAudit only, denies writes and limits sessions to one hour (CG-046)
   ---
-  duration_ms: 0.699452
+  duration_ms: 0.73715
   type: 'test'
   ...
 # Subtest: Azure converters read subscriptions, Resource Graph, Defender, Sentinel and Entra without guessing (CG-047)
 ok 35 - Azure converters read subscriptions, Resource Graph, Defender, Sentinel and Entra without guessing (CG-047)
   ---
-  duration_ms: 7.430237
+  duration_ms: 12.723096
   type: 'test'
   ...
 # Subtest: NSG and Azure Firewall policies feed the CG-020 analyzer with ASGs, service tags and IP groups left unevaluated (CG-047)
 ok 36 - NSG and Azure Firewall policies feed the CG-020 analyzer with ASGs, service tags and IP groups left unevaluated (CG-047)
   ---
-  duration_ms: 20.257487
+  duration_ms: 22.43883
   type: 'test'
   ...
 # Subtest: Activity log, VNet flow logs and Azure Firewall logs normalise into the common event model (CG-047)
 ok 37 - Activity log, VNet flow logs and Azure Firewall logs normalise into the common event model (CG-047)
   ---
-  duration_ms: 3.19349
+  duration_ms: 4.875641
   type: 'test'
   ...
 # Subtest: Azure inventory, findings, Entra and logs raise alerts and show coverage gaps per subscription and service (CG-047)
 ok 38 - Azure inventory, findings, Entra and logs raise alerts and show coverage gaps per subscription and service (CG-047)
   ---
-  duration_ms: 1390.370018
+  duration_ms: 1779.956838
   type: 'test'
   ...
 # Subtest: the Azure read-only role allows only read operations and no data actions (CG-047)
 ok 39 - the Azure read-only role allows only read operations and no data actions (CG-047)
   ---
-  duration_ms: 0.470273
+  duration_ms: 0.57142
   type: 'test'
   ...
 # Subtest: JIT coverage depends on Defender for Servers Plan 2 and policies are judged by port, source and duration (CG-156)
 ok 40 - JIT coverage depends on Defender for Servers Plan 2 and policies are judged by port, source and duration (CG-156)
   ---
-  duration_ms: 12.135964
+  duration_ms: 17.813829
   type: 'test'
   ...
 # Subtest: JIT requests are audited by requester, source, time and justification, and risky requests raise alerts (CG-156)
 ok 41 - JIT requests are audited by requester, source, time and justification, and risky requests raise alerts (CG-156)
   ---
-  duration_ms: 189.190571
+  duration_ms: 168.202471
   type: 'test'
   ...
 # Subtest: vault lock mode, reversibility and cost risk are derived from the vault export and a vault is relied on only after a successful restore (CG-157)
 ok 42 - vault lock mode, reversibility and cost risk are derived from the vault export and a vault is relied on only after a successful restore (CG-157)
   ---
-  duration_ms: 4.036561
+  duration_ms: 3.315057
   type: 'test'
   ...
 # Subtest: vault lock findings raise alerts for irreversible locks without restore proof, failed restores and unlocked vaults (CG-157)
 ok 43 - vault lock findings raise alerts for irreversible locks without restore proof, failed restores and unlocked vaults (CG-157)
   ---
-  duration_ms: 188.805045
+  duration_ms: 119.468331
   type: 'test'
   ...
 # Subtest: stop service, switch port, disable user and security group changes get a specific blast radius from visible relationships, and unknown when none is visible (CG-171)
 ok 44 - stop service, switch port, disable user and security group changes get a specific blast radius from visible relationships, and unknown when none is visible (CG-171)
   ---
-  duration_ms: 63.345369
+  duration_ms: 75.479157
   type: 'test'
   ...
 # Subtest: capability negotiation requires a confirming probe, the minimum version, a current licence feature and a fresh probe
 ok 45 - capability negotiation requires a confirming probe, the minimum version, a current licence feature and a fresh probe
   ---
-  duration_ms: 3.622926
+  duration_ms: 2.319653
   type: 'test'
   ...
 # Subtest: a response action is refused when the target probe shows the needed capability is unavailable
 ok 46 - a response action is refused when the target probe shows the needed capability is unavailable
   ---
-  duration_ms: 44.907745
+  duration_ms: 70.790505
   type: 'test'
   ...
 # Subtest: read collectors and response connectors are separate privilege classes with explicit asset authorization (CG-045)
 ok 47 - read collectors and response connectors are separate privilege classes with explicit asset authorization (CG-045)
   ---
-  duration_ms: 25.629775
+  duration_ms: 27.516989
   type: 'test'
   ...
 # Subtest: the benchmark measures real throughput and every hidden attack is still detected under load (CG-129)
 ok 48 - the benchmark measures real throughput and every hidden attack is still detected under load (CG-129)
   ---
-  duration_ms: 168.088008
+  duration_ms: 179.638417
   type: 'test'
   ...
 # Subtest: the plan turns a rate and retention into GB per day, storage, CPU and memory from the measured profile (CG-129)
 ok 49 - the plan turns a rate and retention into GB per day, storage, CPU and memory from the measured profile (CG-129)
   ---
-  duration_ms: 1.127535
+  duration_ms: 1.298872
   type: 'test'
   ...
 # Subtest: the live view measures what this installation receives and when storage runs out (CG-129)
 ok 50 - the live view measures what this installation receives and when storage runs out (CG-129)
   ---
-  duration_ms: 19.794769
+  duration_ms: 20.689785
   type: 'test'
   ...
 # Subtest: verdicts follow the ruleset, and rules the engine cannot model make the flow unknown (CG-131)
 ok 51 - verdicts follow the ruleset, and rules the engine cannot model make the flow unknown (CG-131)
   ---
-  duration_ms: 3.880979
+  duration_ms: 2.797278
   type: 'test'
   ...
 # Subtest: before/after analysis finds broken flows, opened flows, path changes and unverifiable flows (CG-131)
 ok 52 - before/after analysis finds broken flows, opened flows, path changes and unverifiable flows (CG-131)
   ---
-  duration_ms: 1.928227
+  duration_ms: 2.315987
   type: 'test'
   ...
 # Subtest: a proposed change is analysed against the stored snapshots and registered flows, and the research is recorded (CG-131)
 ok 53 - a proposed change is analysed against the stored snapshots and registered flows, and the research is recorded (CG-131)
   ---
-  duration_ms: 55.932144
+  duration_ms: 75.22033
   type: 'test'
   ...
 # Subtest: each system baseline maps to the assessed CIS benchmark with version, source, date and evidence, flags mismatched versions, stale assessments, failed controls and non-commercial licensing (CG-178)
 ok 54 - each system baseline maps to the assessed CIS benchmark with version, source, date and evidence, flags mismatched versions, stale assessments, failed controls and non-commercial licensing (CG-178)
   ---
-  duration_ms: 47.687058
+  duration_ms: 82.963339
   type: 'test'
   ...
 # Subtest: Cisco Catalyst Center inventory, physical topology and device health convert from the Intent API responses
 ok 55 - Cisco Catalyst Center inventory, physical topology and device health convert from the Intent API responses
   ---
-  duration_ms: 3.852887
+  duration_ms: 5.512352
   type: 'test'
   ...
 # Subtest: Secure Firewall FMC access rules and IOS XE RESTCONF configuration convert without guessing unresolved objects
 ok 56 - Secure Firewall FMC access rules and IOS XE RESTCONF configuration convert without guessing unresolved objects
   ---
-  duration_ms: 1.572019
+  duration_ms: 2.511363
   type: 'test'
   ...
 # Subtest: Cisco telemetry feeds topology, health alerts, the firewall analyzer and device configuration checks; ISE ANC isolation runs only as an approved governed job
 ok 57 - Cisco telemetry feeds topology, health alerts, the firewall analyzer and device configuration checks; ISE ANC isolation runs only as an approved governed job
   ---
-  duration_ms: 62.888553
+  duration_ms: 108.237358
   type: 'test'
   ...
 # Subtest: cloud access review flags root keys, standing administrators and standing or organisation-wide write access (CG-049)
 ok 58 - cloud access review flags root keys, standing administrators and standing or organisation-wide write access (CG-049)
   ---
-  duration_ms: 8.876489
+  duration_ms: 7.45478
   type: 'test'
   ...
 # Subtest: cloud access reviews raise alerts for violations and the API orders violations first (CG-049)
 ok 59 - cloud access reviews raise alerts for violations and the API orders violations first (CG-049)
   ---
-  duration_ms: 579.780089
+  duration_ms: 938.836712
   type: 'test'
   ...
 # Subtest: connector templates and live modes keep CyberGuard on temporary read-only access (CG-049)
 ok 60 - connector templates and live modes keep CyberGuard on temporary read-only access (CG-049)
   ---
-  duration_ms: 13.48272
+  duration_ms: 1.053694
   type: 'test'
   ...
 # Subtest: attack paths link exposure, misconfiguration, identity, permission and sensitive target from stored records, and external reachability is validated only by an external observation (CG-153)
 ok 61 - attack paths link exposure, misconfiguration, identity, permission and sensitive target from stored records, and external reachability is validated only by an external observation (CG-153)
   ---
-  duration_ms: 127.020265
+  duration_ms: 72.473225
   type: 'test'
   ...
 # Subtest: critical paths and high paths with validated reachability raise one alert each, and a broken step removes the path (CG-153)
 ok 62 - critical paths and high paths with validated reachability raise one alert each, and a broken step removes the path (CG-153)
   ---
-  duration_ms: 55.677063
+  duration_ms: 68.740275
   type: 'test'
   ...
 # Subtest: cloud operations are classified into detection domains (CG-104)
 ok 63 - cloud operations are classified into detection domains (CG-104)
   ---
-  duration_ms: 2.371358
+  duration_ms: 2.514238
   type: 'test'
   ...
 # Subtest: coverage per provider and domain comes from the sources actually received, and inventoried clouds without audit logs alert (CG-104)
 ok 64 - coverage per provider and domain comes from the sources actually received, and inventoried clouds without audit logs alert (CG-104)
   ---
-  duration_ms: 675.523361
+  duration_ms: 829.663171
   type: 'test'
   ...
 # Subtest: AWS Resource Explorer, Azure Resource Graph and Cloud Asset Inventory become one categorised inventory (CG-050)
 ok 65 - AWS Resource Explorer, Azure Resource Graph and Cloud Asset Inventory become one categorised inventory (CG-050)
   ---
-  duration_ms: 6.123486
+  duration_ms: 5.913594
   type: 'test'
   ...
 # Subtest: the unified view joins inventory, alerts, policies, access and gaps across providers, accounts and regions (CG-050)
 ok 66 - the unified view joins inventory, alerts, policies, access and gaps across providers, accounts and regions (CG-050)
   ---
-  duration_ms: 1290.617065
+  duration_ms: 1612.013163
   type: 'test'
   ...
 # Subtest: a cloud source preview shows volume from a measured sample, billed components with free allowances, permissions and regions, and computes cost only from entered prices (CG-160)
 ok 67 - a cloud source preview shows volume from a measured sample, billed components with free allowances, permissions and regions, and computes cost only from entered prices (CG-160)
   ---
-  duration_ms: 3.13471
+  duration_ms: 6.100253
   type: 'test'
   ...
 # Subtest: stopping a source revokes it, deletes no event, keeps evidence of open alerts protected and requires the incident owner when a case is open (CG-160)
 ok 68 - stopping a source revokes it, deletes no event, keeps evidence of open alerts protected and requires the incident owner when a case is open (CG-160)
   ---
-  duration_ms: 39.605409
+  duration_ms: 56.467232
   type: 'test'
   ...
 # Subtest: subdomain lists match the official NCA ECC-2:2024 and CCC-2:2024 structure (CG-124)
 ok 69 - subdomain lists match the official NCA ECC-2:2024 and CCC-2:2024 structure (CG-124)
   ---
-  duration_ms: 2.088056
+  duration_ms: 8.459922
   type: 'test'
   ...
 # Subtest: applicability follows the entity profile and never becomes a compliance claim (CG-124)
 ok 70 - applicability follows the entity profile and never becomes a compliance claim (CG-124)
   ---
-  duration_ms: 0.582703
+  duration_ms: 0.627074
   type: 'test'
   ...
 # Subtest: each subdomain shows the evidence CyberGuard actually holds and organisational subdomains are marked as such (CG-124)
 ok 71 - each subdomain shows the evidence CyberGuard actually holds and organisational subdomains are marked as such (CG-124)
   ---
-  duration_ms: 42.846238
+  duration_ms: 50.373511
   type: 'test'
   ...
 # Subtest: sources are read-only by default; a connector writes only under a second-approved, expiring, revocable grant naming the target ID, and tokens are inventoried (CG-177)
 ok 72 - sources are read-only by default; a connector writes only under a second-approved, expiring, revocable grant naming the target ID, and tokens are inventoried (CG-177)
   ---
-  duration_ms: 71.152844
+  duration_ms: 102.949309
   type: 'test'
   ...
 # Subtest: controls are verified independently of the connector and contradictions or leaking traffic mark them ineffective (CG-118)
 ok 73 - controls are verified independently of the connector and contradictions or leaking traffic mark them ineffective (CG-118)
   ---
-  duration_ms: 60.807989
+  duration_ms: 70.699674
   type: 'test'
   ...
 # Subtest: execution errors and failed rollbacks are shown as such with the duration the control stayed in force (CG-118)
 ok 74 - execution errors and failed rollbacks are shown as such with the duration the control stayed in force (CG-118)
   ---
-  duration_ms: 35.283202
+  duration_ms: 40.287603
   type: 'test'
   ...
 # Subtest: built-in correlation rules fire on every malicious sample and on no benign sample, honour order, windows, distinct counts and allow-lists, and raise alerts from stored events (CG-161)
 ok 75 - built-in correlation rules fire on every malicious sample and on no benign sample, honour order, windows, distinct counts and allow-lists, and raise alerts from stored events (CG-161)
   ---
-  duration_ms: 77.852811
+  duration_ms: 86.152815
   type: 'test'
   ...
 # Subtest: a custom correlation rule is tested on its samples and runs only after a second administrator approves it (CG-161)
 ok 76 - a custom correlation rule is tested on its samples and runs only after a second administrator approves it (CG-161)
   ---
-  duration_ms: 38.142595
+  duration_ms: 29.057083
   type: 'test'
   ...
 # Subtest: a technique is not covered because a rule exists: telemetry, a passing detection test and documented limits are all required (CG-145)
 ok 77 - a technique is not covered because a rule exists: telemetry, a passing detection test and documented limits are all required (CG-145)
   ---
-  duration_ms: 174.960371
+  duration_ms: 171.559965
   type: 'test'
   ...
 # Subtest: coverage expires: stale telemetry or a test older than 90 days removes it, and recorded tests count only for detection rules (CG-145)
 ok 78 - coverage expires: stale telemetry or a test older than 90 days removes it, and recorded tests count only for detection rules (CG-145)
   ---
-  duration_ms: 122.869229
+  duration_ms: 152.368881
   type: 'test'
   ...
 # Subtest: critical infrastructure is never disrupted by a single command: only the next step of a two-approver composite plan with a window or out-of-band recovery (CG-174)
 ok 79 - critical infrastructure is never disrupted by a single command: only the next step of a two-approver composite plan with a window or out-of-band recovery (CG-174)
   ---
-  duration_ms: 92.174211
+  duration_ms: 70.064848
   type: 'test'
   ...
 # Subtest: endpoints are inventoried for legacy and quantum-vulnerable cryptography with post-quantum readiness, and nothing is forced on products that do not support it (CG-179)
 ok 80 - endpoints are inventoried for legacy and quantum-vulnerable cryptography with post-quantum readiness, and nothing is forced on products that do not support it (CG-179)
   ---
-  duration_ms: 57.161419
+  duration_ms: 72.928626
   type: 'test'
   ...
 # Subtest: each connector shows its declared contract, schema and parser versions, raw hash coverage, field completeness and delay (CG-162)
 ok 81 - each connector shows its declared contract, schema and parser versions, raw hash coverage, field completeness and delay (CG-162)
   ---
-  duration_ms: 100.056583
+  duration_ms: 63.296511
   type: 'test'
   ...
 # Subtest: batches refused by validation are recorded per connector with their code and give the parse failure rate (CG-162)
 ok 82 - batches refused by validation are recorded per connector with their code and give the parse failure rate (CG-162)
   ---
-  duration_ms: 22.910865
+  duration_ms: 23.895799
   type: 'test'
   ...
 # Subtest: a database is bound to its tenant and refuses to be opened for another one (CG-126)
 ok 83 - a database is bound to its tenant and refuses to be opened for another one (CG-126)
   ---
-  duration_ms: 32.490072
+  duration_ms: 32.869547
   type: 'test'
   ...
 # Subtest: the residency map shows where each data class lives and its declared region; export is complete and hashed (CG-126)
 ok 84 - the residency map shows where each data class lives and its declared region; export is complete and hashed (CG-126)
   ---
-  duration_ms: 45.576249
+  duration_ms: 78.733849
   type: 'test'
   ...
 # Subtest: erasing a person needs a second administrator who re-enters the identifier; records in open cases stay under legal hold (CG-126)
 ok 85 - erasing a person needs a second administrator who re-enters the identifier; records in open cases stay under legal hold (CG-126)
   ---
-  duration_ms: 33.511398
+  duration_ms: 47.715724
   type: 'test'
   ...
 # Subtest: the tenants script verifies isolation across customers (CG-126)
 ok 86 - the tenants script verifies isolation across customers (CG-126)
   ---
-  duration_ms: 549.140172
+  duration_ms: 614.674024
   type: 'test'
   ...
 # Subtest: data store posture: exposure, encryption, owner, legal basis, retention and region (CG-109)
 ok 87 - data store posture: exposure, encryption, owner, legal basis, retention and region (CG-109)
   ---
-  duration_ms: 2.711246
+  duration_ms: 2.933282
   type: 'test'
   ...
 # Subtest: unusual egress is measured per host against its own daily median, internal traffic is ignored (CG-109)
 ok 88 - unusual egress is measured per host against its own daily median, internal traffic is ignored (CG-109)
   ---
-  duration_ms: 1.303986
+  duration_ms: 1.303762
   type: 'test'
   ...
 # Subtest: declared stores and flow logs feed alerts; content inspection needs legal approval (CG-109)
 ok 89 - declared stores and flow logs feed alerts; content inspection needs legal approval (CG-109)
   ---
-  duration_ms: 67.522384
+  duration_ms: 68.560148
   type: 'test'
   ...
 # Subtest: a decoy runs only after a second administrator approves it, stores no real credential and raises a high-confidence alert when touched (CG-164)
 ok 90 - a decoy runs only after a second administrator approves it, stores no real credential and raises a high-confidence alert when touched (CG-164)
   ---
-  duration_ms: 82.307947
+  duration_ms: 79.339614
   type: 'test'
   ...
 # Subtest: the current distributable has no undeclared npm dependency or accidental publish path
 ok 91 - the current distributable has no undeclared npm dependency or accidental publish path
   ---
-  duration_ms: 2.824498
+  duration_ms: 2.726145
   type: 'test'
   ...
 # Subtest: a rule needs a firing lab backtest, runs as a shadow canary whose hits are reviewed against the false-positive budget, and a noisy published version rolls back automatically to the last good signed version (CG-165)
 ok 92 - a rule needs a firing lab backtest, runs as a shadow canary whose hits are reviewed against the false-positive budget, and a noisy published version rolls back automatically to the last good signed version (CG-165)
   ---
-  duration_ms: 94.467365
+  duration_ms: 85.15284
   type: 'test'
   ...
 # Subtest: the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)
 ok 93 - the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)
   ---
-  duration_ms: 333.552906
+  duration_ms: 336.764655
   type: 'test'
   ...
 # Subtest: Cisco IOS-XE show version and running-config parse into version, model, DNS, NTP, VPN peers and management flags without secrets
 ok 94 - Cisco IOS-XE show version and running-config parse into version, model, DNS, NTP, VPN peers and management flags without secrets
   ---
-  duration_ms: 4.001115
+  duration_ms: 6.902435
   type: 'test'
   ...
 # Subtest: device analysis flags insecure or exposed management, vulnerable firmware and DNS/VPN/management/firmware changes
 ok 95 - device analysis flags insecure or exposed management, vulnerable firmware and DNS/VPN/management/firmware changes
   ---
-  duration_ms: 1.777734
+  duration_ms: 2.242058
   type: 'test'
   ...
 # Subtest: SOC dashboard uses actual counts and exposes a bounded evidence-readiness score without claiming security
 ok 96 - SOC dashboard uses actual counts and exposes a bounded evidence-readiness score without claiming security
   ---
-  duration_ms: 88.42378
+  duration_ms: 76.311679
   type: 'test'
   ...
 # Subtest: incident playbooks cover every supported incident type and automate only approved low-risk local case creation
 ok 97 - incident playbooks cover every supported incident type and automate only approved low-risk local case creation
   ---
-  duration_ms: 33.667857
+  duration_ms: 36.106768
   type: 'test'
   ...
 # Subtest: local evidence analyst explains what why evidence confidence and solution in Arabic and English without claiming an attack
 ok 98 - local evidence analyst explains what why evidence confidence and solution in Arabic and English without claiming an attack
   ---
-  duration_ms: 28.180499
+  duration_ms: 30.403539
   type: 'test'
   ...
 # Subtest: AI grounding gives every claim recorded log rule advisory or documented references and rejects unsupported facts
 ok 99 - AI grounding gives every claim recorded log rule advisory or documented references and rejects unsupported facts
   ---
-  duration_ms: 29.78615
+  duration_ms: 39.224145
   type: 'test'
   ...
 # Subtest: local analysis stays primary and cloud preparation requires current customer consent with a fixed redacted schema
 ok 100 - local analysis stays primary and cloud preparation requires current customer consent with a fixed redacted schema
   ---
-  duration_ms: 27.430863
+  duration_ms: 33.003687
   type: 'test'
   ...
 # Subtest: NIST CSF 2.0 outcome map exposes evidence and explicit gaps for all six functions without claiming compliance
 ok 101 - NIST CSF 2.0 outcome map exposes evidence and explicit gaps for all six functions without claiming compliance
   ---
-  duration_ms: 31.783607
+  duration_ms: 46.070493
   type: 'test'
   ...
 # Subtest: versioned threat model covers valuable assets, trust boundaries, attack scenarios and both impact classes per environment
 ok 102 - versioned threat model covers valuable assets, trust boundaries, attack scenarios and both impact classes per environment
   ---
-  duration_ms: 30.170592
+  duration_ms: 37.1975
   type: 'test'
   ...
 # Subtest: institutional risk register links coverage, resolved evidence, owner, remediation, exception and time-bounded acceptance
 ok 103 - institutional risk register links coverage, resolved evidence, owner, remediation, exception and time-bounded acceptance
   ---
-  duration_ms: 25.929607
+  duration_ms: 37.60368
   type: 'test'
   ...
 # Subtest: source credentials are hashed, scoped, rotatable and revocable
 ok 104 - source credentials are hashed, scoped, rotatable and revocable
   ---
-  duration_ms: 23.101782
+  duration_ms: 33.285105
   type: 'test'
   ...
 # Subtest: ingestion is durable, idempotent, atomic and rejects changed event identifiers
 ok 105 - ingestion is durable, idempotent, atomic and rejects changed event identifiers
   ---
-  duration_ms: 31.710841
+  duration_ms: 31.339532
   type: 'test'
   ...
 # Subtest: shared IP does not merge DHCP identities and older observations do not overwrite new identity
 ok 106 - shared IP does not merge DHCP identities and older observations do not overwrite new identity
   ---
-  duration_ms: 33.047828
+  duration_ms: 21.319199
   type: 'test'
   ...
 # Subtest: authorized passive discovery preserves topology evidence and reports additions, changes and outages
 ok 107 - authorized passive discovery preserves topology evidence and reports additions, changes and outages
   ---
-  duration_ms: 30.646815
+  duration_ms: 38.197803
   type: 'test'
   ...
 # Subtest: visibility-gap registry records known systems, networks and accounts with reason, last sighting, recommendation and resolution
 ok 108 - visibility-gap registry records known systems, networks and accounts with reason, last sighting, recommendation and resolution
   ---
-  duration_ms: 50.970347
+  duration_ms: 49.135443
   type: 'test'
   ...
 # Subtest: network service ports never replace or merge with physical switch interfaces
 ok 109 - network service ports never replace or merge with physical switch interfaces
   ---
-  duration_ms: 31.256208
+  duration_ms: 34.271041
   type: 'test'
   ...
 # Subtest: visibility evidence accepts SPAN/TAP, flow-log and managed-agent acquisition paths independently
 ok 110 - visibility evidence accepts SPAN/TAP, flow-log and managed-agent acquisition paths independently
   ---
-  duration_ms: 34.592977
+  duration_ms: 35.238246
   type: 'test'
   ...
 # Subtest: unsupported fields, secret-bearing text and future timestamps are handled safely
 ok 111 - unsupported fields, secret-bearing text and future timestamps are handled safely
   ---
-  duration_ms: 36.631861
+  duration_ms: 24.874636
   type: 'test'
   ...
 # Subtest: open port is exposure only; active sessions require session evidence and relay keeps A unknown
 ok 112 - open port is exposure only; active sessions require session evidence and relay keeps A unknown
   ---
-  duration_ms: 42.705353
+  duration_ms: 55.662099
   type: 'test'
   ...
 # Subtest: remote access separates application presence from confirmed sessions and evidence-backed authorized or suspicious assessment
 ok 113 - remote access separates application presence from confirmed sessions and evidence-backed authorized or suspicious assessment
   ---
-  duration_ms: 37.293032
+  duration_ms: 45.011891
   type: 'test'
   ...
 # Subtest: protection separates installed/running/collection from independently tested prevention
 ok 114 - protection separates installed/running/collection from independently tested prevention
   ---
-  duration_ms: 35.194125
+  duration_ms: 35.60579
   type: 'test'
   ...
 # Subtest: five failed authentications correlate by target account/source and alerts are deduplicated
 ok 115 - five failed authentications correlate by target account/source and alerts are deduplicated
   ---
-  duration_ms: 40.391484
+  duration_ms: 45.506418
   type: 'test'
   ...
 # Subtest: lost source visibility creates a distinct alert, not a healthy no-threat claim
 ok 116 - lost source visibility creates a distinct alert, not a healthy no-threat claim
   ---
-  duration_ms: 35.188344
+  duration_ms: 53.957312
   type: 'test'
   ...
 # Subtest: managed-agent loss and log-delivery failure have distinct health states, alerts and coverage statistics
 ok 117 - managed-agent loss and log-delivery failure have distinct health states, alerts and coverage statistics
   ---
-  duration_ms: 29.04971
+  duration_ms: 50.975679
   type: 'test'
   ...
 # Subtest: cases preserve notes, audit and evidence links; ACK is not incident closure
 ok 118 - cases preserve notes, audit and evidence links; ACK is not incident closure
   ---
-  duration_ms: 30.264833
+  duration_ms: 50.139293
   type: 'test'
   ...
 # Subtest: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback
 ok 119 - approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback
   ---
-  duration_ms: 26.4377
+  duration_ms: 29.072657
   type: 'test'
   ...
 # Subtest: expired approvals and changed preflight state prevent execution
 ok 120 - expired approvals and changed preflight state prevent execution
   ---
-  duration_ms: 28.78377
+  duration_ms: 31.373485
   type: 'test'
   ...
 # Subtest: 5,000 synthetic assets have bounded pages, escaped search, stable identities and no truncation
 ok 121 - 5,000 synthetic assets have bounded pages, escaped search, stable identities and no truncation
   ---
-  duration_ms: 883.667244
+  duration_ms: 842.262169
   type: 'test'
   ...
 # Subtest: asset context links the central device to owner, service, site, sensitivity, maintenance and service criticality evidence
 ok 122 - asset context links the central device to owner, service, site, sensitivity, maintenance and service criticality evidence
   ---
-  duration_ms: 24.144578
+  duration_ms: 31.449799
   type: 'test'
   ...
 # Subtest: asset lifecycle records versions, vendor support, security-update end, extended support and an owned upgrade or replacement plan
 ok 123 - asset lifecycle records versions, vendor support, security-update end, extended support and an owned upgrade or replacement plan
   ---
-  duration_ms: 24.12965
+  duration_ms: 34.800638
   type: 'test'
   ...
 # Subtest: legacy compatibility matrix keeps agent, read-only, isolation, tested capability, performance and licensing evidence explicit
 ok 124 - legacy compatibility matrix keeps agent, read-only, isolation, tested capability, performance and licensing evidence explicit
   ---
-  duration_ms: 23.531429
+  duration_ms: 35.777872
   type: 'test'
   ...
 # Subtest: legacy compensating controls require evidence for segmentation, jump host, internet restriction, MFA, backup and monitoring until migration
 ok 125 - legacy compensating controls require evidence for segmentation, jump host, internet restriction, MFA, backup and monitoring until migration
   ---
-  duration_ms: 24.26229
+  duration_ms: 25.778739
   type: 'test'
   ...
 # Subtest: backup security keeps multiple separated copies, platform immutability, change monitoring and permissions explicit
 ok 126 - backup security keeps multiple separated copies, platform immutability, change monitoring and permissions explicit
   ---
-  duration_ms: 23.15364
+  duration_ms: 30.517593
   type: 'test'
   ...
 # Subtest: restore readiness keeps periodic tests, service RPO and RTO, integrity and backup presence independent
 ok 127 - restore readiness keeps periodic tests, service RPO and RTO, integrity and backup presence independent
   ---
-  duration_ms: 24.41717
+  duration_ms: 23.510742
   type: 'test'
   ...
 # Subtest: incident recovery enforces containment, identity configuration and device recovery, threat clearance, then approved reconnection
 ok 128 - incident recovery enforces containment, identity configuration and device recovery, threat clearance, then approved reconnection
   ---
-  duration_ms: 25.343858
+  duration_ms: 35.259512
   type: 'test'
   ...
 # Subtest: resilience controls require separated configuration backups, tested alternate paths, an exercised SOC outage playbook and active automatic fail-safe evidence
 ok 129 - resilience controls require separated configuration backups, tested alternate paths, an exercised SOC outage playbook and active automatic fail-safe evidence
   ---
-  duration_ms: 26.921846
+  duration_ms: 45.68421
   type: 'test'
   ...
 # Subtest: AD and Entra audit separates Tier 0, Domain Admin changes, service accounts, trusts and sign-in policy evidence without secrets
 ok 130 - AD and Entra audit separates Tier 0, Domain Admin changes, service accounts, trusts and sign-in policy evidence without secrets
   ---
-  duration_ms: 41.72779
+  duration_ms: 34.234151
   type: 'test'
   ...
 # Subtest: Windows LAPS posture tracks per-device policy, rotation failures and secret-view audits without collecting passwords
 ok 131 - Windows LAPS posture tracks per-device policy, rotation failures and secret-view audits without collecting passwords
   ---
-  duration_ms: 37.0419
+  duration_ms: 31.613214
   type: 'test'
   ...
 # Subtest: AD CS and Kerberos posture keeps certificate services, issuance, delegation, NTLM and access-decided authentication changes explicit
 ok 132 - AD CS and Kerberos posture keeps certificate services, issuance, delegation, NTLM and access-decided authentication changes explicit
   ---
-  duration_ms: 38.147435
+  duration_ms: 32.64761
   type: 'test'
   ...
 # Subtest: privileged access requires bounded JIT or PIM, compliant dedicated PAW, controlled temporary session and independent authorization
 ok 133 - privileged access requires bounded JIT or PIM, compliant dedicated PAW, controlled temporary session and independent authorization
   ---
-  duration_ms: 26.211024
+  duration_ms: 29.903603
   type: 'test'
   ...
 # Subtest: SaaS OAuth and service identity inventory tracks owners, credential rotation, permissions and activities without credential values
 ok 134 - SaaS OAuth and service identity inventory tracks owners, credential rotation, permissions and activities without credential values
   ---
-  duration_ms: 23.527111
+  duration_ms: 30.631476
   type: 'test'
   ...
 # Subtest: identity attack correlation orders sign-in and identity changes before file resource and network movement without claiming an attack
 ok 135 - identity attack correlation orders sign-in and identity changes before file resource and network movement without claiming an attack
   ---
-  duration_ms: 22.73222
+  duration_ms: 35.242078
   type: 'test'
   ...
 # Subtest: help desk reset controls require requester verification, independent approval, audit and temporary-access follow-up without secret values
 ok 136 - help desk reset controls require requester verification, independent approval, audit and temporary-access follow-up without secret values
   ---
-  duration_ms: 23.815321
+  duration_ms: 34.321916
   type: 'test'
   ...
 # Subtest: process causality builds a parent-child tree with services tasks and connections, masks personal data and states confidence without a verdict
 ok 137 - process causality builds a parent-child tree with services tasks and connections, masks personal data and states confidence without a verdict
   ---
-  duration_ms: 29.802241
+  duration_ms: 48.794475
   type: 'test'
   ...
 # Subtest: defense tamper detection separates authorized change, likely fault and suspected deliberate tampering without responding
 ok 138 - defense tamper detection separates authorized change, likely fault and suspected deliberate tampering without responding
   ---
-  duration_ms: 43.510534
+  duration_ms: 60.127635
   type: 'test'
   ...
 # Subtest: anti-ransomware posture flags file-activity indicators, platform limits, backup integrity and recovery-store gaps without a verdict
 ok 139 - anti-ransomware posture flags file-activity indicators, platform limits, backup integrity and recovery-store gaps without a verdict
   ---
-  duration_ms: 23.904638
+  duration_ms: 28.466481
   type: 'test'
   ...
 # Subtest: sequential discovery runs every method in order, merges devices across methods, keeps neighbour links and rejects out-of-scope or unordered evidence
 ok 140 - sequential discovery runs every method in order, merges devices across methods, keeps neighbour links and rejects out-of-scope or unordered evidence
   ---
-  duration_ms: 28.029907
+  duration_ms: 38.653296
   type: 'test'
   ...
 # Subtest: distributed collector capacity plan checks the 20,000-device target, overload, uncovered sites, single points of failure and upstreams
 ok 141 - distributed collector capacity plan checks the 20,000-device target, overload, uncovered sites, single points of failure and upstreams
   ---
-  duration_ms: 26.826589
+  duration_ms: 40.399424
   type: 'test'
   ...
 # Subtest: scale benchmark stores and pages 2,000 devices correctly with bounded view latency
 ok 142 - scale benchmark stores and pages 2,000 devices correctly with bounded view latency
   ---
-  duration_ms: 576.747933
+  duration_ms: 818.989848
   type: 'test'
   ...
 # Subtest: optional agents report event-log channels, Sysmon, services, processes and AV/EDR state with explicit gaps and no command lines
 ok 143 - optional agents report event-log channels, Sysmon, services, processes and AV/EDR state with explicit gaps and no command lines
   ---
-  duration_ms: 22.426446
+  duration_ms: 41.817551
   type: 'test'
   ...
 # Subtest: sensitive change monitoring records registry, file, service, software, firewall, account and policy changes with before/after state and risk
 ok 144 - sensitive change monitoring records registry, file, service, software, firewall, account and policy changes with before/after state and risk
   ---
-  duration_ms: 22.766224
+  duration_ms: 42.852759
   type: 'test'
   ...
 # Subtest: versioned detection rules raise evidence-linked alerts for malicious commands, unsigned persistence, tampering, ransomware and unprotected devices
 ok 145 - versioned detection rules raise evidence-linked alerts for malicious commands, unsigned persistence, tampering, ransomware and unprotected devices
   ---
-  duration_ms: 32.551889
+  duration_ms: 98.08577
   type: 'test'
   ...
 # Subtest: software and update inventory links installed versions to imported vulnerability catalogs, honours fixing updates and reports unknown versions
 ok 146 - software and update inventory links installed versions to imported vulnerability catalogs, honours fixing updates and reports unknown versions
   ---
-  duration_ms: 23.622489
+  duration_ms: 66.881019
   type: 'test'
   ...
 # Subtest: identity directory snapshots integrate local, AD, Entra and cloud IAM read-only and alert on privileged group additions and privilege grants
 ok 147 - identity directory snapshots integrate local, AD, Entra and cloud IAM read-only and alert on privileged group additions and privilege grants
   ---
-  duration_ms: 23.367471
+  duration_ms: 49.270717
   type: 'test'
   ...
 # Subtest: identity threat detection finds missing MFA, stale accounts, spraying, brute force, impossible travel, risky OAuth and unauthorized IdP changes
 ok 148 - identity threat detection finds missing MFA, stale accounts, spraying, brute force, impossible travel, risky OAuth and unauthorized IdP changes
   ---
-  duration_ms: 30.556666
+  duration_ms: 92.821144
   type: 'test'
   ...
 # Subtest: log batches are normalised on ingest, raw lines are not stored, IDS severity raises alerts and the common model is searchable
 ok 149 - log batches are normalised on ingest, raw lines are not stored, IDS severity raises alerts and the common model is searchable
   ---
-  duration_ms: 23.58548
+  duration_ms: 60.894712
   type: 'test'
   ...
 # Subtest: network analysis runs over stored normalised logs and raises lateral-movement and exposure alerts
 ok 150 - network analysis runs over stored normalised logs and raises lateral-movement and exposure alerts
   ---
-  duration_ms: 20.336916
+  duration_ms: 49.856783
   type: 'test'
   ...
 # Subtest: firewall rulesets are validated, analysed per device against the previous ruleset and raise any-any, expired-exception and new-exposure alerts
 ok 151 - firewall rulesets are validated, analysed per device against the previous ruleset and raise any-any, expired-exception and new-exposure alerts
   ---
-  duration_ms: 24.354423
+  duration_ms: 40.187336
   type: 'test'
   ...
 # Subtest: device configuration snapshots are monitored per device and DNS, management and firmware downgrade changes raise alerts
 ok 152 - device configuration snapshots are monitored per device and DNS, management and firmware downgrade changes raise alerts
   ---
-  duration_ms: 22.415285
+  duration_ms: 27.556703
   type: 'test'
   ...
 # Subtest: security integrations compare declared controls with received logs and alert on WAF critical blocks and repeated NAC/ZTNA failures
 ok 153 - security integrations compare declared controls with received logs and alert on WAF critical blocks and repeated NAC/ZTNA failures
   ---
-  duration_ms: 26.484026
+  duration_ms: 37.072827
   type: 'test'
   ...
 # Subtest: vulnerability assessment runs only inside an approved scope and window and enriches findings with NVD, EPSS, CISA KEV and exposure evidence
 ok 154 - vulnerability assessment runs only inside an approved scope and window and enriches findings with NVD, EPSS, CISA KEV and exposure evidence
   ---
-  duration_ms: 47.191689
+  duration_ms: 89.306358
   type: 'test'
   ...
 # Subtest: vulnerability catalog cache follows catalog updates: a newer catalog version replaces the cached ranges
 ok 155 - vulnerability catalog cache follows catalog updates: a newer catalog version replaces the cached ranges
   ---
-  duration_ms: 30.830028
+  duration_ms: 40.27953
   type: 'test'
   ...
 # Subtest: vulnerability risk ranks by exploitation evidence, exposure, asset importance and evidenced controls, not CVSS alone
 ok 156 - vulnerability risk ranks by exploitation evidence, exposure, asset importance and evidenced controls, not CVSS alone
   ---
-  duration_ms: 66.159758
+  duration_ms: 51.075857
   type: 'test'
   ...
 # Subtest: validation tiers enforce passive, low-impact and lab-only adversary emulation rules and flag runs outside their approved plan
 ok 157 - validation tiers enforce passive, low-impact and lab-only adversary emulation rules and flag runs outside their approved plan
   ---
-  duration_ms: 51.715854
+  duration_ms: 47.204939
   type: 'test'
   ...
 # Subtest: detection coverage measures alerts during validation runs and records rule and visibility gaps instead of assuming exploitability
 ok 158 - detection coverage measures alerts during validation runs and records rule and visibility gaps instead of assuming exploitability
   ---
-  duration_ms: 32.848805
+  duration_ms: 36.227924
   type: 'test'
   ...
 # Subtest: critical production assets enforce a non-bypassable validation safety floor even for administrators
 ok 159 - critical production assets enforce a non-bypassable validation safety floor even for administrators
   ---
-  duration_ms: 25.027164
+  duration_ms: 35.005696
   type: 'test'
   ...
 # Subtest: typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback
 ok 160 - typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback
   ---
-  duration_ms: 33.056435
+  duration_ms: 77.801258
   type: 'test'
   ...
 # Subtest: permanent service removal and change reject blind execution and require current preflight, recovery plan and separate safety approval
 ok 161 - permanent service removal and change reject blind execution and require current preflight, recovery plan and separate safety approval
   ---
-  duration_ms: 28.134472
+  duration_ms: 90.593541
   type: 'test'
   ...
 # Subtest: temporary permits bind every CG-031 scope field and automatically expire with append-only revocation evidence
 ok 162 - temporary permits bind every CG-031 scope field and automatically expire with append-only revocation evidence
   ---
-  duration_ms: 31.80641
+  duration_ms: 41.709028
   type: 'test'
   ...
 # Subtest: management safety preflight preserves channels and prohibits disruption of core switches domain controllers and the security platform
 ok 163 - management safety preflight preserves channels and prohibits disruption of core switches domain controllers and the security platform
   ---
-  duration_ms: 27.694177
+  duration_ms: 48.680733
   type: 'test'
   ...
 # Subtest: AI may only propose bounded catalog actions as typed targets; raw commands and policy violations are rejected and audited; humans promote and approve
 ok 164 - AI may only propose bounded catalog actions as typed targets; raw commands and policy violations are rejected and audited; humans promote and approve
   ---
-  duration_ms: 33.405519
+  duration_ms: 52.025925
   type: 'test'
   ...
 # Subtest: incident reconstruction separates a proven timeline and evidence graph from a scored attack-path hypothesis
 ok 165 - incident reconstruction separates a proven timeline and evidence graph from a scored attack-path hypothesis
   ---
-  duration_ms: 27.831004
+  duration_ms: 52.160385
   type: 'test'
   ...
 # Subtest: database survives reopen; migration rerun preserves records; audit rejects modification and detects tampering
 ok 166 - database survives reopen; migration rerun preserves records; audit rejects modification and detects tampering
   ---
-  duration_ms: 24.73888
+  duration_ms: 43.450645
   type: 'test'
   ...
 # Subtest: prioritized vulnerabilities are governed with owners, risk-band or KEV due dates, time-boxed exceptions and measured quality (CG-074)
 ok 167 - prioritized vulnerabilities are governed with owners, risk-band or KEV due dates, time-boxed exceptions and measured quality (CG-074)
   ---
-  duration_ms: 45.711772
+  duration_ms: 64.128566
   type: 'test'
   ...
 # Subtest: SPF, DMARC and DKIM posture is assessed from DNS TXT records (CG-108)
 ok 168 - SPF, DMARC and DKIM posture is assessed from DNS TXT records (CG-108)
   ---
-  duration_ms: 3.054459
+  duration_ms: 5.142519
   type: 'test'
   ...
 # Subtest: messages are analysed from their headers and parts without keeping bodies (CG-108)
 ok 169 - messages are analysed from their headers and parts without keeping bodies (CG-108)
   ---
-  duration_ms: 7.541045
+  duration_ms: 5.932067
   type: 'test'
   ...
 # Subtest: forwarding outside the organisation and hiding rules from the Microsoft 365 audit log raise alerts (CG-108)
 ok 170 - forwarding outside the organisation and hiding rules from the Microsoft 365 audit log raise alerts (CG-108)
   ---
-  duration_ms: 268.648352
+  duration_ms: 322.596062
   type: 'test'
   ...
 # Subtest: volume, refusals, duplicates, late events, processing time, queue lag and detection time are measured per hour, and a degraded last hour raises an operational alert (CG-168)
 ok 171 - volume, refusals, duplicates, late events, processing time, queue lag and detection time are measured per hour, and a degraded last hour raises an operational alert (CG-168)
   ---
-  duration_ms: 110.670949
+  duration_ms: 103.101016
   type: 'test'
   ...
 # Subtest: secrets are always hidden and personal data is hidden according to the reader role (CG-122)
 ok 172 - secrets are always hidden and personal data is hidden according to the reader role (CG-122)
   ---
-  duration_ms: 3.925753
+  duration_ms: 3.843016
   type: 'test'
   ...
 # Subtest: answers cite dated, hashed snapshots, are stored unchanged and show the uncertainty of each claim (CG-122)
 ok 173 - answers cite dated, hashed snapshots, are stored unchanged and show the uncertainty of each claim (CG-122)
   ---
-  duration_ms: 68.405701
+  duration_ms: 83.44221
   type: 'test'
   ...
 # Subtest: original evidence is kept byte for byte with its time, source, collector and SHA-256, read-only and content-addressed (CG-114)
 ok 174 - original evidence is kept byte for byte with its time, source, collector and SHA-256, read-only and content-addressed (CG-114)
   ---
-  duration_ms: 53.984185
+  duration_ms: 74.562243
   type: 'test'
   ...
 # Subtest: every access needs a purpose and is recorded; derived copies are separate items and exports are signed (CG-114)
 ok 175 - every access needs a purpose and is recorded; derived copies are separate items and exports are signed (CG-114)
   ---
-  duration_ms: 31.981018
+  duration_ms: 44.865959
   type: 'test'
   ...
 # Subtest: tampering with evidence bytes, custody records or stored events is detected and raises CG-EVIDENCE-TAMPER-114 (CG-114)
 ok 176 - tampering with evidence bytes, custody records or stored events is detected and raises CG-EVIDENCE-TAMPER-114 (CG-114)
   ---
-  duration_ms: 35.317877
+  duration_ms: 51.13083
   type: 'test'
   ...
 # Subtest: feed updates are staged with source date, licence and diff, need a second approver and an acknowledgement for mass changes, never create response actions and can be rolled back (CG-169)
 ok 177 - feed updates are staged with source date, licence and diff, need a second approver and an acknowledgement for mass changes, never create response actions and can be rolled back (CG-169)
   ---
-  duration_ms: 273.01944
+  duration_ms: 334.723951
   type: 'test'
   ...
 # Subtest: the built-in YARA subset matches text, hex and nocase strings and refuses syntax it cannot evaluate (CG-092)
 ok 178 - the built-in YARA subset matches text, hex and nocase strings and refuses syntax it cannot evaluate (CG-092)
   ---
-  duration_ms: 4.652758
+  duration_ms: 9.635141
   type: 'test'
   ...
 # Subtest: files are judged without execution, quarantined unchanged with a verifiable chain of custody, and raise alerts (CG-092)
 ok 179 - files are judged without execution, quarantined unchanged with a verifiable chain of custody, and raise alerts (CG-092)
   ---
-  duration_ms: 401.776968
+  duration_ms: 529.766456
   type: 'test'
   ...
 # Subtest: coverage understands CIDR containment, port ranges, protocol any and direction
 ok 180 - coverage understands CIDR containment, port ranges, protocol any and direction
   ---
-  duration_ms: 2.823115
+  duration_ms: 2.345151
   type: 'test'
   ...
 # Subtest: first-match rulesets report duplicates, shadowed and redundant rules; broad, stale and expiring rules are flagged
 ok 181 - first-match rulesets report duplicates, shadowed and redundant rules; broad, stale and expiring rules are flagged
   ---
-  duration_ms: 7.675247
+  duration_ms: 5.39412
   type: 'test'
   ...
 # Subtest: deny-overrides rulesets flag allow rules overridden by a covering block, skip unreadable rules, and change impact detects new admin exposure
 ok 182 - deny-overrides rulesets flag allow rules overridden by a covering block, skip unreadable rules, and change impact detects new admin exposure
   ---
-  duration_ms: 1.246207
+  duration_ms: 1.855003
   type: 'test'
   ...
 # Subtest: scope constraints (user, package, service, owner) stop false conflicts and false any-any findings
 ok 183 - scope constraints (user, package, service, owner) stop false conflicts and false any-any findings
   ---
-  duration_ms: 0.898105
+  duration_ms: 0.622125
   type: 'test'
   ...
 # Subtest: administrative exposure needs explicit admin ports, or any port on TCP/UDP without an application, service or keyword scope
 ok 184 - administrative exposure needs explicit admin ports, or any port on TCP/UDP without an application, service or keyword scope
   ---
-  duration_ms: 0.873929
+  duration_ms: 0.647472
   type: 'test'
   ...
 # Subtest: firewall review separates ingress, egress and east-west and finds overlaps, open lateral movement and open egress (CG-097)
 ok 185 - firewall review separates ingress, egress and east-west and finds overlaps, open lateral movement and open egress (CG-097)
   ---
-  duration_ms: 7.802745
+  duration_ms: 5.43139
   type: 'test'
   ...
 # Subtest: what-if shows the impact of a change before it is applied (CG-097)
 ok 186 - what-if shows the impact of a change before it is applied (CG-097)
   ---
-  duration_ms: 7.081573
+  duration_ms: 10.343778
   type: 'test'
   ...
 # Subtest: the what-if API evaluates against the latest stored ruleset and changes nothing (CG-097)
 ok 187 - the what-if API evaluates against the latest stored ruleset and changes nothing (CG-097)
   ---
-  duration_ms: 827.746395
+  duration_ms: 824.728827
   type: 'test'
   ...
 # Subtest: PAN-OS, FortiOS, MikroTik, OPNsense, Junos and iptables policies convert to the firewall rule shape without guessing objects
 ok 188 - PAN-OS, FortiOS, MikroTik, OPNsense, Junos and iptables policies convert to the firewall rule shape without guessing objects
   ---
-  duration_ms: 9.648388
+  duration_ms: 19.729903
   type: 'test'
   ...
 # Subtest: vendor rulesets are analysed by the CG-020 firewall analyzer
 ok 189 - vendor rulesets are analysed by the CG-020 firewall analyzer
   ---
-  duration_ms: 44.568037
+  duration_ms: 65.762456
   type: 'test'
   ...
 # Subtest: SCC attack exposure scores and toxic combinations are used as calculated, and no score is invented when the tier, activation or calculation is missing (CG-154)
 ok 190 - SCC attack exposure scores and toxic combinations are used as calculated, and no score is invented when the tier, activation or calculation is missing (CG-154)
   ---
-  duration_ms: 3.568163
+  duration_ms: 4.946573
   type: 'test'
   ...
 # Subtest: active toxic combinations and chokepoints raise alerts and the view shows availability notes (CG-154)
 ok 191 - active toxic combinations and chokepoints raise alerts and the view shows availability notes (CG-154)
   ---
-  duration_ms: 264.899778
+  duration_ms: 389.664916
   type: 'test'
   ...
 # Subtest: Google Cloud converters read projects, SCC, IAM and service state without guessing (CG-048)
 ok 192 - Google Cloud converters read projects, SCC, IAM and service state without guessing (CG-048)
   ---
-  duration_ms: 7.405441
+  duration_ms: 6.616289
   type: 'test'
   ...
 # Subtest: VPC firewall rules and Cloud Armor policies feed the CG-020 analyzer in GCP evaluation order (CG-048)
 ok 193 - VPC firewall rules and Cloud Armor policies feed the CG-020 analyzer in GCP evaluation order (CG-048)
   ---
-  duration_ms: 5.689051
+  duration_ms: 15.764307
   type: 'test'
   ...
 # Subtest: Cloud Audit Logs, VPC Flow Logs, Firewall Rules Logging and Cloud Armor logs normalise into the common event model (CG-048)
 ok 194 - Cloud Audit Logs, VPC Flow Logs, Firewall Rules Logging and Cloud Armor logs normalise into the common event model (CG-048)
   ---
-  duration_ms: 3.893674
+  duration_ms: 4.198322
   type: 'test'
   ...
 # Subtest: Google Cloud inventory, SCC, IAM and logs raise alerts and show coverage gaps per project and service (CG-048)
 ok 195 - Google Cloud inventory, SCC, IAM and logs raise alerts and show coverage gaps per project and service (CG-048)
   ---
-  duration_ms: 1219.926397
+  duration_ms: 1662.192551
   type: 'test'
   ...
 # Subtest: the Google Cloud access list grants viewer and reviewer roles only (CG-048)
 ok 196 - the Google Cloud access list grants viewer and reviewer roles only (CG-048)
   ---
-  duration_ms: 0.531026
+  duration_ms: 0.912098
   type: 'test'
   ...
 # Subtest: ScubaGoggles results are judged against the declared edition and the APIs used: license-dependent features and log checks without events are never compliance or deviation (CG-147)
 ok 197 - ScubaGoggles results are judged against the declared edition and the APIs used: license-dependent features and log checks without events are never compliance or deviation (CG-147)
   ---
-  duration_ms: 8.814944
+  duration_ms: 18.586833
   type: 'test'
   ...
 # Subtest: Google Workspace is compared with Microsoft 365 per area and a SHALL deviation or regression raises an alert (CG-147)
 ok 198 - Google Workspace is compared with Microsoft 365 per area and a SHALL deviation or regression raises an alert (CG-147)
   ---
-  duration_ms: 489.125673
+  duration_ms: 781.159455
   type: 'test'
   ...
 # Subtest: first-run setup is token-gated, one-time, and creates hashed credentials and secure session attributes
 ok 199 - first-run setup is token-gated, one-time, and creates hashed credentials and secure session attributes
   ---
-  duration_ms: 1045.574356
+  duration_ms: 1314.973682
   type: 'test'
   ...
 # Subtest: unauthenticated, cross-origin, forged host, CSRF and viewer mutations are rejected
 ok 200 - unauthenticated, cross-origin, forged host, CSRF and viewer mutations are rejected
   ---
-  duration_ms: 1258.911058
+  duration_ms: 1773.377674
   type: 'test'
   ...
 # Subtest: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence
 ok 201 - authenticated response connector receives only approved typed jobs and returns execution and rollback evidence
   ---
-  duration_ms: 1569.927106
+  duration_ms: 1805.635932
   type: 'test'
   ...
 # Subtest: high-risk permanent service work needs fresh recovery evidence and a third standing administrator safety approval
 ok 202 - high-risk permanent service work needs fresh recovery evidence and a third standing administrator safety approval
   ---
-  duration_ms: 2065.983752
+  duration_ms: 2382.630431
   type: 'test'
   ...
 # Subtest: temporary permit API requires exact scope and independent approval then proves automatic expiry
 ok 203 - temporary permit API requires exact scope and independent approval then proves automatic expiry
   ---
-  duration_ms: 1562.457359
+  duration_ms: 1348.158584
   type: 'test'
   ...
 # Subtest: recent TOTP, two-person control and bounded break-glass protect sensitive operations with append-only evidence
 ok 204 - recent TOTP, two-person control and bounded break-glass protect sensitive operations with append-only evidence
   ---
-  duration_ms: 2369.833183
+  duration_ms: 2785.369915
   type: 'test'
   ...
 # Subtest: cloud AI is optional and receives only the fixed redacted payload after current customer consent
 ok 205 - cloud AI is optional and receives only the fixed redacted payload after current customer consent
   ---
-  duration_ms: 559.265651
+  duration_ms: 631.887344
   type: 'test'
   ...
 # Subtest: incident playbook API requires recent MFA and independent approval before low-risk local automation
 ok 206 - incident playbook API requires recent MFA and independent approval before low-risk local automation
   ---
-  duration_ms: 1642.741573
+  duration_ms: 1689.80457
   type: 'test'
   ...
 # Subtest: unsupported HTTP methods cannot mutate routes that accept both reads and writes
 ok 207 - unsupported HTTP methods cannot mutate routes that accept both reads and writes
   ---
-  duration_ms: 525.763804
+  duration_ms: 535.604537
   type: 'test'
   ...
 # Subtest: three explicit operating modes expose their capabilities and visibility boundaries without leaking lab authorization
 ok 208 - three explicit operating modes expose their capabilities and visibility boundaries without leaking lab authorization
   ---
-  duration_ms: 1308.520465
+  duration_ms: 1301.326352
   type: 'test'
   ...
 # Subtest: Windows export HTTP import records parser provenance, reports skipped records and deduplicates safely
 ok 209 - Windows export HTTP import records parser provenance, reports skipped records and deduplicates safely
   ---
-  duration_ms: 552.099331
+  duration_ms: 544.853571
   type: 'test'
   ...
 # Subtest: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads
 ok 210 - real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads
   ---
-  duration_ms: 1837.887116
+  duration_ms: 2030.586858
   type: 'test'
   ...
 # Subtest: login attempts are bounded and unknown accounts use the same public failure
 ok 211 - login attempts are bounded and unknown accounts use the same public failure
   ---
-  duration_ms: 2685.981134
+  duration_ms: 2758.4814
   type: 'test'
   ...
 # Subtest: authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)
 ok 212 - authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)
   ---
-  duration_ms: 677.521701
+  duration_ms: 835.713824
   type: 'test'
   ...
 # Subtest: the self-signed certificate is a valid X.509 v3 server certificate for localhost only (CG-052)
 ok 213 - the self-signed certificate is a valid X.509 v3 server certificate for localhost only (CG-052)
   ---
-  duration_ms: 53.508888
+  duration_ms: 68.866308
   type: 'test'
   ...
 # Subtest: HTTPS serves CyberGuard with TLS 1.2+, HSTS and Secure session cookies, and keeps the key out of the repository (CG-052)
 ok 214 - HTTPS serves CyberGuard with TLS 1.2+, HSTS and Secure session cookies, and keeps the key out of the repository (CG-052)
   ---
-  duration_ms: 841.726622
+  duration_ms: 1157.082782
   type: 'test'
   ...
 # Subtest: Huawei NCE-Campus devices, VRP configuration and LLDP neighbours convert without copying secrets
 ok 215 - Huawei NCE-Campus devices, VRP configuration and LLDP neighbours convert without copying secrets
   ---
-  duration_ms: 10.797824
+  duration_ms: 14.080174
   type: 'test'
   ...
 # Subtest: Huawei telemetry drives device health alerts, configuration checks and LLDP topology
 ok 216 - Huawei telemetry drives device health alerts, configuration checks and LLDP topology
   ---
-  duration_ms: 58.2759
+  duration_ms: 84.190231
   type: 'test'
   ...
 # Subtest: the library covers initial access, persistence, lateral movement and exfiltration, each with data, a safe query, exclusions and retention (CG-143)
 ok 217 - the library covers initial access, persistence, lateral movement and exfiltration, each with data, a safe query, exclusions and retention (CG-143)
   ---
-  duration_ms: 33.575589
+  duration_ms: 45.757879
   type: 'test'
   ...
 # Subtest: a found result survives the exclusions, a not-found result needs the data present, and short retention is stated (CG-143)
 ok 218 - a found result survives the exclusions, a not-found result needs the data present, and short retention is stated (CG-143)
   ---
-  duration_ms: 62.126182
+  duration_ms: 128.015191
   type: 'test'
   ...
 # Subtest: persistence and lateral movement hunts exclude updaters and admins and find new services and account spread (CG-143)
 ok 219 - persistence and lateral movement hunts exclude updaters and admins and find new services and account spread (CG-143)
   ---
-  duration_ms: 31.015196
+  duration_ms: 70.486762
   type: 'test'
   ...
 # Subtest: hunts are declarative, time-bounded and validated (CG-116)
 ok 220 - hunts are declarative, time-bounded and validated (CG-116)
   ---
-  duration_ms: 3.13478
+  duration_ms: 3.185725
   type: 'test'
   ...
 # Subtest: time queries cover accounts, processes, connections, movement and changes (CG-116)
 ok 221 - time queries cover accounts, processes, connections, movement and changes (CG-116)
   ---
-  duration_ms: 89.450706
+  duration_ms: 113.809512
   type: 'test'
   ...
 # Subtest: hunts are saved with notes tied to evidence and frozen into reports with the result hash (CG-116)
 ok 222 - hunts are saved with notes tied to evidence and frozen into reports with the result hash (CG-116)
   ---
-  duration_ms: 42.965823
+  duration_ms: 58.08463
   type: 'test'
   ...
 # Subtest: published evidence becomes a declarative hypothesis that alerts only after a passing manual test and independent approval (CG-065)
 ok 223 - published evidence becomes a declarative hypothesis that alerts only after a passing manual test and independent approval (CG-065)
   ---
-  duration_ms: 1697.237819
+  duration_ms: 2624.242835
   type: 'test'
   ...
 # Subtest: fixed English texts returned by the API all have Arabic versions
 ok 224 - fixed English texts returned by the API all have Arabic versions
   ---
-  duration_ms: 5.937196
+  duration_ms: 5.680526
   type: 'test'
   ...
 # Subtest: analyzer finding details are translated by pattern with their values kept
 ok 225 - analyzer finding details are translated by pattern with their values kept
   ---
-  duration_ms: 2.387328
+  duration_ms: 3.735775
   type: 'test'
   ...
 # Subtest: account names are matched by their user part across directory, UPN and cloud ARN forms (CG-142)
 ok 226 - account names are matched by their user part across directory, UPN and cloud ARN forms (CG-142)
   ---
-  duration_ms: 2.863231
+  duration_ms: 2.853973
   type: 'test'
   ...
 # Subtest: an unusual sign-in is joined with tokens, policy changes, processes and connections, and only shared records prove a link (CG-142)
 ok 227 - an unusual sign-in is joined with tokens, policy changes, processes and connections, and only shared records prove a link (CG-142)
   ---
-  duration_ms: 83.975936
+  duration_ms: 78.514624
   type: 'test'
   ...
 # Subtest: a usual sign-in, a first sign-in and activity of another account start no chain (CG-142)
 ok 228 - a usual sign-in, a first sign-in and activity of another account start no chain (CG-142)
   ---
-  duration_ms: 39.16913
+  duration_ms: 39.049608
   type: 'test'
   ...
 # Subtest: roles come from declarations, directory controllers, observed traffic, LLDP, voice VLANs and uplinks, each with its basis (CG-133)
 ok 229 - roles come from declarations, directory controllers, observed traffic, LLDP, voice VLANs and uplinks, each with its basis (CG-133)
   ---
-  duration_ms: 214.583012
+  duration_ms: 227.283485
   type: 'test'
   ...
 # Subtest: a port shutdown shows the phone, the PC and the business service behind it, and an uplink to an undeclared neighbour is refused (CG-133)
 ok 230 - a port shutdown shows the phone, the PC and the business service behind it, and an uplink to an undeclared neighbour is refused (CG-133)
   ---
-  duration_ms: 186.362696
+  duration_ms: 203.021517
   type: 'test'
   ...
 # Subtest: network blocks are refused until the core and management path are declared, then show the roles and services they touch (CG-133)
 ok 231 - network blocks are refused until the core and management path are declared, then show the roles and services they touch (CG-133)
   ---
-  duration_ms: 116.222352
+  duration_ms: 143.364399
   type: 'test'
   ...
 # Subtest: the governed preview refuses a change with unknown core or management impact and the preflight report shows the impact (CG-133)
 ok 232 - the governed preview refuses a change with unknown core or management impact and the preflight report shows the impact (CG-133)
   ---
-  duration_ms: 181.561095
+  duration_ms: 145.117572
   type: 'test'
   ...
 # Subtest: observed events, suspicious indicators, verified incidents and confirmed compromises stay separate, and only people move a case up (CG-166)
 ok 233 - observed events, suspicious indicators, verified incidents and confirmed compromises stay separate, and only people move a case up (CG-166)
   ---
-  duration_ms: 52.750416
+  duration_ms: 59.607512
   type: 'test'
   ...
 # Subtest: every incident study cites an official advisory and maps each stage to real evidence kinds, rules, actions and controls (CG-064)
 ok 234 - every incident study cites an official advisory and maps each stage to real evidence kinds, rules, actions and controls (CG-064)
   ---
-  duration_ms: 8.264202
+  duration_ms: 4.945801
   type: 'test'
   ...
 # Subtest: incident studies show per installation which stages are visible and how often their rules fired (CG-064)
 ok 235 - incident studies show per installation which stages are visible and how often their rules fired (CG-064)
   ---
-  duration_ms: 58.334119
+  duration_ms: 63.280369
   type: 'test'
   ...
 # Subtest: NetBox exports are converted read-only into intended devices with interfaces, VLANs and cabling (CG-132)
 ok 236 - NetBox exports are converted read-only into intended devices with interfaces, VLANs and cabling (CG-132)
   ---
-  duration_ms: 3.408884
+  duration_ms: 4.619651
   type: 'test'
   ...
 # Subtest: differences in presence, interface, VLAN and owner are listed with which side is newer (CG-132)
 ok 237 - differences in presence, interface, VLAN and owner are listed with which side is newer (CG-132)
   ---
-  duration_ms: 297.457129
+  duration_ms: 352.499343
   type: 'test'
   ...
 # Subtest: each difference is reviewed by a person and only reviewed updates reach the NetBox patch (CG-132)
 ok 238 - each difference is reviewed by a person and only reviewed updates reach the NetBox patch (CG-132)
   ---
-  duration_ms: 225.121448
+  duration_ms: 377.47711
   type: 'test'
   ...
 # Subtest: a host behind a full-tunnel VPN, proxy or hypervisor host is isolated only with a survived management channel or out-of-band recovery, and isolation is not shown as success before it is proven (CG-170)
 ok 239 - a host behind a full-tunnel VPN, proxy or hypervisor host is isolated only with a survived management channel or out-of-band recovery, and isolation is not shown as success before it is proven (CG-170)
   ---
-  duration_ms: 70.136224
+  duration_ms: 95.950983
   type: 'test'
   ...
 # Subtest: just-in-time elevation needs a reason, a higher role, a different standing admin, and ends at expiry or the action cap with audit
 ok 240 - just-in-time elevation needs a reason, a higher role, a different standing admin, and ends at expiry or the action cap with audit
   ---
-  duration_ms: 46.31789
+  duration_ms: 78.824124
   type: 'test'
   ...
 # Subtest: Kubernetes audit events flag exec, secret reads, cluster-admin grants, privileged workloads and anonymous access (CG-105)
 ok 241 - Kubernetes audit events flag exec, secret reads, cluster-admin grants, privileged workloads and anonymous access (CG-105)
   ---
-  duration_ms: 2.968638
+  duration_ms: 3.907977
   type: 'test'
   ...
 # Subtest: RBAC, Pod Security Admission and Trivy findings come from kubectl and trivy JSON (CG-105)
 ok 242 - RBAC, Pod Security Admission and Trivy findings come from kubectl and trivy JSON (CG-105)
   ---
-  duration_ms: 1.399785
+  duration_ms: 1.791625
   type: 'test'
   ...
 # Subtest: the converter feeds cluster evidence that raises alerts and shows source coverage (CG-105)
 ok 243 - the converter feeds cluster evidence that raises alerts and shows source coverage (CG-105)
   ---
-  duration_ms: 338.752509
+  duration_ms: 566.202129
   type: 'test'
   ...
 # Subtest: DHCP snooping, ARP inspection, IP Source Guard and 802.1X are reported per device with the VLANs and ports they cover (CG-134)
 ok 244 - DHCP snooping, ARP inspection, IP Source Guard and 802.1X are reported per device with the VLANs and ports they cover (CG-134)
   ---
-  duration_ms: 5.348141
+  duration_ms: 3.648021
   type: 'test'
   ...
 # Subtest: signals are joined across sources and a single source is never treated as proof of an attack (CG-134)
 ok 245 - signals are joined across sources and a single source is never treated as proof of an attack (CG-134)
   ---
-  duration_ms: 254.928663
+  duration_ms: 501.557739
   type: 'test'
   ...
 # Subtest: MAC moves are found in port map history, and a move onto a virtualization host port stays low even when corroborated (CG-134)
 ok 246 - MAC moves are found in port map history, and a move onto a virtualization host port stays low even when corroborated (CG-134)
   ---
-  duration_ms: 257.148396
+  duration_ms: 433.356921
   type: 'test'
   ...
 # Subtest: Linux posture covers auditd, journald, eBPF and Falco and alerts on new persistence, sudoers changes and NOPASSWD (CG-094)
 ok 247 - Linux posture covers auditd, journald, eBPF and Falco and alerts on new persistence, sudoers changes and NOPASSWD (CG-094)
   ---
-  duration_ms: 46.101794
+  duration_ms: 109.042165
   type: 'test'
   ...
 # Subtest: Falco JSON runtime alerts are normalized with priority as severity (CG-094)
 ok 248 - Falco JSON runtime alerts are normalized with priority as severity (CG-094)
   ---
-  duration_ms: 0.613501
+  duration_ms: 0.999712
   type: 'test'
   ...
 # Subtest: the Linux collector script runs read-only on Linux and produces valid evidence (CG-094)
 ok 249 - the Linux collector script runs read-only on Linux and produces valid evidence (CG-094)
   ---
-  duration_ms: 415.310456
+  duration_ms: 699.98577
   type: 'test'
   ...
 # Subtest: local collection requires no shell and records only available identity without inferring prevention
 ok 250 - local collection requires no shell and records only available identity without inferring prevention
   ---
-  duration_ms: 12.232675
+  duration_ms: 20.594992
   type: 'test'
   ...
 # Subtest: syslog RFC 5424, RFC 3164 and journald lines normalise with host, program and severity
 ok 251 - syslog RFC 5424, RFC 3164 and journald lines normalise with host, program and severity
   ---
-  duration_ms: 3.302605
+  duration_ms: 6.23256
   type: 'test'
   ...
 # Subtest: NetFlow/IPFIX exports from nfdump CSV and goflow2 JSON become flow records with bytes and packets
 ok 252 - NetFlow/IPFIX exports from nfdump CSV and goflow2 JSON become flow records with bytes and packets
   ---
-  duration_ms: 0.90597
+  duration_ms: 1.476244
   type: 'test'
   ...
 # Subtest: Suricata EVE alerts, DNS and flows; BIND queries; ISC dhcpd leases; OpenVPN logins normalise to their categories
 ok 253 - Suricata EVE alerts, DNS and flows; BIND queries; ISC dhcpd leases; OpenVPN logins normalise to their categories
   ---
-  duration_ms: 1.236069
+  duration_ms: 1.838412
   type: 'test'
   ...
 # Subtest: iptables, Windows Firewall and pfSense filterlog lines normalise allow/block decisions with five-tuples and redact secrets
 ok 254 - iptables, Windows Firewall and pfSense filterlog lines normalise allow/block decisions with five-tuples and redact secrets
   ---
-  duration_ms: 0.954721
+  duration_ms: 1.329439
   type: 'test'
   ...
 # Subtest: ScubaGear results keep the baseline policy and tool version, and untested, third-party, omitted, errored or unassessed controls are never counted as compliant (CG-146)
 ok 255 - ScubaGear results keep the baseline policy and tool version, and untested, third-party, omitted, errored or unassessed controls are never counted as compliant (CG-146)
   ---
-  duration_ms: 5.164497
+  duration_ms: 5.818876
   type: 'test'
   ...
 # Subtest: a SHALL deviation raises an alert, and a control that met the baseline before and deviates now raises a regression while a policy version change does not (CG-146)
 ok 256 - a SHALL deviation raises an alert, and a control that met the baseline before and deviates now raises a regression while a policy version change does not (CG-146)
   ---
-  duration_ms: 387.594606
+  duration_ms: 581.074169
   type: 'test'
   ...
 # Subtest: administrative sessions are checked for approved source, protocol, authorization and hours (CG-102)
 ok 257 - administrative sessions are checked for approved source, protocol, authorization and hours (CG-102)
   ---
-  duration_ms: 2.039486
+  duration_ms: 2.796306
   type: 'test'
   ...
 # Subtest: violations raise alerts and insecure management protocols in device configurations are listed (CG-102)
 ok 258 - violations raise alerts and insecure management protocols in device configurations are listed (CG-102)
   ---
-  duration_ms: 58.618472
+  duration_ms: 96.378998
   type: 'test'
   ...
 # Subtest: Intune managed devices become platform coverage with personal devices pseudonymised (CG-095)
 ok 259 - Intune managed devices become platform coverage with personal devices pseudonymised (CG-095)
   ---
-  duration_ms: 3.677308
+  duration_ms: 5.44244
   type: 'test'
   ...
 # Subtest: mobile posture raises jailbreak, compliance, encryption and stale alerts and states what each platform cannot see (CG-095)
 ok 260 - mobile posture raises jailbreak, compliance, encryption and stale alerts and states what each platform cannot see (CG-095)
   ---
-  duration_ms: 208.882459
+  duration_ms: 417.262406
   type: 'test'
   ...
 # Subtest: controls are compared with a baseline chosen by vendor and version, and the approved servers of the owner are enforced (CG-137)
 ok 261 - controls are compared with a baseline chosen by vendor and version, and the approved servers of the owner are enforced (CG-137)
   ---
-  duration_ms: 5.839012
+  duration_ms: 7.60004
   type: 'test'
   ...
 # Subtest: a control that passed before and fails now raises a regression alert, and unknown vendors or versions get no baseline (CG-137)
 ok 262 - a control that passed before and fails now raises a regression alert, and unknown vendors or versions get no baseline (CG-137)
   ---
-  duration_ms: 471.29081
+  duration_ms: 542.242238
   type: 'test'
   ...
 # Subtest: the research is recorded with official NCA sources and every obligation is a readiness item (CG-125)
 ok 263 - the research is recorded with official NCA sources and every obligation is a readiness item (CG-125)
   ---
-  duration_ms: 2.589147
+  duration_ms: 2.601351
   type: 'test'
   ...
 # Subtest: no external customer can be registered until licence, tier, residency and the other obligations are met (CG-125)
 ok 264 - no external customer can be registered until licence, tier, residency and the other obligations are met (CG-125)
   ---
-  duration_ms: 26.623758
+  duration_ms: 49.465231
   type: 'test'
   ...
 # Subtest: an expired licence closes the service again (CG-125)
 ok 265 - an expired licence closes the service again (CG-125)
   ---
-  duration_ms: 20.394845
+  duration_ms: 34.825915
   type: 'test'
   ...
 # Subtest: multi-signal correlation compacts duplicate copies while preserving important alerts and evidence (CG-113)
 ok 266 - multi-signal correlation compacts duplicate copies while preserving important alerts and evidence (CG-113)
   ---
-  duration_ms: 9.997543
+  duration_ms: 18.845397
   type: 'test'
   ...
 # Subtest: signal family classification covers endpoint, identity, network and cloud (CG-113)
 ok 267 - signal family classification covers endpoint, identity, network and cloud (CG-113)
   ---
-  duration_ms: 0.523021
+  duration_ms: 0.68897
   type: 'test'
   ...
 # Subtest: domain correlation adds central asset context and never changes source alerts (CG-113)
 ok 268 - domain correlation adds central asset context and never changes source alerts (CG-113)
   ---
-  duration_ms: 36.715678
+  duration_ms: 42.011904
   type: 'test'
   ...
 # Subtest: NAC policy assessment checks device and user authenticity and the handling of new, guest and unmanaged devices (CG-098)
 ok 269 - NAC policy assessment checks device and user authenticity and the handling of new, guest and unmanaged devices (CG-098)
   ---
-  duration_ms: 3.300341
+  duration_ms: 5.790362
   type: 'test'
   ...
 # Subtest: the declared policy is compared with NAC authentications actually observed in FreeRADIUS logs (CG-098)
 ok 270 - the declared policy is compared with NAC authentications actually observed in FreeRADIUS logs (CG-098)
   ---
-  duration_ms: 301.027465
+  duration_ms: 290.793335
   type: 'test'
   ...
 # Subtest: connections are grouped by zone and Internet exposure flags allowed inbound administrative services
 ok 271 - connections are grouped by zone and Internet exposure flags allowed inbound administrative services
   ---
-  duration_ms: 2.219504
+  duration_ms: 2.236638
   type: 'test'
   ...
 # Subtest: lateral movement needs one internal host reaching five or more internal hosts on administrative ports
 ok 272 - lateral movement needs one internal host reaching five or more internal hosts on administrative ports
   ---
-  duration_ms: 0.472076
+  duration_ms: 1.134044
   type: 'test'
   ...
 # Subtest: unusual DNS flags random-looking labels, very long names, TXT queries and many unique subdomains, but not ordinary names
 ok 273 - unusual DNS flags random-looking labels, very long names, TXT queries and many unique subdomains, but not ordinary names
   ---
-  duration_ms: 0.852228
+  duration_ms: 1.179779
   type: 'test'
   ...
 # Subtest: TLS metadata and proxy logs are parsed with privacy: no path, no query string (CG-099)
 ok 274 - TLS metadata and proxy logs are parsed with privacy: no path, no query string (CG-099)
   ---
-  duration_ms: 13.2538
+  duration_ms: 6.251626
   type: 'test'
   ...
 # Subtest: an anchor is raised only when another independent source confirms it, with stated encryption limits (CG-099)
 ok 275 - an anchor is raised only when another independent source confirms it, with stated encryption limits (CG-099)
   ---
-  duration_ms: 6.506776
+  duration_ms: 3.240648
   type: 'test'
   ...
 # Subtest: correlation runs over ingested logs from every source and raises alerts (CG-099)
 ok 276 - correlation runs over ingested logs from every source and raises alerts (CG-099)
   ---
-  duration_ms: 590.169535
+  duration_ms: 885.788294
   type: 'test'
   ...
 # Subtest: network posture assesses every area from a real IOS configuration and names each weakness (CG-096)
 ok 277 - network posture assesses every area from a real IOS configuration and names each weakness (CG-096)
   ---
-  duration_ms: 7.898175
+  duration_ms: 9.39954
   type: 'test'
   ...
 # Subtest: areas not collected, absent or unreadable are never assumed secure (CG-096)
 ok 278 - areas not collected, absent or unreadable are never assumed secure (CG-096)
   ---
-  duration_ms: 1.014994
+  duration_ms: 1.330942
   type: 'test'
   ...
 # Subtest: the converter produces evidence that raises per-finding alerts and estate coverage (CG-096)
 ok 279 - the converter produces evidence that raises per-finding alerts and estate coverage (CG-096)
   ---
-  duration_ms: 195.072349
+  duration_ms: 223.668448
   type: 'test'
   ...
 # Subtest: every NSG flow log is matched to its VNets: migrate, covered (disable to avoid double charges) or NIC-only (CG-051)
 ok 280 - every NSG flow log is matched to its VNets: migrate, covered (disable to avoid double charges) or NIC-only (CG-051)
   ---
-  duration_ms: 5.694562
+  duration_ms: 2.826874
   type: 'test'
   ...
 # Subtest: existing NSG flow log files stay readable in the common flow model until retirement (CG-051)
 ok 281 - existing NSG flow log files stay readable in the common flow model until retirement (CG-051)
   ---
-  duration_ms: 2.077888
+  duration_ms: 1.414108
   type: 'test'
   ...
 # Subtest: uncovered NSG flow logs raise alerts that become high in the last 90 days, and the plan is served with live days left (CG-051)
 ok 282 - uncovered NSG flow logs raise alerts that become high in the last 90 days, and the plan is served with live days left (CG-051)
   ---
-  duration_ms: 221.326167
+  duration_ms: 307.666447
   type: 'test'
   ...
 # Subtest: normalized records map to OCSF classes with version, source, missing fields and meaning lost (CG-103)
 ok 283 - normalized records map to OCSF classes with version, source, missing fields and meaning lost (CG-103)
   ---
-  duration_ms: 5.209962
+  duration_ms: 8.353803
   type: 'test'
   ...
 # Subtest: the OCSF export runs over stored logs and reports per-format quality (CG-103)
 ok 284 - the OCSF export runs over stored logs and reports per-format quality (CG-103)
   ---
-  duration_ms: 43.185494
+  duration_ms: 74.813564
   type: 'test'
   ...
 # Subtest: each step picks the provider by target and connector capability, not by command text (CG-120)
 ok 285 - each step picks the provider by target and connector capability, not by command text (CG-120)
   ---
-  duration_ms: 144.125891
+  duration_ms: 256.331932
   type: 'test'
   ...
 # Subtest: runs are idempotent, failed steps retry a bounded number of times and a failed required step rolls back completed steps in reverse order (CG-120)
 ok 286 - runs are idempotent, failed steps retry a bounded number of times and a failed required step rolls back completed steps in reverse order (CG-120)
   ---
-  duration_ms: 293.517127
+  duration_ms: 306.256979
   type: 'test'
   ...
 # Subtest: a cloud credential playbook completes on AWS and an unavailable required step refuses to start (CG-120)
 ok 287 - a cloud credential playbook completes on AWS and an unavailable required step refuses to start (CG-120)
   ---
-  duration_ms: 155.160566
+  duration_ms: 175.322004
   type: 'test'
   ...
 # Subtest: OT safety mode: passive first, no active scanning or validation of OT, separate safety approval, safety systems never changed (CG-100)
 ok 288 - OT safety mode: passive first, no active scanning or validation of OT, separate safety approval, safety systems never changed (CG-100)
   ---
-  duration_ms: 1589.452404
+  duration_ms: 1903.962013
   type: 'test'
   ...
 # Subtest: collectors queue locally through an outage, retry with backoff and resend without duplicates (CG-060)
 ok 289 - collectors queue locally through an outage, retry with backoff and resend without duplicates (CG-060)
   ---
-  duration_ms: 693.018322
+  duration_ms: 777.319774
   type: 'test'
   ...
 # Subtest: response jobs stale after an outage expire for re-approval while rollbacks wait and are verified (CG-060)
 ok 290 - response jobs stale after an outage expire for re-approval while rollbacks wait and are verified (CG-060)
   ---
-  duration_ms: 720.371722
+  duration_ms: 933.031078
   type: 'test'
   ...
 # Subtest: a permission is recommended for removal only after a long enough window with an owner, never for a short window, break-glass or seasonal use (CG-152)
 ok 291 - a permission is recommended for removal only after a long enough window with an owner, never for a short window, break-glass or seasonal use (CG-152)
   ---
-  duration_ms: 1.909822
+  duration_ms: 2.272606
   type: 'test'
   ...
 # Subtest: recommendations need a change request and owner approval, the dry run changes nothing, and removal is verified by a later import (CG-152)
 ok 292 - recommendations need a change request and owner approval, the dry run changes nothing, and removal is verified by a later import (CG-152)
   ---
-  duration_ms: 323.905757
+  duration_ms: 374.123456
   type: 'test'
   ...
 # Subtest: generic MFA is not phishing-resistant: methods are ranked by CISA tiers, unknown methods stay unclassified and registration is not enforcement (CG-150)
 ok 293 - generic MFA is not phishing-resistant: methods are ranked by CISA tiers, unknown methods stay unclassified and registration is not enforcement (CG-150)
   ---
-  duration_ms: 23.585531
+  duration_ms: 23.410647
   type: 'test'
   ...
 # Subtest: administrators without phishing-resistant methods, missing enforcement and successful legacy protocol sign-ins raise alerts while declared app exceptions are tracked (CG-150)
 ok 294 - administrators without phishing-resistant methods, missing enforcement and successful legacy protocol sign-ins raise alerts while declared app exceptions are tracked (CG-150)
   ---
-  duration_ms: 360.747879
+  duration_ms: 563.620158
   type: 'test'
   ...
 # Subtest: Cisco ARP, MAC table, switchport and LLDP output are parsed (CG-101)
 ok 295 - Cisco ARP, MAC table, switchport and LLDP output are parsed (CG-101)
   ---
-  duration_ms: 3.879296
+  duration_ms: 6.614206
   type: 'test'
   ...
 # Subtest: the IP-MAC-port-VLAN-user-asset path is proven before isolation and trunks, uplinks and shared hosts are refused (CG-101)
 ok 296 - the IP-MAC-port-VLAN-user-asset path is proven before isolation and trunks, uplinks and shared hosts are refused (CG-101)
   ---
-  duration_ms: 1.867503
+  duration_ms: 2.981472
   type: 'test'
   ...
 # Subtest: the converter and API expose the verified path of an asset (CG-101)
 ok 297 - the converter and API expose the verified path of an asset (CG-101)
   ---
-  duration_ms: 185.622757
+  duration_ms: 278.414926
   type: 'test'
   ...
 # Subtest: a patched KEV vulnerability on an exposed asset opens an investigation that blocks case closure until every item is concluded (CG-144)
 ok 298 - a patched KEV vulnerability on an exposed asset opens an investigation that blocks case closure until every item is concluded (CG-144)
   ---
-  duration_ms: 62.792361
+  duration_ms: 122.773387
   type: 'test'
   ...
 # Subtest: no investigation without exposure while vulnerable, and a suspicious finding escalates (CG-144)
 ok 299 - no investigation without exposure while vulnerable, and a suspicious finding escalates (CG-144)
   ---
-  duration_ms: 32.853383
+  duration_ms: 57.401082
   type: 'test'
   ...
 # Subtest: PowerShell scripts parse the same on Windows PowerShell 5.1 and PowerShell 7
 ok 300 - PowerShell scripts parse the same on Windows PowerShell 5.1 and PowerShell 7
   ---
-  duration_ms: 4.242066
+  duration_ms: 4.349004
   type: 'test'
   ...
 # Subtest: sensitive fields are dropped, masked, pseudonymised or encrypted before storage, cards and IBANs are always masked, and decryption is audited (CG-167)
 ok 301 - sensitive fields are dropped, masked, pseudonymised or encrypted before storage, cards and IBANs are always masked, and decryption is audited (CG-167)
   ---
-  duration_ms: 69.313854
+  duration_ms: 62.206957
   type: 'test'
   ...
 # Subtest: retention follows the source, source type or evidence kind, never goes below a legal minimum and never purges evidence of open alerts (CG-167)
 ok 302 - retention follows the source, source type or evidence kind, never goes below a legal minimum and never purges evidence of open alerts (CG-167)
   ---
-  duration_ms: 40.704911
+  duration_ms: 38.963372
   type: 'test'
   ...
 # Subtest: instructions aimed at a model are detected in English, Arabic and hidden characters, and normal logs are not flagged (CG-121)
 ok 303 - instructions aimed at a model are detected in English, Arabic and hidden characters, and normal logs are not flagged (CG-121)
   ---
-  duration_ms: 10.136623
+  duration_ms: 6.906323
   type: 'test'
   ...
 # Subtest: evidence reaches a model only as labelled untrusted data that cannot close its block or change the fixed policy (CG-121)
 ok 304 - evidence reaches a model only as labelled untrusted data that cannot close its block or change the fixed policy (CG-121)
   ---
-  duration_ms: 4.913587
+  duration_ms: 1.937648
   type: 'test'
   ...
 # Subtest: suggestions and proposals derived from instructing evidence are refused, model answers with instructions are rejected (CG-121)
 ok 305 - suggestions and proposals derived from instructing evidence are refused, model answers with instructions are rejected (CG-121)
   ---
-  duration_ms: 64.231881
+  duration_ms: 63.452665
   type: 'test'
   ...
 # Subtest: precision, false positives, MTTD/MTTR, device and rule coverage and response failures are measured from real triage (CG-058)
 ok 306 - precision, false positives, MTTD/MTTR, device and rule coverage and response failures are measured from real triage (CG-058)
   ---
-  duration_ms: 2888.719872
+  duration_ms: 3790.824875
   type: 'test'
   ...
 # Subtest: remediation picks the best fix for the issue, asset type and environment and states why other options do not apply (CG-067)
 ok 307 - remediation picks the best fix for the issue, asset type and environment and states why other options do not apply (CG-067)
   ---
-  duration_ms: 4.760229
+  duration_ms: 5.003399
   type: 'test'
   ...
 # Subtest: the alert API returns remediation built from the recorded asset context and evidence age (CG-067)
 ok 308 - the alert API returns remediation built from the recorded asset context and evidence age (CG-067)
   ---
-  duration_ms: 871.173901
+  duration_ms: 992.46119
   type: 'test'
   ...
 # Subtest: remote access is loopback by default and ZTNA or VPN must be configured completely (CG-053)
 ok 309 - remote access is loopback by default and ZTNA or VPN must be configured completely (CG-053)
   ---
-  duration_ms: 1.964304
+  duration_ms: 16.488316
   type: 'test'
   ...
 # Subtest: VPN mode accepts only TLS clients from the VPN pools and, with a device CA, only certificate-holding devices (CG-053)
 ok 310 - VPN mode accepts only TLS clients from the VPN pools and, with a device CA, only certificate-holding devices (CG-053)
   ---
-  duration_ms: 2.130647
+  duration_ms: 3.327581
   type: 'test'
   ...
 # Subtest: mutual TLS refuses devices without a certificate from the organisation device CA (CG-053)
 ok 311 - mutual TLS refuses devices without a certificate from the organisation device CA (CG-053)
   ---
-  duration_ms: 411.855567
+  duration_ms: 751.4055
   type: 'test'
   ...
 # Subtest: behind a Zero Trust gateway only signed, unexpired assertions for this audience from compliant devices get through (CG-053)
 ok 312 - behind a Zero Trust gateway only signed, unexpired assertions for this audience from compliant devices get through (CG-053)
   ---
-  duration_ms: 965.610427
+  duration_ms: 1133.530726
   type: 'test'
   ...
 # Subtest: the app installs on Windows desktop, tablets and phones as a standalone web app (CG-053)
 ok 313 - the app installs on Windows desktop, tablets and phones as a standalone web app (CG-053)
   ---
-  duration_ms: 88.357495
+  duration_ms: 93.709307
   type: 'test'
   ...
 # Subtest: installed, started, connected and authenticated are separate stages and a relay hides the peer (CG-141)
 ok 314 - installed, started, connected and authenticated are separate stages and a relay hides the peer (CG-141)
   ---
-  duration_ms: 84.102874
+  duration_ms: 93.883104
   type: 'test'
   ...
 # Subtest: misuse needs both an identity and a behaviour signal and is never called a compromise automatically (CG-141)
 ok 315 - misuse needs both an identity and a behaviour signal and is never called a compromise automatically (CG-141)
   ---
-  duration_ms: 54.726341
+  duration_ms: 48.135146
   type: 'test'
   ...
 # Subtest: an authorized internal session is not flagged and behaviour long after a session is not tied to it (CG-141)
 ok 316 - an authorized internal session is not flagged and behaviour long after a session is not tied to it (CG-141)
   ---
-  duration_ms: 24.653192
+  duration_ms: 32.310585
   type: 'test'
   ...
 # Subtest: all CG IDs have source, question, evidence, connector, cost, priority and restrictions without invented answers (CG-180)
 ok 317 - all CG IDs have source, question, evidence, connector, cost, priority and restrictions without invented answers (CG-180)
   ---
-  duration_ms: 255.236933
+  duration_ms: 332.147877
   type: 'test'
   ...
 # Subtest: deferred and unsupported are not accepted, and research decisions do not promote an unverified requirement (CG-180)
 ok 318 - deferred and unsupported are not accepted, and research decisions do not promote an unverified requirement (CG-180)
   ---
-  duration_ms: 31.855443
+  duration_ms: 27.976699
   type: 'test'
   ...
 # Subtest: all 1440 IDs, source lines, 12 chunks and embedded sources retain their original content
 ok 319 - all 1440 IDs, source lines, 12 chunks and embedded sources retain their original content
   ---
-  duration_ms: 246.988182
+  duration_ms: 340.415621
   type: 'test'
   ...
 # Subtest: traceability preserves raw text and never turns inventory into verified product coverage
 ok 320 - traceability preserves raw text and never turns inventory into verified product coverage
   ---
-  duration_ms: 163.698873
+  duration_ms: 216.099178
   type: 'test'
   ...
 # Subtest: subset evidence does not count as full acceptance and stale evidence is not promoted
 ok 321 - subset evidence does not count as full acceptance and stale evidence is not promoted
   ---
-  duration_ms: 186.517402
+  duration_ms: 170.049801
   type: 'test'
   ...
 # Subtest: full acceptance requires requirement-specific code, tests and a fresh passing source fingerprint
 ok 322 - full acceptance requires requirement-specific code, tests and a fresh passing source fingerprint
   ---
-  duration_ms: 175.409199
+  duration_ms: 306.504383
   type: 'test'
   ...
 # Subtest: first 300 requirements receive non-acceptance semantic triage without changing their source text
 ok 323 - first 300 requirements receive non-acceptance semantic triage without changing their source text
   ---
-  duration_ms: 166.041077
+  duration_ms: 181.298977
   type: 'test'
   ...
 # Subtest: requirements 301 through 600 receive non-acceptance semantic triage with complete non-overlapping coverage
 ok 324 - requirements 301 through 600 receive non-acceptance semantic triage with complete non-overlapping coverage
   ---
-  duration_ms: 143.72968
+  duration_ms: 192.216579
   type: 'test'
   ...
 # Subtest: the research register is complete: source, dates, summary, applicability, risks, priority, verification and decision for every idea (CG-130)
 ok 325 - the research register is complete: source, dates, summary, applicability, risks, priority, verification and decision for every idea (CG-130)
   ---
-  duration_ms: 15.323402
+  duration_ms: 18.101226
   type: 'test'
   ...
 # Subtest: invalid entries are rejected: missing source, non-https URL, accepted without a requirement, unknown dependency (CG-130)
 ok 326 - invalid entries are rejected: missing source, non-https URL, accepted without a requirement, unknown dependency (CG-130)
   ---
-  duration_ms: 4.143061
+  duration_ms: 2.478521
   type: 'test'
   ...
 # Subtest: a topic stops after enough rounds without new valuable ideas, and continues otherwise (CG-130)
 ok 327 - a topic stops after enough rounds without new valuable ideas, and continues otherwise (CG-130)
   ---
-  duration_ms: 0.422673
+  duration_ms: 0.499104
   type: 'test'
   ...
 # Subtest: the target is identified from IP, MAC, hostname or asset id and refused when identifiers are ambiguous or disagree (CG-117)
 ok 328 - the target is identified from IP, MAC, hostname or asset id and refused when identifiers are ambiguous or disagree (CG-117)
   ---
-  duration_ms: 166.488777
+  duration_ms: 203.725602
   type: 'test'
   ...
 # Subtest: impact, connector, licensed capability, management channel and dependencies are checked before isolation (CG-117)
 ok 329 - impact, connector, licensed capability, management channel and dependencies are checked before isolation (CG-117)
   ---
-  duration_ms: 265.028502
+  duration_ms: 165.780797
   type: 'test'
   ...
 # Subtest: rollout moves from isolated lab to authorized pilot to expansion only on measured gates with a second administrator (CG-062)
 ok 330 - rollout moves from isolated lab to authorized pilot to expansion only on measured gates with a second administrator (CG-062)
   ---
-  duration_ms: 2539.223618
+  duration_ms: 2748.766054
   type: 'test'
   ...
 # Subtest: route origin validation follows RFC 6811 and own prefixes are checked for ROA coverage and loose maxLength (CG-135)
 ok 331 - route origin validation follows RFC 6811 and own prefixes are checked for ROA coverage and loose maxLength (CG-135)
   ---
-  duration_ms: 279.761004
+  duration_ms: 276.433428
   type: 'test'
   ...
 # Subtest: hijacks, leaks and missing filters raise alerts and the impact lists the services inside the prefix (CG-135)
 ok 332 - hijacks, leaks and missing filters raise alerts and the impact lists the services inside the prefix (CG-135)
   ---
-  duration_ms: 155.653593
+  duration_ms: 208.943884
   type: 'test'
   ...
 # Subtest: a network without BGP is reported as not applicable and announcement changes are shown between exports (CG-135)
 ok 333 - a network without BGP is reported as not applicable and announcement changes are shown between exports (CG-135)
   ---
-  duration_ms: 338.012985
+  duration_ms: 483.142658
   type: 'test'
   ...
 # Subtest: leases are exact, ticketed and second-approved, expire on the enforcement layer, and reconciliation finds overdue, unenforced, orphan and early-removed rules after an outage (CG-172)
 ok 334 - leases are exact, ticketed and second-approved, expire on the enforcement layer, and reconciliation finds overdue, unenforced, orphan and early-removed rules after an outage (CG-172)
   ---
-  duration_ms: 94.195003
+  duration_ms: 151.53479
   type: 'test'
   ...
 # Subtest: rule changes are versioned and signed, the approved version keeps running, rollback restores a signed version and tampering is refused (CG-066)
 ok 335 - rule changes are versioned and signed, the approved version keeps running, rollback restores a signed version and tampering is refused (CG-066)
   ---
-  duration_ms: 1452.880957
+  duration_ms: 1945.66851
   type: 'test'
   ...
 # Subtest: rule packs move between installations only signed by a trusted publisher and arrive as drafts (CG-066)
 ok 336 - rule packs move between installations only signed by a trusted publisher and arrive as drafts (CG-066)
   ---
-  duration_ms: 2659.097396
+  duration_ms: 3144.693194
   type: 'test'
   ...
 # Subtest: Detection-as-Code versions environment tuning, measures false positives and keeps the signed version active after a failed update (CG-111)
 ok 337 - Detection-as-Code versions environment tuning, measures false positives and keeps the signed version active after a failed update (CG-111)
   ---
-  duration_ms: 1114.708254
+  duration_ms: 1321.026194
   type: 'test'
   ...
 # Subtest: Entra and Google app access is inventoried with consent policy, verified or reviewed apps, high-risk scopes and user counts only, and risky access raises alerts (CG-159)
 ok 338 - Entra and Google app access is inventoried with consent policy, verified or reviewed apps, high-risk scopes and user counts only, and risky access raises alerts (CG-159)
   ---
-  duration_ms: 54.494928
+  duration_ms: 56.871756
   type: 'test'
   ...
 # Subtest: file sharing is counted without names and only under a privacy policy, and content is never imported (CG-159)
 ok 339 - file sharing is counted without names and only under a privacy policy, and content is never imported (CG-159)
   ---
-  duration_ms: 341.400676
+  duration_ms: 396.81763
   type: 'test'
   ...
 # Subtest: every action type has one tier with graduated approvals, confirmation and change-window rules (CG-119)
 ok 340 - every action type has one tier with graduated approvals, confirmation and change-window rules (CG-119)
   ---
-  duration_ms: 1.768648
+  duration_ms: 1.835748
   type: 'test'
   ...
 # Subtest: low-impact runs after one approval; destructive shutdown needs a safety approver, typed confirmation and a change window (CG-119)
 ok 341 - low-impact runs after one approval; destructive shutdown needs a safety approver, typed confirmation and a change window (CG-119)
   ---
-  duration_ms: 96.374051
+  duration_ms: 64.858993
   type: 'test'
   ...
 # Subtest: detonation runs only in a registered isolated sandbox after independent approval and stops on any isolation breach (CG-093)
 ok 342 - detonation runs only in a registered isolated sandbox after independent approval and stops on any isolation breach (CG-093)
   ---
-  duration_ms: 2866.190111
+  duration_ms: 3472.208448
   type: 'test'
   ...
 # Subtest: connector secrets are encrypted at rest, write-only, released only to delegated sources and rotated on schedule (CG-055)
 ok 343 - connector secrets are encrypted at rest, write-only, released only to delegated sources and rotated on schedule (CG-055)
   ---
-  duration_ms: 1876.745607
+  duration_ms: 1880.907449
   type: 'test'
   ...
 # Subtest: ModSecurity and AWS WAF logs normalise to WAF records with block decisions and rule signatures
 ok 344 - ModSecurity and AWS WAF logs normalise to WAF records with block decisions and rule signatures
   ---
-  duration_ms: 3.523078
+  duration_ms: 3.916243
   type: 'test'
   ...
 # Subtest: dnsmasq/Pi-hole, Zeek conn, FreeRADIUS and Cloudflare Access logs normalise to DNS security, NDR, NAC and ZTNA records
 ok 345 - dnsmasq/Pi-hole, Zeek conn, FreeRADIUS and Cloudflare Access logs normalise to DNS security, NDR, NAC and ZTNA records
   ---
-  duration_ms: 1.90357
+  duration_ms: 2.420602
   type: 'test'
   ...
 # Subtest: the platform checks its own administrators, setup token, transport, audit chain, dependencies and backups (CG-128)
 ok 346 - the platform checks its own administrators, setup token, transport, audit chain, dependencies and backups (CG-128)
   ---
-  duration_ms: 38.842548
+  duration_ms: 45.703493
   type: 'test'
   ...
 # Subtest: code changes against a signed release are detected and raise CG-SELF-TAMPER-128 (CG-128)
 ok 347 - code changes against a signed release are detected and raise CG-SELF-TAMPER-128 (CG-128)
   ---
-  duration_ms: 156.292619
+  duration_ms: 169.534825
   type: 'test'
   ...
 # Subtest: encrypted platform backups are restore-tested; a wrong passphrase or a tampered file fails (CG-128)
 ok 348 - encrypted platform backups are restore-tested; a wrong passphrase or a tampered file fails (CG-128)
   ---
-  duration_ms: 551.661524
+  duration_ms: 688.122869
   type: 'test'
   ...
 # Subtest: the backup script reads the passphrase from the environment and records a restore-tested backup (CG-128)
 ok 349 - the backup script reads the passphrase from the environment and records a restore-tested backup (CG-128)
   ---
-  duration_ms: 494.099082
+  duration_ms: 533.362145
   type: 'test'
   ...
 # Subtest: namespaces are judged by effective mTLS mode and identity-tier authorization, and without a mesh the checks are not applicable (CG-151)
 ok 350 - namespaces are judged by effective mTLS mode and identity-tier authorization, and without a mesh the checks are not applicable (CG-151)
   ---
-  duration_ms: 3.776003
+  duration_ms: 13.414891
   type: 'test'
   ...
 # Subtest: service credentials are reviewed for authentication, secrets, lifetime and rotation and gaps raise alerts (CG-151)
 ok 351 - service credentials are reviewed for authentication, secrets, lifetime and rotation and gaps raise alerts (CG-151)
   ---
-  duration_ms: 402.599755
+  duration_ms: 387.914145
   type: 'test'
   ...
 # Subtest: every simulation states its coverage and qualification, and an unqualified or stale result is never applied to a sensitive production firewall (CG-176)
 ok 352 - every simulation states its coverage and qualification, and an unqualified or stale result is never applied to a sensitive production firewall (CG-176)
   ---
-  duration_ms: 59.261859
+  duration_ms: 87.955753
   type: 'test'
   ...
 # Subtest: on-call shifts refuse overlaps, show coverage gaps and drive escalation by severity service level (CG-127)
 ok 353 - on-call shifts refuse overlaps, show coverage gaps and drive escalation by severity service level (CG-127)
   ---
-  duration_ms: 73.923369
+  duration_ms: 46.12417
   type: 'test'
   ...
 # Subtest: tickets get priority and due dates; closure needs a root cause, lessons for true positives and a second reviewer for high cases (CG-127)
 ok 354 - tickets get priority and due dates; closure needs a root cause, lessons for true positives and a second reviewer for high cases (CG-127)
   ---
-  duration_ms: 38.718034
+  duration_ms: 29.997683
   type: 'test'
   ...
 # Subtest: tabletop exercises record participants and findings and can produce lessons (CG-127)
 ok 355 - tabletop exercises record participants and findings and can produce lessons (CG-127)
   ---
-  duration_ms: 33.218068
+  duration_ms: 35.339127
   type: 'test'
   ...
 # Subtest: OIDC SSO signs users in only with a verified, MFA-backed ID token and maps IdP groups to the least role and site scope (CG-052)
 ok 356 - OIDC SSO signs users in only with a verified, MFA-backed ID token and maps IdP groups to the least role and site scope (CG-052)
   ---
-  duration_ms: 1197.031145
+  duration_ms: 1337.232952
   type: 'test'
   ...
 # Subtest: ID token verification also accepts the acr route to MFA and rejects unsupported algorithms (CG-052)
 ok 357 - ID token verification also accepts the acr route to MFA and rejects unsupported algorithms (CG-052)
   ---
-  duration_ms: 21.777198
+  duration_ms: 49.211562
   type: 'test'
   ...
 # Subtest: SBOM components are matched to OSV ranges and gaps in identifiers, hashes and licences are counted (CG-106)
 ok 358 - SBOM components are matched to OSV ranges and gaps in identifiers, hashes and licences are counted (CG-106)
   ---
-  duration_ms: 4.679748
+  duration_ms: 8.324979
   type: 'test'
   ...
 # Subtest: CI/CD review finds unpinned actions, risky triggers, broad permissions, printed and committed secrets; this repository is clean (CG-106)
 ok 359 - CI/CD review finds unpinned actions, risky triggers, broad permissions, printed and committed secrets; this repository is clean (CG-106)
   ---
-  duration_ms: 264.751239
+  duration_ms: 269.994833
   type: 'test'
   ...
 # Subtest: artifacts are verified by checksum, signature and SLSA provenance, and the evidence alerts on failures (CG-106)
 ok 360 - artifacts are verified by checksum, signature and SLSA provenance, and the evidence alerts on failures (CG-106)
   ---
-  duration_ms: 254.986917
+  duration_ms: 328.523114
   type: 'test'
   ...
 # Subtest: hardening gaps from the communications guidance are found in owned device exports and carrier equipment is out of scope without authorization (CG-140)
 ok 361 - hardening gaps from the communications guidance are found in owned device exports and carrier equipment is out of scope without authorization (CG-140)
   ---
-  duration_ms: 146.272767
+  duration_ms: 177.805472
   type: 'test'
   ...
 # Subtest: undeclared mirroring and GRE tunnels and ACL entries or static routes added between exports raise technique alerts (CG-140)
 ok 362 - undeclared mirroring and GRE tunnels and ACL entries or static routes added between exports raise technique alerts (CG-140)
   ---
-  duration_ms: 234.230722
+  duration_ms: 236.216647
   type: 'test'
   ...
 # Subtest: each tenant is a separate instance with its own data, keys, audit chain and identities (CG-059)
 ok 363 - each tenant is a separate instance with its own data, keys, audit chain and identities (CG-059)
   ---
-  duration_ms: 1814.173379
+  duration_ms: 2196.990295
   type: 'test'
   ...
 # Subtest: tenant limits refuse telemetry with an alert, retention ages out activity only, both admin with MFA (CG-059)
 ok 364 - tenant limits refuse telemetry with an alert, retention ages out activity only, both admin with MFA (CG-059)
   ---
-  duration_ms: 1732.45519
+  duration_ms: 1922.102494
   type: 'test'
   ...
 # Subtest: threat intelligence records source, dates, confidence, expiry and redistribution rights (CG-112)
 ok 365 - threat intelligence records source, dates, confidence, expiry and redistribution rights (CG-112)
   ---
-  duration_ms: 400.894341
+  duration_ms: 401.908566
   type: 'test'
   ...
 # Subtest: untrusted and expired IOC matches stay context-only, never block, and redistribution rights are enforced (CG-112)
 ok 366 - untrusted and expired IOC matches stay context-only, never block, and redistribution rights are enforced (CG-112)
   ---
-  duration_ms: 379.44362
+  duration_ms: 463.863107
   type: 'test'
   ...
 # Subtest: SOC shell exposes every required navigation destination as an operable view
 ok 367 - SOC shell exposes every required navigation destination as an operable view
   ---
-  duration_ms: 10.14009
+  duration_ms: 6.671493
   type: 'test'
   ...
 # Subtest: bilingual RTL and responsive contracts cover desktop, tablet and mobile layouts
 ok 368 - bilingual RTL and responsive contracts cover desktop, tablet and mobile layouts
   ---
-  duration_ms: 13.222111
+  duration_ms: 4.41651
   type: 'test'
   ...
 # Subtest: security posture UI keeps unknown, not configured and unverified evidence explicit
 ok 369 - security posture UI keeps unknown, not configured and unverified evidence explicit
   ---
-  duration_ms: 3.97737
+  duration_ms: 2.369247
   type: 'test'
   ...
 # Subtest: discovery view exposes authorization, evidence boundaries and central asset observations
 ok 370 - discovery view exposes authorization, evidence boundaries and central asset observations
   ---
-  duration_ms: 2.963078
+  duration_ms: 2.432495
   type: 'test'
   ...
 # Subtest: settings exposes all operating modes and the PC visibility boundary
 ok 371 - settings exposes all operating modes and the PC visibility boundary
   ---
-  duration_ms: 6.375629
+  duration_ms: 5.874029
   type: 'test'
   ...
 # Subtest: action review exposes dry run, impact, approval lifecycle, verification, audit and rollback evidence
 ok 372 - action review exposes dry run, impact, approval lifecycle, verification, audit and rollback evidence
   ---
-  duration_ms: 5.756518
+  duration_ms: 11.861262
   type: 'test'
   ...
 # Subtest: response view exposes every typed CG-029 action and authenticated connector evidence without raw commands
 ok 373 - response view exposes every typed CG-029 action and authenticated connector evidence without raw commands
   ---
-  duration_ms: 6.521163
+  duration_ms: 11.417683
   type: 'test'
   ...
 # Subtest: response view marks permanent service work as CG-030 high risk with preflight, recovery and separate safety approval
 ok 374 - response view marks permanent service work as CG-030 high risk with preflight, recovery and separate safety approval
   ---
-  duration_ms: 7.860855
+  duration_ms: 18.873071
   type: 'test'
   ...
 # Subtest: response view exposes CG-031 exact temporary permits, independent approval and expiration evidence
 ok 375 - response view exposes CG-031 exact temporary permits, independent approval and expiration evidence
   ---
-  duration_ms: 6.371792
+  duration_ms: 15.518039
   type: 'test'
   ...
 # Subtest: response safety contract enforces CG-033 management-channel and protected-infrastructure guards
 ok 376 - response safety contract enforces CG-033 management-channel and protected-infrastructure guards
   ---
-  duration_ms: 12.126075
+  duration_ms: 18.721211
   type: 'test'
   ...
 # Subtest: settings exposes CG-034 recent MFA two-person control bounded break-glass and append-only evidence
 ok 377 - settings exposes CG-034 recent MFA two-person control bounded break-glass and append-only evidence
   ---
-  duration_ms: 8.859799
+  duration_ms: 10.269678
   type: 'test'
   ...
 # Subtest: CG-035 incident playbooks cover supported incident types and gate low-risk automation behind approval
 ok 378 - CG-035 incident playbooks cover supported incident types and gate low-risk automation behind approval
   ---
-  duration_ms: 13.943394
+  duration_ms: 8.262833
   type: 'test'
   ...
 # Subtest: CG-036 local analyst exposes bilingual what why evidence confidence and solution without an external model
 ok 379 - CG-036 local analyst exposes bilingual what why evidence confidence and solution without an external model
   ---
-  duration_ms: 11.966255
+  duration_ms: 24.334198
   type: 'test'
   ...
 # Subtest: CG-037 analyst shows a recorded source for every claim and withholds unsupported facts
 ok 380 - CG-037 analyst shows a recorded source for every claim and withholds unsupported facts
   ---
-  duration_ms: 6.860969
+  duration_ms: 5.742934
   type: 'test'
   ...
 # Subtest: CG-038 keeps local analysis primary and gates optional cloud use behind consent and fixed redaction
 ok 381 - CG-038 keeps local analysis primary and gates optional cloud use behind consent and fixed redaction
   ---
-  duration_ms: 6.763947
+  duration_ms: 12.043873
   type: 'test'
   ...
 # Subtest: source health UI distinguishes managed agents, log forwarders and delivery failures
 ok 382 - source health UI distinguishes managed agents, log forwarders and delivery failures
   ---
-  duration_ms: 3.997578
+  duration_ms: 5.861947
   type: 'test'
   ...
 # Subtest: remote access UI distinguishes application presence, connection phase and evidence assessment
 ok 383 - remote access UI distinguishes application presence, connection phase and evidence assessment
   ---
-  duration_ms: 8.533387
+  duration_ms: 5.410832
   type: 'test'
   ...
 # Subtest: policies view maps all six NIST CSF 2.0 functions to evidence and coverage gaps
 ok 384 - policies view maps all six NIST CSF 2.0 functions to evidence and coverage gaps
   ---
-  duration_ms: 38.678856
+  duration_ms: 16.818824
   type: 'test'
   ...
 # Subtest: policies view exposes a versioned threat model for every registered environment
 ok 385 - policies view exposes a versioned threat model for every registered environment
   ---
-  duration_ms: 5.343552
+  duration_ms: 4.638476
   type: 'test'
   ...
 # Subtest: reports view exposes the institutional risk register and review deadlines
 ok 386 - reports view exposes the institutional risk register and review deadlines
   ---
-  duration_ms: 4.457251
+  duration_ms: 4.98795
   type: 'test'
   ...
 # Subtest: reports view exposes a legacy compatibility matrix without converting not-tested into support
 ok 387 - reports view exposes a legacy compatibility matrix without converting not-tested into support
   ---
-  duration_ms: 4.242838
+  duration_ms: 3.925
   type: 'test'
   ...
 # Subtest: reports view exposes evidence-backed legacy compensating controls through migration
 ok 388 - reports view exposes evidence-backed legacy compensating controls through migration
   ---
-  duration_ms: 9.04205
+  duration_ms: 2.959021
   type: 'test'
   ...
 # Subtest: reports view exposes backup copy separation, immutability, change monitoring and permission review
 ok 389 - reports view exposes backup copy separation, immutability, change monitoring and permission review
   ---
-  duration_ms: 3.516135
+  duration_ms: 9.86875
   type: 'test'
   ...
 # Subtest: reports view keeps backup presence separate from restore readiness and measured RPO or RTO
 ok 390 - reports view keeps backup presence separate from restore readiness and measured RPO or RTO
   ---
-  duration_ms: 4.662545
+  duration_ms: 6.66435
   type: 'test'
   ...
 # Subtest: reports view exposes ordered incident recovery and blocks reconnection before threat clearance
 ok 391 - reports view exposes ordered incident recovery and blocks reconnection before threat clearance
   ---
-  duration_ms: 3.656128
+  duration_ms: 4.460983
   type: 'test'
   ...
 # Subtest: reports view exposes evidence-gated network and SOC resilience controls with an expiring automatic policy fail-safe
 ok 392 - reports view exposes evidence-gated network and SOC resilience controls with an expiring automatic policy fail-safe
   ---
-  duration_ms: 4.911983
+  duration_ms: 10.344582
   type: 'test'
   ...
 # Subtest: identity view exposes AD and Entra privilege, change, service-account, trust and sign-in policy audit evidence
 ok 393 - identity view exposes AD and Entra privilege, change, service-account, trust and sign-in policy audit evidence
   ---
-  duration_ms: 9.919055
+  duration_ms: 12.50396
   type: 'test'
   ...
 # Subtest: identity view exposes per-device Windows LAPS policy, rotation failures and secret-view audit metadata without secret values
 ok 394 - identity view exposes per-device Windows LAPS policy, rotation failures and secret-view audit metadata without secret values
   ---
-  duration_ms: 19.18718
+  duration_ms: 5.24452
   type: 'test'
   ...
 # Subtest: identity view exposes AD CS services and issuance, Kerberos delegation, legacy NTLM and access-decided authentication changes
 ok 395 - identity view exposes AD CS services and issuance, Kerberos delegation, legacy NTLM and access-decided authentication changes
   ---
-  duration_ms: 11.055027
+  duration_ms: 9.464773
   type: 'test'
   ...
 # Subtest: identity view exposes JIT and PIM, PAW posture, temporary administrative sessions and high-sensitivity review evidence
 ok 396 - identity view exposes JIT and PIM, PAW posture, temporary administrative sessions and high-sensitivity review evidence
   ---
-  duration_ms: 4.205067
+  duration_ms: 5.713068
   type: 'test'
   ...
 # Subtest: identity view inventories SaaS OAuth applications and service identities with owners, credential rotation, permissions and activities
 ok 397 - identity view inventories SaaS OAuth applications and service identities with owners, credential rotation, permissions and activities
   ---
-  duration_ms: 3.651149
+  duration_ms: 5.327135
   type: 'test'
   ...
 # Subtest: identity view correlates sign-in MFA token privilege file resource and network evidence without confirming an attack
 ok 398 - identity view correlates sign-in MFA token privilege file resource and network evidence without confirming an attack
   ---
-  duration_ms: 4.396867
+  duration_ms: 5.712016
   type: 'test'
   ...
 # Subtest: identity view shows help desk reset verification approval audit and temporary-access follow-up without secret values
 ok 399 - identity view shows help desk reset verification approval audit and temporary-access follow-up without secret values
   ---
-  duration_ms: 4.549533
+  duration_ms: 5.718437
   type: 'test'
   ...
 # Subtest: threats view shows process causality tree, persistence changes, connections and masked command lines without a malware verdict
 ok 400 - threats view shows process causality tree, persistence changes, connections and masked command lines without a malware verdict
   ---
-  duration_ms: 3.812221
+  duration_ms: 5.792307
   type: 'test'
   ...
 # Subtest: threats view shows defense tamper classification between authorized change, fault and suspected deliberate tampering
 ok 401 - threats view shows defense tamper classification between authorized change, fault and suspected deliberate tampering
   ---
-  duration_ms: 4.551257
+  duration_ms: 8.657612
   type: 'test'
   ...
 # Subtest: threats view shows anti-ransomware posture with CFA/ASR availability, file-activity indicators, backup integrity and recovery store
 ok 402 - threats view shows anti-ransomware posture with CFA/ASR availability, file-activity indicators, backup integrity and recovery store
   ---
-  duration_ms: 4.335793
+  duration_ms: 6.081218
   type: 'test'
   ...
 # Subtest: discover view shows the sequential discovery run with ordered stages, merged devices, neighbour links and a read-only local exporter
 ok 403 - discover view shows the sequential discovery run with ordered stages, merged devices, neighbour links and a read-only local exporter
   ---
-  duration_ms: 6.736486
+  duration_ms: 7.913559
   type: 'test'
   ...
 # Subtest: data sources view shows the distributed 20,000-device collector plan and the measured single-node benchmark
 ok 404 - data sources view shows the distributed 20,000-device collector plan and the measured single-node benchmark
   ---
-  duration_ms: 5.128399
+  duration_ms: 5.534583
   type: 'test'
   ...
 # Subtest: data sources view shows optional managed-device agents and both agents stay read only
 ok 405 - data sources view shows optional managed-device agents and both agents stay read only
   ---
-  duration_ms: 5.22994
+  duration_ms: 12.84921
   type: 'test'
   ...
 # Subtest: policies view shows sensitive change monitoring and the snapshot monitor stays read only
 ok 406 - policies view shows sensitive change monitoring and the snapshot monitor stays read only
   ---
-  duration_ms: 5.309659
+  duration_ms: 6.037746
   type: 'test'
   ...
 # Subtest: threats view lists the versioned malware, ransomware and tamper detection rules with alert counts
 ok 407 - threats view lists the versioned malware, ransomware and tamper detection rules with alert counts
   ---
-  duration_ms: 3.058897
+  duration_ms: 3.61577
   type: 'test'
   ...
 # Subtest: vulnerabilities view shows software and update inventory linked to imported catalogs by installed version, and the exporter is read only
 ok 408 - vulnerabilities view shows software and update inventory linked to imported catalogs by installed version, and the exporter is read only
   ---
-  duration_ms: 5.283941
+  duration_ms: 5.821321
   type: 'test'
   ...
 # Subtest: identity view shows directory integration with group and privilege change monitoring, and the snapshot exporter is read only
 ok 409 - identity view shows directory integration with group and privilege change monitoring, and the snapshot exporter is read only
   ---
-  duration_ms: 5.061905
+  duration_ms: 5.563097
   type: 'test'
   ...
 # Subtest: identity view shows identity threat findings and the account posture exporter is read only
 ok 410 - identity view shows identity threat findings and the account posture exporter is read only
   ---
-  duration_ms: 3.338793
+  duration_ms: 3.691533
   type: 'test'
   ...
 # Subtest: no evidence schema field name is one that the secret redactor would erase
 ok 411 - no evidence schema field name is one that the secret redactor would erase
   ---
-  duration_ms: 6.328782
+  duration_ms: 8.171672
   type: 'test'
   ...
 # Subtest: settings view offers just-in-time privilege requests with approval, revocation and visible expiry
 ok 412 - settings view offers just-in-time privilege requests with approval, revocation and visible expiry
   ---
-  duration_ms: 3.5134
+  duration_ms: 4.01601
   type: 'test'
   ...
 # Subtest: events view shows normalised logs from every supported source family
 ok 413 - events view shows normalised logs from every supported source family
   ---
-  duration_ms: 3.259374
+  duration_ms: 3.724374
   type: 'test'
   ...
 # Subtest: network map view shows connection zones, Internet exposure, unusual DNS and lateral movement, and the connection exporter is read only
 ok 414 - network map view shows connection zones, Internet exposure, unusual DNS and lateral movement, and the connection exporter is read only
   ---
-  duration_ms: 3.024232
+  duration_ms: 3.400698
   type: 'test'
   ...
 # Subtest: every browser script parses as valid JavaScript
 ok 415 - every browser script parses as valid JavaScript
   ---
-  duration_ms: 166.471194
+  duration_ms: 272.741506
   type: 'test'
   ...
 # Subtest: policies view shows the firewall rule analyzer and the Windows rule exporter is read only
 ok 416 - policies view shows the firewall rule analyzer and the Windows rule exporter is read only
   ---
-  duration_ms: 3.802983
+  duration_ms: 6.820632
   type: 'test'
   ...
 # Subtest: network map view shows device versions, DNS, VPN and management monitoring and both collectors keep secrets out
 ok 417 - network map view shows device versions, DNS, VPN and management monitoring and both collectors keep secrets out
   ---
-  duration_ms: 2.464262
+  duration_ms: 6.660743
   type: 'test'
   ...
 # Subtest: data sources view shows security control integrations for DNS security, WAF, IDS/IPS, NAC, NDR and ZTNA
 ok 418 - data sources view shows security control integrations for DNS security, WAF, IDS/IPS, NAC, NDR and ZTNA
   ---
-  duration_ms: 3.143046
+  duration_ms: 7.262519
   type: 'test'
   ...
 # Subtest: data sources view shows device capability negotiation with the reason for every unavailable capability
 ok 419 - data sources view shows device capability negotiation with the reason for every unavailable capability
   ---
-  duration_ms: 3.663782
+  duration_ms: 12.818524
   type: 'test'
   ...
 # Subtest: network map shows controller topology with device health and no guessed links
 ok 420 - network map shows controller topology with device health and no guessed links
   ---
-  duration_ms: 3.432528
+  duration_ms: 3.937934
   type: 'test'
   ...
 # Subtest: case view reconstructs the incident with proven timeline and graph separate from the attack-path hypothesis
 ok 421 - case view reconstructs the incident with proven timeline and graph separate from the attack-path hypothesis
   ---
-  duration_ms: 5.40583
+  duration_ms: 12.43198
   type: 'test'
   ...
 # Subtest: AI analyst shows typed catalog proposals, their human decision state and rejected raw-command attempts
 ok 422 - AI analyst shows typed catalog proposals, their human decision state and rejected raw-command attempts
   ---
-  duration_ms: 3.682106
+  duration_ms: 17.636997
   type: 'test'
   ...
 # Subtest: vulnerabilities view measures detection during tests and lists detection gaps
 ok 423 - vulnerabilities view measures detection during tests and lists detection gaps
   ---
-  duration_ms: 3.441595
+  duration_ms: 13.274828
   type: 'test'
   ...
 # Subtest: vulnerabilities view shows the non-bypassable critical production validation safety floor
 ok 424 - vulnerabilities view shows the non-bypassable critical production validation safety floor
   ---
-  duration_ms: 5.375964
+  duration_ms: 5.851296
   type: 'test'
   ...
 # Subtest: vulnerabilities view shows the three validation tiers, their enforced rules and out-of-plan runs
 ok 425 - vulnerabilities view shows the three validation tiers, their enforced rules and out-of-plan runs
   ---
-  duration_ms: 6.726487
+  duration_ms: 6.008562
   type: 'test'
   ...
 # Subtest: vulnerabilities view ranks risk with visible factors, evidence and the CVSS-only rank for comparison
 ok 426 - vulnerabilities view ranks risk with visible factors, evidence and the CVSS-only rank for comparison
   ---
-  duration_ms: 3.99891
+  duration_ms: 3.368477
   type: 'test'
   ...
 # Subtest: vulnerabilities view shows authorized assessment scopes, feed freshness, KEV/EPSS/CVSS enrichment and exposure evidence
 ok 427 - vulnerabilities view shows authorized assessment scopes, feed freshness, KEV/EPSS/CVSS enrichment and exposure evidence
   ---
-  duration_ms: 4.314142
+  duration_ms: 3.578371
   type: 'test'
   ...
 # Subtest: network map view renders a bounded visibility-gap registry without guessed topology
 ok 428 - network map view renders a bounded visibility-gap registry without guessed topology
   ---
-  duration_ms: 5.870382
+  duration_ms: 5.514957
   type: 'test'
   ...
 # Subtest: asset detail renders ownership, business context, site, sensitivity, maintenance and criticality evidence
 ok 429 - asset detail renders ownership, business context, site, sensitivity, maintenance and criticality evidence
   ---
-  duration_ms: 5.082433
+  duration_ms: 4.806541
   type: 'test'
   ...
 # Subtest: asset detail renders lifecycle versions, support dates, extended support and the owned upgrade or replacement plan
 ok 430 - asset detail renders lifecycle versions, support dates, extended support and the owned upgrade or replacement plan
   ---
-  duration_ms: 18.742796
+  duration_ms: 6.027467
   type: 'test'
   ...
 # Subtest: browser markup respects the style-src CSP and uses pattern attributes that compile under the v flag
 ok 431 - browser markup respects the style-src CSP and uses pattern attributes that compile under the v flag
   ---
-  duration_ms: 8.838889
+  duration_ms: 5.289104
   type: 'test'
   ...
 # Subtest: every server description has an Arabic version and the interface shows it in the interface language
 ok 432 - every server description has an Arabic version and the interface shows it in the interface language
   ---
-  duration_ms: 3.992088
+  duration_ms: 5.603442
   type: 'test'
   ...
 # Subtest: cloud view shows AWS coverage per account and service with every gap and active finding
 ok 433 - cloud view shows AWS coverage per account and service with every gap and active finding
   ---
-  duration_ms: 3.083594
+  duration_ms: 4.060744
   type: 'test'
   ...
 # Subtest: cloud view reviews temporary least-privilege access with the reason for every violation (CG-049)
 ok 434 - cloud view reviews temporary least-privilege access with the reason for every violation (CG-049)
   ---
-  duration_ms: 2.278784
+  duration_ms: 3.672727
   type: 'test'
   ...
 # Subtest: cloud view unifies inventory, alerts, policies, access, regional gaps and charges across providers (CG-050)
 ok 435 - cloud view unifies inventory, alerts, policies, access, regional gaps and charges across providers (CG-050)
   ---
-  duration_ms: 3.585425
+  duration_ms: 4.887432
   type: 'test'
   ...
 # Subtest: cloud view plans the NSG to VNet flow log migration with days left and an action per NSG (CG-051)
 ok 436 - cloud view plans the NSG to VNet flow log migration with days left and an action per NSG (CG-051)
   ---
-  duration_ms: 2.275348
+  duration_ms: 3.994219
   type: 'test'
   ...
 # Subtest: login offers SSO with clear refusal reasons, settings manage SSO and per-user tenant/site/area scope, and site-limited users get a scoped workspace (CG-052)
 ok 437 - login offers SSO with clear refusal reasons, settings manage SSO and per-user tenant/site/area scope, and site-limited users get a scoped workspace (CG-052)
   ---
-  duration_ms: 2.202331
+  duration_ms: 3.414183
   type: 'test'
   ...
 # Subtest: settings explain how CyberGuard is reached remotely and whether devices must prove compliance (CG-053)
 ok 438 - settings explain how CyberGuard is reached remotely and whether devices must prove compliance (CG-053)
   ---
-  duration_ms: 2.337655
+  duration_ms: 3.383466
   type: 'test'
   ...
 # Subtest: settings manage connector secrets as write-only metadata with rotation status and explain separation of duties (CG-055)
 ok 439 - settings manage connector secrets as write-only metadata with rotation status and explain separation of duties (CG-055)
   ---
-  duration_ms: 2.209144
+  duration_ms: 3.486408
   type: 'test'
   ...
 # Subtest: threats show measured detection and response quality and alerts take an analyst disposition (CG-058)
 ok 440 - threats show measured detection and response quality and alerts take an analyst disposition (CG-058)
   ---
-  duration_ms: 6.803622
+  duration_ms: 3.805286
   type: 'test'
   ...
 # Subtest: settings show the tenant isolation model, resource usage against limits and retention (CG-059)
 ok 441 - settings show the tenant isolation model, resource usage against limits and retention (CG-059)
   ---
-  duration_ms: 5.972132
+  duration_ms: 3.291002
   type: 'test'
   ...
 # Subtest: response shows outage reconciliation: waiting jobs, expired jobs, verified rollbacks and delivery backlog (CG-060)
 ok 442 - response shows outage reconciliation: waiting jobs, expired jobs, verified rollbacks and delivery backlog (CG-060)
   ---
-  duration_ms: 2.484891
+  duration_ms: 3.316821
   type: 'test'
   ...
 # Subtest: settings show rollout stages with measured gates and second-administrator approval (CG-062)
 ok 443 - settings show rollout stages with measured gates and second-administrator approval (CG-062)
   ---
-  duration_ms: 3.730237
+  duration_ms: 5.290747
   type: 'test'
   ...
 # Subtest: achievements state whether the final development prompt may be generated and what blocks it (CG-063)
 ok 444 - achievements state whether the final development prompt may be generated and what blocks it (CG-063)
   ---
-  duration_ms: 2.894349
+  duration_ms: 1.782628
   type: 'test'
   ...
 # Subtest: incidents show the documented incident study library with stage visibility here, rules, response and prevention (CG-064)
 ok 445 - incidents show the documented incident study library with stage visibility here, rules, response and prevention (CG-064)
   ---
-  duration_ms: 2.407415
+  duration_ms: 6.66963
   type: 'test'
   ...
 # Subtest: threats manage detection hypotheses from published evidence with manual testing and independent approval (CG-065)
 ok 446 - threats manage detection hypotheses from published evidence with manual testing and independent approval (CG-065)
   ---
-  duration_ms: 2.586301
+  duration_ms: 3.427498
   type: 'test'
   ...
 # Subtest: threats show signed rule versions with rollback and signed update packs from trusted publishers (CG-066)
 ok 447 - threats show signed rule versions with rollback and signed update packs from trusted publishers (CG-066)
   ---
-  duration_ms: 3.680073
+  duration_ms: 3.454148
   type: 'test'
   ...
 # Subtest: threats show Detection-as-Code quality gates environment tuning false positives and signed rollback (CG-111)
 ok 448 - threats show Detection-as-Code quality gates environment tuning false positives and signed rollback (CG-111)
   ---
-  duration_ms: 2.814329
+  duration_ms: 3.824492
   type: 'test'
   ...
 # Subtest: threats show indicator source, dates, confidence, expiry, redistribution rights and no automatic block (CG-112)
 ok 449 - threats show indicator source, dates, confidence, expiry, redistribution rights and no automatic block (CG-112)
   ---
-  duration_ms: 3.965218
+  duration_ms: 5.547017
   type: 'test'
   ...
 # Subtest: threats correlate endpoint identity network and cloud while preserving important alerts (CG-113)
 ok 450 - threats correlate endpoint identity network and cloud while preserving important alerts (CG-113)
   ---
-  duration_ms: 6.611581
+  duration_ms: 3.617745
   type: 'test'
   ...
 # Subtest: alert details show the best fix for the environment with non-applicable options, verification and uncertainty (CG-067)
 ok 451 - alert details show the best fix for the environment with non-applicable options, verification and uncertainty (CG-067)
   ---
-  duration_ms: 2.770687
+  duration_ms: 3.667107
   type: 'test'
   ...
 # Subtest: vulnerabilities show the external attack surface of authorized assets with not-probed targets (CG-072)
 ok 452 - vulnerabilities show the external attack surface of authorized assets with not-probed targets (CG-072)
   ---
-  duration_ms: 2.148
+  duration_ms: 3.239396
   type: 'test'
   ...
 # Subtest: vulnerabilities show prevention governance with owners, due dates, time-boxed exceptions and quality measures (CG-074)
 ok 453 - vulnerabilities show prevention governance with owners, due dates, time-boxed exceptions and quality measures (CG-074)
   ---
-  duration_ms: 2.432232
+  duration_ms: 2.503478
   type: 'test'
   ...
 # Subtest: threats show suspicious file triage without execution with YARA, signature, reputation and quarantine (CG-092)
 ok 454 - threats show suspicious file triage without execution with YARA, signature, reputation and quarantine (CG-092)
   ---
-  duration_ms: 10.774249
+  duration_ms: 2.135308
   type: 'test'
   ...
 # Subtest: threats show isolated lab detonation as not enabled until a sandbox is registered, with independent approval (CG-093)
 ok 455 - threats show isolated lab detonation as not enabled until a sandbox is registered, with independent approval (CG-093)
   ---
-  duration_ms: 2.348205
+  duration_ms: 2.252889
   type: 'test'
   ...
 # Subtest: sources show Linux security coverage with eBPF reasons, sudo and persistence changes (CG-094)
 ok 456 - sources show Linux security coverage with eBPF reasons, sudo and persistence changes (CG-094)
   ---
-  duration_ms: 2.124516
+  duration_ms: 2.213746
   type: 'test'
   ...
 # Subtest: sources show macOS, mobile and BYOD coverage with platform visibility limits and privacy (CG-095)
 ok 457 - sources show macOS, mobile and BYOD coverage with platform visibility limits and privacy (CG-095)
   ---
-  duration_ms: 2.293382
+  duration_ms: 2.254802
   type: 'test'
   ...
 # Subtest: the network map shows posture by area with not-collected and not-readable states (CG-096)
 ok 458 - the network map shows posture by area with not-collected and not-readable states (CG-096)
   ---
-  duration_ms: 2.296969
+  duration_ms: 2.352806
   type: 'test'
   ...
 # Subtest: firewall review separates traffic classes and computes the impact of a change before applying it (CG-097)
 ok 459 - firewall review separates traffic classes and computes the impact of a change before applying it (CG-097)
   ---
-  duration_ms: 2.399812
+  duration_ms: 2.388733
   type: 'test'
   ...
 # Subtest: the network map shows NAC and Zero Trust posture per site against observed authentications (CG-098)
 ok 460 - the network map shows NAC and Zero Trust posture per site against observed authentications (CG-098)
   ---
-  duration_ms: 2.114256
+  duration_ms: 2.176797
   type: 'test'
   ...
 # Subtest: threats show cross-source network correlation with confirming sources and encryption limits (CG-099)
 ok 461 - threats show cross-source network correlation with confirming sources and encryption limits (CG-099)
   ---
-  duration_ms: 3.456874
+  duration_ms: 2.390716
   type: 'test'
   ...
 # Subtest: discovery shows OT/ICS safety mode with passive-first, scan exclusions, safety approvals and NIST SP 800-82 guidance (CG-100)
 ok 462 - discovery shows OT/ICS safety mode with passive-first, scan exclusions, safety approvals and NIST SP 800-82 guidance (CG-100)
   ---
-  duration_ms: 2.568228
+  duration_ms: 2.605879
   type: 'test'
   ...
 # Subtest: asset details show the verified IP-MAC-port-VLAN-user path before isolation (CG-101)
 ok 463 - asset details show the verified IP-MAC-port-VLAN-user path before isolation (CG-101)
   ---
-  duration_ms: 4.48344
+  duration_ms: 5.200598
   type: 'test'
   ...
 # Subtest: the network map shows management plane protection with session violations and insecure protocols (CG-102)
 ok 464 - the network map shows management plane protection with session violations and insecure protocols (CG-102)
   ---
-  duration_ms: 2.087535
+  duration_ms: 2.298714
   type: 'test'
   ...
 # Subtest: events show the OCSF normalization layer with per-format missing fields and meaning lost (CG-103)
 ok 465 - events show the OCSF normalization layer with per-format missing fields and meaning lost (CG-103)
   ---
-  duration_ms: 2.181131
+  duration_ms: 2.434388
   type: 'test'
   ...
 # Subtest: cloud shows detection coverage per provider and domain with control-plane-only storage (CG-104)
 ok 466 - cloud shows detection coverage per provider and domain with control-plane-only storage (CG-104)
   ---
-  duration_ms: 2.144993
+  duration_ms: 2.311068
   type: 'test'
   ...
 # Subtest: cloud shows Kubernetes and container security with per-cluster source coverage (CG-105)
 ok 467 - cloud shows Kubernetes and container security with per-cluster source coverage (CG-105)
   ---
-  duration_ms: 2.08442
+  duration_ms: 2.224536
   type: 'test'
   ...
 # Subtest: vulnerabilities show the software supply chain per project: SBOM, CI/CD review and artifact verification (CG-106)
 ok 468 - vulnerabilities show the software supply chain per project: SBOM, CI/CD review and artifact verification (CG-106)
   ---
-  duration_ms: 2.650091
+  duration_ms: 6.281352
   type: 'test'
   ...
 # Subtest: vulnerabilities show API and web security from WAF events and authorized URL checks (CG-107)
 ok 469 - vulnerabilities show API and web security from WAF events and authorized URL checks (CG-107)
   ---
-  duration_ms: 4.765619
+  duration_ms: 2.478913
   type: 'test'
   ...
 # Subtest: identity shows email security: domain posture, analysed messages and forwarding rules (CG-108)
 ok 470 - identity shows email security: domain posture, analysed messages and forwarding rules (CG-108)
   ---
-  duration_ms: 2.481174
+  duration_ms: 2.313182
   type: 'test'
   ...
 # Subtest: cloud shows data security posture and unusual egress without content inspection (CG-109)
 ok 471 - cloud shows data security posture and unusual egress without content inspection (CG-109)
   ---
-  duration_ms: 2.243067
+  duration_ms: 2.257327
   type: 'test'
   ...
 # Subtest: threats shows the ATT&CK and D3FEND mapping with live status and a Navigator layer download (CG-110)
 ok 472 - threats shows the ATT&CK and D3FEND mapping with live status and a Navigator layer download (CG-110)
   ---
-  duration_ms: 2.811794
+  duration_ms: 2.64367
   type: 'test'
   ...
 # Subtest: incidents show the evidence vault with integrity of evidence, events and the audit chain (CG-114)
 ok 473 - incidents show the evidence vault with integrity of evidence, events and the audit chain (CG-114)
   ---
-  duration_ms: 2.576944
+  duration_ms: 2.43027
   type: 'test'
   ...
 # Subtest: vulnerabilities show the detection validation lab with expected and observed alerts per scenario (CG-115)
 ok 474 - vulnerabilities show the detection validation lab with expected and observed alerts per scenario (CG-115)
   ---
-  duration_ms: 2.709863
+  duration_ms: 2.596311
   type: 'test'
   ...
 # Subtest: events show the hunt workbench with time queries, saved hunts, notes and reports (CG-116)
 ok 475 - events show the hunt workbench with time queries, saved hunts, notes and reports (CG-116)
   ---
-  duration_ms: 3.299979
+  duration_ms: 3.082432
   type: 'test'
   ...
 # Subtest: response shows a read-only preflight across IP, MAC, hostname and cloud id with blocking checks (CG-117)
 ok 476 - response shows a read-only preflight across IP, MAC, hostname and cloud id with blocking checks (CG-117)
   ---
-  duration_ms: 3.463066
+  duration_ms: 2.479062
   type: 'test'
   ...
 # Subtest: response shows control outcomes: independent verification, duration in force and failed rollbacks (CG-118)
 ok 477 - response shows control outcomes: independent verification, duration in force and failed rollbacks (CG-118)
   ---
-  duration_ms: 5.500338
+  duration_ms: 3.712101
   type: 'test'
   ...
 # Subtest: response shows the four safety tiers, actions awaiting confirmation and change windows (CG-119)
 ok 478 - response shows the four safety tiers, actions awaiting confirmation and change windows (CG-119)
   ---
-  duration_ms: 4.001606
+  duration_ms: 2.747616
   type: 'test'
   ...
 # Subtest: response shows cross-provider playbooks with the provider choice per step and runs (CG-120)
 ok 479 - response shows cross-provider playbooks with the provider choice per step and runs (CG-120)
   ---
-  duration_ms: 4.256394
+  duration_ms: 3.019624
   type: 'test'
   ...
 # Subtest: the AI analyst shows the prompt-injection defense with refusals and a scan form (CG-121)
 ok 480 - the AI analyst shows the prompt-injection defense with refusals and a scan form (CG-121)
   ---
-  duration_ms: 3.887803
+  duration_ms: 3.795668
   type: 'test'
   ...
 # Subtest: AI explanations show dated cited snapshots, uncertainty per claim and stored answers (CG-122)
 ok 481 - AI explanations show dated cited snapshots, uncertainty per claim and stored answers (CG-122)
   ---
-  duration_ms: 3.89723
+  duration_ms: 4.176791
   type: 'test'
   ...
 # Subtest: viewers can open every page: panels backed by admin or analyst APIs are skipped, not fatal
 ok 482 - viewers can open every page: panels backed by admin or analyst APIs are skipped, not fatal
   ---
-  duration_ms: 3.42262
+  duration_ms: 2.650513
   type: 'test'
   ...
 # Subtest: the AI analyst shows the evaluation suite, the daily cloud budget and estimated tokens (CG-123)
 ok 483 - the AI analyst shows the evaluation suite, the daily cloud budget and estimated tokens (CG-123)
   ---
-  duration_ms: 3.930363
+  duration_ms: 5.068531
   type: 'test'
   ...
 # Subtest: policies show the NCA evidence mapping with applicability and an export, without a compliance claim (CG-124)
 ok 484 - policies show the NCA evidence mapping with applicability and an export, without a compliance claim (CG-124)
   ---
-  duration_ms: 3.298908
+  duration_ms: 3.088894
   type: 'test'
   ...
 # Subtest: settings show managed SOC readiness with licence, residency and customer registration (CG-125)
 ok 485 - settings show managed SOC readiness with licence, residency and customer registration (CG-125)
   ---
-  duration_ms: 2.872789
+  duration_ms: 3.118559
   type: 'test'
   ...
 # Subtest: settings show tenant isolation, the residency map, full export and two-person erasure (CG-126)
 ok 486 - settings show tenant isolation, the residency map, full export and two-person erasure (CG-126)
   ---
-  duration_ms: 3.193651
+  duration_ms: 3.404264
   type: 'test'
   ...
 # Subtest: incidents show the SOC workflow: on-call, escalations, tickets, closure policy, lessons and exercises (CG-127)
 ok 487 - incidents show the SOC workflow: on-call, escalations, tickets, closure policy, lessons and exercises (CG-127)
   ---
-  duration_ms: 3.471541
+  duration_ms: 3.238445
   type: 'test'
   ...
 # Subtest: settings show the platform self-defense posture and how to make a restore-tested backup (CG-128)
 ok 488 - settings show the platform self-defense posture and how to make a restore-tested backup (CG-128)
   ---
-  duration_ms: 2.62261
+  duration_ms: 2.871527
   type: 'test'
   ...
 # Subtest: sources show the capacity and budget model from the measured profile (CG-129)
 ok 489 - sources show the capacity and budget model from the measured profile (CG-129)
   ---
-  duration_ms: 3.425185
+  duration_ms: 3.705839
   type: 'test'
   ...
 # Subtest: reports show the research evidence register with saturation per topic (CG-130)
 ok 490 - reports show the research evidence register with saturation per topic (CG-130)
   ---
-  duration_ms: 3.253543
+  duration_ms: 2.966124
   type: 'test'
   ...
 # Subtest: the network map shows network change safety with required flows and before/after analysis (CG-131)
 ok 491 - the network map shows network change safety with required flows and before/after analysis (CG-131)
   ---
-  duration_ms: 4.050528
+  duration_ms: 4.327434
   type: 'test'
   ...
 # Subtest: the network map shows intended versus observed state with per-difference review and a NetBox patch (CG-132)
 ok 492 - the network map shows intended versus observed state with per-difference review and a NetBox patch (CG-132)
   ---
-  duration_ms: 2.824468
+  duration_ms: 2.794242
   type: 'test'
   ...
 # Subtest: the network map shows the change impact graph with roles, declarations and per-action assessment (CG-133)
 ok 493 - the network map shows the change impact graph with roles, declarations and per-action assessment (CG-133)
   ---
-  duration_ms: 3.17753
+  duration_ms: 3.15625
   type: 'test'
   ...
 # Subtest: the network map shows layer-2 security posture per device and signals with their confidence and benign causes (CG-134)
 ok 494 - the network map shows layer-2 security posture per device and signals with their confidence and benign causes (CG-134)
   ---
-  duration_ms: 4.78174
+  duration_ms: 3.996874
   type: 'test'
   ...
 # Subtest: the network map shows BGP routing security with ROV, prefix filters, ROA coverage, impact and the draft status of NIST SP 800-189 Rev. 1 (CG-135)
 ok 495 - the network map shows BGP routing security with ROV, prefix filters, ROA coverage, impact and the draft status of NIST SP 800-189 Rev. 1 (CG-135)
   ---
-  duration_ms: 3.270685
+  duration_ms: 3.916603
   type: 'test'
   ...
 # Subtest: the network map shows wireless and guest network assurance with SSIDs, rogue APs and RF coverage limits (CG-136)
 ok 496 - the network map shows wireless and guest network assurance with SSIDs, rogue APs and RF coverage limits (CG-136)
   ---
-  duration_ms: 3.333243
+  duration_ms: 2.861008
   type: 'test'
   ...
 # Subtest: the network map shows the management-plane audit with the version baseline, compliance and regressions (CG-137)
 ok 497 - the network map shows the management-plane audit with the version baseline, compliance and regressions (CG-137)
   ---
-  duration_ms: 2.544943
+  duration_ms: 2.854466
   type: 'test'
   ...
 # Subtest: the sources page shows the vendor adapter registry with function-level support and lab tests (CG-138)
 ok 498 - the sources page shows the vendor adapter registry with function-level support and lab tests (CG-138)
   ---
-  duration_ms: 2.927591
+  duration_ms: 2.979449
   type: 'test'
   ...
 # Subtest: the threats page shows multi-signal attack cases with state, signals, missing visibility and response steps (CG-139)
 ok 499 - the threats page shows multi-signal attack cases with state, signals, missing visibility and response steps (CG-139)
   ---
-  duration_ms: 2.705305
+  duration_ms: 3.589652
   type: 'test'
   ...
 # Subtest: the network map shows the telecom / Salt Typhoon study with owned-device scope, findings and advisory CVEs (CG-140)
 ok 500 - the network map shows the telecom / Salt Typhoon study with owned-device scope, findings and advisory CVEs (CG-140)
   ---
-  duration_ms: 2.432352
+  duration_ms: 5.765226
   type: 'test'
   ...
 # Subtest: the remote page shows remote-access correlation with separate stages, peers and identity plus behaviour evidence (CG-141)
 ok 501 - the remote page shows remote-access correlation with separate stages, peers and identity plus behaviour evidence (CG-141)
   ---
-  duration_ms: 2.3727
+  duration_ms: 2.452162
   type: 'test'
   ...
 # Subtest: the identity page shows the identity-to-endpoint chain with proven and account-only links (CG-142)
 ok 502 - the identity page shows the identity-to-endpoint chain with proven and account-only links (CG-142)
   ---
-  duration_ms: 2.403008
+  duration_ms: 2.471248
   type: 'test'
   ...
 # Subtest: the events page shows hypothesis-based hunting with required data, exclusions, retention and three outcomes (CG-143)
 ok 503 - the events page shows hypothesis-based hunting with required data, exclusions, retention and three outcomes (CG-143)
   ---
-  duration_ms: 2.594797
+  duration_ms: 2.617852
   type: 'test'
   ...
 # Subtest: the events page shows post-patch investigations with per-item evidence, conclusions and closure (CG-144)
 ok 504 - the events page shows post-patch investigations with per-item evidence, conclusions and closure (CG-144)
   ---
-  duration_ms: 3.639817
+  duration_ms: 2.475446
   type: 'test'
   ...
 # Subtest: the threats page shows attack technique coverage by evidence with missing evidence and a detection test form (CG-145)
 ok 505 - the threats page shows attack technique coverage by evidence with missing evidence and a detection test form (CG-145)
   ---
-  duration_ms: 3.932446
+  duration_ms: 15.486399
   type: 'test'
   ...
 # Subtest: the identity page shows the Microsoft 365 baseline with deviations, policy versions, unassessed products and least privilege (CG-146)
 ok 506 - the identity page shows the Microsoft 365 baseline with deviations, policy versions, unassessed products and least privilege (CG-146)
   ---
-  duration_ms: 2.966053
+  duration_ms: 2.727027
   type: 'test'
   ...
 # Subtest: the identity page shows Google Workspace baselines compared with Microsoft 365 by area, with edition and log limits (CG-147)
 ok 507 - the identity page shows Google Workspace baselines compared with Microsoft 365 by area, with edition and log limits (CG-147)
   ---
-  duration_ms: 2.514927
+  duration_ms: 2.919117
   type: 'test'
   ...
 # Subtest: the identity page shows AWS IAM Access Analyzer analyses with state, cost, regional scope and zone of trust (CG-148)
 ok 508 - the identity page shows AWS IAM Access Analyzer analyses with state, cost, regional scope and zone of trust (CG-148)
   ---
-  duration_ms: 2.61253
+  duration_ms: 2.58481
   type: 'test'
   ...
 # Subtest: the identity page shows Entra workload identities with Conditional Access coverage, changes, sign-in deviations and product limits (CG-149)
 ok 509 - the identity page shows Entra workload identities with Conditional Access coverage, changes, sign-in deviations and product limits (CG-149)
   ---
-  duration_ms: 2.675348
+  duration_ms: 2.743277
   type: 'test'
   ...
 # Subtest: the identity page shows phishing-resistant authentication posture by tier, enforcement, legacy protocols and app exceptions (CG-150)
 ok 510 - the identity page shows phishing-resistant authentication posture by tier, enforcement, legacy protocols and app exceptions (CG-150)
   ---
-  duration_ms: 2.27635
+  duration_ms: 2.607212
   type: 'test'
   ...
 # Subtest: the cloud page shows service-to-service zero trust with mTLS, authorization tier, credentials and certificate lifetime (CG-151)
 ok 511 - the cloud page shows service-to-service zero trust with mTLS, authorization tier, credentials and certificate lifetime (CG-151)
   ---
-  duration_ms: 2.121309
+  duration_ms: 2.124108
   type: 'test'
   ...
 # Subtest: the identity page shows permission reduction recommendations with decisions, a change workflow and a dry-run report (CG-152)
 ok 512 - the identity page shows permission reduction recommendations with decisions, a change workflow and a dry-run report (CG-152)
   ---
-  duration_ms: 2.848553
+  duration_ms: 4.205435
   type: 'test'
   ...
 # Subtest: the cloud page shows the attack path evidence graph separating validated external reachability from inferred paths (CG-153)
 ok 513 - the cloud page shows the attack path evidence graph separating validated external reachability from inferred paths (CG-153)
   ---
-  duration_ms: 2.538452
+  duration_ms: 2.29147
   type: 'test'
   ...
 # Subtest: the cloud page shows GCP attack exposure from Security Command Center without inventing scores (CG-154)
 ok 514 - the cloud page shows GCP attack exposure from Security Command Center without inventing scores (CG-154)
   ---
-  duration_ms: 2.086463
+  duration_ms: 2.999196
   type: 'test'
   ...
 # Subtest: the cloud page shows AWS account and Region completeness with Security Hub CSPM history limits (CG-155)
 ok 515 - the cloud page shows AWS account and Region completeness with Security Hub CSPM history limits (CG-155)
   ---
-  duration_ms: 2.40481
+  duration_ms: 3.419263
   type: 'test'
   ...
 # Subtest: the cloud page shows Azure JIT coverage, request log and least-privilege permissions (CG-156)
 ok 516 - the cloud page shows Azure JIT coverage, request log and least-privilege permissions (CG-156)
   ---
-  duration_ms: 2.301868
+  duration_ms: 7.053527
   type: 'test'
   ...
 # Subtest: the risk page shows AWS Backup Vault Lock mode, reversibility, cost risk and restore proof (CG-157)
 ok 517 - the risk page shows AWS Backup Vault Lock mode, reversibility, cost risk and restore proof (CG-157)
   ---
-  duration_ms: 2.298561
+  duration_ms: 3.733385
   type: 'test'
   ...
 # Subtest: the cloud page shows the signed artifact integrity register and Kubernetes image admission (CG-158)
 ok 518 - the cloud page shows the signed artifact integrity register and Kubernetes image admission (CG-158)
   ---
-  duration_ms: 2.086354
+  duration_ms: 2.931038
   type: 'test'
   ...
 # Subtest: the identity page shows SaaS app-to-app access, consent policy, shadow IT and privacy-gated file sharing (CG-159)
 ok 519 - the identity page shows SaaS app-to-app access, consent policy, shadow IT and privacy-gated file sharing (CG-159)
   ---
-  duration_ms: 3.597859
+  duration_ms: 4.340678
   type: 'test'
   ...
 # Subtest: the cloud page shows the collection cost and permissions preview and the no-deletion stop (CG-160)
 ok 520 - the cloud page shows the collection cost and permissions preview and the no-deletion stop (CG-160)
   ---
-  duration_ms: 2.235032
+  duration_ms: 2.477579
   type: 'test'
   ...
 # Subtest: the threats page shows stateful correlation rules with stages, windows, allow-lists, sample tests and replay (CG-161)
 ok 521 - the threats page shows stateful correlation rules with stages, windows, allow-lists, sample tests and replay (CG-161)
   ---
-  duration_ms: 2.75621
+  duration_ms: 2.349409
   type: 'test'
   ...
 # Subtest: the sources page shows the event data contract, parse failure rate and field completeness per connector (CG-162)
 ok 522 - the sources page shows the event data contract, parse failure rate and field completeness per connector (CG-162)
   ---
-  duration_ms: 2.722436
+  duration_ms: 3.175847
   type: 'test'
   ...
 # Subtest: the sources page shows independent visibility-loss events with cause, assessment and affected rules, never as compromise (CG-163)
 ok 523 - the sources page shows independent visibility-loss events with cause, assessment and affected rules, never as compromise (CG-163)
   ---
-  duration_ms: 2.902955
+  duration_ms: 2.943822
   type: 'test'
   ...
 # Subtest: the threats page shows the decoy register with D3FEND techniques, isolation, approval and touches (CG-164)
 ok 524 - the threats page shows the decoy register with D3FEND techniques, isolation, approval and touches (CG-164)
   ---
-  duration_ms: 2.036189
+  duration_ms: 2.137432
   type: 'test'
   ...
 # Subtest: the threats page shows the detection content lifecycle with lab backtest, canary gates and automatic rollbacks (CG-165)
 ok 525 - the threats page shows the detection content lifecycle with lab backtest, canary gates and automatic rollbacks (CG-165)
   ---
-  duration_ms: 2.238429
+  duration_ms: 2.371731
   type: 'test'
   ...
 # Subtest: the incidents page separates observed events, suspicious indicators, verified incidents and confirmed compromises (CG-166)
 ok 526 - the incidents page separates observed events, suspicious indicators, verified incidents and confirmed compromises (CG-166)
   ---
-  duration_ms: 2.582965
+  duration_ms: 2.478862
   type: 'test'
   ...
 # Subtest: the policies page shows minimization rules, built-in detectors and retention by source and legal obligation (CG-167)
 ok 527 - the policies page shows minimization rules, built-in detectors and retention by source and legal obligation (CG-167)
   ---
-  duration_ms: 2.344818
+  duration_ms: 2.294106
   type: 'test'
   ...
 # Subtest: the sources page shows event volume, refusals, lateness, queue lag, parser errors and detection time with the rate effect (CG-168)
 ok 528 - the sources page shows event volume, refusals, lateness, queue lag, parser errors and detection time with the rate effect (CG-168)
   ---
-  duration_ms: 2.846539
+  duration_ms: 2.660873
   type: 'test'
   ...
 # Subtest: the threats page shows staged and active feed versions with source date, licence, diff and decisions (CG-169)
 ok 529 - the threats page shows staged and active feed versions with source date, licence, diff and decisions (CG-169)
   ---
-  duration_ms: 7.624321
+  duration_ms: 2.971505
   type: 'test'
   ...
 # Subtest: the response page shows management paths, survival tests, out-of-band recovery and isolation proven or not (CG-170)
 ok 530 - the response page shows management paths, survival tests, out-of-band recovery and isolation proven or not (CG-170)
   ---
-  duration_ms: 2.36167
+  duration_ms: 2.740572
   type: 'test'
   ...
 # Subtest: the response page offers the blast radius calculator for the four change types with unknown needing human review (CG-171)
 ok 531 - the response page offers the blast radius calculator for the four change types with unknown needing human review (CG-171)
   ---
-  duration_ms: 5.534431
+  duration_ms: 3.074377
   type: 'test'
   ...
 # Subtest: the response page shows rule leases with approved expiry, device timer, revocation deadline and reconciled status (CG-172)
 ok 532 - the response page shows rule leases with approved expiry, device timer, revocation deadline and reconciled status (CG-172)
   ---
-  duration_ms: 2.461887
+  duration_ms: 3.624297
   type: 'test'
   ...
 # Subtest: the response page shows the evidence-backed action ledger with chain head and export (CG-173)
 ok 533 - the response page shows the evidence-backed action ledger with chain head and export (CG-173)
   ---
-  duration_ms: 7.598784
+  duration_ms: 4.070121
   type: 'test'
   ...
 # Subtest: the response page shows critical assets and composite plans with two approvals and window or out-of-band recovery (CG-174)
 ok 534 - the response page shows critical assets and composite plans with two approvals and window or out-of-band recovery (CG-174)
   ---
-  duration_ms: 6.571717
+  duration_ms: 11.199041
   type: 'test'
   ...
 # Subtest: the response page shows change IDs, provider request IDs, restore methods and supersedes (CG-175)
 ok 535 - the response page shows change IDs, provider request IDs, restore methods and supersedes (CG-175)
   ---
-  duration_ms: 2.7081
+  duration_ms: 2.786638
   type: 'test'
   ...
 # Subtest: the response page shows simulation coverage, what is not modelled and each simulation qualification (CG-176)
 ok 536 - the response page shows simulation coverage, what is not modelled and each simulation qualification (CG-176)
   ---
-  duration_ms: 6.560336
+  duration_ms: 2.53134
   type: 'test'
   ...
 # Subtest: the response page shows each source privilege, token rotation state and write grants (CG-177)
 ok 537 - the response page shows each source privilege, token rotation state and write grants (CG-177)
   ---
-  duration_ms: 6.495785
+  duration_ms: 2.405144
   type: 'test'
   ...
 # Subtest: the policies page maps systems to the assessed CIS benchmark with licence and version checks (CG-178)
 ok 538 - the policies page maps systems to the assessed CIS benchmark with licence and version checks (CG-178)
   ---
-  duration_ms: 2.563368
+  duration_ms: 2.582405
   type: 'test'
   ...
 # Subtest: the policies page shows the crypto-agility inventory with legacy findings, post-quantum readiness and FIPS references (CG-179)
 ok 539 - the policies page shows the crypto-agility inventory with legacy findings, post-quantum readiness and FIPS references (CG-179)
   ---
-  duration_ms: 6.450088
+  duration_ms: 2.953721
   type: 'test'
   ...
 # Subtest: Achievements dashboard displays all CG traceability states and requirement detail fields (CG-180)
 ok 540 - Achievements dashboard displays all CG traceability states and requirement detail fields (CG-180)
   ---
-  duration_ms: 7.991901
+  duration_ms: 10.830171
   type: 'test'
   ...
 # Subtest: every safe scenario raises exactly its expected alerts in isolation and production is untouched (CG-115)
 ok 541 - every safe scenario raises exactly its expected alerts in isolation and production is untouched (CG-115)
   ---
-  duration_ms: 269.265853
+  duration_ms: 386.160532
   type: 'test'
   ...
 # Subtest: a broken rule is caught: the missed detection is reported and raises CG-VALIDATION-MISS-115 (CG-115)
 ok 542 - a broken rule is caught: the missed detection is reported and raises CG-VALIDATION-MISS-115 (CG-115)
   ---
-  duration_ms: 47.08003
+  duration_ms: 111.217773
   type: 'test'
   ...
 # Subtest: stored lab events replay through the current rules and are compared with what production raised (CG-115)
 ok 543 - stored lab events replay through the current rules and are compared with what production raised (CG-115)
   ---
-  duration_ms: 81.867872
+  duration_ms: 249.322866
   type: 'test'
   ...
 # Subtest: a visibility loss is an independent stored event with cause, affected rules and an assessment that is never compromise, and it closes when the source reports again (CG-163)
 ok 544 - a visibility loss is an independent stored event with cause, affected rules and an assessment that is never compromise, and it closes when the source reports again (CG-163)
   ---
-  duration_ms: 57.272325
+  duration_ms: 61.160347
   type: 'test'
   ...
 # Subtest: tampering, cleared logs and clock changes create visibility losses that correlation rules use, and authorised changes are not alerted (CG-163)
 ok 545 - tampering, cleared logs and clock changes create visibility losses that correlation rules use, and authorised changes are not alerted (CG-163)
   ---
-  duration_ms: 45.724948
+  duration_ms: 42.808862
   type: 'test'
   ...
 # Subtest: CISA KEV, FIRST EPSS and NVD CVE 2.0 feeds parse into dated intelligence entries with CVSS, attack vector and ransomware use
 ok 546 - CISA KEV, FIRST EPSS and NVD CVE 2.0 feeds parse into dated intelligence entries with CVSS, attack vector and ransomware use
   ---
-  duration_ms: 12.937217
+  duration_ms: 8.557164
   type: 'test'
   ...
 # Subtest: NVD application CPE matches become catalog version ranges; OS/hardware CPEs and single-word products need a version after them or the vendor alias
 ok 547 - NVD application CPE matches become catalog version ranges; OS/hardware CPEs and single-word products need a version after them or the vendor alias
   ---
-  duration_ms: 2.301347
+  duration_ms: 1.423876
   type: 'test'
   ...
 # Subtest: authorized scope networks match IPv4 and IPv6 addresses by prefix
 ok 548 - authorized scope networks match IPv4 and IPv6 addresses by prefix
   ---
-  duration_ms: 5.917159
+  duration_ms: 6.206291
   type: 'test'
   ...
 # Subtest: feed converter writes vulnerability.intel and vulnerability.catalog telemetry, filtered to requested CVEs, without uploading
 ok 549 - feed converter writes vulnerability.intel and vulnerability.catalog telemetry, filtered to requested CVEs, without uploading
   ---
-  duration_ms: 589.59382
+  duration_ms: 716.17309
   type: 'test'
   ...
 # Subtest: the web check scope is authorized, current, URL-listed and refuses rate probes on production (CG-107)
 ok 550 - the web check scope is authorized, current, URL-listed and refuses rate probes on production (CG-107)
   ---
-  duration_ms: 1.537775
+  duration_ms: 2.247769
   type: 'test'
   ...
 # Subtest: a weak API is found out and CyberGuard itself passes; evidence keeps no query strings and raises alerts (CG-107)
 ok 551 - a weak API is found out and CyberGuard itself passes; evidence keeps no query strings and raises alerts (CG-107)
   ---
-  duration_ms: 2306.927722
+  duration_ms: 2544.24919
   type: 'test'
   ...
 # Subtest: Windows 4624 type10 maps to authentication, preserves A/B separation and raw provenance
 ok 552 - Windows 4624 type10 maps to authentication, preserves A/B separation and raw provenance
   ---
-  duration_ms: 17.732751
+  duration_ms: 11.290973
   type: 'test'
   ...
 # Subtest: non-RDP logons are explicitly skipped; failure without source remains unknown
 ok 553 - non-RDP logons are explicitly skipped; failure without source remains unknown
   ---
-  duration_ms: 1.267668
+  duration_ms: 0.917629
   type: 'test'
   ...
 # Subtest: Windows logon correlation is scoped to boot and rejects records from before boot
 ok 554 - Windows logon correlation is scoped to boot and rejects records from before boot
   ---
-  duration_ms: 1.240036
+  duration_ms: 0.927146
   type: 'test'
   ...
 # Subtest: Windows logoff closes the correlated session without erasing previously observed source identity
 ok 555 - Windows logoff closes the correlated session without erasing previously observed source identity
   ---
-  duration_ms: 50.407331
+  duration_ms: 39.924911
   type: 'test'
   ...
 # Subtest: SSIDs are inventoried with their security, 802.1X and RADIUS, management frame protection and guest isolation (CG-136)
 ok 556 - SSIDs are inventoried with their security, 802.1X and RADIUS, management frame protection and guest isolation (CG-136)
   ---
-  duration_ms: 4.567868
+  duration_ms: 4.315781
   type: 'test'
   ...
 # Subtest: rogue APs are corroborated only when seen on the wired network, neighbours are not alerted and RF coverage limits are stated (CG-136)
 ok 557 - rogue APs are corroborated only when seen on the wired network, neighbours are not alerted and RF coverage limits are stated (CG-136)
   ---
-  duration_ms: 216.727945
+  duration_ms: 290.005468
   type: 'test'
   ...
 # Subtest: without switch port maps a rogue over the air stays a single signal, and bad exports are refused (CG-136)
 ok 558 - without switch port maps a rogue over the air stays a single signal, and bad exports are refused (CG-136)
   ---
-  duration_ms: 108.803365
+  duration_ms: 169.918751
   type: 'test'
   ...
 # Subtest: service principals are classed by Conditional Access coverage and credential, consent and app role changes raise alerts (CG-149)
 ok 559 - service principals are classed by Conditional Access coverage and credential, consent and app role changes raise alerts (CG-149)
   ---
-  duration_ms: 52.856574
+  duration_ms: 88.214046
   type: 'test'
   ...
 # Subtest: a service principal sign-in from a new country or address after its own history raises an alert, and managed identities and multitenant apps are never shown as covered (CG-149)
 ok 560 - a service principal sign-in from a new country or address after its own history raises an alert, and managed identities and multitenant apps are never shown as covered (CG-149)
   ---
-  duration_ms: 316.625808
+  duration_ms: 416.402993
   type: 'test'
   ...
 1..560
@@ -3367,4 +3367,4 @@ ok 560 - a service principal sign-in from a new country or address after its own
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 23328.476949
+# duration_ms 26019.551254
