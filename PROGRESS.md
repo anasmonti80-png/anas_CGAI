@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-193 — under verification / قيد التحقق:** offline read-only Entra risk-adaptive CA import, reported policy and sign-in results, hidden/unknown distinction, required P2/Entra Suite licensing coverage, emergency direct exclusions and independently evidenced tested break-glass; bilingual UI, no automatic broad block or provider write. Six focused tests and two access-scope tests passed 8/8. Local full suite 620 pass/1 platform-only skip, zero failures twice on final source; 227/227 smoke. Actual all-platform CI and Chromium pending; no CG-194 before verification. Authorized enterprise lab remains missing. See docs/engineering/CG-193_CHECKPOINT_AR.md.
+
 - **CG-192 implementation verified (partial acceptance):** CG-192 engineering verified on recovered source a26b9fee21f8c406ba09e1754a3247cac6e8089c; identical source fingerprint b8e612a9651e8e15076053b6bb58d80f84138c58bd14f6e8d3ad102d9dbd10c7. Actual local Linux Node/SQLite: 614 pass, 1 platform-only skip, zero fail; 225/225 smoke; actual GitHub Actions 46624126171 Windows and Ubuntu 614 pass/1 skip, macOS 613 pass/2 skips, each 225/225 smoke, real Chromium Arabic/English and no page errors. Local Chromium executable is incomplete; actual CI browser evidence is authoritative. Authorized live Entra sign-in/registration/CA and emergency/legacy pilot evidence absent. Acceptance partial; do not promote. See artifacts/cg192-ci-evidence.json and docs/engineering/CG-192_CHECKPOINT_AR.md. Next sequential available engineering: CG-193.
 
 - **CG-191 implementation (partial):** Native Windows LAPS policy precedence and bounded event metadata, rotation/backup projection, source-bound AD/Entra authority inventory, bilingual UI. 11/11 focused, two local full runs 609 pass/1 skip, 223/223 smoke. Actual CI 46621395426 Windows/Ubuntu/macOS and Chromium succeeded. Real Windows native policy not configured, log collected zero events, no credential collected. No authorized positive AD/Entra evidence. Next CG-192.
@@ -44,11 +46,11 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 - Fully accepted: 181 IDs (contiguous CG-001..CG-180 and read-only CG-186). Engineering verified through CG-192; target CG-900.
 - External verification missing: CG-181..CG-185 and CG-187..CG-192; detailed per-ID conditions are in the canonical HANDOFF.md register and REVIEWED_SUBSETS.json. No acceptance promotion.
-- CG-193 is next and remains under verification until its own engineering evidence is complete.
+- CG-193 remains under verification until its own engineering evidence is complete; next CG-194 only after that checkpoint.
 
 ## Safe next work
 
-1. Implement CG-193; CG-192 recovered source CI 46624126171 succeeded on all three platforms. CG-191 CI 46621395426 passed all platforms; CG-190 CI 46618141976 passed all platforms; CG-189 CI 46615866690 passed all platforms. Generator restored and rerun. Revisit CG-181..CG-185 and CG-187..CG-192 when authorized evidence is available. Do not promote partial work.
+1. Verify CG-193 on exact source in three-platform CI and Chromium; CG-192 recovered source CI 46624126171 succeeded on all three platforms. CG-191 CI 46621395426 passed all platforms; CG-190 CI 46618141976 passed all platforms; CG-189 CI 46615866690 passed all platforms. Generator restored and rerun. Revisit CG-181..CG-185 and CG-187..CG-192 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

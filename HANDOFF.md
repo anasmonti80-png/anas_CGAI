@@ -33,7 +33,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-191 partial: native Windows LAPS policy precedence and bounded metadata-only events; independent sanitized AD/Entra authority inventory, source expiry/revocation, bilingual UI. 11 focused tests, two local full runs 609 pass/1 platform-only skip, 223/223 smoke. Actual CI 46621395426 all three platform jobs plus Chromium succeeded (macOS 608 pass/2 skips); real Windows native policy not configured, event channel read with zero events, no credentials. Authorized positive AD/Entra evidence absent. See artifacts/cg191-ci-evidence.json and docs/engineering/CG-191_CHECKPOINT_AR.md. CG-191 engineering checkpoint complete; keep CG-181..CG-185 and CG-187..CG-191 acceptance gaps open.
 - CG-192 engineering verified on recovered source a26b9fee21f8c406ba09e1754a3247cac6e8089c; identical source fingerprint b8e612a9651e8e15076053b6bb58d80f84138c58bd14f6e8d3ad102d9dbd10c7. Actual local Linux Node/SQLite: 614 pass, 1 platform-only skip, zero fail; 225/225 smoke; actual GitHub Actions 46624126171 Windows and Ubuntu 614 pass/1 skip, macOS 613 pass/2 skips, each 225/225 smoke, real Chromium Arabic/English and no page errors. Local Chromium executable is incomplete; actual CI browser evidence is authoritative. Authorized live Entra sign-in/registration/CA and emergency/legacy pilot evidence absent. Acceptance partial; do not promote. See artifacts/cg192-ci-evidence.json and docs/engineering/CG-192_CHECKPOINT_AR.md. Next sequential available engineering: CG-193.
 
-## External verification register (CG-181..CG-192)
+- CG-193 under verification: offline risk-adaptive Conditional Access import and bilingual UI, distinct sign-in and user risk policies, risk signals and provider-reported results, hidden/unknown handling, P2/Entra Suite licensing coverage and break-glass evidence/direct exclusions. Review-only, no provider writes or automatic broad block. Six focused CG-193 tests plus two access-scope tests passed 8/8; actual local full suite 620 pass/1 platform-only skip, zero failures, twice on final source; 227/227 smoke; actual platform CI and Chromium pending. Do not advance CG-194 until available engineering validation is complete. Authorized Entra risk/CA and emergency evidence missing. See docs/engineering/CG-193_CHECKPOINT_AR.md.
+
+## External verification register (CG-181..CG-193)
 
 Engineering verification is distinct from requirement acceptance. All available engineering for CG-192 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
@@ -51,6 +53,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-190 | External verification missing / تحقق خارجي ناقص | Authorized enterprise sign-in and policy enforcement evidence. No granting or modifying provider policy. | docs/engineering/CG-190_CHECKPOINT_AR.md |
 | CG-191 | External verification missing / تحقق خارجي ناقص | Authorized positive AD/Entra LAPS deployment and rotation/backup evidence plus independently reviewed directory retrieval authority inventory. No credential retrieval. | docs/engineering/CG-191_CHECKPOINT_AR.md |
 | CG-192 | External verification missing / تحقق خارجي ناقص | Authorized live Entra registration/actual sign-in/conditional access and emergency/legacy pilot evidence; no provider writes. | docs/engineering/CG-192_CHECKPOINT_AR.md |
+| CG-193 | Under verification / قيد التحقق; external verification missing | Actual CI and Chromium pending; authorized licensed Entra risk/CA evaluations, covered users, tested independent emergency accounts and report-only pilot evidence absent. No provider writes. | docs/engineering/CG-193_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -62,7 +65,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Implement CG-193 only after recording the CG-192 recovered-source verification checkpoint. Preserve CG-181..CG-185 and CG-187..CG-192 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
+1. Retest and resolve CG-193 exact-source CI, Chromium and traceability before CG-194. Preserve CG-181..CG-185 and CG-187..CG-192 acceptance gaps. Use `docs/engineering/ACCEPTANCE_001_600.json` only for requirements with current full acceptance evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

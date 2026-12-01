@@ -571,6 +571,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/resilience-controls'&&method==='GET') return send(res,200,domain.resilienceControls(page(url.searchParams)));
       if(p==='/api/directory-audits'&&method==='GET') return send(res,200,domain.directoryAudits(page(url.searchParams)));
       if(p==='/api/mfa-migration'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'mfa_migration_full_scope_required');return send(res,200,domain.mfaMigration(page(url.searchParams)));}
+      if(p==='/api/conditional-access-risk'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'conditional_access_risk_full_scope_required');return send(res,200,domain.conditionalAccessRisk(page(url.searchParams)));}
       if(p==='/api/laps-retrieval-authority'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'laps_authority_full_scope_required');return send(res,200,domain.lapsRetrievalAuthority(page(url.searchParams)));}
       if(p==='/api/laps-posture'&&method==='GET') return send(res,200,domain.lapsPosture(page(url.searchParams)));
       if(p==='/api/adcs-kerberos-posture'&&method==='GET') return send(res,200,domain.adcsKerberosPosture(page(url.searchParams)));
