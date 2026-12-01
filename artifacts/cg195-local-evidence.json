@@ -1,0 +1,57 @@
+{
+  "requirement": "CG-195",
+  "status": "under-verification",
+  "acceptance": "partial",
+  "verification": {
+    "at": "2026-12-01T13:15:40.847Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "linux",
+      "arch": "x64",
+      "os_release": "6.18.64",
+      "node": "v24.22.3",
+      "sqlite": "3.54.1"
+    },
+    "base_commit": "3198afe9852c372dc3a8483b2ea7caf3b7a51d73",
+    "source": {
+      "sha256": "32551489d00173614978d90539e9e2702956466f55d25f1fc20bcde4d739acfd",
+      "files": 523,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 636,
+    "pass": 635,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "smoke": {
+    "platform": "linux-x64",
+    "node": "v24.22.3",
+    "failures": [],
+    "counts": {
+      "alerts": 22,
+      "assets": 21,
+      "events": 30
+    },
+    "passed": true,
+    "total": 231,
+    "seconds": 3
+  },
+  "focused": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "scope": "Seven CG-195 tests and two scoped-access tests. Observed red failures for missing module, CLI error, incomplete counts and minimized event identifier/origin before correction."
+  },
+  "browser": {
+    "status": "pending-real-CI",
+    "local_blocker": "Chromium wrapper executable dependency missing in local executor."
+  },
+  "remaining": [
+    "Actual Windows, Ubuntu, macOS CI and real Chromium on exact published source.",
+    "Authorized actual IAM metadata, role/effective privilege review, managed identity/workload federation feasibility and isolated authentication/rollback evidence; no credential material or provider writes."
+  ]
+}

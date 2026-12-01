@@ -738,5 +738,30 @@
       "artifacts/cg194-local-evidence.json",
       "artifacts/cg194-ci-evidence.json"
     ]
+  },
+  "CG-195": {
+    "reason": "Read-only offline service-account/application credential metadata and role inventory; distinct expiry modes, lifetime policy, source-reported role breadth, incomplete counts and support-bound managed identity/workload federation review; no raw credential material, provider writes or migration. Local focused tests 9/9 and full suite 635 passed, 1 platform-only skip, zero failures; exact-source CI pending; external evidence missing.",
+    "code": [
+      "lib/service-account-secrets.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "scripts/service-account-secrets.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/service-account-secrets.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact published-source Ubuntu, Windows, macOS and real Chromium CI.",
+      "Authorized actual IAM credential metadata and independent role/effective privilege review, actual managed identity/workload federation feasibility and isolated authentication and rollback evidence, no credential value collection or provider writes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-195_CHECKPOINT_AR.md",
+      "artifacts/cg195-local-evidence.json"
+    ]
   }
 }
