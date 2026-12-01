@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-190 WIP (actual CI pending):** read-only administrative workstation policy, separate identity and corporate managed dedicated hardened device, observed violation alerts, tightly bounded independent planned/emergency exceptions and no personal/unmanaged/shared account exemptions. V8 pure checks 3/3, source parse checks passed; actual Node.js/SQLite/Chromium CI not yet verified. Next action inspect exact commit CI and fix errors before CG-191.
+- **CG-190 WIP (actual CI pending):** read-only administrative workstation policy, separate identity and corporate managed dedicated hardened device, observed violation alerts, tightly bounded independent planned/emergency exceptions and no personal/unmanaged/shared account exemptions. V8 pure checks 3/3, source parse checks passed; initial Ubuntu CI 46617764226 passed all four CG-190 tests but failed the global CG-110 ATT&CK/D3FEND mapping test; mapping added, fresh full CI required. Next action inspect exact commit CI and fix errors before CG-191.
 
 - **CG-189 implementation (partial):** after recovery, exact source 9d6e48e CI 46615866690 Windows/Ubuntu passed (600 pass/1 skip each, 0 failures), 221/221 Ubuntu smoke and real Chromium both languages. macOS completed successfully (599 pass/2 skips, zero failures). General response boundary and persistent hold verified internally; no authorized enterprise source or privilege grant. Next CG-190; rerun the requirements generator once local environment returns. See docs/engineering/CG-189_CHECKPOINT_AR.md.
 
