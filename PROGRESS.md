@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-184 implementation:** Cross-platform read-only tamper mode, bounded evidence, Windows 5013/5007 separated, macOS sample, Linux preview Audit only, reported attempts and hash-bound offline Advanced Hunting export, review-only alert, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual local Linux Defender not installed; full CI pending. Authorized positive lab evidence absent. Next CG-185; target CG-900; fully accepted prefix CG-180.
+- **CG-185 implementation:** Read-only Windows App Control posture and optional CiTool, bounded Code Integrity and MSI evidence, software review candidates, audit-first kernel/user pilot, compatibility/legacy/rollback and independent review, bilingual UI. Four focused local tests passed; two local runs 586 pass/1 Windows-only skip and 218/218 smoke; Windows actual and full platform CI pending. No authorized positive pilot. Next CG-186; target CG-900; fully accepted prefix CG-180.
+
+- **CG-184 implementation:** Cross-platform read-only tamper mode, bounded evidence, Windows 5013/5007 separated, macOS sample, Linux preview Audit only, reported attempts and hash-bound offline Advanced Hunting export, review-only alert, bilingual UI. Seven focused and two local full suites 582/582 passed, 216/216 smoke checks passed; actual CI 46609475811 all three platforms and Chromium passed. Real Windows tamper mode disabled; Linux/macOS Defender not installed. Authorized positive lab evidence absent. Next CG-185; target CG-900; fully accepted prefix CG-180.
 
 - **CG-183 implementation:** CFA read-only mode, custom protected folders, allowed application inventory and bounded audit evidence; bilingual UI, independent admin review, Audit before Block, no execution, backup limitation. Three focused tests and local 575/575 passed twice; actual Windows and Ubuntu/Chromium CI 46607965104 green, CFA disabled/zero events; macOS queued. No enterprise pilot. Next independent implementation CG-184; target CG-900, accepted prefix CG-180.
 
@@ -26,7 +28,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Safe next work
 
-1. Continue CG-185 after CG-184 checkpoint; revisit CG-181..CG-184 when authorized evidence is available. Do not promote partial work.
+1. Continue CG-186 after CG-185 checkpoint; revisit CG-181..CG-185 when authorized evidence is available. Do not promote partial work.
 2. Promote only requirements whose complete acceptance boundary has current code, test and platform evidence.
 3. Keep the Achievements ledger and Claude handoff current after every implementation phase.
 

@@ -1,0 +1,157 @@
+{
+  "requirement": "CG-184",
+  "acceptance": "partial",
+  "source_commit": "f6963a5e4f7d850d9f6b98e4c5a22a89ebc543e1",
+  "run_id": 46609475811,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/46609475811",
+  "run_conclusion": "success",
+  "jobs": [
+    {
+      "job_id": 142510680392,
+      "name": "verify (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142510680758,
+      "name": "verify (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "job_id": 142510680774,
+      "name": "verify (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observations": [
+    {
+      "platform": "linux",
+      "mode": "unknown",
+      "status": "not-installed",
+      "sample_status": "unavailable",
+      "blocked_settings": null,
+      "configuration_changes": null,
+      "tagged_entries": null,
+      "platform_limit": "preview-audit-only-portal-required",
+      "prevention_verified": false
+    },
+    {
+      "at": "2026-12-01T08:43:51.394Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "os_release": "7.0.0-1020-azure",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "f6963a5e4f7d850d9f6b98e4c5a22a89ebc543e1",
+      "source": {
+        "sha256": "eafc26ae2baa868bed15aa5b2d9ff525b6a5b9b9e26c98b4c67d6fd24227d7a6",
+        "files": 495,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 582,
+      "pass": 582,
+      "fail": 0,
+      "skipped": 0,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "at": "2026-12-01T08:44:07.862Z",
+      "level": "Actual local Chromium inspection",
+      "checks": {
+        "arabic_rtl": "pass",
+        "english_ltr": "pass",
+        "all_1440": "pass",
+        "verified_unverified_details": "pass",
+        "prompt_blocked": "pass",
+        "mobile_390": "pass",
+        "cg181_windows_coverage_ui": "pass",
+        "cg182_asr_ui": "pass",
+        "cg183_cfa_ui": "pass",
+        "cg184_tamper_ui": "pass",
+        "page_errors": []
+      },
+      "scope": "Isolated local app, repository evidence and synthetic credentials only"
+    },
+    {
+      "platform": "macos",
+      "mode": "unknown",
+      "status": "not-installed",
+      "sample_status": "unavailable",
+      "blocked_settings": null,
+      "configuration_changes": null,
+      "tagged_entries": null,
+      "platform_limit": "tagged-log-sample-does-not-prove-block",
+      "prevention_verified": false
+    },
+    {
+      "at": "2026-12-01T08:43:58.905Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "os_release": "25.6.0",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "f6963a5e4f7d850d9f6b98e4c5a22a89ebc543e1",
+      "source": {
+        "sha256": "eafc26ae2baa868bed15aa5b2d9ff525b6a5b9b9e26c98b4c67d6fd24227d7a6",
+        "files": 495,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 582,
+      "pass": 581,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    },
+    {
+      "platform": "windows",
+      "mode": "disabled",
+      "status": "collected",
+      "sample_status": "complete",
+      "blocked_settings": 0,
+      "configuration_changes": 9,
+      "tagged_entries": null,
+      "platform_limit": "local-settings-events-not-full-sensor-coverage",
+      "prevention_verified": false
+    },
+    {
+      "at": "2026-12-01T08:44:41.650Z",
+      "level": "Unit Tested",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "os_release": "10.0.26100",
+        "node": "v24.21.0",
+        "sqlite": "3.53.4"
+      },
+      "base_commit": "f6963a5e4f7d850d9f6b98e4c5a22a89ebc543e1",
+      "source": {
+        "sha256": "eafc26ae2baa868bed15aa5b2d9ff525b6a5b9b9e26c98b4c67d6fd24227d7a6",
+        "files": 495,
+        "normalization": "UTF-8 text with LF"
+      },
+      "includes_uncommitted_work": true,
+      "command": "node scripts/verify.js",
+      "passed": true,
+      "tests": 582,
+      "pass": 581,
+      "fail": 0,
+      "skipped": 1,
+      "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+    }
+  ],
+  "remaining": "Real licensed isolated positive tamper protection evidence and authorized portal export absent."
+}

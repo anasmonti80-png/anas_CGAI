@@ -490,7 +490,7 @@
     ]
   },
   "CG-184": {
-    "reason": "Cross-platform read-only Microsoft Defender tamper mode, bounded Windows 5013/5007 and macOS tagged-log evidence; Linux preview audit-only. Bilingual UI, source-reported attempts, hash-bound offline Advanced Hunting import, review-only alert and ATT&CK mapping. Seven focused and two local full suites 582/582 passed; 216/216 operational smoke checks passed. Real local Linux MDE not installed; full CI pending.",
+    "reason": "Cross-platform read-only Defender tamper mode, Windows 5013/5007 and macOS tagged-log sample; Linux preview audit-only. Source-reported attempts, hash-bound offline export, bilingual UI and review alert. Local 582/582 twice and 216/216 operational smoke; all three CI platforms and Chromium passed; Windows real mode disabled, zero blocked settings, nine config changes; Linux/macOS MDE not installed. Positive lab absent.",
     "code": [
       "lib/tamper-resilience.js",
       "lib/domain.js",
@@ -507,12 +507,35 @@
       "scripts/ci-collector-check.js"
     ],
     "remaining": [
-      "Review actual cross-platform CI and Chromium.",
       "Licensed authorized isolated Windows/macOS positive block observations, Linux supported preview audit, authentic bound Advanced Hunting export; review prevention versus audit and sensor-file/registry/exclusion attempt outcomes. No production tampering."
     ],
     "evidence": [
       "docs/engineering/CG-184_CHECKPOINT_AR.md",
-      "artifacts/cg184-local-evidence.json"
+      "artifacts/cg184-local-evidence.json",
+      "artifacts/cg184-ci-evidence.json"
+    ]
+  },
+  "CG-185": {
+    "reason": "Read-only Windows DeviceGuard Code Integrity and optional CiTool policies, HVCI and driver blocklist configuration flag, bounded code audit/block and MSI records, linked received software additions without authorization reference, scope-specific audit-first pilot with compatibility/legacy/rollback references, two-admin review, bilingual UI. Four focused tests passed; two local full runs each 586 pass/1 Windows-only skip, zero fail; 218/218 smoke passed. Actual Windows collector test awaits platform CI. No execution or prevention claim.",
+    "code": [
+      "lib/app-control.js",
+      "lib/domain.js",
+      "lib/store.js",
+      "server.js",
+      "public/app.js",
+      "scripts/agent/collect-app-control.js"
+    ],
+    "tests": [
+      "tests/app-control.test.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Run actual Windows collector and Chromium CI.",
+      "Authorized representative test estate including legacy apps, actual audit and validated rollback, separate enterprise policy deployment authorization and positive vulnerable-driver blocking evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-185_CHECKPOINT_AR.md",
+      "artifacts/cg185-local-evidence.json"
     ]
   }
 }
