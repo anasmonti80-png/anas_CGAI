@@ -22,7 +22,7 @@ try{
  const enrollment=await post('/api/auth/mfa/enroll',{},logged.csrf);
  await post('/api/auth/mfa/confirm',{code:totpCode(enrollment.seed,Date.now())},logged.csrf);
  await page.goto(base);
- await page.locator('[data-action="nav"][data-id="achievements"]').click();
+ await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
  await page.locator('[data-requirement-traceability]').waitFor();
  assert.ok((await page.locator('[data-requirement-traceability]').innerText()).includes('1440'));
  assert.ok(await page.locator('[data-development-prompt]').isVisible());
@@ -33,7 +33,7 @@ try{
  for(const phrase of ['السؤال الأمني','تكلفة التشغيل','الأولوية','القيود','Connector / API'])assert.ok(ar.includes(phrase),phrase);
 
  await page.locator('#dialog-content [data-action="close"]').click();
- await page.locator('[data-action="language"]').click();
+ await page.locator('.sidebar [data-action="language"]').click();
  await page.locator('[data-requirement-traceability]').waitFor();assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
  await page.locator('#search-input').fill('CG-1440');await page.locator('#search-input').press('Enter');
  await page.locator('[data-action="requirement"][data-id="CG-1440"]').click();
