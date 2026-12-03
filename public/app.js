@@ -1497,6 +1497,26 @@ function dnsIntegrityPanel(result) {
       'Evidence comes from authorized exports. Review configuration drift, unusual updates and zone transfers, and encrypted DNS usage.') +
     '</p>' + (items.join('') || '<p>' + tr('لا يوجد تصدير مخول','No authorized export') + '</p>') + '</div></section>';
 }
+function defaultDenyEvidence(plan, ref) {
+  const labels = {
+    'not-collected': 'لم يُجمع', 'stale-or-revoked': 'قديم أو ملغى',
+    'review-in-simulation': 'راجع في محاكاة', 'hold-for-evidence': 'انتظر استكمال الدليل',
+    'candidate-for-review': 'استثناء للمراجعة', 'current-allow-not-evidenced': 'السماح الحالي غير موثق',
+    'business-need-unverified': 'حاجة العمل غير متحققة', 'owner-approval-missing-or-expired': 'موافقة المالك غائبة أو منتهية'
+  };
+  const lab = key => h(tr(labels[key] || key, key.replaceAll('-', ' ')));
+  return '<section data-default-deny><h3>CG-204 · ' + tr('مراجعة المنع الافتراضي', 'Default deny review') + '</h3><p class="hint">' +
+    tr('استثناءات مبنية على الرصد وموافقة المالك للمراجعة في المحاكاة.',
+      'Review exceptions backed by observation and owner approval in simulation.') + '</p><p>' + lab(plan.state) +
+    (plan.unresolved_required_flows === null ? '' : ' · ' + tr('تدفقات مطلوبة غير مغطاة', 'Unresolved required flows') +
+      ' · ' + h(String(plan.unresolved_required_flows))) + '</p>' +
+    (plan.exceptions.length ? dnsEvidenceTable([tr('المصدر / الوجهة','Source / destination'), tr('البروتوكول / المنفذ','Protocol / port'),
+      tr('الرصد','Observed'), tr('حالة المراجعة','Review state'), tr('الدليل','Evidence')],
+    plan.exceptions.map(row => [
+      ref(row.source_sha256) + ' / ' + ref(row.destination_sha256), h(row.protocol.toUpperCase()) + ' / ' + h(String(row.port)),
+      h(String(row.observed_count)), lab(row.review_state), ref(row.evidence_sha256)
+    ])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1520,7 +1540,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',

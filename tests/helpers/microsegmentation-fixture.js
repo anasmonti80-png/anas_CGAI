@@ -12,3 +12,18 @@ export function microsegmentationFixture(at) {
     zones: [makeZone('1', 'user', 'c'), makeZone('2', 'directory', 'c'), makeZone('3', 'backup', 'b')],
     flows: [flow, { ...flow, service_sha256: hash('6'), dependency: 'unknown', observed_count: 0 }] };
 }
+
+export function defaultDenyFixture(at) {
+  const data = microsegmentationFixture(at);
+  data.coverage = { zones: 'collected', flows: 'collected' };
+  data.window.start = new Date(Date.parse(at) - 8 * 86_400_000).toISOString();
+  const flow = data.flows[0];
+  data.default_deny = { coverage: 'collected', evidence_sha256: hash('a'), tuples: [{
+    from_sha256: flow.from_sha256, to_sha256: flow.to_sha256, service_sha256: flow.service_sha256,
+    source_sha256: hash('7'), destination_sha256: hash('8'), protocol: 'tcp', port: 8443,
+    observed_count: 8, last_seen_at: at, evidence_sha256: hash('d'),
+    approval: { owner_sha256: hash('f'), evidence_sha256: hash('e'),
+      expires_at: new Date(Date.parse(at) + 86_400_000).toISOString() }
+  }] };
+  return data;
+}

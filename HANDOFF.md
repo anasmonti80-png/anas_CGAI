@@ -47,9 +47,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-200 engineering verified. Exact source 1bec6f5 passed CI 47093294716 on Windows and Ubuntu (659 pass, 1 skip), and macOS (658 pass, 2 skips), zero failures and 238/238 smoke on each. Bilingual Ubuntu Chromium passed without page errors. External domain evidence remains missing. See artifacts/cg200-ci-evidence.json.
 - CG-201 engineering verified. Exact source b723c0a in CI 47094121572: Windows and Ubuntu 662 pass/1 skip; macOS 661 pass/2 skips; zero failures, 239/239 smoke each and bilingual Chromium passed. Authorized external evidence remains missing.
 - CG-202 engineering verified. Exact source 27862ad in CI 47094981339: Windows and Ubuntu 665 pass/1 skip; macOS 664 pass/2 skips; zero failures, 240/240 smoke each and bilingual Chromium passed. Authorized external evidence remains missing.
-- CG-203 locally verified. Offline internal VLAN/VRF and firewall policy evidence by zone role, shared context, missing roles and proposed impact on business flows. Local Windows 668 passed, 1 platform-only skip, zero failures; 241/241 smoke and bilingual Chromium passed. CI and external evidence pending.
+- CG-203 engineering verified. Exact source 15d5a22 in CI 47095658821: Windows and Ubuntu 668 pass/1 skip; macOS 667 pass/2 skips. Zero failures, 241/241 smoke each, bilingual Chromium passed with no page errors. Authorized external evidence remains open.
+- CG-204 locally verified. Review-only least-privilege tuples from documented source/destination, protocol/port, measured flow, scoped owner evidence/expiry and required-flow coverage. Local Windows 670 passed, 1 platform-only skip, zero failures; 242/242 smoke and bilingual Chromium passed. CI and external evidence pending.
 
-## External verification register (CG-181..CG-203)
+## External verification register (CG-181..CG-204)
 
 Engineering verification is distinct from requirement acceptance. All available engineering through CG-196 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
@@ -81,7 +82,8 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-200 | Engineering verified; external verification missing | Exact-source CI 47093294716 passed three platforms and bilingual Chromium. Authorized actual domain, TLS and reported sender alignment evidence remains pending. | docs/engineering/CG-200_CHECKPOINT_AR.md |
 | CG-201 | Engineering verified; external evidence missing | Three platforms and bilingual Chromium passed. Authorized provider and mail delivery evidence pending. | docs/engineering/CG-201_CHECKPOINT_AR.md |
 | CG-202 | Engineering verified; external evidence missing | Three platforms and bilingual Chromium passed. Authorized endpoint policy and isolation evidence pending. | docs/engineering/CG-202_CHECKPOINT_AR.md |
-| CG-203 | Local Unit Tested; CI and external evidence pending | Actual VLAN/VRF and firewall export, policy boundaries and business dependencies pending. | docs/engineering/CG-203_CHECKPOINT_AR.md |
+| CG-203 | Engineering verified; external evidence missing | Three platforms and bilingual Chromium passed. Actual VLAN/VRF, effective policy and verified flow impact are pending. | docs/engineering/CG-203_CHECKPOINT_AR.md |
+| CG-204 | Local Unit Tested; CI and external evidence pending | Authorized observed flow window, owner-approved exceptions and independent simulation results remain open. | docs/engineering/CG-204_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -93,7 +95,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Complete CG-203 exact-source CI. Next engineering checkpoint CG-204 evidence-based default deny review. Earliest external acceptance gap remains CG-181.
+1. Complete CG-204 exact-source CI. Next engineering checkpoint CG-205. Earliest external acceptance gap remains CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -106,6 +108,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-03 | Codex | CG-204 evidence-bound default deny review; 670 local tests and 242 smoke checks, bilingual Chromium passed. Recorded exact-source CG-203 CI on three platforms. | current checkpoint |
 | 2026-12-03 | Codex | Added CG-203 internal boundary and business flow impact assessment, 668 tests and 241 smoke checks passing locally. Recorded CG-201 and CG-202 cross-platform CI. | current checkpoint |
 | 2026-12-03 | Codex | CG-202 browser and network protection evidence. 665 local tests passed, one skipped, 240 smoke and bilingual Chromium passed. Recorded CG-201 Ubuntu/Windows CI and authorized evidence selection steps. | current checkpoint |
 | 2026-12-03 | Codex | CG-201 phishing exposure: 662 local tests passed, one skipped, 239 smoke and bilingual Chromium passed. Also recorded CG-200 three-platform exact-source CI and Chromium. | current checkpoint |

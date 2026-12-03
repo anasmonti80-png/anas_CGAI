@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -33,4 +33,27 @@ test('CG-203 rejects unknown zones and raw addresses, and blanks revoked or old 
   const normalized = normalize(microsegmentationFixture(at));
   assert.deepEqual(assessMicrosegmentation(normalized, { stale: true }).flows, []);
   assert.deepEqual(assessMicrosegmentation(normalized, { now: Date.parse(at) + 8 * 86_400_000 }).zones, []);
+});
+
+test('CG-204 reviews only observed exact approved tuples and never yields a deployable rule set', () => {
+  const data = defaultDenyFixture(at);
+  const plan = assessMicrosegmentation(normalize(data)).default_deny;
+  assert.equal(plan.state, 'review-in-simulation');
+  assert.equal(plan.exceptions[0].port, 8443);
+  assert.equal(plan.exceptions[0].review_state, 'candidate-for-review');
+  assert.equal(plan.deployable, false);
+  data.default_deny.tuples[0].observed_count = 7;
+  assert.equal(assessMicrosegmentation(normalize(data)).default_deny.state, 'hold-for-evidence');
+});
+
+test('CG-204 rejects wildcard ports and retains expired approval as a review gap', () => {
+  const data = defaultDenyFixture(at);
+  data.default_deny.tuples[0].port = '*';
+  assert.throws(() => normalize(data), /invalid_microsegmentation_exception_port/);
+  data.default_deny.tuples[0].port = 8443;
+  data.default_deny.tuples[0].approval.expires_at = at;
+  const plan = assessMicrosegmentation(normalize(data)).default_deny;
+  assert.equal(plan.exceptions[0].review_state, 'owner-approval-missing-or-expired');
+  assert.equal(plan.state, 'hold-for-evidence');
+  assert.equal(assessMicrosegmentation(normalize(microsegmentationFixture(at))).default_deny.state, 'not-collected');
 });

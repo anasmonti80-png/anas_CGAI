@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-203 — local engineering verified:** Offline internal VLAN/VRF and firewall policy evidence by zone role, shared context, missing roles and proposed impact on business flows. Local Windows 668 passed, 1 platform-only skip, zero failures; 241/241 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-203_CHECKPOINT_AR.md.
+- **CG-204 — local engineering verified:** Review-only least-privilege tuples from documented source/destination, protocol/port, measured flow, scoped owner evidence/expiry and required-flow coverage. Local Windows 670 passed, 1 platform-only skip, zero failures; 242/242 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-204_CHECKPOINT_AR.md.
+
+- **CG-203 — engineering verified:** Exact source 15d5a22 in CI 47095658821: Windows and Ubuntu 668 pass/1 skip; macOS 667 pass/2 skips. Zero failures, 241/241 smoke each, bilingual Chromium passed with no page errors. Authorized external evidence remains open. Evidence: artifacts/cg203-ci-evidence.json.
 
 - **CG-202 — engineering verified:** Exact source 27862ad in CI 47094981339: Windows and Ubuntu 665 pass/1 skip; macOS 664 pass/2 skips; zero failures, 240/240 smoke each and bilingual Chromium passed. Authorized external evidence remains missing. Evidence: artifacts/cg202-ci-evidence.json.
 

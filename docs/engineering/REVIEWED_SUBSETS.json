@@ -944,7 +944,7 @@
     ]
   },
   "CG-203": {
-    "reason": "Offline internal VLAN/VRF and firewall policy evidence by zone role, shared context, missing roles and proposed impact on business flows. Local Windows 668 passed, 1 platform-only skip, zero failures; 241/241 smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "reason": "Offline internal VLAN/VRF and firewall policy evidence by zone role, shared context, missing roles and proposed impact on business flows. Local Windows 668 passed, 1 platform-only skip, zero failures; 241/241 smoke and bilingual Chromium passed. Exact source 15d5a22 in CI 47095658821: Windows and Ubuntu 668 pass/1 skip; macOS 667 pass/2 skips. Zero failures, 241/241 smoke each, bilingual Chromium passed with no page errors. Authorized external evidence remains open.",
     "code": [
       "lib/microsegmentation.js",
       "scripts/microsegmentation.js",
@@ -959,11 +959,33 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Exact-source three-platform CI and bilingual Chromium.",
       "Authorized VLAN/VRF and effective firewall policy, observed business path coverage and comparison to reviewed proposed policy."
     ],
     "evidence": [
       "docs/engineering/CG-203_CHECKPOINT_AR.md",
+      "artifacts/verification.json",
+      "artifacts/cg203-ci-evidence.json"
+    ]
+  },
+  "CG-204": {
+    "reason": "Review-only least-privilege tuples from documented source/destination, protocol/port, measured flow, scoped owner evidence/expiry and required-flow coverage. Local Windows 670 passed, 1 platform-only skip, zero failures; 242/242 smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized flow telemetry, expired/current scoped business approvals, coverage and independently observed safe simulation outcome."
+    ],
+    "evidence": [
+      "docs/engineering/CG-204_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }
