@@ -549,6 +549,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
         return send(res, 200, domain.mailDomainGuard(page(url.searchParams)));
       }
       if(p==='/api/email-security'&&method==='GET') return send(res,200,domain.emailSecurity());
+      if (p === '/api/network-microsegmentation' && method === 'GET') {
+        auth.require(user, ['admin', 'analyst']);
+        fail(!scope.restricted && scope.domains.includes('*'), 403, 'microsegmentation_full_scope_required');
+        return send(res, 200, domain.microsegmentation(page(url.searchParams)));
+      }
       if (p === '/api/browser-posture' && method === 'GET') {
         auth.require(user, ['admin', 'analyst']);
         fail(!scope.restricted && scope.domains.includes('*'), 403, 'browser_posture_full_scope_required');

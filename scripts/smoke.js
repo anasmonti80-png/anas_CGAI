@@ -1,3 +1,4 @@
+import { microsegmentationFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { browserPostureFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
@@ -122,6 +123,19 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
       report.management[0].isolation === 'isolated-review-required' && !report.active_checks_performed);
   } catch (error) {
     check('CG-202 browser posture import and scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
+  try {
+    const input = path.join(work, 'cg203.json');
+    fs.writeFileSync(input, JSON.stringify(microsegmentationFixture(new Date().toISOString())));
+    const file = run('microsegmentation', ['--input', input]);
+    const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
+    const read = await req('/api/network-microsegmentation');
+    const report = read.json?.items?.[0];
+    check('CG-203 microsegmentation evidence and read-only business flow impact', imported.accepted === 1 && read.status === 200 &&
+      report?.zones[0].shared_context && report.flows[0].change_impact === 'required-flow-at-risk' &&
+      report.flows[1].change_impact === 'unknown' && !report.execution_allowed);
+  } catch (error) {
+    check('CG-203 microsegmentation evidence and read-only business flow impact', false, String(error.code || error.message).slice(0, 150));
   }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));

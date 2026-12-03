@@ -6,9 +6,11 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-202 — local engineering verified:** Offline SmartScreen/Safe Browsing, Network Protection, extension/download policy and management exposure evidence; distinguishes audit, declared public access and observed public access. Isolated review status is source-reported, with no active checks or changes. Local Windows 665 passed, 1 platform-only skip, zero failures; 240/240 smoke; Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending. See docs/engineering/CG-202_CHECKPOINT_AR.md.
+- **CG-203 — local engineering verified:** Offline internal VLAN/VRF and firewall policy evidence by zone role, shared context, missing roles and proposed impact on business flows. Local Windows 668 passed, 1 platform-only skip, zero failures; 241/241 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-203_CHECKPOINT_AR.md.
 
-- **CG-201 — Windows and Ubuntu verified; macOS pending:** Exact source b723c0a passed Windows and Ubuntu in CI 47094121572 (662 pass, 1 skipped, zero failures, 239/239 smoke each). Ubuntu Chromium passed Arabic and English with no page errors. macOS queued. Authorized external evidence still missing. Evidence: artifacts/cg201-ci-evidence.json.
+- **CG-202 — engineering verified:** Exact source 27862ad in CI 47094981339: Windows and Ubuntu 665 pass/1 skip; macOS 664 pass/2 skips; zero failures, 240/240 smoke each and bilingual Chromium passed. Authorized external evidence remains missing. Evidence: artifacts/cg202-ci-evidence.json.
+
+- **CG-201 — engineering verified:** Exact source b723c0a in CI 47094121572: Windows and Ubuntu 662 pass/1 skip; macOS 661 pass/2 skips; zero failures, 239/239 smoke each and bilingual Chromium passed. Authorized external evidence remains missing. Evidence: artifacts/cg201-ci-evidence.json.
 
 - **CG-200 — engineering verified:** Exact source 1bec6f5 passed CI 47093294716 on Windows and Ubuntu (659 pass, 1 skip), and macOS (658 pass, 2 skips), zero failures and 238/238 smoke on each. Bilingual Ubuntu Chromium passed without page errors. External domain evidence remains missing. Evidence: artifacts/cg200-ci-evidence.json.
 

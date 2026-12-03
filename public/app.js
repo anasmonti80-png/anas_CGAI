@@ -1497,12 +1497,43 @@ function dnsIntegrityPanel(result) {
       'Evidence comes from authorized exports. Review configuration drift, unusual updates and zone transfers, and encrypted DNS usage.') +
     '</p>' + (items.join('') || '<p>' + tr('لا يوجد تصدير مخول','No authorized export') + '</p>') + '</div></section>';
 }
+function microsegmentationPanel(result) {
+  if (!result) return '';
+  const labels = {
+    lab: 'المختبر', user: 'المستخدمون', directory: 'دليل الهوية', backup: 'النسخ الاحتياطية', management: 'الإدارة',
+    dedicated: 'مخصص', shared: 'مشترك', unknown: 'غير معروف', allow: 'سماح', deny: 'منع',
+    'source-reported': 'مبلّغ عنه من المصدر', 'stale-or-revoked': 'قديم أو ملغى', 'required-flow-at-risk': 'تدفق مطلوب مهدد',
+    'observed-flow-at-risk': 'تدفق مرصود مهدد', 'no-observed-use-in-window': 'لم يرصد استخدام في الفترة',
+    'allowed-by-proposal': 'مسموح في المقترح', collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر'
+  };
+  const lab = key => key ? h(tr(labels[key] || key, key.replaceAll('-', ' '))) : '—';
+  const ref = value => value ? '<code title="' + h(value) + '">' + h(value.slice(0, 12)) + '</code>' : '—';
+  const exports = result.items.map(item => '<details><summary>' + ref(item.scope_sha256) + ' · ' + lab(item.visibility) +
+    ' · ' + lab(item.coverage.zones) + ' / ' + lab(item.coverage.flows) + '</summary><p>' +
+    tr('فئات دون دليل', 'Roles without evidence') + ' · ' + (item.missing_roles.map(lab).join(' / ') || '—') + '</p>' +
+    dnsEvidenceTable([tr('القطاع / الفئة','Zone / role'), 'VLAN / VRF', tr('الحد الداخلي','Boundary'), tr('الدليل','Evidence')],
+      item.zones.map(zone => [ref(zone.zone_sha256) + ' / ' + lab(zone.role), ref(zone.vlan_sha256) + ' / ' +
+        ref(zone.vrf_sha256), lab(zone.boundary) + (zone.shared_context ? ' · ' + tr('سياق مشترك بين فئات', 'Context shared between roles') : ''),
+        ref(zone.evidence_sha256)])) +
+    dnsEvidenceTable([tr('من / إلى','From / to'), tr('الخدمة','Service'), tr('الحالي / المقترح','Current / proposed'),
+      tr('الرصد','Observed'), tr('الأثر المقدر','Estimated impact'), tr('الدليل','Evidence')],
+      item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
+        lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
+        lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
+        ref(flow.evidence_sha256)])) + '</details>');
+  return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
+    tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',
+       'Assessment uses exported policy and observation evidence. Review affected business flows before changes.') +
+    '</p>' + (exports.join('') || '<p>' + tr('لا يوجد تصدير مخول', 'No authorized export') + '</p>') +
+    '</div></section>';
+}
 const pdnsNetworkView = visibilityGapsView;
 visibilityGapsView = async () => {
-  const [base, protective, integrity] = await Promise.all([
-    pdnsNetworkView(), optionalApi('/api/protective-dns?limit=25'), optionalApi('/api/dns-integrity?limit=25')
+  const [base, protective, integrity, segments] = await Promise.all([
+    pdnsNetworkView(), optionalApi('/api/protective-dns?limit=25'), optionalApi('/api/dns-integrity?limit=25'), optionalApi('/api/network-microsegmentation')
   ]);
-  return base + protectiveDnsPanel(protective) + dnsIntegrityPanel(integrity);
+  return base + protectiveDnsPanel(protective) + dnsIntegrityPanel(integrity) + microsegmentationPanel(segments);
 };
 async function render(){if(!state.user)return;const generation=++state.generation;try{const kind=viewKind();const html=state.user.scope?.restricted?(state.view==='overview'?await scopedOverviewView():['threats','incidents','events','assets','remote'].includes(state.view)?await listView():state.view==='settings'?await usersView():`<section class="panel"><div class="panel-body"><div class="hint">${tr('هذه الواجهة تجمع كل المواقع، ونطاقك مقصور على مواقع محددة.','This view aggregates every site; your access is limited to specific sites.')}</div></div></section>`):kind==='overview'?await overview():kind==='discovery'?await discoveryView():kind==='sources'?await sourcesView():kind==='settings'?await usersView():state.view==='network-map'?await visibilityGapsView():state.view==='policies'?await securityOutcomesView():state.view==='reports'?await riskRegisterView():state.view==='threats'?await threatsView():state.view==='incidents'?await incidentsView():state.view==='ai-analyst'?await aiAnalystView():state.view==='events'?await eventsView():state.view==='identity'?await identityAuditView():state.view==='vulnerabilities'?await vulnerabilitiesView():state.view==='response'?await responseView():state.view==='cloud'?await cloudView():capabilityCatalog[state.view]?await capabilityView():await listView();if(generation===state.generation&&state.user){shell(html);if(['sources','discovery'].includes(kind)&&state.user.role==='admin'){const b=document.createElement('button');b.type='button';b.dataset.action='local-inventory';b.className='small ghost';b.textContent=tr('جرد هذا الجهاز','Inventory this host');document.querySelector('.heading-actions').append(b);}}}catch(e){toast(e.message,true);}}
 function detail(name,value){return `<div class="detail-item"><small>${h(name)}</small><strong>${value}</strong></div>`;}
