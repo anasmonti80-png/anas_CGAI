@@ -1,4 +1,4 @@
-import { dnsIntegrityFixture } from '../tests/helpers/dns-integrity-fixture.js';
+import { dnsIntegrityFixture, encryptedDnsFixture } from '../tests/helpers/dns-integrity-fixture.js';
 // Operational smoke check: start CyberGuard in a disposable data directory, sign in with MFA, load data through every
 // connector with its documented sample inputs, then call every page and read API and fail on any error.
 // node scripts/smoke.js            (prints a JSON report; exit code 1 when anything does not work)
@@ -68,7 +68,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   }catch(e){check('connector CG-197 protective DNS policy evidence',false,String(e.code||e.message).slice(0,150));}
   try {
     const at = new Date().toISOString(), input = path.join(work, 'cg198.json');
-    fs.writeFileSync(input, JSON.stringify(dnsIntegrityFixture(at)));
+    fs.writeFileSync(input, JSON.stringify({ ...dnsIntegrityFixture(at), encrypted_dns: encryptedDnsFixture(at) }));
     const file = run('dns-integrity', ['--scope-ref', 'CG198-SMOKE', '--authorization-ref', 'CG198-SMOKE-AUTH', '--input', input]);
     const ingested = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
     const read = await req('/api/dns-integrity');
@@ -76,6 +76,10 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
     check('CG-198 DNS integrity import and scoped API', ingested.accepted === 1 && read.status === 200 &&
       report?.servers[0].configuration_state === 'configuration-drift' &&
       report.activity[0].review_state === 'policy-conflict' && report.activity[2].transport === 'doh');
+    check('CG-199 encrypted DNS evidence through scoped API', read.status === 200 &&
+      report?.encrypted_dns.observations[0].policy_state === 'reported-permitted' &&
+      report.encrypted_dns.observations[1].policy_state === 'unconfirmed-transport' &&
+      !report.encrypted_dns.conventional_filter_has_query_visibility);
   } catch (error) {
     check('CG-198 DNS integrity import and scoped API', false, String(error.code || error.message).slice(0, 150));
   }

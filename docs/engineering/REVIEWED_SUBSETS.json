@@ -844,5 +844,28 @@
       "artifacts/verification.json",
       "artifacts/cg198-ci-evidence.json"
     ]
+  },
+  "CG-199": {
+    "reason": "Extends CG-198 with minimized DoH/DoT/DoQ inventory, exact timed policy-to-path binding, contradictory/missing/partial/stale evidence and suspected-only network observations. Windows Unit Tested 656 passed, 1 platform-only skip, zero failures. Smoke 237/237. Local Chromium Arabic and English passed with zero page errors. Exact-source CI and external evidence pending.",
+    "code": [
+      "lib/dns-integrity.js",
+      "scripts/dns-integrity.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/dns-integrity.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized observed DoH/DoT endpoint and resolver evidence and effective policy coverage."
+    ],
+    "evidence": [
+      "docs/engineering/CG-199_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

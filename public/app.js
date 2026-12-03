@@ -1317,6 +1317,26 @@ function protectiveDnsPanel(d){
  const lab=v=>h(tr(...(labels[v]||[v,v]))),ref=v=>v?'<span dir="ltr" class="secondary" title="'+h(v)+'">'+h(v.slice(0,16))+'…</span>':lab('unknown'),cell=v=>v===null?lab('unavailable'):h(String(v));
  return '<div class="divider"></div><section class="panel" data-protective-dns><div class="panel-head"><h2>CG-197 · '+tr('إنفاذ DNS الوقائي','Protective DNS enforcement')+'</h2></div><div class="panel-body"><div class="hint">'+tr('قرار resolver الصريح مستقل عن نتيجة DNS. فشل NXDOMAIN أو SERVFAIL أو المهلة لا يثبت إصابة أو حجبًا. لا استعلام خارجي ولا تغيير إعدادات.','Explicit resolver action is independent from DNS response. NXDOMAIN, SERVFAIL or timeout does not prove infection or blocking. No external queries or configuration changes.')+'</div>'+(!d.items.length?'<p>'+tr('لا يوجد تصدير مخول','No authorized export')+'</p>':d.items.map(x=>'<article><h3>'+ref(x.scope_sha256)+' · '+lab(x.visibility)+'</h3><p>'+tr('المحللات / القرارات','Resolver / decision coverage')+': '+lab(x.coverage.resolvers)+' / '+lab(x.coverage.decisions)+' · '+tr('حجب بقائمة تهديدات مُبلغ عنها','Reported threat-list block')+': '+cell(x.malicious_block_reported)+' · '+tr('المرصود فقط','Observed only')+': '+cell(x.observed_malicious_blocks)+' · '+tr('فشل دون قرار منسوب','Failure without attributed policy decision')+': '+cell(x.failure_without_decision)+'</p>'+dnsEvidenceTable([tr('المحلل / السياسة','Resolver / policy'),tr('المزود والموقع','Provider and placement'),tr('وضع التصفية','Filtering mode'),tr('التسجيل','Logging'),tr('توجيه العملاء','Client routing'),tr('القوائم والتغطية','Lists and coverage'),tr('الدليل','Evidence')],x.resolvers.map(r=>[ref(r.resolver_sha256)+' / '+ref(r.policy_sha256),h(r.provider)+' / '+lab(r.placement),lab(r.filtering),lab(r.logging),lab(r.client_routing),lab(r.list_coverage)+' · '+r.lists.map(l=>ref(l.list_sha256)+' '+lab(l.classification)).join(' / '),ref(r.evidence_sha256)]))+dnsEvidenceTable([tr('المحلل / الاستعلام','Resolver / query'),tr('القرار','Decision'),tr('نتيجة DNS','DNS response'),tr('السبب','Reason'),tr('التوقيت','Time'),tr('الدليل','Evidence')],x.decisions.map(r=>[ref(r.resolver_sha256)+' / '+ref(r.query_sha256),lab(r.decision)+(r.configuration_conflict?' · '+tr('تعارض مع الإعداد المبلغ','Reported configuration conflict'):''),h(r.resolution.toUpperCase())+(r.is_unattributed_failure?' · '+tr('فشل دون قرار منسوب','Failure without attributed policy decision'):''),lab(r.reason)+' · '+ref(r.list_evidence_sha256),cell(r.at),ref(r.evidence_sha256)]))+'</article>').join(''))+'</div></section>';
 }
+function encryptedDnsEvidence(report, label, ref) {
+  const path = row => [ref(row.segment_sha256), ref(row.application_sha256), ref(row.resolver_sha256)].join(' / ');
+  const transport = row => ({ doh: 'DoH', dot: 'DoT', doq: 'DoQ' })[row.protocol];
+  const pathHeading = tr('القطاع / التطبيق / المحلل', 'Segment / application / resolver');
+  const policies = report.policies.map(row => [
+    h(transport(row)), path(row), label(row.decision), h(row.from) + ' / ' + h(row.until), ref(row.evidence_sha256)
+  ]);
+  const observations = report.observations.map(row => [
+    h(transport(row)), path(row), label(row.source), label(row.policy_state), h(row.at), ref(row.evidence_sha256)
+  ]);
+  return '<section data-encrypted-dns><h3>CG-199 · ' + tr('جرد DNS المشفّر', 'Encrypted DNS inventory') + '</h3>' +
+    '<p class="hint">' + tr('لا ترى مرشحات DNS التقليدية محتوى الاستعلام المشفّر العابر لها. يعتمد هذا الجرد على الأدلة المصرح بها عن التطبيقات والمحللات والشبكة.',
+      'Conventional DNS filters cannot read encrypted queries in transit. This inventory uses authorized endpoint, resolver and network evidence.') + '</p>' +
+    '<p>' + tr('الرؤية / تغطية السياسة / تغطية الرصد', 'Visibility / policy coverage / observation coverage') + ' · ' +
+    [report.visibility, report.policy_coverage, report.observation_coverage].map(label).join(' / ') + '</p>' +
+    (policies.length ? dnsEvidenceTable([tr('النقل', 'Transport'), pathHeading, tr('قرار السياسة', 'Policy decision'),
+      tr('بداية / نهاية', 'From / until'), tr('الدليل', 'Evidence')], policies) : '') +
+    (observations.length ? dnsEvidenceTable([tr('النقل', 'Transport'), pathHeading, tr('المصدر', 'Source'), tr('الحالة', 'State'),
+      tr('الوقت', 'Time'), tr('الدليل', 'Evidence')], observations) : '') + '</section>';
+}
 function dnsIntegrityPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1330,7 +1350,11 @@ function dnsIntegrityPanel(result) {
     'reported-permitted': 'سماح من المصدر', 'policy-conflict': 'تعارض مع السياسة',
     'reported-blocked': 'حجب من المصدر', 'needs-review': 'يحتاج مراجعة',
     'source-reported': 'مبلّغ من المصدر', 'stale-or-revoked': 'قديم أو ملغى',
-    collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر'
+    collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر',
+    'not-collected': 'لم يُجمع', permitted: 'مسموح', denied: 'ممنوع',
+    'endpoint-reported': 'مبلّغ من الجهاز', 'resolver-reported': 'مبلّغ من المحلل',
+    'network-suspected': 'اشتباه من الشبكة', 'unconfirmed-transport': 'نقل غير مؤكد',
+    'conflicting-policy': 'سياسات متعارضة', 'reported-denied': 'منع من السياسة المعلنة'
   };
   const label = value => h(tr(labels[value] || value, value.replaceAll('-', ' ')));
   const ref = value => value ? '<code title="' + h(value) + '">' + h(value.slice(0, 12)) + '</code>' : '—';
@@ -1351,7 +1375,8 @@ function dnsIntegrityPanel(result) {
       dnsEvidenceTable([tr('الخادم','Server'),tr('الدور','Role'),tr('التوقيع / التحقق','Signing / validation'),
         tr('التحديث / النقل','Updates / transfers'),tr('الإعداد / النسخة','Configuration / backup'),tr('الدليل','Evidence')], serverRows) +
       dnsEvidenceTable([tr('الخادم / الطرف','Server / subject'),tr('النشاط','Activity'),tr('النقل','Transport'),
-        tr('الحالة','State'),tr('الوقت','Time'),tr('الدليل','Evidence')], activityRows) + '</details>';
+        tr('الحالة','State'),tr('الوقت','Time'),tr('الدليل','Evidence')], activityRows) +
+      encryptedDnsEvidence(item.encrypted_dns, label, ref) + '</details>';
   });
   return '<section class="panel" data-dns-integrity><div class="panel-head"><h2>CG-198 · ' +
     tr('سلامة DNS وDNSSEC', 'DNS integrity and DNSSEC') + '</h2></div><div class="panel-body"><p class="hint">' +

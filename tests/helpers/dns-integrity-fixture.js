@@ -25,3 +25,19 @@ export function dnsIntegrityFixture(at) {
     ]
   };
 }
+
+export function encryptedDnsFixture(at) {
+  const path = { protocol: 'doh', segment_sha256: ref('4'), application_sha256: ref('5'), resolver_sha256: ref('a') };
+  const from = new Date(Date.parse(at) - 60_000).toISOString();
+  const until = new Date(Date.parse(at) + 60_000).toISOString();
+  const observation = { ...path, at, source: 'endpoint-reported', evidence_sha256: ref('6') };
+  return {
+    policy_coverage: 'collected', observation_coverage: 'partial',
+    policies: [{ ...path, decision: 'permitted', from, until, evidence_sha256: ref('7') }],
+    observations: [
+      { ...observation, observation_sha256: ref('1') },
+      { ...observation, observation_sha256: ref('2'), source: 'network-suspected' },
+      { ...observation, observation_sha256: ref('3'), protocol: 'dot' }
+    ]
+  };
+}
