@@ -1,3 +1,4 @@
+import { dnsIntegrityFixture } from '../tests/helpers/dns-integrity-fixture.js';
 // Operational smoke check: start CyberGuard in a disposable data directory, sign in with MFA, load data through every
 // connector with its documented sample inputs, then call every page and read API and fail on any error.
 // node scripts/smoke.js            (prints a JSON report; exit code 1 when anything does not work)
@@ -65,6 +66,19 @@ const emergencyMetadata={coverage:{accounts:'collected',activity:'collected',wit
 const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resolvers:[{resolver_id:'fixture-cloud',provider:'azure-resolver',placement:'cloud',policy_id:'fixture-cloud-policy',filtering:'enforce',logging:'enabled',client_routing:'reported-covered',list_coverage:'collected',evidence_sha256:pdnsRef,lists:[{list_id:'fixture-threat-list',classification:'malicious-intelligence',evidence_sha256:pdnsRef}]},{resolver_id:'fixture-bind',provider:'bind-rpz',placement:'local',policy_id:'fixture-bind-policy',filtering:'enforce',logging:'enabled',client_routing:'reported-covered',list_coverage:'collected',evidence_sha256:pdnsRef,lists:[{list_id:'rpz.fixture',classification:'content-policy',evidence_sha256:pdnsRef}]}],azure_rows:[{resolver_id:'fixture-cloud',event_id:'fixture-block',TimeGenerated:end,QueryName:'bad.fixture.invalid',ResolverPolicyId:'fixture-cloud-policy',ResolverPolicyDomainListId:'fixture-threat-list',ResolverPolicyRuleAction:'Block',ResponseCode:3,evidence_sha256:pdnsRef},{resolver_id:'fixture-cloud',event_id:'fixture-alert',TimeGenerated:end,QueryName:'alert.fixture.invalid',ResolverPolicyId:'fixture-cloud-policy',ResolverPolicyDomainListId:'fixture-threat-list',ResolverPolicyRuleAction:'Alert',ResponseCode:0,evidence_sha256:pdnsRef},{resolver_id:'fixture-cloud',event_id:'fixture-allow',TimeGenerated:end,QueryName:'allow.fixture.invalid',ResolverPolicyId:'fixture-cloud-policy',ResolverPolicyDomainListId:null,ResolverPolicyRuleAction:'Allow',ResponseCode:0,evidence_sha256:pdnsRef}],bind_rows:[{resolver_id:'fixture-bind',event_id:'fixture-fail',at:end,query_name:'absent.fixture.invalid',response_code:2,rpz_log:null,evidence_sha256:pdnsRef}]};
     fs.writeFileSync(input,JSON.stringify(pdnsMetadata));const file=run('protective-dns',['--scope-ref','CG197-SMOKE','--authorization-ref','CG197-SMOKE-AUTH','--start',pdnsStart,'--end',end,'--input',input]),r=app.domain.ingest(admin,source.id,JSON.parse(fs.readFileSync(file,'utf8'))),v=app.domain.protectiveDns().items[0];check('connector CG-197 protective DNS policy evidence',r.accepted===1&&v.malicious_block_reported===1&&v.alert_only_reported===1&&v.allow_reported===1&&v.failure_without_decision===1&&!v.infection_confirmed&&!v.execution_allowed);
   }catch(e){check('connector CG-197 protective DNS policy evidence',false,String(e.code||e.message).slice(0,150));}
+  try {
+    const at = new Date().toISOString(), input = path.join(work, 'cg198.json');
+    fs.writeFileSync(input, JSON.stringify(dnsIntegrityFixture(at)));
+    const file = run('dns-integrity', ['--scope-ref', 'CG198-SMOKE', '--authorization-ref', 'CG198-SMOKE-AUTH', '--input', input]);
+    const ingested = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
+    const read = await req('/api/dns-integrity');
+    const report = read.json?.items?.[0];
+    check('CG-198 DNS integrity import and scoped API', ingested.accepted === 1 && read.status === 200 &&
+      report?.servers[0].configuration_state === 'configuration-drift' &&
+      report.activity[0].review_state === 'policy-conflict' && report.activity[2].transport === 'doh');
+  } catch (error) {
+    check('CG-198 DNS integrity import and scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

@@ -1316,7 +1316,55 @@ function protectiveDnsPanel(d){
  const lab=v=>h(tr(...(labels[v]||[v,v]))),ref=v=>v?'<span dir="ltr" class="secondary" title="'+h(v)+'">'+h(v.slice(0,16))+'…</span>':lab('unknown'),cell=v=>v===null?lab('unavailable'):h(String(v)),tbl=(head,rows)=>'<div class="table-wrap"><table><thead><tr>'+head.map(x=>'<th>'+h(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  return '<div class="divider"></div><section class="panel" data-protective-dns><div class="panel-head"><h2>CG-197 · '+tr('إنفاذ DNS الوقائي','Protective DNS enforcement')+'</h2></div><div class="panel-body"><div class="hint">'+tr('قرار resolver الصريح مستقل عن نتيجة DNS. فشل NXDOMAIN أو SERVFAIL أو المهلة لا يثبت إصابة أو حجبًا. لا استعلام خارجي ولا تغيير إعدادات.','Explicit resolver action is independent from DNS response. NXDOMAIN, SERVFAIL or timeout does not prove infection or blocking. No external queries or configuration changes.')+'</div>'+(!d.items.length?'<p>'+tr('لا يوجد تصدير مخول','No authorized export')+'</p>':d.items.map(x=>'<article><h3>'+ref(x.scope_sha256)+' · '+lab(x.visibility)+'</h3><p>'+tr('المحللات / القرارات','Resolver / decision coverage')+': '+lab(x.coverage.resolvers)+' / '+lab(x.coverage.decisions)+' · '+tr('حجب بقائمة تهديدات مُبلغ عنها','Reported threat-list block')+': '+cell(x.malicious_block_reported)+' · '+tr('المرصود فقط','Observed only')+': '+cell(x.observed_malicious_blocks)+' · '+tr('فشل دون قرار منسوب','Failure without attributed policy decision')+': '+cell(x.failure_without_decision)+'</p>'+tbl([tr('المحلل / السياسة','Resolver / policy'),tr('المزود والموقع','Provider and placement'),tr('وضع التصفية','Filtering mode'),tr('التسجيل','Logging'),tr('توجيه العملاء','Client routing'),tr('القوائم والتغطية','Lists and coverage'),tr('الدليل','Evidence')],x.resolvers.map(r=>[ref(r.resolver_sha256)+' / '+ref(r.policy_sha256),h(r.provider)+' / '+lab(r.placement),lab(r.filtering),lab(r.logging),lab(r.client_routing),lab(r.list_coverage)+' · '+r.lists.map(l=>ref(l.list_sha256)+' '+lab(l.classification)).join(' / '),ref(r.evidence_sha256)]))+tbl([tr('المحلل / الاستعلام','Resolver / query'),tr('القرار','Decision'),tr('نتيجة DNS','DNS response'),tr('السبب','Reason'),tr('التوقيت','Time'),tr('الدليل','Evidence')],x.decisions.map(r=>[ref(r.resolver_sha256)+' / '+ref(r.query_sha256),lab(r.decision)+(r.configuration_conflict?' · '+tr('تعارض مع الإعداد المبلغ','Reported configuration conflict'):''),h(r.resolution.toUpperCase())+(r.is_unattributed_failure?' · '+tr('فشل دون قرار منسوب','Failure without attributed policy decision'):''),lab(r.reason)+' · '+ref(r.list_evidence_sha256),cell(r.at),ref(r.evidence_sha256)]))+'</article>').join(''))+'</div></section>';
 }
-const pdnsNetworkView=visibilityGapsView;visibilityGapsView=async()=>{const [base,d]=await Promise.all([pdnsNetworkView(),optionalApi('/api/protective-dns?limit=25')]);return base+protectiveDnsPanel(d);};
+function dnsIntegrityPanel(result) {
+  if (!result) return '';
+  const labels = {
+    authoritative: 'موثوق للمنطقة', recursive: 'محلل تكراري', mixed: 'مختلط',
+    enabled: 'مفعّل', disabled: 'معطّل', unknown: 'غير معروف', 'not-applicable': 'غير منطبق',
+    restricted: 'مقيّد', unrestricted: 'غير مقيّد',
+    'matches-baseline': 'مطابق للمرجع', 'configuration-drift': 'اختلاف الإعداد',
+    'matches-configuration': 'مطابق للإعداد', 'different-configuration': 'إعداد مختلف',
+    'dynamic-update': 'تحديث ديناميكي', 'zone-transfer': 'نقل منطقة',
+    'configuration-change': 'تغيير إعداد', 'encrypted-dns': 'DNS مشفر',
+    'reported-permitted': 'سماح من المصدر', 'policy-conflict': 'تعارض مع السياسة',
+    'reported-blocked': 'حجب من المصدر', 'needs-review': 'يحتاج مراجعة',
+    'source-reported': 'مبلّغ من المصدر', 'stale-or-revoked': 'قديم أو ملغى',
+    collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر'
+  };
+  const label = value => h(tr(labels[value] || value, value.replaceAll('-', ' ')));
+  const ref = value => value ? '<code title="' + h(value) + '">' + h(value.slice(0, 12)) + '</code>' : '—';
+  const items = result.items.map(item => {
+    const serverRows = item.servers.map(row => [
+      ref(row.server_sha256), label(row.role),
+      label(row.dnssec.signing) + ' / ' + label(row.dnssec.validation),
+      label(row.dynamic_updates) + ' / ' + label(row.zone_transfers),
+      label(row.configuration_state) + ' / ' + label(row.backup_state), ref(row.evidence_sha256)
+    ]);
+    const activityRows = item.activity.map(row => [
+      ref(row.server_sha256) + ' / ' + ref(row.subject_sha256), label(row.kind),
+      row.transport === 'not-applicable' ? '—' : h(row.transport.toUpperCase()),
+      label(row.review_state), h(row.at), ref(row.evidence_sha256)
+    ]);
+    return '<details><summary>' + ref(item.scope_sha256) + ' · ' + label(item.visibility) + ' · ' +
+      label(item.coverage.servers) + ' / ' + label(item.coverage.activity) + '</summary>' +
+      tbl([tr('الخادم','Server'),tr('الدور','Role'),tr('التوقيع / التحقق','Signing / validation'),
+        tr('التحديث / النقل','Updates / transfers'),tr('الإعداد / النسخة','Configuration / backup'),tr('الدليل','Evidence')], serverRows) +
+      tbl([tr('الخادم / الطرف','Server / subject'),tr('النشاط','Activity'),tr('النقل','Transport'),
+        tr('الحالة','State'),tr('الوقت','Time'),tr('الدليل','Evidence')], activityRows) + '</details>';
+  });
+  return '<section class="panel" data-dns-integrity><div class="panel-head"><h2>CG-198 · ' +
+    tr('سلامة DNS وDNSSEC', 'DNS integrity and DNSSEC') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('الأدلة من صادرات مخولة. راجع اختلاف الإعداد عن المرجع، والتحديثات ونقل المناطق غير الاعتيادي، واستخدام DNS المشفر.',
+      'Evidence comes from authorized exports. Review configuration drift, unusual updates and zone transfers, and encrypted DNS usage.') +
+    '</p>' + (items.join('') || '<p>' + tr('لا يوجد تصدير مخول','No authorized export') + '</p>') + '</div></section>';
+}
+const pdnsNetworkView = visibilityGapsView;
+visibilityGapsView = async () => {
+  const [base, protective, integrity] = await Promise.all([
+    pdnsNetworkView(), optionalApi('/api/protective-dns?limit=25'), optionalApi('/api/dns-integrity?limit=25')
+  ]);
+  return base + protectiveDnsPanel(protective) + dnsIntegrityPanel(integrity);
+};
 async function render(){if(!state.user)return;const generation=++state.generation;try{const kind=viewKind();const html=state.user.scope?.restricted?(state.view==='overview'?await scopedOverviewView():['threats','incidents','events','assets','remote'].includes(state.view)?await listView():state.view==='settings'?await usersView():`<section class="panel"><div class="panel-body"><div class="hint">${tr('هذه الواجهة تجمع كل المواقع، ونطاقك مقصور على مواقع محددة.','This view aggregates every site; your access is limited to specific sites.')}</div></div></section>`):kind==='overview'?await overview():kind==='discovery'?await discoveryView():kind==='sources'?await sourcesView():kind==='settings'?await usersView():state.view==='network-map'?await visibilityGapsView():state.view==='policies'?await securityOutcomesView():state.view==='reports'?await riskRegisterView():state.view==='threats'?await threatsView():state.view==='incidents'?await incidentsView():state.view==='ai-analyst'?await aiAnalystView():state.view==='events'?await eventsView():state.view==='identity'?await identityAuditView():state.view==='vulnerabilities'?await vulnerabilitiesView():state.view==='response'?await responseView():state.view==='cloud'?await cloudView():capabilityCatalog[state.view]?await capabilityView():await listView();if(generation===state.generation&&state.user){shell(html);if(['sources','discovery'].includes(kind)&&state.user.role==='admin'){const b=document.createElement('button');b.type='button';b.dataset.action='local-inventory';b.className='small ghost';b.textContent=tr('جرد هذا الجهاز','Inventory this host');document.querySelector('.heading-actions').append(b);}}}catch(e){toast(e.message,true);}}
 function detail(name,value){return `<div class="detail-item"><small>${h(name)}</small><strong>${value}</strong></div>`;}
 function networkPathSection(p){const st=v=>({verified:tr('متحقق','Verified'),unverified:tr('غير متحقق','Unverified'),blocking:tr('يمنع العزل','Blocks isolation')})[v],cls=v=>v==='verified'?'success':v==='blocking'?'danger':'warning',sn={'ip-to-mac':'IP → MAC','mac-to-port':tr('MAC ← منفذ المحول','MAC → switch port'),'port-role':tr('دور المنفذ','Port role'),vlan:'VLAN',user:tr('المستخدم','User'),asset:tr('الأصل','Asset')};

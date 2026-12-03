@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-198 — under verification / قيد التحقق:** Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending. See docs/engineering/CG-198_CHECKPOINT_AR.md.
+
 - **CG-197 — engineering verified / تحقق خارجي ناقص:** Exact source 247e0af passed GitHub Actions run 46660535260 on Windows and Ubuntu (650 passed, 1 skipped), and macOS (649 passed, 2 skipped), zero failures and 235/235 smoke checks on each. Ubuntu Chromium and actual isolated loopback BIND RPZ passed. Authorized external resolver evidence is still missing. Evidence: artifacts/cg197-ci-evidence.json. Next CG-198.
 
 - **CG-196 — engineering verified / تحقق خارجي ناقص:** offline metadata-only emergency account governance, 90-day drill and independent recovery dependencies, persistent deduplicated high-priority use/factor/privilege alerts, dual source-reported independent authorized approval and surviving-path review hold, no raw credentials or provider writes. Local focused 9/9, CG-110 mapping/feature 15/15, full twice 642 pass/1 platform-only skip, zero fail after mapping correction, 233/233 smoke; Exact source ccac536 CI 46657036904 passed Windows and Ubuntu 642 pass/1 skip; macOS 641 pass/2 skips, zero failures, 233/233 smoke each, actual Chromium bilingual CG-196 check and no page errors; matching fingerprints. Next CG-197; authorized actual emergency account evidence absent. See docs/engineering/CG-196_CHECKPOINT_AR.md.

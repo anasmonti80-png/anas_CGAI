@@ -819,5 +819,30 @@
       "artifacts/cg197-recovery-local-evidence.json",
       "artifacts/cg197-ci-evidence.json"
     ]
+  },
+  "CG-198": {
+    "reason": "Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending.",
+    "code": [
+      "lib/dns-integrity.js",
+      "scripts/dns-integrity.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/dns-integrity.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact published-source GitHub Actions matrix and bilingual Chromium check.",
+      "Authorized real authoritative and recursive DNSSEC, change/transfer controls, backup and encrypted DNS application evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-198_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
