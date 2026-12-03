@@ -792,7 +792,7 @@
     ]
   },
   "CG-197": {
-    "reason": "Offline local BIND RPZ QNAME rewrite and Azure DNSQueryLogs metadata ingestion, explicit action vs RCODE, exact policy/list and resolver binding, source-reported threat reason/coverage and DNS failure separation, no raw DNS names or client data, no external DNS or policy changes; initial CI 46659614070 Ubuntu tests/smoke/Chromium passed; actual isolated BIND startup failed; recovery isolated work directory and diagnostics added. Local focused tests 10/10 and full suite 650 passed, 1 platform-only skip, zero failures; exact-source CI pending; external evidence missing.",
+    "reason": "Offline local BIND RPZ QNAME rewrite and Azure DNSQueryLogs metadata ingestion, explicit action vs RCODE, exact policy/list and resolver binding, source-reported threat reason/coverage and DNS failure separation, no raw DNS names or client data, no external DNS or policy changes; initial CI 46659614070 Ubuntu tests/smoke/Chromium passed; actual isolated BIND startup failed; recovery isolated work directory and diagnostics added. Local focused tests 10/10 and full suite 650 passed, 1 platform-only skip, zero failures; Exact source 247e0af passed GitHub Actions run 46660535260 on Windows and Ubuntu (650 passed, 1 skipped), and macOS (649 passed, 2 skipped), zero failures and 235/235 smoke checks on each. Ubuntu Chromium and actual isolated loopback BIND RPZ passed. Authorized external resolver evidence is still missing.",
     "code": [
       "lib/protective-dns.js",
       "lib/domain.js",
@@ -810,14 +810,14 @@
       ".github/workflows/verify.yml"
     ],
     "remaining": [
-      "Exact published-source Ubuntu, Windows, macOS and real Chromium CI, plus actual isolated BIND RPZ Linux validation.",
       "Authorized actual Azure DNSQueryLogs and external local resolver policy/list and client-routing evidence; separate allowed/authenticated test domain decision and ordinary DNS failure, no provider writes or malicious queries."
     ],
     "evidence": [
       "docs/engineering/CG-197_CHECKPOINT_AR.md",
       "artifacts/cg197-local-evidence.json",
       "artifacts/cg197-first-ci-evidence.json",
-      "artifacts/cg197-recovery-local-evidence.json"
+      "artifacts/cg197-recovery-local-evidence.json",
+      "artifacts/cg197-ci-evidence.json"
     ]
   }
 }
