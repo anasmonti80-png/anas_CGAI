@@ -821,7 +821,7 @@
     ]
   },
   "CG-198": {
-    "reason": "Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending. Initial CI 47090638892 passed Ubuntu tests and smoke but failed to render Network Map because the new panel referenced a table helper out of scope. The shared DNS table renderer resolves it. Local Chromium (Edge) now passes Arabic and English with zero page errors. Rerun exact-source CI.",
+    "reason": "Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact source 7f22f14 passed GitHub Actions run 47091136836 on Windows and Ubuntu (653 passed, 1 skipped) and macOS (652 passed, 2 skipped), zero failures and 236/236 smoke checks on each. Ubuntu Chromium passed Arabic and English with zero page errors. Authorized resolver and encrypted application evidence still missing. Initial CI 47090638892 passed Ubuntu tests and smoke but failed to render Network Map because the new panel referenced a table helper out of scope. The shared DNS table renderer resolves it. Local Chromium (Edge) now passes Arabic and English with zero page errors.",
     "code": [
       "lib/dns-integrity.js",
       "scripts/dns-integrity.js",
@@ -837,12 +837,12 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Exact published-source GitHub Actions matrix and bilingual Chromium check.",
       "Authorized real authoritative and recursive DNSSEC, change/transfer controls, backup and encrypted DNS application evidence."
     ],
     "evidence": [
       "docs/engineering/CG-198_CHECKPOINT_AR.md",
-      "artifacts/verification.json"
+      "artifacts/verification.json",
+      "artifacts/cg198-ci-evidence.json"
     ]
   }
 }

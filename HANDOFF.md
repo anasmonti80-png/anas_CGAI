@@ -42,7 +42,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-196 engineering verified / تحقق خارجي ناقص: offline metadata-only emergency accounts, 90-day drill and independent recovery paths, persistent sign-in/factor/privilege alerts, dual reported independent approval authority and fail-closed withdrawal review, no provider writes, execution or credential retrieval. Local focused 9/9, CG-110 mapping and feature 15/15, two full runs 642 pass/1 platform-only skip, zero fail after correcting missing rule mappings, 233/233 smoke; Exact source ccac536 CI 46657036904 passed all three platforms (Windows/Ubuntu 642 pass/1 skip; macOS 641 pass/2 skips; zero failures), 233/233 smoke each and actual Chromium Arabic/English with no page errors. Matching fingerprints. External evidence absent. See artifacts/cg196-local-evidence.json and artifacts/cg196-ci-evidence.json. See docs/engineering/CG-196_CHECKPOINT_AR.md.
 
 - CG-197 engineering verified (external acceptance partial). Exact source 247e0af passed GitHub Actions run 46660535260 on Windows and Ubuntu (650 passed, 1 skipped), and macOS (649 passed, 2 skipped), zero failures and 235/235 smoke checks on each. Ubuntu Chromium and actual isolated loopback BIND RPZ passed. Authorized external resolver evidence is still missing. See artifacts/cg197-ci-evidence.json.
-- CG-198 under verification. Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending. Initial CI 47090638892 passed Ubuntu tests and smoke but failed to render Network Map because the new panel referenced a table helper out of scope. The shared DNS table renderer resolves it. Local Chromium (Edge) now passes Arabic and English with zero page errors. Rerun exact-source CI.
+- CG-198 engineering verified (external acceptance partial). Exact source 7f22f14 passed GitHub Actions run 47091136836 on Windows and Ubuntu (653 passed, 1 skipped) and macOS (652 passed, 2 skipped), zero failures and 236/236 smoke checks on each. Ubuntu Chromium passed Arabic and English with zero page errors. Authorized resolver and encrypted application evidence still missing. See artifacts/cg198-ci-evidence.json.
 
 ## External verification register (CG-181..CG-198)
 
@@ -71,7 +71,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-196 | External verification missing / تحقق خارجي ناقص | Exact-source CI 46657036904 passed Ubuntu/Windows/macOS and Chromium; authorized actual emergency accounts, independent outage drill and alert delivery, authentic dual approvals and isolated impact/withdrawal evidence absent; no provider writes. | docs/engineering/CG-196_CHECKPOINT_AR.md |
 
 | CG-197 | Engineering verified / تحقق خارجي ناقص | Exact-source three-platform CI, Chromium and isolated BIND RPZ passed. Authorized Azure DNSQueryLogs and external resolver coverage/test-domain decisions remain open. | docs/engineering/CG-197_CHECKPOINT_AR.md |
-| CG-198 | Local Unit Tested; CI and external verification pending | Verify published source in three-platform CI and Chromium. Authorized actual resolver and encrypted application evidence remains pending. | docs/engineering/CG-198_CHECKPOINT_AR.md |
+| CG-198 | Engineering verified / تحقق خارجي ناقص | Exact-source three-platform CI and Chromium passed. Authorized actual resolver and encrypted application evidence remains pending. | docs/engineering/CG-198_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -83,13 +83,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Finish CG-198 exact-source CI and Chromium before the next engineering checkpoint CG-199. Preserve open external acceptance gaps for CG-181..CG-185 and CG-187..CG-198.
+1. Earliest external acceptance gap: CG-181 authorized Defender evidence. Preserve all other recorded external gaps. Next engineering checkpoint after CG-198: CG-199 encrypted DNS visibility and declared policy.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-03 | Codex | Confirmed CG-198 corrected source 7f22f14 in three-platform CI and bilingual Chromium. External acceptance remains partial. | current checkpoint |
 | 2026-12-03 | Codex | Fixed CG-198 table rendering found by CI 47090638892. Local Chromium bilingual verification passed without page errors. | current checkpoint |
 | 2026-12-03 | Codex | CG-198 offline DNS integrity importer, scoped API, bilingual Network Map and tests. Local 653 passed, 1 skipped, 236 smoke. Pending CI and external verification. | current checkpoint |
 | 2026-12-03 | Codex | Recorded exact-source CG-197 CI, Chromium and isolated BIND success. External DNS acceptance remains partial. Next CG-198. | current checkpoint |
