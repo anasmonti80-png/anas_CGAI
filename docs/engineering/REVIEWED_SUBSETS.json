@@ -894,7 +894,7 @@
     ]
   },
   "CG-201": {
-    "reason": "Minimized recipient/message/sender/link evidence, separate delivery and click states, exact per-link source verdict receipts, conflicting/expired verdict handling, no raw message/link content or contact with URLs. Local Windows 662 passed, 1 platform-only skip, zero failures; 239/239 smoke and bilingual Chromium with zero page errors. CI and external evidence pending.",
+    "reason": "Minimized recipient/message/sender/link evidence, separate delivery and click states, exact per-link source verdict receipts, conflicting/expired verdict handling, no raw message/link content or contact with URLs. Local Windows 662 passed, 1 platform-only skip, zero failures; 239/239 smoke and bilingual Chromium with zero page errors. Exact source b723c0a passed Windows and Ubuntu in CI 47094121572 (662 pass, 1 skipped, zero failures, 239/239 smoke each). Ubuntu Chromium passed Arabic and English with no page errors. macOS queued. Authorized external evidence still missing.",
     "code": [
       "lib/email-security.js",
       "scripts/email-security.js",
@@ -910,11 +910,37 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Exact-source three-platform CI and bilingual Chromium.",
+      "Exact-source macOS job queued in 47094121572.",
       "Authorized enterprise mail or Safe Browsing evidence for recipient, delivery and per-link verdict linkage."
     ],
     "evidence": [
       "docs/engineering/CG-201_CHECKPOINT_AR.md",
+      "artifacts/verification.json",
+      "artifacts/cg201-ci-evidence.json"
+    ]
+  },
+  "CG-202": {
+    "reason": "Offline SmartScreen/Safe Browsing, Network Protection, extension/download policy and management exposure evidence; distinguishes audit, declared public access and observed public access. Isolated review status is source-reported, with no active checks or changes. Local Windows 665 passed, 1 platform-only skip, zero failures; 240/240 smoke; Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending.",
+    "code": [
+      "lib/browser-posture.js",
+      "scripts/browser-posture.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/browser-posture.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized effective browser and Defender policy exports, management exposure and independent isolation review evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-202_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }

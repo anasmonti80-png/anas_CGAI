@@ -543,7 +543,45 @@ function webSecurityPanel(d){const env=v=>({test:tr('اختبار','Test'),stagi
     <p class="secondary">WAF: ${d.waf.events} ${tr('حدث خلال 7 أيام','events in 7 days')} · ${tr('محظور','blocked')} ${d.waf.blocked}${d.waf.top.length?' · '+d.waf.top.slice(0,3).map(s=>`${h(s.signature)} (${s.events})`).join(tr('، ',', ')):''}</p>
     ${table([tr('العنوان','URL'),tr('البيئة','Environment'),tr('الحالة','Status'),tr('تحديد المعدل','Rate limit'),tr('الملاحظات','Findings')],d.targets.map(t=>[`<span class="mono" dir="ltr">${h(t.url)}</span><div class="secondary">${h(date(t.observed_at))}</div>`,env(t.environment),h(t.error||String(t.status)),t.rate_limit_probe?(t.rate_limit_probe.limited?tr('موجود','Present'):tr(`غير موجود بعد ${t.rate_limit_probe.requests} طلب`,`None after ${t.rate_limit_probe.requests} requests`)):'—',t.findings.map(f=>`<div>${pill(f.severity)} ${h(tr(f.title_ar,f.title))}</div>`).join('')||tr('لا ملاحظات','No findings')]),tr('لا توجد فحوص. شغّل: node scripts/web-check.js scan --scope web-scope.json --output web.json','No checks yet. Run: node scripts/web-check.js scan --scope web-scope.json --output web.json'),{total:d.targets.length,limit:d.targets.length,offset:0})}
   </div></section>`;}
-const webVulnerabilitiesView=vulnerabilitiesView;vulnerabilitiesView=async()=>{const [base,d]=await Promise.all([webVulnerabilitiesView(),api('/api/web-security')]);return base+webSecurityPanel(d);};
+function browserPosturePanel(result) {
+  if (!result) return '';
+  const labels = {
+    'source-reported': 'مبلّغ عنه من المصدر', 'stale-or-revoked': 'قديم أو ملغى', 'stale-evidence': 'دليل قديم',
+    collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر', enabled: 'مفعّل', disabled: 'معطّل',
+    unknown: 'غير معروف', block: 'وضع الحجب', audit: 'تدقيق فقط', off: 'معطّل',
+    'approved-only': 'المعتمدة فقط', restricted: 'مقيّد', standard: 'قيود اعتيادية', unrestricted: 'غير مقيّد',
+    'review-controls': 'راجع الضوابط', 'source-reported-controls': 'ضوابط مبلّغ عنها',
+    'public-observed': 'مكشوف للإنترنت بحسب الرصد', 'public-declared': 'انكشاف معلن',
+    'private-reported': 'خاص بحسب المصدر', 'no-review-signal': 'لا إشارة مراجعة',
+    'isolated-review-required': 'يتطلب مراجعة معزولة', queued: 'في طابور المراجعة',
+    'reported-reviewed': 'مراجعة مبلّغ عنها'
+  };
+  const lab = key => key ? h(tr(labels[key] || key, key.replaceAll('-', ' '))) : '—';
+  const ref = value => value ? '<code title="' + h(value) + '">' + h(value.slice(0, 12)) + '</code>' : '—';
+  const exportRow = item => '<details><summary>' + ref(item.scope_sha256) + ' · ' + lab(item.visibility) + ' · ' +
+    lab(item.coverage.browsers) + ' / ' + lab(item.coverage.management) + '</summary>' +
+    table([tr('الجهاز / المتصفح', 'Device / browser'), 'Safe Browsing / SmartScreen',
+      tr('حماية الشبكة', 'Network Protection'), tr('الإضافات / التنزيلات', 'Extensions / downloads'),
+      tr('الحالة / الدليل', 'State / evidence')], item.browsers.map(row => [
+        ref(row.device_sha256) + ' / ' + h(row.browser), lab(row.safe_browsing), lab(row.network_protection),
+        lab(row.extensions) + ' / ' + lab(row.downloads), lab(row.state) + ' · ' + ref(row.evidence_sha256)
+      ]), tr('لا أدلة متصفح', 'No browser evidence'), { total: item.browsers.length }) +
+    table([tr('خدمة الإدارة', 'Management service'), tr('الانكشاف', 'Exposure'), tr('المراجعة المعزولة', 'Isolated review'), tr('الدليل', 'Evidence')],
+      item.management.map(row => [ref(row.service_sha256), lab(row.exposure), lab(row.isolation), ref(row.evidence_sha256)]),
+      tr('لا أدلة لخدمات الإدارة', 'No management service evidence'), { total: item.management.length }) + '</details>';
+  return '<section class="panel" data-browser-posture><div class="panel-head"><h2>CG-202 · ' +
+    tr('حماية الويب والمتصفح', 'Web and browser protection') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('تعرض اللوحة أدلة السياسة والانكشاف التي أبلغت عنها المصادر. تُراجع الإشارات المشبوهة في بيئة معزولة.',
+      'This view shows source-reported policy and exposure evidence. Suspicious findings require isolated review.') +
+    '</p>' + (result.items.map(exportRow).join('') || '<p>' + tr('لا يوجد تصدير مخول', 'No authorized export') + '</p>') + '</div></section>';
+}
+const webVulnerabilitiesView = vulnerabilitiesView;
+vulnerabilitiesView = async () => {
+  const [base, web, browser] = await Promise.all([
+    webVulnerabilitiesView(), api('/api/web-security'), optionalApi('/api/browser-posture')
+  ]);
+  return base + webSecurityPanel(web) + browserPosturePanel(browser);
+};
 function emailSecurityPanel(d){
   return `<div class="divider"></div><section class="panel" data-email-security><div class="panel-head"><h2>${tr('أمان البريد والتصيد','Email security and phishing')} · CG-108</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     ${table([tr('النطاق','Domain'),'SPF','DMARC','DKIM',tr('الملاحظات','Findings')],d.domains.map(x=>[`<span class="mono">${h(x.domain)}</span>`,`<span class="mono" dir="ltr">${h((x.spf||'—').slice(0,60))}</span>`,h(x.dmarc_policy||'—'),h(x.dkim.map(k=>`${k.selector}${k.present?' ✓':' ✗'}`).join(', ')||'—'),x.findings.map(f=>`<div>${pill(f.severity)} ${h(tr(f.title_ar,f.title))}</div>`).join('')||tr('لا ملاحظات','No findings')]),tr('لم يُفحص أي نطاق. شغّل: node scripts/email-security.js domain --domain <نطاق>','No domain checked. Run: node scripts/email-security.js domain --domain <domain>'),{total:d.domains.length,limit:d.domains.length,offset:0})}
