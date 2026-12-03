@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-199 — local engineering verified:** Extends CG-198 with minimized DoH/DoT/DoQ inventory, exact timed policy-to-path binding, contradictory/missing/partial/stale evidence and suspected-only network observations. Windows Unit Tested 656 passed, 1 platform-only skip, zero failures. Smoke 237/237. Local Chromium Arabic and English passed with zero page errors. Exact-source CI and external evidence pending. See docs/engineering/CG-199_CHECKPOINT_AR.md.
+- **CG-199 — Windows and Ubuntu verified; macOS pending:** Exact published source 5e6ae56: Windows and Ubuntu passed (656 pass, 1 skip, zero failures and 237/237 smoke each). Ubuntu Chromium passed both languages with no page errors. macOS is queued. Authorized external evidence remains missing. Evidence: artifacts/cg199-ci-evidence.json.
 
 - **CG-198 — engineering verified / تحقق خارجي ناقص:** Exact source 7f22f14 passed GitHub Actions run 47091136836 on Windows and Ubuntu (653 passed, 1 skipped) and macOS (652 passed, 2 skipped), zero failures and 236/236 smoke checks on each. Ubuntu Chromium passed Arabic and English with zero page errors. Authorized resolver and encrypted application evidence still missing. Evidence: artifacts/cg198-ci-evidence.json.
 
