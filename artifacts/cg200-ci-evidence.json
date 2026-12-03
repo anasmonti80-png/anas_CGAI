@@ -1,0 +1,138 @@
+{
+  "requirement": "CG-200",
+  "acceptance": "partial",
+  "engineering_status": "verified",
+  "source_commit": "1bec6f55cf383476295e382f4d0718c7fabfc650",
+  "run_id": 47093294716,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/47093294716",
+  "jobs": [
+    {
+      "job_id": 144207582751,
+      "name": "verify (windows-latest)",
+      "conclusion": "success",
+      "verify": {
+        "at": "2026-12-03T11:12:06.259Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "win32",
+          "arch": "x64",
+          "os_release": "10.0.26100",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "1bec6f55cf383476295e382f4d0718c7fabfc650",
+        "source": {
+          "sha256": "3240dac009237d2ebefdd6dbef73eb9b292c1fcb2339dd310970ce7528ee39ff",
+          "files": 536,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 660,
+        "pass": 659,
+        "fail": 0,
+        "skipped": 1,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "smoke_total": 238
+    },
+    {
+      "job_id": 144207583186,
+      "name": "verify (macos-latest)",
+      "conclusion": "success",
+      "verify": {
+        "at": "2026-12-03T11:11:45.528Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "darwin",
+          "arch": "arm64",
+          "os_release": "25.6.0",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "1bec6f55cf383476295e382f4d0718c7fabfc650",
+        "source": {
+          "sha256": "3240dac009237d2ebefdd6dbef73eb9b292c1fcb2339dd310970ce7528ee39ff",
+          "files": 536,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 660,
+        "pass": 658,
+        "fail": 0,
+        "skipped": 2,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "smoke_total": 238
+    },
+    {
+      "job_id": 144207583354,
+      "name": "verify (ubuntu-latest)",
+      "conclusion": "success",
+      "verify": {
+        "at": "2026-12-03T11:11:05.458Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "linux",
+          "arch": "x64",
+          "os_release": "7.0.0-1018-aws",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "1bec6f55cf383476295e382f4d0718c7fabfc650",
+        "source": {
+          "sha256": "3240dac009237d2ebefdd6dbef73eb9b292c1fcb2339dd310970ce7528ee39ff",
+          "files": 536,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 660,
+        "pass": 659,
+        "fail": 0,
+        "skipped": 1,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "smoke_total": 238,
+      "chromium": {
+        "at": "2026-12-03T11:11:29.469Z",
+        "level": "Actual local Chromium inspection",
+        "checks": {
+          "arabic_rtl": "pass",
+          "english_ltr": "pass",
+          "all_1440": "pass",
+          "verified_unverified_details": "pass",
+          "prompt_blocked": "pass",
+          "mobile_390": "pass",
+          "cg181_windows_coverage_ui": "pass",
+          "cg182_asr_ui": "pass",
+          "cg183_cfa_ui": "pass",
+          "cg184_tamper_ui": "pass",
+          "cg185_app_control_ui": "pass",
+          "cg186_credential_guard_ui": "pass",
+          "cg187_platform_security_ui": "pass",
+          "cg188_policy_drift_ui": "pass",
+          "cg189_control_plane_ui": "pass",
+          "cg190_paw_policy_ui": "pass",
+          "cg191_native_laps_ui": "pass",
+          "cg192_mfa_migration_ui": "pass",
+          "cg193_conditional_access_risk_ui": "pass",
+          "cg194_oauth_lifecycle_ui": "pass",
+          "cg195_service_account_secret_ui": "pass",
+          "cg196_emergency_access_ui": "pass",
+          "cg197_protective_dns_ui": "pass",
+          "cg198_dns_integrity_ui": "pass",
+          "cg199_encrypted_dns_ui": "pass",
+          "cg200_mail_guard_ui": "pass",
+          "page_errors": []
+        },
+        "scope": "Isolated local app, repository evidence and synthetic credentials only"
+      }
+    }
+  ],
+  "external_gap": "Authorized actual owned domain DNS/TLS, report coverage and sender alignment evidence for both policy stages."
+}

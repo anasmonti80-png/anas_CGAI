@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-200 — local engineering verified:** Offline owned-domain evidence for SPF/DKIM/DMARC and TLS, reviewed aggregate policy window and per-sender alignment, gated recommendation for quarantine then reject. Local Windows 659 passed, 1 platform-only skip, zero failures; 238/238 smoke and Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending. See docs/engineering/CG-200_CHECKPOINT_AR.md.
+- **CG-201 — local engineering verified:** Minimized recipient/message/sender/link evidence, separate delivery and click states, exact per-link source verdict receipts, conflicting/expired verdict handling, no raw message/link content or contact with URLs. Local Windows 662 passed, 1 platform-only skip, zero failures; 239/239 smoke and bilingual Chromium with zero page errors. CI and external evidence pending. See docs/engineering/CG-201_CHECKPOINT_AR.md.
+
+- **CG-200 — engineering verified:** Exact source 1bec6f5 passed CI 47093294716 on Windows and Ubuntu (659 pass, 1 skip), and macOS (658 pass, 2 skips), zero failures and 238/238 smoke on each. Bilingual Ubuntu Chromium passed without page errors. External domain evidence remains missing. Evidence: artifacts/cg200-ci-evidence.json.
 
 - **CG-199 — engineering verified:** Exact source 5e6ae56 passed CI 47092174362 on Windows and Ubuntu (656 pass, 1 skip), and macOS (655 pass, 2 skips), zero failures and 237/237 smoke each. Ubuntu Chromium passed both languages with no page errors. Authorized external evidence remains missing. Evidence: artifacts/cg199-ci-evidence.json.
 

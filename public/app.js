@@ -589,12 +589,42 @@ function mailDomainGuardPanel(result) {
       tr('خطوة المراجعة', 'Review step')], rows, tr('لا توجد أدلة نطاق مخولة', 'No authorized domain evidence'), result) +
     '</div></section>';
 }
+function phishingExposurePanel(result) {
+  if (!result) return '';
+  const labels = {
+    'source-reported': ['مبلّغ من المصدر', 'Source reported'], 'stale-or-revoked': ['قديم أو ملغى', 'Stale or revoked'],
+    collected: ['مجمّع', 'Collected'], partial: ['جزئي', 'Partial'], unavailable: ['غير متوفر', 'Unavailable'],
+    delivered: ['وصل', 'Delivered'], quarantined: ['معزول', 'Quarantined'], blocked: ['محجوب', 'Blocked'],
+    unknown: ['غير معروف', 'Unknown'], 'click-reported': ['نقرة مبلّغ عنها', 'Click reported'],
+    'blocked-click': ['نقرة محجوبة', 'Blocked click'], 'not-observed': ['لم يرصد', 'Not observed'],
+    'mixed-source-results': ['نتائج مصادر مختلفة', 'Mixed source results'],
+    'risk-reported': ['خطر أبلغ عنه المصدر', 'Risk reported'], 'no-match-reported': ['لم يبلغ عن تطابق', 'No match reported']
+  };
+  const lab = value => h(tr(...(labels[value] || [value, value])));
+  const ref = value => '<code title="' + h(value) + '">' + h(value.slice(0, 12)) + '</code>';
+  const report = item => '<details><summary>' + ref(item.scope_sha256) + ' · ' +
+    lab(item.visibility) + ' · ' + lab(item.coverage) + '</summary>' +
+    table([tr('المستلم / الرسالة', 'Recipient / message'), tr('نطاق المرسل', 'Sender domain'),
+      tr('حالة التسليم', 'Delivery'), tr('أدلة الرابط', 'Link evidence')],
+    item.rows.map(row => [ref(row.recipient_sha256) + ' / ' + ref(row.message_sha256),
+      ref(row.sender_domain_sha256), lab(row.delivery),
+      row.links.map(link => '<div>' + ref(link.link_sha256) + ' / ' + ref(link.domain_sha256) + ' · ' +
+        lab(link.interaction) + ' · ' + lab(link.assessment) + ' · ' +
+        link.verdicts.map(v => h(v.provider) + ' ' + ref(v.evidence_sha256)).join(' / ') + '</div>').join('') || '—']),
+    tr('لا أدلة مرئية', 'No visible evidence'), { total: item.rows.length }) + '</details>';
+  return '<section class="panel" data-phishing-exposure><div class="panel-head"><h2>CG-201 · ' +
+    tr('سياق التعرّض للتصيد', 'Phishing exposure context') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('أدلة من البريد وSafe Browsing. تُعرض الروابط كبصمات دون فتحها.',
+       'Evidence from email and Safe Browsing. Links appear as fingerprints and are never opened.') +
+    '</p>' + (result.items.map(report).join('') || '<p>' + tr('لا يوجد تصدير مخول', 'No authorized export') + '</p>') +
+    '</div></section>';
+}
 const emailIdentityView = identityAuditView;
 identityAuditView = async () => {
-  const [base, email, guard] = await Promise.all([
-    emailIdentityView(), api('/api/email-security'), optionalApi('/api/mail-domain-guard')
+  const [base, email, guard, exposure] = await Promise.all([
+    emailIdentityView(), api('/api/email-security'), optionalApi('/api/mail-domain-guard'), optionalApi('/api/phishing-exposure')
   ]);
-  return base + emailSecurityPanel(email) + mailDomainGuardPanel(guard);
+  return base + emailSecurityPanel(email) + mailDomainGuardPanel(guard) + phishingExposurePanel(exposure);
 };
 function dataSecurityPanel(d){const s=d.summary,cls=v=>({public:tr('عام','Public'),internal:tr('داخلي','Internal'),confidential:tr('سري','Confidential'),restricted:tr('مقيد','Restricted')})[v];
   return `<div class="divider"></div><section class="panel" data-data-security><div class="panel-head"><h2>${tr('أمن البيانات ومنع تسربها','Data security posture and DLP')} · CG-109</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div><p class="secondary">${h(tr(d.privacy_ar,d.privacy))}</p>

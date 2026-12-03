@@ -1,3 +1,4 @@
+import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
 import { dnsIntegrityFixture, encryptedDnsFixture } from '../tests/helpers/dns-integrity-fixture.js';
 // Operational smoke check: start CyberGuard in a disposable data directory, sign in with MFA, load data through every
@@ -95,6 +96,18 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
       report?.next === 'review-quarantine' && !report.configuration_changed);
   } catch (error) {
     check('CG-200 staged DMARC review through connector and scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
+  try {
+    const input = path.join(work, 'cg201.json');
+    fs.writeFileSync(input, JSON.stringify(phishingExposureFixture(new Date().toISOString())));
+    const file = run('email-security', ['exposure', '--input', input]);
+    const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
+    const read = await req('/api/phishing-exposure');
+    const report = read.json?.items?.[0];
+    check('CG-201 phishing exposure evidence through connector and scoped API', imported.accepted === 1 &&
+      read.status === 200 && report?.rows[0].links[0].assessment === 'mixed-source-results' && !report.links_opened);
+  } catch (error) {
+    check('CG-201 phishing exposure evidence through connector and scoped API', false, String(error.code || error.message).slice(0, 150));
   }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));

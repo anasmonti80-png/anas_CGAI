@@ -88,6 +88,7 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   for (const [user, status] of [[admin, 200], [ryd, 403], [idn, 403], [fullViewer, 403], [fullAnalyst, 200]]) {
     assert.equal((await req('/api/dns-integrity', { user })).status, status);
     assert.equal((await req('/api/mail-domain-guard', { user })).status, status);
+    assert.equal((await req('/api/phishing-exposure', { user })).status, status);
   }
   // Tenant scope: a user of another tenant is refused everywhere.
   const other = await login('other-tenant'); assert.equal((await req('/api/auth/me', { user: other })).data.error, 'tenant_scope_mismatch');

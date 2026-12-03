@@ -1,3 +1,4 @@
+import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
 import { prepareDnsIntegrity } from '../lib/dns-integrity.js';
 import { dnsIntegrityFixture, encryptedDnsFixture } from '../tests/helpers/dns-integrity-fixture.js';
@@ -53,6 +54,14 @@ try{
  // CG-181 UI verification uses explicitly synthetic telemetry; real collector validation is a separate Windows CI step.
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
+ {
+   const observed_at = new Date().toISOString(), details = phishingExposureFixture(observed_at);
+   const external_id = 'phishing-exposure:' + details.scope_sha256;
+   app.domain.ingest(actor, source.id, { schema_version: 'cg.telemetry/1', events: [{
+     kind: 'email.phishing_exposure', event_id: external_id + ':' + observed_at, observed_at,
+     asset: { external_id, hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details
+   }] });
+ }
  {
    const observed_at = new Date().toISOString(), details = mailGuardFixture(observed_at);
    const external_id = 'mail-guard:' + details.domain_sha256;
@@ -138,6 +147,10 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  const guardPanel = page.locator('[data-mail-domain-guard]');
  await guardPanel.waitFor();
  assert.ok((await guardPanel.innerText()).includes('راجع الانتقال إلى العزل'));
+ const exposure = page.locator('[data-phishing-exposure]');
+ await exposure.locator('summary').click();
+ assert.ok((await exposure.innerText()).includes('نتائج مصادر مختلفة'));
+ assert.equal(await exposure.locator('a[href]').count(), 0);
  const paw=page.locator('[data-paw-policy]');await paw.waitFor();for(const phrase of ['CG-190','CG190-PERSONAL','جهاز شخصي','دخول مخالف مرصود','يتطلب الحظر'])assert.ok((await paw.innerText()).includes(phrase),phrase);
  await page.locator('.sidebar [data-action="language"]').click();await cp.waitFor();for(const phrase of ['Identity not dedicated','General admin response path blocked','Certificate authority','Network management','CG189-PATH-EVIDENCE'])assert.ok((await cp.innerText()).includes(phrase),phrase);
  await lapsAuth.waitFor();for(const phrase of ['LAPS retrieval authority','Metadata read','Eligible, not active','Reported active recovery'])assert.ok((await lapsAuth.innerText()).includes(phrase),phrase);
@@ -148,6 +161,8 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await emergencyPanel.waitFor();for(const phrase of ['Emergency access governance','Authentication factor change','Reported drill pass','Reported dual independent approvals','Review only; execution prohibited'])assert.ok((await emergencyPanel.innerText()).includes(phrase),phrase);
  await guardPanel.waitFor();
  assert.ok((await guardPanel.innerText()).includes('Review transition to quarantine'));
+ await exposure.locator('summary').click();
+ assert.ok((await exposure.innerText()).includes('Mixed source results'));
  await paw.waitFor();for(const phrase of ['Privileged Access Workstation Policy','Personal device','Unmanaged device','Observed policy violation','Policy block required','CG190-SIGNIN-EVIDENCE'])assert.ok((await paw.innerText()).includes(phrase),phrase);
  await page.locator('.sidebar [data-action="nav"][data-id="network-map"]').click();
  const pdnsPanel=page.locator('[data-protective-dns]');await pdnsPanel.waitFor();for(const phrase of ['CG-197','Protective DNS enforcement','Explicit block','Explicit allow','Alert only; query permitted','Reported threat intelligence','SERVFAIL','Failure without attributed policy decision','does not prove infection or blocking'])assert.ok((await pdnsPanel.innerText()).includes(phrase),phrase);
@@ -167,5 +182,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

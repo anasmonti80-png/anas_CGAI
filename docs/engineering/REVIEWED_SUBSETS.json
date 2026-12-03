@@ -869,7 +869,7 @@
     ]
   },
   "CG-200": {
-    "reason": "Offline owned-domain evidence for SPF/DKIM/DMARC and TLS, reviewed aggregate policy window and per-sender alignment, gated recommendation for quarantine then reject. Local Windows 659 passed, 1 platform-only skip, zero failures; 238/238 smoke and Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending.",
+    "reason": "Offline owned-domain evidence for SPF/DKIM/DMARC and TLS, reviewed aggregate policy window and per-sender alignment, gated recommendation for quarantine then reject. Local Windows 659 passed, 1 platform-only skip, zero failures; 238/238 smoke and Arabic/English Chromium, zero page errors. Exact source 1bec6f5 passed CI 47093294716 on Windows and Ubuntu (659 pass, 1 skip), and macOS (658 pass, 2 skips), zero failures and 238/238 smoke on each. Bilingual Ubuntu Chromium passed without page errors. External domain evidence remains missing.",
     "code": [
       "lib/email-security.js",
       "scripts/email-security.js",
@@ -885,11 +885,36 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Exact-source three-platform CI and bilingual Chromium.",
       "Authorized domain DNS/TLS, complete sender coverage and real review period evidence for DMARC stages."
     ],
     "evidence": [
       "docs/engineering/CG-200_CHECKPOINT_AR.md",
+      "artifacts/verification.json",
+      "artifacts/cg200-ci-evidence.json"
+    ]
+  },
+  "CG-201": {
+    "reason": "Minimized recipient/message/sender/link evidence, separate delivery and click states, exact per-link source verdict receipts, conflicting/expired verdict handling, no raw message/link content or contact with URLs. Local Windows 662 passed, 1 platform-only skip, zero failures; 239/239 smoke and bilingual Chromium with zero page errors. CI and external evidence pending.",
+    "code": [
+      "lib/email-security.js",
+      "scripts/email-security.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/phishing-exposure.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized enterprise mail or Safe Browsing evidence for recipient, delivery and per-link verdict linkage."
+    ],
+    "evidence": [
+      "docs/engineering/CG-201_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }
