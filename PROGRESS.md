@@ -6,7 +6,7 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-198 — under verification / قيد التحقق:** Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending. See docs/engineering/CG-198_CHECKPOINT_AR.md.
+- **CG-198 — under verification / قيد التحقق:** Offline DNS server posture, role-specific DNSSEC, configuration baseline/backup digest comparison, explicit update/transfer policy evidence and encrypted DNS classification. Local Windows 653 passed, 1 platform-only skip, zero failures; 236/236 smoke. Exact-source CI and external resolver evidence pending. See docs/engineering/CG-198_CHECKPOINT_AR.md. Initial CI 47090638892 passed Ubuntu tests and smoke but failed to render Network Map because the new panel referenced a table helper out of scope. The shared DNS table renderer resolves it. Local Chromium (Edge) now passes Arabic and English with zero page errors. Rerun exact-source CI.
 
 - **CG-197 — engineering verified / تحقق خارجي ناقص:** Exact source 247e0af passed GitHub Actions run 46660535260 on Windows and Ubuntu (650 passed, 1 skipped), and macOS (649 passed, 2 skipped), zero failures and 235/235 smoke checks on each. Ubuntu Chromium and actual isolated loopback BIND RPZ passed. Authorized external resolver evidence is still missing. Evidence: artifacts/cg197-ci-evidence.json. Next CG-198.
 
