@@ -1,3 +1,4 @@
+import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
 import { dnsIntegrityFixture, encryptedDnsFixture } from '../tests/helpers/dns-integrity-fixture.js';
 // Operational smoke check: start CyberGuard in a disposable data directory, sign in with MFA, load data through every
 // connector with its documented sample inputs, then call every page and read API and fail on any error.
@@ -82,6 +83,18 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
       !report.encrypted_dns.conventional_filter_has_query_visibility);
   } catch (error) {
     check('CG-198 DNS integrity import and scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
+  try {
+    const input = path.join(work, 'cg200.json');
+    fs.writeFileSync(input, JSON.stringify(mailGuardFixture(new Date().toISOString())));
+    const file = run('email-security', ['guard', '--input', input]);
+    const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
+    const read = await req('/api/mail-domain-guard');
+    const report = read.json?.items?.[0];
+    check('CG-200 staged DMARC review through connector and scoped API', imported.accepted === 1 && read.status === 200 &&
+      report?.next === 'review-quarantine' && !report.configuration_changed);
+  } catch (error) {
+    check('CG-200 staged DMARC review through connector and scoped API', false, String(error.code || error.message).slice(0, 150));
   }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));

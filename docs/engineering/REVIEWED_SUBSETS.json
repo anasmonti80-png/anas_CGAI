@@ -868,5 +868,30 @@
       "artifacts/verification.json",
       "artifacts/cg199-ci-evidence.json"
     ]
+  },
+  "CG-200": {
+    "reason": "Offline owned-domain evidence for SPF/DKIM/DMARC and TLS, reviewed aggregate policy window and per-sender alignment, gated recommendation for quarantine then reject. Local Windows 659 passed, 1 platform-only skip, zero failures; 238/238 smoke and Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending.",
+    "code": [
+      "lib/email-security.js",
+      "scripts/email-security.js",
+      "lib/domain.js",
+      "lib/access-scope.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/mail-domain-guard.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized domain DNS/TLS, complete sender coverage and real review period evidence for DMARC stages."
+    ],
+    "evidence": [
+      "docs/engineering/CG-200_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

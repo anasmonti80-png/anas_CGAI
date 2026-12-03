@@ -550,7 +550,52 @@ function emailSecurityPanel(d){
     ${table([tr('المرسل','Sender'),'SPF/DKIM/DMARC',tr('المرفقات','Attachments'),tr('الملاحظات','Findings')],d.messages.map(m=>[h(m.from_domain||'—'),`${h(m.auth.spf)}/${h(m.auth.dkim)}/${h(m.auth.dmarc)}`,h(m.attachments.map(a=>a.name).join(', ')||'—'),m.findings.map(f=>`<div>${pill(f.severity)} ${h(tr(f.title_ar,f.title))}</div>`).join('')||tr('لا ملاحظات','No findings')]),tr('لا رسائل محللة.','No analysed messages.'),{total:d.messages.length,limit:d.messages.length,offset:0})}
     ${d.forwarding.length?`<h3>${tr('قواعد تحويل البريد','Mail forwarding rules')}</h3><ul>${d.forwarding.map(c=>`<li>${pill(c.severity)} ${h(tr(c.title_ar,c.title))}</li>`).join('')}</ul>`:''}
   </div></section>`;}
-const emailIdentityView=identityAuditView;identityAuditView=async()=>{const [base,d]=await Promise.all([emailIdentityView(),api('/api/email-security')]);return base+emailSecurityPanel(d);};
+function mailDomainGuardPanel(result) {
+  if (!result) return '';
+  const labels = {
+    'review-evidence': ['راجع الأدلة الناقصة', 'Review missing evidence'],
+    'review-quarantine': ['راجع الانتقال إلى العزل', 'Review transition to quarantine'],
+    'review-reject': ['راجع الانتقال إلى الرفض', 'Review transition to reject'],
+    'review-current-reject': ['راجع سياسة الرفض الحالية', 'Review current reject policy'],
+    'stale-evidence': ['دليل قديم أو ملغى', 'Stale or revoked evidence'],
+    'dns-review': ['راجع سجلات المصادقة', 'Review authentication records'],
+    'tls-review': ['راجع دليل TLS', 'Review TLS evidence'],
+    'aggregate-review': ['راجع تغطية وفترة التقارير', 'Review report coverage and period'],
+    'alignment-review': ['راجع محاذاة المرسلين المخولين', 'Review authorized sender alignment'],
+    'sender-review': ['تحقق من المرسلين المجهولين', 'Verify unknown senders'],
+    present: ['موجود', 'Present'], missing: ['غائب', 'Missing'], invalid: ['غير صالح', 'Invalid'],
+    unknown: ['غير معروف', 'Unknown'], verified: ['متحقق حسب المصدر', 'Verified by source'],
+    failed: ['فشل', 'Failed'], collected: ['مجمّع', 'Collected'], partial: ['جزئي', 'Partial'],
+    unavailable: ['غير متوفر', 'Unavailable'], authorized: ['مخوّل', 'Authorized'],
+    unauthorized: ['غير مخوّل', 'Unauthorized']
+  };
+  const label = key => key ? h(tr(...(labels[key] || [key, key]))) : '—';
+  const rows = result.items.map(row => [
+    '<code title="' + h(row.domain_sha256) + '">' + h(row.domain_sha256.slice(0, 12)) + '</code>',
+    label(row.dns?.spf) + ' / ' + label(row.dns?.dkim) + ' / ' + label(row.dns?.dmarc),
+    label(row.dns?.policy) + ' / ' + label(row.tls?.status),
+    label(row.aggregate?.coverage) + (row.aggregate ? ' · ' + h(row.aggregate.start.slice(0, 10)) + ' / ' + h(row.aggregate.end.slice(0, 10)) + ' · ' + label(row.aggregate.policy) : ''),
+    row.senders?.length ? row.senders.map(sender => '<div><code title="' + h(sender.sender_sha256) + '">' +
+      h(sender.sender_sha256.slice(0, 12)) + '</code> · ' + label(sender.ownership) + ' · ' +
+      h(String(sender.aligned)) + '/' + h(String(sender.total)) + '</div>').join('') : '—',
+    label(row.next) + (row.gaps.length ? '<div class="secondary">' + row.gaps.map(label).join(' · ') + '</div>' : '')
+  ]);
+  return '<section class="panel" data-mail-domain-guard><div class="panel-head"><h2>CG-200 · ' +
+    tr('حارس مصادقة نطاق البريد', 'Email domain authentication guard') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('راجع أدلة النطاق وتقارير المحاذاة مع مالك البريد قبل تغيير DMARC.',
+      'Review domain evidence and alignment reports with the mail owner before changing DMARC.') + '</p>' +
+    table([tr('بصمة النطاق', 'Domain reference'), 'SPF / DKIM / DMARC', tr('السياسة / TLS', 'Policy / TLS'),
+      tr('التقارير المجمعة', 'Aggregate reports'), tr('المرسلون / المحاذاة', 'Senders / alignment'),
+      tr('خطوة المراجعة', 'Review step')], rows, tr('لا توجد أدلة نطاق مخولة', 'No authorized domain evidence'), result) +
+    '</div></section>';
+}
+const emailIdentityView = identityAuditView;
+identityAuditView = async () => {
+  const [base, email, guard] = await Promise.all([
+    emailIdentityView(), api('/api/email-security'), optionalApi('/api/mail-domain-guard')
+  ]);
+  return base + emailSecurityPanel(email) + mailDomainGuardPanel(guard);
+};
 function dataSecurityPanel(d){const s=d.summary,cls=v=>({public:tr('عام','Public'),internal:tr('داخلي','Internal'),confidential:tr('سري','Confidential'),restricted:tr('مقيد','Restricted')})[v];
   return `<div class="divider"></div><section class="panel" data-data-security><div class="panel-head"><h2>${tr('أمن البيانات ومنع تسربها','Data security posture and DLP')} · CG-109</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div><p class="secondary">${h(tr(d.privacy_ar,d.privacy))}</p>
     <div class="stats">${[[tr('مخازن','Stores'),s.stores],[tr('مقيدة/سرية','Restricted/confidential'),s.restricted+s.confidential],[tr('فيها بيانات شخصية','With personal data'),s.with_personal_data],[tr('موافقة فحص المحتوى','Approved for content inspection'),s.approved_for_content_inspection],[tr('نقل خارج غير معتاد','Unusual egress'),d.egress_anomalies.length]].map(([l,v])=>`<div class="stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('')}</div>

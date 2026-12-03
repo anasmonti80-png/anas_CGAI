@@ -538,6 +538,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
         if((m=p.match(/^\/api\/evidence\/([\w-]+)\/custody-export$/))&&method==='POST'){roles(['admin','analyst']);return send(res,200,evidenceVault.exportCustody(user.id,m[1],(await body(req)).purpose));}
       }
       if(p==='/api/data-security'&&method==='GET') return send(res,200,domain.dataSecurity({allowedRegions:(url.searchParams.get('allowed_regions')||'').split(',').filter(Boolean)}));
+      if (p === '/api/mail-domain-guard' && method === 'GET') {
+        auth.require(user, ['admin', 'analyst']);
+        fail(!scope.restricted && scope.domains.includes('*'), 403, 'mail_guard_full_scope_required');
+        return send(res, 200, domain.mailDomainGuard(page(url.searchParams)));
+      }
       if(p==='/api/email-security'&&method==='GET') return send(res,200,domain.emailSecurity());
       if(p==='/api/web-security'&&method==='GET') return send(res,200,domain.webSecurity());
       if(p==='/api/supply-chain'&&method==='GET') return send(res,200,domain.supplyChain());
