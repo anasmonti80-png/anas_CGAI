@@ -846,7 +846,7 @@
     ]
   },
   "CG-199": {
-    "reason": "Extends CG-198 with minimized DoH/DoT/DoQ inventory, exact timed policy-to-path binding, contradictory/missing/partial/stale evidence and suspected-only network observations. Windows Unit Tested 656 passed, 1 platform-only skip, zero failures. Smoke 237/237. Local Chromium Arabic and English passed with zero page errors. Exact published source 5e6ae56: Windows and Ubuntu passed (656 pass, 1 skip, zero failures and 237/237 smoke each). Ubuntu Chromium passed both languages with no page errors. macOS is queued. Authorized external evidence remains missing.",
+    "reason": "Extends CG-198 with minimized DoH/DoT/DoQ inventory, exact timed policy-to-path binding, contradictory/missing/partial/stale evidence and suspected-only network observations. Windows Unit Tested 656 passed, 1 platform-only skip, zero failures. Smoke 237/237. Local Chromium Arabic and English passed with zero page errors. Exact source 5e6ae56 passed CI 47092174362 on Windows and Ubuntu (656 pass, 1 skip), and macOS (655 pass, 2 skips), zero failures and 237/237 smoke each. Ubuntu Chromium passed both languages with no page errors. Authorized external evidence remains missing.",
     "code": [
       "lib/dns-integrity.js",
       "scripts/dns-integrity.js",
@@ -860,7 +860,6 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Exact-source macOS job queued in run 47092174362.",
       "Authorized observed DoH/DoT endpoint and resolver evidence and effective policy coverage."
     ],
     "evidence": [

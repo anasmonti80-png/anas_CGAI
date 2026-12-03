@@ -43,7 +43,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 
 - CG-197 engineering verified (external acceptance partial). Exact source 247e0af passed GitHub Actions run 46660535260 on Windows and Ubuntu (650 passed, 1 skipped), and macOS (649 passed, 2 skipped), zero failures and 235/235 smoke checks on each. Ubuntu Chromium and actual isolated loopback BIND RPZ passed. Authorized external resolver evidence is still missing. See artifacts/cg197-ci-evidence.json.
 - CG-198 engineering verified (external acceptance partial). Exact source 7f22f14 passed GitHub Actions run 47091136836 on Windows and Ubuntu (653 passed, 1 skipped) and macOS (652 passed, 2 skipped), zero failures and 236/236 smoke checks on each. Ubuntu Chromium passed Arabic and English with zero page errors. Authorized resolver and encrypted application evidence still missing. See artifacts/cg198-ci-evidence.json.
-- CG-199 engineering verified on Windows and Ubuntu; macOS pending. Exact published source 5e6ae56: Windows and Ubuntu passed (656 pass, 1 skip, zero failures and 237/237 smoke each). Ubuntu Chromium passed both languages with no page errors. macOS is queued. Authorized external evidence remains missing. See artifacts/cg199-ci-evidence.json.
+- CG-199 engineering verified. Exact source 5e6ae56 passed CI 47092174362 on Windows and Ubuntu (656 pass, 1 skip), and macOS (655 pass, 2 skips), zero failures and 237/237 smoke each. Ubuntu Chromium passed both languages with no page errors. Authorized external evidence remains missing. See artifacts/cg199-ci-evidence.json.
 - CG-200 local engineering verified. Offline owned-domain evidence for SPF/DKIM/DMARC and TLS, reviewed aggregate policy window and per-sender alignment, gated recommendation for quarantine then reject. Local Windows 659 passed, 1 platform-only skip, zero failures; 238/238 smoke and Arabic/English Chromium, zero page errors. Exact-source CI and external evidence pending.
 
 ## External verification register (CG-181..CG-200)
@@ -74,7 +74,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 
 | CG-197 | Engineering verified / تحقق خارجي ناقص | Exact-source three-platform CI, Chromium and isolated BIND RPZ passed. Authorized Azure DNSQueryLogs and external resolver coverage/test-domain decisions remain open. | docs/engineering/CG-197_CHECKPOINT_AR.md |
 | CG-198 | Engineering verified / تحقق خارجي ناقص | Exact-source three-platform CI and Chromium passed. Authorized actual resolver and encrypted application evidence remains pending. | docs/engineering/CG-198_CHECKPOINT_AR.md |
-| CG-199 | Windows and Ubuntu verified; macOS and external evidence pending | CI 47092174362 passed Windows, Ubuntu and bilingual Chromium; macOS queued. Authorized policy and endpoint/resolver evidence remains pending. | docs/engineering/CG-199_CHECKPOINT_AR.md |
+| CG-199 | Engineering verified; external verification missing | CI 47092174362 passed Windows, Ubuntu, macOS and bilingual Chromium. Authorized endpoint/resolver evidence remains pending. | docs/engineering/CG-199_CHECKPOINT_AR.md |
 | CG-200 | Local Unit Tested; CI and external evidence pending | Verify published source in three-platform CI and Chromium. Authorized domain reports, TLS and sender evidence remain open. | docs/engineering/CG-200_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
@@ -87,13 +87,14 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Earliest external acceptance gap: CG-181 authorized Defender evidence. Record queued CG-199 macOS and complete CG-200 exact-source CI. Next engineering checkpoint CG-201 phishing exposure context.
+1. Earliest external acceptance gap: CG-181 authorized Defender evidence. Complete CG-200 exact-source CI. Next engineering checkpoint CG-201 phishing exposure context.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-03 | Codex | Recorded CG-199 successful macOS exact-source CI, completing three-platform engineering verification. External acceptance still open. | current checkpoint |
 | 2026-12-03 | Codex | Added CG-200 email authentication and staged DMARC owner review. Local 659 tests passed, one skipped; 238 smoke and Arabic/English Chromium passed. | current checkpoint |
 | 2026-12-03 | Codex | CG-199 exact-source Windows, Ubuntu and Chromium passed. macOS queued; external acceptance still open. | current checkpoint |
 | 2026-12-03 | Codex | Added CG-199 encrypted DNS visibility and policy evidence. 656 local tests passed, one skipped, 237 smoke checks and Arabic/English Chromium passed. CI and external evidence pending. | current checkpoint |
