@@ -1,5 +1,5 @@
 import { egressFixture } from '../tests/helpers/microsegmentation-fixture.js';
-import { browserPostureFixture } from '../tests/helpers/browser-posture-fixture.js';
+import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
 import { dnsIntegrityFixture, encryptedDnsFixture } from '../tests/helpers/dns-integrity-fixture.js';
@@ -113,7 +113,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   }
   try {
     const input = path.join(work, 'cg202.json');
-    fs.writeFileSync(input, JSON.stringify(browserPostureFixture(new Date().toISOString())));
+    fs.writeFileSync(input, JSON.stringify(secureAdminFixture(new Date().toISOString())));
     const file = run('browser-posture', ['--input', input]);
     const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
     const read = await req('/api/browser-posture');
@@ -121,6 +121,9 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
     check('CG-202 browser posture import and scoped API', imported.accepted === 1 && read.status === 200 &&
       report?.browsers[0].network_protection === 'audit' && report.management[0].exposure === 'public-observed' &&
       report.management[0].isolation === 'isolated-review-required' && !report.active_checks_performed);
+    check('CG-206 administration access capability review through scoped API',
+      report?.admin_paths[0].recommendations.includes('review-mfa-at-intermediary') &&
+      report.admin_paths[1].exposure === 'conflicting-evidence');
   } catch (error) {
     check('CG-202 browser posture import and scoped API', false, String(error.code || error.message).slice(0, 150));
   }

@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-205 — local engineering verified:** Offline outbound observations compared per source with a distinct historical baseline, unusual ports and locations, SaaS/CDN approval provenance and before/after policy evidence. Local Windows 672 passed, one platform-only skip, zero failures; 243/243 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-205_CHECKPOINT_AR.md.
+- **CG-206 — local engineering verified:** Offline SSH/RDP/SNMP/HTTP/HTTPS/VPN exposure, trusted zone access and device capability-aware Bastion/ZTNA/MFA review. Windows 674 local tests passed, one platform-only skip, zero failures; 244/244 smoke, bilingual Chromium passed. Fixed existing browser QA localization timing. Exact-source CI and external evidence pending. See docs/engineering/CG-206_CHECKPOINT_AR.md.
+
+- **CG-205 — local engineering verified:** Offline outbound observations compared per source with a distinct historical baseline, unusual ports and locations, SaaS/CDN approval provenance and before/after policy evidence. Local Windows 672 passed, one platform-only skip, zero failures; 243/243 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-205_CHECKPOINT_AR.md. Initial CI 47332073465 passed Ubuntu tests/smoke and macOS, but the Ubuntu Chromium test asserted an Arabic LAPS heading before localization rendered. Wait for localized content added in CG-206; corrected source needs CI. Authorized external evidence remains open.
 
 - **CG-204 — engineering verified:** Exact source 20166f3 in CI 47096183650: Windows and Ubuntu 670 pass/1 skip; macOS 669 pass/2 skips. Zero failures, 242/242 smoke each, bilingual Chromium passed. Authorized external evidence remains open. Evidence: artifacts/cg204-ci-evidence.json.
 

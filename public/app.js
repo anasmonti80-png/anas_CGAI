@@ -543,6 +543,29 @@ function webSecurityPanel(d){const env=v=>({test:tr('اختبار','Test'),stagi
     <p class="secondary">WAF: ${d.waf.events} ${tr('حدث خلال 7 أيام','events in 7 days')} · ${tr('محظور','blocked')} ${d.waf.blocked}${d.waf.top.length?' · '+d.waf.top.slice(0,3).map(s=>`${h(s.signature)} (${s.events})`).join(tr('، ',', ')):''}</p>
     ${table([tr('العنوان','URL'),tr('البيئة','Environment'),tr('الحالة','Status'),tr('تحديد المعدل','Rate limit'),tr('الملاحظات','Findings')],d.targets.map(t=>[`<span class="mono" dir="ltr">${h(t.url)}</span><div class="secondary">${h(date(t.observed_at))}</div>`,env(t.environment),h(t.error||String(t.status)),t.rate_limit_probe?(t.rate_limit_probe.limited?tr('موجود','Present'):tr(`غير موجود بعد ${t.rate_limit_probe.requests} طلب`,`None after ${t.rate_limit_probe.requests} requests`)):'—',t.findings.map(f=>`<div>${pill(f.severity)} ${h(tr(f.title_ar,f.title))}</div>`).join('')||tr('لا ملاحظات','No findings')]),tr('لا توجد فحوص. شغّل: node scripts/web-check.js scan --scope web-scope.json --output web.json','No checks yet. Run: node scripts/web-check.js scan --scope web-scope.json --output web.json'),{total:d.targets.length,limit:d.targets.length,offset:0})}
   </div></section>`;}
+function secureAdminEvidence(item, ref, postureLabel) {
+  const labels = {
+    'not-collected': 'لم يُجمع', 'conflicting-evidence': 'دليل متعارض', 'verify-evidence': 'تحقق من الدليل',
+    'review-trusted-zone': 'راجع منطقة إدارة موثوقة', 'review-bastion': 'راجع بوابة الإدارة',
+    'review-ztna': 'راجع ZTNA', 'verify-access-path-capability': 'تحقق من قدرات مسار الإدارة',
+    'review-mfa': 'راجع فرض MFA', 'review-mfa-at-intermediary': 'راجع MFA عند البوابة الوسيطة',
+    'verify-mfa-capability': 'تحقق من دعم MFA', 'review-secure-management-transport': 'راجع النقل الآمن للإدارة'
+  };
+  const lab = key => labels[key] ? h(tr(labels[key], key.replaceAll('-', ' '))) : postureLabel(key);
+  const rows = item.admin_paths.map(row => [
+    ref(row.device_sha256) + ' / ' + ref(row.service_sha256),
+    h(row.protocol.toUpperCase()), lab(row.exposure),
+    lab(row.management_zone) + ' / ' + lab(row.access_path) + ' / ' + lab(row.mfa),
+    row.recommendations.map(lab).join(' · ') || '—', ref(row.evidence_sha256)
+  ]);
+  return '<section data-secure-admin><h3>CG-206 · ' + tr('مراجعة الوصول الإداري الآمن', 'Secure administrative access') +
+    '</h3><p class="hint">' + tr('توصيات حسب إمكانات الجهاز ومسار الإدارة المبلّغ عنه.',
+      'Recommendations follow reported device and management path capabilities.') + '</p><p>' +
+    lab(item.admin_path_visibility) + '</p>' +
+    (rows.length ? dnsEvidenceTable([tr('الجهاز / الخدمة','Device / service'), tr('البروتوكول','Protocol'),
+      tr('الانكشاف','Exposure'), tr('المنطقة / المسار / MFA','Zone / path / MFA'),
+      tr('مراجعة مقترحة','Suggested review'), tr('الدليل','Evidence')], rows) : '') + '</section>';
+}
 function browserPosturePanel(result) {
   if (!result) return '';
   const labels = {
@@ -568,7 +591,8 @@ function browserPosturePanel(result) {
       ]), tr('لا أدلة متصفح', 'No browser evidence'), { total: item.browsers.length }) +
     table([tr('خدمة الإدارة', 'Management service'), tr('الانكشاف', 'Exposure'), tr('المراجعة المعزولة', 'Isolated review'), tr('الدليل', 'Evidence')],
       item.management.map(row => [ref(row.service_sha256), lab(row.exposure), lab(row.isolation), ref(row.evidence_sha256)]),
-      tr('لا أدلة لخدمات الإدارة', 'No management service evidence'), { total: item.management.length }) + '</details>';
+      tr('لا أدلة لخدمات الإدارة', 'No management service evidence'), { total: item.management.length }) +
+    secureAdminEvidence(item, ref, lab) + '</details>';
   return '<section class="panel" data-browser-posture><div class="panel-head"><h2>CG-202 · ' +
     tr('حماية الويب والمتصفح', 'Web and browser protection') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تعرض اللوحة أدلة السياسة والانكشاف التي أبلغت عنها المصادر. تُراجع الإشارات المشبوهة في بيئة معزولة.',

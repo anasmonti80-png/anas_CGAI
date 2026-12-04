@@ -1,0 +1,80 @@
+{
+  "requirement": "CG-205",
+  "acceptance": "partial",
+  "engineering_status": "local-verified-ci-browser-retry",
+  "source_commit": "ee04873e5438b22e749d58c1c94cd9f363b167e1",
+  "run_id": 47332073465,
+  "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/47332073465",
+  "jobs": [
+    {
+      "job_id": 145037968352,
+      "name": "verify (macos-latest)",
+      "conclusion": "success",
+      "verify": {
+        "at": "2026-12-04T12:13:24.420Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "darwin",
+          "arch": "arm64",
+          "os_release": "25.6.0",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "ee04873e5438b22e749d58c1c94cd9f363b167e1",
+        "source": {
+          "sha256": "fb951528f7fd31a14aa58c9727445ecbc7fdc79fe06018c94a621998b98ceb11",
+          "files": 546,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 673,
+        "pass": 671,
+        "fail": 0,
+        "skipped": 2,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "smoke_total": 243
+    },
+    {
+      "job_id": 145037968587,
+      "name": "verify (windows-latest)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 145037968785,
+      "name": "verify (ubuntu-latest)",
+      "conclusion": "failure",
+      "verify": {
+        "at": "2026-12-04T12:13:12.991Z",
+        "level": "Unit Tested",
+        "environment": {
+          "platform": "linux",
+          "arch": "x64",
+          "os_release": "7.0.0-1020-azure",
+          "node": "v24.21.0",
+          "sqlite": "3.53.4"
+        },
+        "base_commit": "ee04873e5438b22e749d58c1c94cd9f363b167e1",
+        "source": {
+          "sha256": "fb951528f7fd31a14aa58c9727445ecbc7fdc79fe06018c94a621998b98ceb11",
+          "files": 546,
+          "normalization": "UTF-8 text with LF"
+        },
+        "includes_uncommitted_work": true,
+        "command": "node scripts/verify.js",
+        "passed": true,
+        "tests": 673,
+        "pass": 672,
+        "fail": 0,
+        "skipped": 1,
+        "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+      },
+      "smoke_total": 243,
+      "failed_step": "Validate CG-180 in a real headless Chromium browser",
+      "summary": "Arabic Windows LAPS heading was asserted before localized content rendered."
+    }
+  ]
+}

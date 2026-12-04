@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessBrowserPosture, normalizeBrowserPosture } from '../lib/browser-posture.js';
-import { browserPostureFixture } from './helpers/browser-posture-fixture.js';
+import { browserPostureFixture, secureAdminFixture } from './helpers/browser-posture-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeBrowserPosture(data, at);
@@ -30,4 +30,20 @@ test('CG-202 stale evidence is not a current public exposure and revoked sources
   const data = normalize(browserPostureFixture(at));
   assert.equal(assessBrowserPosture(data, { now: Date.parse(at) + 8 * 86_400_000 }).management[0].exposure, 'stale-evidence');
   assert.deepEqual(assessBrowserPosture(data, { stale: true }).browsers, []);
+});
+
+test('CG-206 recommends only reported access capabilities and uses intermediary MFA when device MFA is unsupported', () => {
+  const row = assessBrowserPosture(normalize(secureAdminFixture(at))).admin_paths[0];
+  assert.equal(row.exposure, 'public-observed');
+  assert.deepEqual(row.recommendations, ['review-trusted-zone', 'review-bastion', 'review-mfa-at-intermediary']);
+});
+
+test('CG-206 contradictory, missing and revoked evidence do not imply verified public administrative access', () => {
+  const evidence = normalize(secureAdminFixture(at));
+  assert.equal(assessBrowserPosture(evidence).admin_paths[1].exposure, 'conflicting-evidence');
+  assert.equal(assessBrowserPosture(normalize(browserPostureFixture(at))).admin_path_visibility, 'not-collected');
+  assert.deepEqual(assessBrowserPosture(evidence, { stale: true }).admin_paths, []);
+  const raw = secureAdminFixture(at);
+  raw.admin_paths[0].hostname = 'fixture.test';
+  assert.throws(() => normalize(raw), /unknown_browser_posture_admin_path_field/);
 });

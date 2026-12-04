@@ -11,3 +11,13 @@ export function browserPostureFixture(at) {
     ]
   };
 }
+
+export function secureAdminFixture(at) {
+  const data = browserPostureFixture(at);
+  const path = { device_sha256: hash('c'), service_sha256: hash('1'), protocol: 'rdp', reachability: 'public',
+    source: 'external-observation', mode: 'enabled', management_zone: 'shared', access_path: 'direct',
+    mfa: 'not-enforced', capabilities: { bastion: 'supported', ztna: 'unknown', mfa: 'unsupported' },
+    at, evidence_sha256: hash('2') };
+  data.admin_paths = [path, { ...path, protocol: 'https', service_sha256: hash('3'), mode: 'disabled' }];
+  return data;
+}
