@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture, defaultDenyFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture, egressFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -56,4 +56,23 @@ test('CG-204 rejects wildcard ports and retains expired approval as a review gap
   assert.equal(plan.exceptions[0].review_state, 'owner-approval-missing-or-expired');
   assert.equal(plan.state, 'hold-for-evidence');
   assert.equal(assessMicrosegmentation(normalize(microsegmentationFixture(at))).default_deny.state, 'not-collected');
+});
+
+test('CG-205 does not hide a deviation just because the destination is an approved CDN', () => {
+  const result = assessMicrosegmentation(normalize(egressFixture(at))).egress;
+  assert.deepEqual(result.observations.map(r => [r.port_state, r.location_state]), [
+    ['outside-baseline', 'outside-baseline'], ['insufficient-evidence', 'insufficient-evidence']
+  ]);
+  assert.equal(result.observations[0].service.approval, 'reported-approved');
+  assert.equal(result.observations[0].review_required, true);
+  assert.equal(result.policy_changes[0].review, 'not-reviewed');
+  assert.equal(result.blocking_allowed, false);
+});
+
+test('CG-205 incomplete baseline and policy changes without a diff cannot imply a violation', () => {
+  const data = egressFixture(at);
+  data.egress.baseline.coverage = 'partial';
+  assert.equal(assessMicrosegmentation(normalize(data)).egress.observations[0].port_state, 'insufficient-evidence');
+  data.egress.policy_changes[0].after_sha256 = data.egress.policy_changes[0].before_sha256;
+  assert.throws(() => normalize(data), /egress_policy_not_changed/);
 });

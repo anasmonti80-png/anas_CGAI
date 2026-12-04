@@ -27,3 +27,19 @@ export function defaultDenyFixture(at) {
   }] };
   return data;
 }
+
+export function egressFixture(at) {
+  const data = defaultDenyFixture(at), end = data.window.start;
+  const start = new Date(Date.parse(end) - 14 * 86_400_000).toISOString();
+  const flow = { source_sha256: hash('7'), destination_sha256: hash('8'), location_sha256: hash('9'), port: 8443, at,
+    evidence_sha256: hash('4'), service: { class: 'cdn', approval: 'reported-approved', evidence_sha256: hash('e') } };
+  data.egress = {
+    baseline: { start, end, coverage: 'collected', evidence_sha256: hash('5'),
+      profiles: [{ source_sha256: hash('7'), ports: [443], locations: [hash('0')], evidence_sha256: hash('5') }] },
+    observation_coverage: 'partial',
+    observations: [{ ...flow, event_sha256: hash('1') }, { ...flow, event_sha256: hash('2'), port: null, location_sha256: null }],
+    policy_changes: [{ policy_sha256: hash('3'), before_sha256: hash('b'), after_sha256: hash('c'), at,
+      review: 'not-reviewed', evidence_sha256: hash('6') }]
+  };
+  return data;
+}

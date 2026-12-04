@@ -6,7 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **CG-204 — local engineering verified:** Review-only least-privilege tuples from documented source/destination, protocol/port, measured flow, scoped owner evidence/expiry and required-flow coverage. Local Windows 670 passed, 1 platform-only skip, zero failures; 242/242 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-204_CHECKPOINT_AR.md.
+- **CG-205 — local engineering verified:** Offline outbound observations compared per source with a distinct historical baseline, unusual ports and locations, SaaS/CDN approval provenance and before/after policy evidence. Local Windows 672 passed, one platform-only skip, zero failures; 243/243 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-205_CHECKPOINT_AR.md.
+
+- **CG-204 — engineering verified:** Exact source 20166f3 in CI 47096183650: Windows and Ubuntu 670 pass/1 skip; macOS 669 pass/2 skips. Zero failures, 242/242 smoke each, bilingual Chromium passed. Authorized external evidence remains open. Evidence: artifacts/cg204-ci-evidence.json.
 
 - **CG-203 — engineering verified:** Exact source 15d5a22 in CI 47095658821: Windows and Ubuntu 668 pass/1 skip; macOS 667 pass/2 skips. Zero failures, 241/241 smoke each, bilingual Chromium passed with no page errors. Authorized external evidence remains open. Evidence: artifacts/cg203-ci-evidence.json.
 

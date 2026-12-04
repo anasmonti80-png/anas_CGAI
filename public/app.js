@@ -1517,6 +1517,33 @@ function defaultDenyEvidence(plan, ref) {
       h(String(row.observed_count)), lab(row.review_state), ref(row.evidence_sha256)
     ])) : '') + '</section>';
 }
+function outboundEgressEvidence(report, ref) {
+  const labels = {
+    'not-collected': 'لم يُجمع', 'stale-or-revoked': 'قديم أو ملغى', 'source-reported': 'مبلّغ عنه من المصدر',
+    'insufficient-evidence': 'الدليل غير كافٍ', 'observed-in-baseline': 'مرصود في خط الأساس',
+    'outside-baseline': 'خارج خط الأساس', 'reported-approved': 'موافقة مبلّغ عنها',
+    unknown: 'غير معروف', reviewed: 'تمت مراجعته', 'not-reviewed': 'لم يُراجع',
+    collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر'
+  };
+  const lab = key => h(tr(labels[key] || key, key.replaceAll('-', ' ')));
+  return '<section data-egress-review><h3>CG-205 · ' + tr('مراجعة الحركة الخارجة', 'Outbound egress review') +
+    '</h3><p class="hint">' + tr('راجع غرابة المنفذ والوجهة وسياق SaaS وCDN قبل أي قرار.',
+      'Review unusual ports and destinations alongside SaaS and CDN context before a decision.') + '</p><p>' +
+    [report.state, report.baseline?.coverage || 'unavailable', report.observation_coverage].map(lab).join(' / ') + '</p>' +
+    (report.observations.length ? dnsEvidenceTable([tr('المصدر / الوجهة','Source / destination'), tr('المنفذ','Port'),
+      tr('الموقع','Location'), tr('الخدمة / الموافقة','Service / approval'), tr('الدليل','Evidence')], report.observations.map(row => [
+        ref(row.source_sha256) + ' / ' + ref(row.destination_sha256),
+        (row.port === null ? '—' : h(String(row.port))) + ' · ' + lab(row.port_state),
+        ref(row.location_sha256) + ' · ' + lab(row.location_state),
+        row.service ? h(row.service.class.toUpperCase()) + ' · ' + lab(row.service.approval) + ' · ' + ref(row.service.evidence_sha256) : '—',
+        ref(row.evidence_sha256)
+      ])) : '') +
+    (report.policy_changes.length ? dnsEvidenceTable([tr('تغيير السياسة','Policy change'), tr('قبل / بعد','Before / after'),
+      tr('وقت التغيير','Changed at'), tr('المراجعة','Review'), tr('الدليل','Evidence')], report.policy_changes.map(change => [
+        ref(change.policy_sha256), ref(change.before_sha256) + ' / ' + ref(change.after_sha256), h(change.at),
+        lab(change.review), ref(change.evidence_sha256)
+      ])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1540,7 +1567,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',
