@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture, defaultDenyFixture, egressFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -75,4 +75,33 @@ test('CG-205 incomplete baseline and policy changes without a diff cannot imply 
   assert.equal(assessMicrosegmentation(normalize(data)).egress.observations[0].port_state, 'insufficient-evidence');
   data.egress.policy_changes[0].after_sha256 = data.egress.policy_changes[0].before_sha256;
   assert.throws(() => normalize(data), /egress_policy_not_changed/);
+});
+
+test('CG-207 measured IDS and rollback evidence permit pilot review without claiming block evidence', () => {
+  const report = assessMicrosegmentation(normalize(ipsTrialFixture(at))).ips_trials;
+  assert.equal(report.items[0].recommendation, 'review-limited-ips-pilot');
+  assert.equal(report.items[0].block_evidence, 'block-not-evidenced');
+  assert.equal(report.execution_allowed, false);
+});
+
+test('CG-207 missing rollback or excessive drops and latency hold staging in IDS review', () => {
+  const data = ipsTrialFixture(at);
+  data.ips_trials[0].rollback = null;
+  data.ips_trials[0].metrics.p95_latency_ms = 6;
+  data.ips_trials[0].metrics.dropped_packets = 12;
+  const result = assessMicrosegmentation(normalize(data)).ips_trials.items[0];
+  assert.equal(result.recommendation, 'remain-in-ids-review');
+  assert.deepEqual(result.reasons, ['drop-limit', 'latency-limit', 'rollback-not-evidenced']);
+});
+
+test('CG-207 accepts only independently referenced inline block evidence bound to the same sector and rule', () => {
+  const data = ipsTrialFixture(at), trial = data.ips_trials[0];
+  trial.ips_receipt = { zone_sha256: trial.zone_sha256, rule_sha256: trial.rule_sha256,
+    mode: 'passive', decision: 'block', at, evidence_sha256: '3'.repeat(64) };
+  assert.throws(() => normalize(data), /microsegmentation_ips_passive_block/);
+  trial.ips_receipt.mode = 'inline';
+  trial.ips_receipt.evidence_sha256 = trial.evidence_sha256;
+  assert.throws(() => normalize(data), /microsegmentation_ips_independent_receipt_required/);
+  trial.ips_receipt.evidence_sha256 = '3'.repeat(64);
+  assert.equal(assessMicrosegmentation(normalize(data)).ips_trials.items[0].block_evidence, 'inline-block-reported');
 });

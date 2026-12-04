@@ -43,3 +43,15 @@ export function egressFixture(at) {
   };
   return data;
 }
+
+export function ipsTrialFixture(at) {
+  const data = egressFixture(at);
+  data.ips_trials = [{
+    zone_sha256: data.zones[0].zone_sha256, rule_sha256: hash('1'), evidence_sha256: hash('9'),
+    metrics: { reviewed_alerts: 100, false_positives: 1, packets: 10000, dropped_packets: 1, p95_latency_ms: 3 },
+    limits: { minimum_alerts: 50, minimum_packets: 10000, false_positive_bps: 150, drop_bps: 10, p95_latency_ms: 5 },
+    rollback: { plan_sha256: hash('7'), owner_sha256: hash('8'), outcome: 'reported-pass', at, evidence_sha256: hash('6') },
+    ips_receipt: null
+  }];
+  return data;
+}

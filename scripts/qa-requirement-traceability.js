@@ -1,4 +1,4 @@
-import { egressFixture } from '../tests/helpers/microsegmentation-fixture.js';
+import { ipsTrialFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
@@ -57,7 +57,7 @@ try{
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
  {
-   const observed_at = new Date().toISOString(), details = egressFixture(observed_at);
+   const observed_at = new Date().toISOString(), details = ipsTrialFixture(observed_at);
    const external_id = 'microsegmentation:' + details.scope_sha256;
    app.domain.ingest(actor, source.id, { schema_version: 'cg.telemetry/1', events: [{
      kind: 'network.microsegmentation', event_id: external_id + ':' + observed_at, observed_at,
@@ -186,7 +186,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  const pdnsPanel=page.locator('[data-protective-dns]');await pdnsPanel.waitFor();for(const phrase of ['CG-197','Protective DNS enforcement','Explicit block','Explicit allow','Alert only; query permitted','Reported threat intelligence','SERVFAIL','Failure without attributed policy decision','does not prove infection or blocking'])assert.ok((await pdnsPanel.innerText()).includes(phrase),phrase);
  const segments = page.locator('[data-microsegmentation]');
  await segments.locator('summary').click();
- for (const phrase of ['Internal microsegmentation', 'Context shared between roles', 'required flow at risk', 'Default deny review', 'review in simulation', '8443', 'Outbound egress review', 'outside baseline', 'CDN']) {
+ for (const phrase of ['Internal microsegmentation', 'Context shared between roles', 'required flow at risk', 'Default deny review', 'review in simulation', '8443', 'Outbound egress review', 'outside baseline', 'CDN', 'IDS and IPS staging review', 'block not evidenced']) {
    assert.ok((await segments.innerText()).includes(phrase), phrase);
  }
  const dnsIntegrity = page.locator('[data-dns-integrity]');
@@ -199,6 +199,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  assert.ok((await segments.innerText()).includes('تدفق مطلوب مهدد'));
  assert.ok((await segments.innerText()).includes('راجع في محاكاة'));
  assert.ok((await segments.innerText()).includes('خارج خط الأساس'));
+ assert.ok((await segments.innerText()).includes('الحجب غير مثبت'));
  await dnsIntegrity.locator('summary').click();
  for (const phrase of ['سلامة DNS وDNSSEC', 'اختلاف الإعداد', 'تعارض مع السياسة', 'سماح من المصدر', 'DOH', 'جرد DNS المشفّر', 'نقل غير مؤكد', 'DoT']) {
    assert.ok((await dnsIntegrity.innerText()).includes(phrase), phrase);
@@ -221,5 +222,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

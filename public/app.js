@@ -1568,6 +1568,28 @@ function outboundEgressEvidence(report, ref) {
         lab(change.review), ref(change.evidence_sha256)
       ])) : '') + '</section>';
 }
+function ipsTrialEvidence(report, ref) {
+  const labels = {
+    'not-collected': 'لم يُجمع', 'stale-or-revoked': 'قديم أو ملغى', 'source-reported': 'مبلّغ عنه من المصدر',
+    'remain-in-ids-review': 'استمر في مراجعة IDS', 'review-limited-ips-pilot': 'راجع تجربة IPS محدودة',
+    'block-not-evidenced': 'الحجب غير مثبت', 'inline-block-reported': 'حجب مبلّغ عنه من IPS',
+    'insufficient-sample': 'العينة غير كافية', 'false-positive-limit': 'حد الإنذارات الخاطئة',
+    'drop-limit': 'حد فقد الحزم', 'latency-limit': 'حد التأخر', 'rollback-not-evidenced': 'التراجع غير مثبت'
+  };
+  const lab = key => h(tr(labels[key] || key, key.replaceAll('-', ' ')));
+  const metric = (value, unit) => value === null ? '—' : h(String(value)) + ' ' + unit;
+  return '<section data-ips-trial><h3>CG-207 · ' + tr('مراجعة تدرّج IDS وIPS','IDS and IPS staging review') +
+    '</h3><p class="hint">' + tr('نتائج IDS وحالة التراجع ودليل قرار الحجب تظهر منفصلة.',
+      'IDS trial results, rollback evidence and blocking decisions are reported separately.') + '</p><p>' + lab(report.state) + '</p>' +
+    (report.items.length ? dnsEvidenceTable([tr('القطاع / القاعدة','Zone / rule'),
+      tr('الخطأ / فقد الحزم / التأخر','False positives / drops / latency'), tr('التوصية','Recommendation'),
+      tr('دليل الحجب','Block evidence')], report.items.map(row => [
+        ref(row.zone_sha256) + ' / ' + ref(row.rule_sha256),
+        metric(row.false_positive_bps, 'bps') + ' / ' + metric(row.drop_bps, 'bps') + ' / ' + metric(row.metrics.p95_latency_ms, 'ms'),
+        lab(row.recommendation) + (row.reasons.length ? ' · ' + row.reasons.map(lab).join(' · ') : ''),
+        lab(row.block_evidence) + ' · ' + ref(row.ips_receipt?.evidence_sha256)
+      ])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1591,7 +1613,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',

@@ -6,4 +6,4 @@
 
 `node scripts/browser-posture.js --input authorized-metadata.json --output telemetry.json`
 
-يوضح [مثال الاختبار](../../tests/helpers/browser-posture-fixture.js) الحقول. تُرفض أسماء الأجهزة والعناوين الخام، وتُعرض بصمات مرجعية للمراجعة. نجح 674 اختبارًا بلا فشل وتخطّي اختبار واحد، و244/244 فحص تشغيل، وChromium باللغتين دون أخطاء. تحقق GitHub للمصدر المنشور ما زال مطلوبًا. التحقق الخارجي بحاجة إلى جرد مخول، ونتائج رصد مصرح بها، ودليل فعال على إدارة الوصول وMFA حسب الجهاز والوسيط. مرجع [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final).
+يوضح [مثال الاختبار](../../tests/helpers/browser-posture-fixture.js) الحقول. تُرفض أسماء الأجهزة والعناوين الخام، وتُعرض بصمات مرجعية للمراجعة. نجح 674 اختبارًا بلا فشل وتخطّي اختبار واحد، و244/244 فحص تشغيل، وChromium باللغتين دون أخطاء. اجتاز المصدر c2e5516 تشغيل GitHub Actions رقم 47332632088 على Windows وUbuntu وmacOS، وفحص Chromium باللغتين. الدليل artifacts/cg206-ci-evidence.json. التحقق الخارجي بحاجة إلى جرد مخول، ونتائج رصد مصرح بها، ودليل فعال على إدارة الوصول وMFA حسب الجهاز والوسيط. مرجع [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final).

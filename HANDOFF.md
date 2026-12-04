@@ -49,10 +49,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-202 engineering verified. Exact source 27862ad in CI 47094981339: Windows and Ubuntu 665 pass/1 skip; macOS 664 pass/2 skips; zero failures, 240/240 smoke each and bilingual Chromium passed. Authorized external evidence remains missing.
 - CG-203 engineering verified. Exact source 15d5a22 in CI 47095658821: Windows and Ubuntu 668 pass/1 skip; macOS 667 pass/2 skips. Zero failures, 241/241 smoke each, bilingual Chromium passed with no page errors. Authorized external evidence remains open.
 - CG-204 engineering verified. Exact source 20166f3 in CI 47096183650: Windows and Ubuntu 670 pass/1 skip; macOS 669 pass/2 skips. Zero failures, 242/242 smoke each, bilingual Chromium passed. Authorized external evidence remains open.
-- CG-205 locally verified. Offline outbound observations compared per source with a distinct historical baseline, unusual ports and locations, SaaS/CDN approval provenance and before/after policy evidence. Local Windows 672 passed, one platform-only skip, zero failures; 243/243 smoke and bilingual Chromium passed. CI and external evidence pending. Initial CI 47332073465 passed Ubuntu tests/smoke and macOS, but the Ubuntu Chromium test asserted an Arabic LAPS heading before localization rendered. Wait for localized content added in CG-206; corrected source needs CI. Authorized external evidence remains open.
-- CG-206 locally verified. Offline SSH/RDP/SNMP/HTTP/HTTPS/VPN exposure, trusted zone access and device capability-aware Bastion/ZTNA/MFA review. Windows 674 local tests passed, one platform-only skip, zero failures; 244/244 smoke, bilingual Chromium passed. Fixed existing browser QA localization timing. Exact-source CI and external evidence pending.
+- CG-205 engineering verified on corrected source. Exact source c2e5516 in CI 47332632088: Ubuntu and Windows 674 pass/1 skip; macOS 673 pass/2 skips; zero failures, 244/244 smoke each and bilingual Chromium passed CG-205 and CG-206. External evidence remains open.
+- CG-206 engineering verified. Exact source c2e5516 in CI 47332632088: Ubuntu and Windows 674 pass/1 skip; macOS 673 pass/2 skips; zero failures, 244/244 smoke each and bilingual Chromium passed CG-205 and CG-206. External evidence remains open.
+- CG-207 locally verified. Offline staging review separates IDS quality and limits, rollback evidence, and independently referenced inline IPS reports. Windows local 677 passed, one skip, zero failures, 245/245 smoke and bilingual Chromium passed. CI and external evidence pending.
 
-## External verification register (CG-181..CG-206)
+## External verification register (CG-181..CG-207)
 
 Engineering verification is distinct from requirement acceptance. All available engineering through CG-196 is verified here; missing authorized external evidence is never counted as passed. In-progress checkpoints are labelled **under verification / قيد التحقق** until relevant evidence is recorded. CG-001..CG-180 plus CG-186 remain accepted (181 IDs); no other promotions. Revisit each open gap in the corresponding report and reviewed-subset ledger; do not skip executable work.
 
@@ -86,8 +87,9 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-202 | Engineering verified; external evidence missing | Three platforms and bilingual Chromium passed. Authorized endpoint policy and isolation evidence pending. | docs/engineering/CG-202_CHECKPOINT_AR.md |
 | CG-203 | Engineering verified; external evidence missing | Three platforms and bilingual Chromium passed. Actual VLAN/VRF, effective policy and verified flow impact are pending. | docs/engineering/CG-203_CHECKPOINT_AR.md |
 | CG-204 | Engineering verified; external evidence pending | Three platforms and bilingual Chromium passed. Authorized actual observation and independent simulation remain open. | docs/engineering/CG-204_CHECKPOINT_AR.md |
-| CG-205 | Local Unit Tested; corrected CI and external evidence pending | Initial CI browser localization race, corrected in CG-206. Actual baseline, SaaS/CDN context and policy history remain open. | docs/engineering/CG-205_CHECKPOINT_AR.md |
-| CG-206 | Local Unit Tested; CI and external evidence pending | Actual authorized management paths, reachability and MFA evidence remain open. | docs/engineering/CG-206_CHECKPOINT_AR.md |
+| CG-205 | Engineering verified on corrected source | CG-205 passed exact-source CI and Chromium in 47332632088. Actual baseline and provider evidence remain open. | docs/engineering/CG-205_CHECKPOINT_AR.md |
+| CG-206 | Engineering verified; external evidence pending | Three platforms and Chromium passed. Actual authorized paths and MFA remain open. | docs/engineering/CG-206_CHECKPOINT_AR.md |
+| CG-207 | Local Unit Tested; CI and external evidence pending | Authorized quality, rollback drill and IPS receipt pending. | docs/engineering/CG-207_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -99,7 +101,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Verify corrected-source CI for CG-205 and CG-206; next engineering checkpoint CG-207. Earliest external acceptance gap remains CG-181.
+1. Complete CG-207 exact-source CI. Next engineering checkpoint CG-208 IPv6 security parity. Earliest external acceptance gap remains CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -112,6 +114,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-04 | Codex | Added CG-207 IDS/IPS and rollback evidence review; 677 local tests, 245 smoke checks and bilingual Chromium passed. Recorded corrected CG-205 and CG-206 cross-platform CI. | current checkpoint |
 | 2026-12-04 | Codex | CG-206 secure administrative access review and Chromium localization wait; 674 local tests, 244 smoke checks and bilingual Chromium passed. | current checkpoint |
 | 2026-12-04 | Codex | CG-205 outbound egress review, unusual ports and locations, policy change and service provenance. Local 672 tests, 243 smoke and bilingual Chromium passed. Recorded CG-204 three-platform CI. | current checkpoint |
 | 2026-12-03 | Codex | CG-204 evidence-bound default deny review; 670 local tests and 242 smoke checks, bilingual Chromium passed. Recorded exact-source CG-203 CI on three platforms. | current checkpoint |
