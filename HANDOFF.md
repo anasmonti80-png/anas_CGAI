@@ -14,7 +14,16 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 9. Owner update 2026-12-01: target CG-900; continue implementation sequentially even when a completed engineering step lacks an externally licensed/authorized lab. Distinguish implementation/test progress from full acceptance. Finish all available code, UI, tests and evidence for each number; document external blockers as partially-implemented and revisit them. Never invent acceptance, skip unfinished available implementation, or execute production changes. Resume from the next unfinished implementation ID; acceptance remains evidence-gated. Preserve the prior 2026-11-13 strict acceptance rule as historical context, superseded only for external blockers.
 8. After every verified checkpoint, commit with an agent prefix (`[Codex]` or `[Claude]`) and push `codex/cg001-600`. The next agent pulls this branch and resumes the first unfinished item without duplicating completed work.
 
-## Current state
+## Active owner instruction — 2026-12-05
+- Owner: Codex, working branch `codex/cg001-600`.
+- Target: CG-1440, with requested interim ambition CG-600. No invented completion or acceptance.
+- The latest owner instruction restores strict sequential acceptance: verify prior work and do not advance past the first incomplete requirement. This supersedes the 2026-12-01 permission to continue independent engineering past external blockers; the older instruction remains historical above.
+- Current checkpoint: repair/revalidate CG-010 and CG-111 before attempting to close CG-181. No new CG IDs accepted. Authorized MDE/Entra evidence for CG-181 is still absent after an actual local collector/ingest attempt.
+- Local evidence: 684 pass, 1 skip, zero fail; 245/245 smoke; 61 historical schema upgrade paths; English/Arabic/Thai date-format tests. Three proven defects fixed: migration-history gap, startup file-handle leak, and non-Gregorian collector timestamps. The earlier absent migration test now exists with real tests.
+- Source fingerprint: `80652660051ae5f8143ec86c92438d357922180cb0b6217de31e475f85d5a8c0`. New-source CI pending publication. See `docs/engineering/REVALIDATION_2026-12-05_AR.md` and `artifacts/revalidation-2026-12-05.json`.
+- Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
+
+## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
 - Last updated: 2026-12-04
@@ -101,7 +110,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Complete CG-207 exact-source CI. Next engineering checkpoint CG-208 IPv6 security parity. Earliest external acceptance gap remains CG-181.
+1. Verify the 2026-12-05 recovery checkpoint on the newly published exact source. Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -114,6 +123,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-05 | Codex | Reproduced and fixed migration-ledger gap, failed-startup file lock, and Hijri collector timestamps; restored missing CG-111 migration tests; 684 pass/1 skip, 245 smoke, actual local collector ingest. No new acceptance; CG-181 external gate remains open. | current checkpoint |
 | 2026-12-04 | Codex | Added CG-207 IDS/IPS and rollback evidence review; 677 local tests, 245 smoke checks and bilingual Chromium passed. Recorded corrected CG-205 and CG-206 cross-platform CI. | current checkpoint |
 | 2026-12-04 | Codex | CG-206 secure administrative access review and Chromium localization wait; 674 local tests, 244 smoke checks and bilingual Chromium passed. | current checkpoint |
 | 2026-12-04 | Codex | CG-205 outbound egress review, unusual ports and locations, policy change and service provenance. Local 672 tests, 243 smoke and bilingual Chromium passed. Recorded CG-204 three-platform CI. | current checkpoint |

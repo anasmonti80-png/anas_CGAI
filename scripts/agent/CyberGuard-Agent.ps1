@@ -19,7 +19,7 @@ $destination = [System.IO.Path]::GetFullPath($OutputPath)
 if (Test-Path -LiteralPath $destination) { throw 'Output already exists. Choose a new private file path.' }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $destination) -PathType Container)) { throw 'Output directory must exist and be private.' }
 function Get-SafeText([string]$text) { if ($null -eq $text) { return $null }; return ($text -replace '[\x00-\x1F\x7F]', '').Trim() }
-function Get-Iso($date) { if ($null -eq $date) { return $null }; return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }
+function Get-Iso($date) { if ($null -eq $date) { return $null }; return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) }
 $now = Get-Date
 $since = $now.AddHours(-1)
 
@@ -333,7 +333,7 @@ try {
     }
 } catch {$lapsPolicy=[ordered]@{status='unavailable';source='unknown';backup_target='unknown';age_days=$null}}
 $lapsEnd=$now.ToUniversalTime();$lapsStart=$lapsEnd.AddDays(-90)
-$lapsWindow=[ordered]@{status='unavailable';start=$lapsStart.ToString('yyyy-MM-ddTHH:mm:ss.fffZ');end=$lapsEnd.ToString('yyyy-MM-ddTHH:mm:ss.fffZ');events=@()}
+$lapsWindow=[ordered]@{status='unavailable';start=(Get-Iso $lapsStart);end=(Get-Iso $lapsEnd);events=@()}
 $lapsIds=@(10003,10004,10005,10018,10020,10021,10022,10023,10029)
 try {
     $channel=Get-WinEvent -ListLog 'Microsoft-Windows-LAPS/Operational' -ErrorAction Stop
@@ -342,7 +342,7 @@ try {
         try {
             # Do not evaluate Message, ToXml() or Properties (can carry identity/credential details).
             $hits=@(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-LAPS/Operational';Id=$lapsIds;StartTime=$lapsStart;EndTime=$lapsEnd} -MaxEvents 2000 -ErrorAction Stop | ForEach-Object {
-                [pscustomobject]@{id=[int]$_.Id;at=$_.TimeCreated.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')}
+                [pscustomobject]@{id=[int]$_.Id;at=(Get-Iso $_.TimeCreated)}
             })
             $lapsWindow.status=$(if($hits.Count -ge 2000){'incomplete'}else{'collected'})
         } catch {

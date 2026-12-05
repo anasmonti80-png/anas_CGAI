@@ -39,17 +39,17 @@ $events = @($records | Sort-Object TimeCreated | ForEach-Object {
     [ordered]@{
         event_id = [int]$record.Id
         record_id = [long]$record.RecordId
-        time_created = $record.TimeCreated.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        time_created = $record.TimeCreated.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
         provider = [string]$record.ProviderName
         channel = 'Security'
         data = $fields
     }
 })
-if ($events.Count -eq 0) { throw ('The Security log is readable but has no logon events (4624, 4625, 4634) since {0} UTC. No telemetry file was created.' -f $startTime.ToString('yyyy-MM-dd HH:mm')) }
+if ($events.Count -eq 0) { throw ('The Security log is readable but has no logon events (4624, 4625, 4634) since {0} UTC. No telemetry file was created.' -f $startTime.ToString('yyyy-MM-dd HH:mm', [System.Globalization.CultureInfo]::InvariantCulture)) }
 $export = [ordered]@{
     schema_version = 'cg.windows-export/1'
     computer = [System.Net.Dns]::GetHostName()
-    boot_time = $bootTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+    boot_time = $bootTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
     events = $events
 }
 $serialized = $export | ConvertTo-Json -Depth 8 -Compress

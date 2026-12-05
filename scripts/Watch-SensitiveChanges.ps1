@@ -24,7 +24,7 @@ if (Test-Path -LiteralPath $destination) { throw 'Output already exists. Choose 
 foreach ($p in @($state, $destination)) { if (-not (Test-Path -LiteralPath (Split-Path -Parent $p) -PathType Container)) { throw 'Output directories must exist and be private.' } }
 $sha = [System.Security.Cryptography.SHA256]::Create()
 function Get-Hash([string]$text) { return (($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($text)) | ForEach-Object { $_.ToString('x2') }) -join '') }
-function Get-Iso($date) { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }
+function Get-Iso($date) { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) }
 $snapshot = @{}
 function Add-Item([string]$category, [string]$key, [string]$summary) { $snapshot["$category|$key"] = [ordered]@{ category = $category; key = $key; summary = $summary; hash = (Get-Hash $summary) } }
 

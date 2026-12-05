@@ -1,7 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import { sourceInventory, classify, applyReview, applyBatchReview, applyAcceptance } from '../scripts/requirements.js';
+
+test('accepted requirements reference existing implementation, test and evidence files',()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const ledger=JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/ACCEPTANCE_001_600.json'),'utf8'));
+  const missing=[];
+  for(const [id,item] of Object.entries(ledger.entries)) for(const field of ['code','tests','evidence']) {
+    for(const reference of item[field]||[]) {
+      // Human browser observations are descriptions, not filesystem paths.
+      const match=/^([^:]+\.(?:js|ps1|json|jsonl|md|tap|sh|yml|png))(?:[:#].*)?$/.exec(reference);
+      if(match&&!fs.existsSync(path.join(root,match[1])))missing.push(`${id} ${field}: ${match[1]}`);
+    }
+  }
+  assert.deepEqual(missing,[], 'An acceptance claim cannot cite a nonexistent file');
+});
 
 test('all 1440 IDs, source lines, 12 chunks and embedded sources retain their original content', () => {
   const inventory = sourceInventory();

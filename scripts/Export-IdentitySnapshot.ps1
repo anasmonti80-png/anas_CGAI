@@ -15,7 +15,7 @@ $destination = [System.IO.Path]::GetFullPath($OutputPath)
 if (Test-Path -LiteralPath $destination) { throw 'Output already exists. Choose a new private file path.' }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $destination) -PathType Container)) { throw 'Output directory must exist and be private.' }
 function Get-SafeText([string]$text) { if ($null -eq $text) { return $null }; $t = ($text -replace '[\x00-\x1F\x7F]', '').Trim(); if ($t.Length -gt 300) { $t = $t.Substring(0, 300) }; return $t }
-function Get-Iso($date) { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }
+function Get-Iso($date) { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) }
 $now = Get-Date
 $hostName = [System.Net.Dns]::GetHostName()
 $sha = [System.Security.Cryptography.SHA256]::Create()
@@ -38,7 +38,7 @@ $privilegedMembers = @($memberships | Where-Object { $_.privileged_group } | For
 foreach ($p in $principals) { if ($p.type -eq 'user' -and $privilegedMembers -contains $p.principal_ref) { $p.privileged = $true } }
 $events += [ordered]@{
     event_id = 'identity-' + [guid]::NewGuid().ToString(); kind = 'identity.directory_snapshot'; observed_at = (Get-Iso $now); asset = $asset
-    details = [ordered]@{ snapshot_id = 'local-' + $hostKey + '-' + $now.ToUniversalTime().ToString('yyyyMMddHHmmss'); directory = [ordered]@{ type = 'windows-local'; ref = 'local:' + $hostName }; connector = [ordered]@{ method = 'local-api'; read_only = $true; credential_ref = $null }; principals = @($principals | Select-Object -First 5000); memberships = @($memberships | Select-Object -First 20000); privileges = @() }
+    details = [ordered]@{ snapshot_id = 'local-' + $hostKey + '-' + $now.ToUniversalTime().ToString('yyyyMMddHHmmss', [System.Globalization.CultureInfo]::InvariantCulture); directory = [ordered]@{ type = 'windows-local'; ref = 'local:' + $hostName }; connector = [ordered]@{ method = 'local-api'; read_only = $true; credential_ref = $null }; principals = @($principals | Select-Object -First 5000); memberships = @($memberships | Select-Object -First 20000); privileges = @() }
 }
 
 # Active Directory (explicit, domain-joined only)
@@ -58,7 +58,7 @@ if ($IncludeActiveDirectory) {
     }
     $events += [ordered]@{
         event_id = 'identity-' + [guid]::NewGuid().ToString(); kind = 'identity.directory_snapshot'; observed_at = (Get-Iso $now); asset = $asset
-        details = [ordered]@{ snapshot_id = 'ad-' + $system.Domain + '-' + $now.ToUniversalTime().ToString('yyyyMMddHHmmss'); directory = [ordered]@{ type = 'active-directory'; ref = 'ad:' + $system.Domain }; connector = [ordered]@{ method = 'ldap'; read_only = $true; credential_ref = 'machine-context:' + $system.Domain }; principals = @($adPrincipals | Select-Object -First 5000); memberships = @($adMemberships | Select-Object -First 20000); privileges = @() }
+        details = [ordered]@{ snapshot_id = 'ad-' + $system.Domain + '-' + $now.ToUniversalTime().ToString('yyyyMMddHHmmss', [System.Globalization.CultureInfo]::InvariantCulture); directory = [ordered]@{ type = 'active-directory'; ref = 'ad:' + $system.Domain }; connector = [ordered]@{ method = 'ldap'; read_only = $true; credential_ref = 'machine-context:' + $system.Domain }; principals = @($adPrincipals | Select-Object -First 5000); memberships = @($adMemberships | Select-Object -First 20000); privileges = @() }
     }
 }
 [System.IO.File]::WriteAllText($destination, ([ordered]@{ schema_version = 'cg.telemetry/1'; events = $events } | ConvertTo-Json -Depth 8 -Compress), (New-Object System.Text.UTF8Encoding($false)))

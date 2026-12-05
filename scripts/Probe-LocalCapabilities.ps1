@@ -25,7 +25,7 @@ if ($fw -and $admin) { Add-Cap 'policy' 'supported' 'Windows Firewall (NetSecuri
 elseif ($fw) { Add-Cap 'policy' 'unsupported' 'Windows Firewall (NetSecurity)' 'Changing firewall rules needs administrator rights; this account is not an administrator'; Add-Cap 'isolation' 'unsupported' 'Windows Firewall block-all with management exception' 'Isolation needs administrator rights'; Add-Cap 'undo' 'unsupported' 'Remove CyberGuard-tagged firewall rules' 'Nothing can be applied, so nothing can be undone' }
 else { Add-Cap 'policy' 'inconclusive' 'Windows Firewall (NetSecurity)' 'Firewall profiles not readable'; Add-Cap 'isolation' 'inconclusive' 'Windows Firewall' 'Firewall profiles not readable'; Add-Cap 'undo' 'inconclusive' 'Windows Firewall' 'Firewall profiles not readable' }
 Add-Cap 'port-shutdown' 'unsupported' 'not applicable' 'A host has no switch ports; port shutdown belongs to a switch connector'
-$now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+$now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
 $event = [ordered]@{
     event_id = 'capprobe-' + [guid]::NewGuid().ToString(); kind = 'device.capability_probe'; observed_at = $now
     asset = [ordered]@{ external_id = $ref; hostname = $hostName; os_family = 'windows'; device_type = 'workstation'; addresses = @() }

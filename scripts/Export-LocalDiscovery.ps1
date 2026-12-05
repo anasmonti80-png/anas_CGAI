@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath (Split-Path -Parent $destination) -PathType Con
 function ConvertTo-UInt32([string]$ip) { $b = ([System.Net.IPAddress]::Parse($ip)).GetAddressBytes(); return ([uint32]$b[0] -shl 24) + ([uint32]$b[1] -shl 16) + ([uint32]$b[2] -shl 8) + [uint32]$b[3] }
 function ConvertFrom-UInt32([uint32]$n) { return '{0}.{1}.{2}.{3}' -f (($n -shr 24) -band 255), (($n -shr 16) -band 255), (($n -shr 8) -band 255), ($n -band 255) }
 function Test-Private([string]$ip) { return $ip -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' }
-function Get-Now { (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }
+function Get-Now { (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) }
 
 # Scope = this host's own private IPv4 networks (never wider than /16).
 $addresses = @(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -ne '127.0.0.1' -and (Test-Private $_.IPAddress) })
@@ -103,7 +103,7 @@ $export = [ordered]@{
         kind = 'discovery.sequence'
         observed_at = Get-Now
         asset = [ordered]@{ external_id = 'control-plane-' + $hostKey; hostname = $hostName; os_family = 'windows'; device_type = 'unknown'; addresses = $hostAddresses }
-        details = [ordered]@{ run_id = 'local-' + (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ'); authorization_ref = $AuthorizationRef; collector_ref = 'Export-LocalDiscovery.ps1@' + $hostName; scope = $scopeText; stages = $stages }
+        details = [ordered]@{ run_id = 'local-' + (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ', [System.Globalization.CultureInfo]::InvariantCulture); authorization_ref = $AuthorizationRef; collector_ref = 'Export-LocalDiscovery.ps1@' + $hostName; scope = $scopeText; stages = $stages }
     })
 }
 [System.IO.File]::WriteAllText($destination, ($export | ConvertTo-Json -Depth 10 -Compress), (New-Object System.Text.UTF8Encoding($false)))

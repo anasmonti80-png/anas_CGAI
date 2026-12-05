@@ -14,7 +14,7 @@ $now = Get-Date; $epoch = [int][double]::Parse((Get-Date -Date $now.ToUniversalT
 $flowLines = @(Get-NetTCPConnection -State Established -ErrorAction SilentlyContinue | Where-Object { $_.RemoteAddress -notin @('127.0.0.1', '::1', '0.0.0.0', '::') } | Select-Object -First 2000 | ForEach-Object {
     ([ordered]@{ TimeFlowStart = $epoch; SrcAddr = [string]$_.LocalAddress; DstAddr = [string]$_.RemoteAddress; SrcPort = [int]$_.LocalPort; DstPort = [int]$_.RemotePort; Proto = 6; Bytes = 0; Packets = 0 } | ConvertTo-Json -Compress)
 })
-$iso = $now.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+$iso = $now.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
 $dnsLines = @(Get-DnsClientCache -ErrorAction SilentlyContinue | Where-Object { $_.Entry } | Sort-Object Entry -Unique | Select-Object -First 2000 | ForEach-Object {
     $type = switch ([int]$_.Type) { 1 { 'A' } 5 { 'CNAME' } 16 { 'TXT' } 28 { 'AAAA' } default { [string]$_.Type } }
     ([ordered]@{ timestamp = $iso; event_type = 'dns'; src_ip = $null; dest_ip = $null; proto = 'UDP'; dns = [ordered]@{ type = 'query'; rrname = ([string]$_.Entry -replace '[\x00-\x1F\x7F]', ''); rrtype = $type } } | ConvertTo-Json -Compress)

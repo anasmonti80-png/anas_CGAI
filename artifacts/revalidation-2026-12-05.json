@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-05",
+  "agent": "Codex",
+  "base_commit": "c6dbbe1a5b3e991dc27617405a0e43f2c5ccedb3",
+  "source": {
+    "sha256": "80652660051ae5f8143ec86c92438d357922180cb0b6217de31e475f85d5a8c0",
+    "files": 550,
+    "normalization": "UTF-8 text with LF"
+  },
+  "type": "prior-requirement-revalidation",
+  "new_acceptance_promotions": 0,
+  "local_verification": {
+    "command": "node scripts/verify.js",
+    "exit_code": 0,
+    "tests": 685,
+    "pass": 684,
+    "fail": 0,
+    "skipped": 1,
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "os_release": "10.0.26200",
+      "node": "v24.21.0",
+      "sqlite": "3.53.4"
+    }
+  },
+  "smoke": {
+    "command": "node scripts/smoke.js",
+    "exit_code": 0,
+    "passed": 245,
+    "total": 245
+  },
+  "powershell_parse_errors": 0,
+  "regressions": [
+    {
+      "requirement": "CG-111",
+      "failure_before": "nonexistent migration test reference",
+      "verified_after": "acceptance reference guard and 61 historical schema upgrades pass"
+    },
+    {
+      "requirement": "CG-111",
+      "failure_before": "missing ledger entry incorrectly accepted",
+      "verified_after": "database_migration_history_invalid"
+    },
+    {
+      "requirement": "CG-111",
+      "failure_before": "EBUSY on Windows after rejected database startup",
+      "verified_after": "database handle released; recovery file removable"
+    },
+    {
+      "requirement": "CG-010",
+      "failure_before": "actual local agent emitted Hijri observed_at; ingest rejected invalid_observed_at",
+      "verified_after": "Gregorian UTC under en-US ar-SA th-TH; actual recollected report accepted"
+    }
+  ],
+  "actual_local_collector": {
+    "collected": true,
+    "ingestion_after_fix": "one record accepted in isolated memory database",
+    "private_payload_committed": false,
+    "mde_external_acceptance_complete": false
+  },
+  "limitations": [
+    "Not a comprehensive penetration test",
+    "One platform-specific test skipped locally",
+    "Not all collectors exercised on production",
+    "CG-181 authorized MDE/Entra evidence missing; no protection changes performed",
+    "New-source CI pending; historical successful CI is distinct"
+  ],
+  "historical_ci": {
+    "commit": "c6dbbe1a5b3e991dc27617405a0e43f2c5ccedb3",
+    "run_id": 47333131417,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145041619876,
+        "platform": "ubuntu-latest",
+        "conclusion": "success",
+        "chromium": "success"
+      },
+      {
+        "id": 145041620208,
+        "platform": "windows-latest",
+        "conclusion": "success"
+      },
+      {
+        "id": 145041620323,
+        "platform": "macos-latest",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

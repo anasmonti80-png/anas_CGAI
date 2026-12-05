@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $destination = [System.IO.Path]::GetFullPath($OutputPath)
 if (Test-Path -LiteralPath $destination) { throw 'Output already exists. Choose a new private file path.' }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $destination) -PathType Container)) { throw 'Output directory must exist and be private.' }
-function Get-Iso($date) { if ($null -eq $date) { return $null }; try { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') } catch { return $null } }
+function Get-Iso($date) { if ($null -eq $date) { return $null }; try { return ([datetime]$date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) } catch { return $null } }
 function Limit([string]$text, [int]$max) { if ([string]::IsNullOrWhiteSpace($text)) { return $null }; $t = ($text -replace '[\x00-\x1F\x7F]', '').Trim(); if ($t.Length -eq 0) { return $null }; if ($t.Length -gt $max) { return $t.Substring(0, $max) }; return $t }
 
 $seen = @{}
@@ -20,7 +20,7 @@ foreach ($root in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*
         $name = Limit ([string]$app.DisplayName) 300; $version = Limit ([string]$app.DisplayVersion) 100
         $key = "$name|$version"; if ($seen.ContainsKey($key)) { continue }; $seen[$key] = $true
         $installed = $null
-        $parsed = [datetime]::MinValue; if ($app.InstallDate -match '^\d{8}$' -and [datetime]::TryParseExact([string]$app.InstallDate, 'yyyyMMdd', [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed) -and $parsed.Year -ge 2000 -and $parsed -le (Get-Date)) { $installed = $parsed.ToString('yyyy-MM-dd') + 'T00:00:00.000Z' }  # non-Gregorian or invalid dates stay unknown
+        $parsed = [datetime]::MinValue; if ($app.InstallDate -match '^\d{8}$' -and [datetime]::TryParseExact([string]$app.InstallDate, 'yyyyMMdd', [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::None, [ref]$parsed) -and $parsed.Year -ge 2000 -and $parsed -le (Get-Date)) { $installed = $parsed.ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture) + 'T00:00:00.000Z' }  # non-Gregorian or invalid dates stay unknown
         $software += [ordered]@{ name = $name; vendor = (Limit ([string]$app.Publisher) 200); version = $version; install_date = $installed; source = 'uninstall-registry' }
     }
 }

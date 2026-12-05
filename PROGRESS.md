@@ -6,6 +6,10 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **2026-12-05 prior-work revalidation (CG-010/CG-111):** 684 passed, 1 skipped, zero fail; 245/245 smoke. Added actual upgrades from 61 historical SQLite versions and acceptance-file reference checking. Fixed missing migration-history detection, leaked Windows file handle on failed startup, and Gregorian timestamp serialization across 12 PowerShell collectors. Real recollected Windows report was accepted in an isolated memory database. New-source CI pending; no new acceptance. See `docs/engineering/REVALIDATION_2026-12-05_AR.md`.
+- **Current owner order:** target CG-1440 (requested intermediate ambition CG-600), strict sequential acceptance with prior-work audit. CG-181 remains the first external acceptance gap; the older permission to proceed past it is superseded. Do not claim all prior behavior or all 1,440 requirements were exercised merely because the full local test suite passed.
+- **Historical CI correction:** c6dbbe1 run 47333131417 passed Windows, Ubuntu, macOS and Ubuntu Chromium. The older CG-207 pending-CI note below predates this check.
+
 - **CG-207 — local engineering verified:** Offline staging review separates IDS quality and limits, rollback evidence, and independently referenced inline IPS reports. Windows local 677 passed, one skip, zero failures, 245/245 smoke and bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-207_CHECKPOINT_AR.md.
 
 - **CG-206 — engineering verified:** Exact source c2e5516 in CI 47332632088: Ubuntu and Windows 674 pass/1 skip; macOS 673 pass/2 skips; zero failures, 244/244 smoke each and bilingual Chromium passed CG-205 and CG-206. External evidence remains open. Evidence: artifacts/cg206-ci-evidence.json.

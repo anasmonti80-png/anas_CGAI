@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 $destination = [System.IO.Path]::GetFullPath($OutputPath)
 if (Test-Path -LiteralPath $destination) { throw 'Output already exists. Choose a new private file path.' }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $destination) -PathType Container)) { throw 'Output directory must exist and be private.' }
-function Get-Iso([datetime]$value) { $value.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }
+function Get-Iso([datetime]$value) { $value.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture) }
 function Get-RegValue([string]$path, [string]$name) { try { (Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop).$name } catch { $null } }
 $hostName = [System.Net.Dns]::GetHostName()
 $sha = [System.Security.Cryptography.SHA256]::Create()
@@ -61,7 +61,7 @@ $ended = Get-Date
 $event = [ordered]@{
     event_id = 'validation-' + [guid]::NewGuid().ToString(); kind = 'validation.test_run'; observed_at = (Get-Iso $ended)
     asset = [ordered]@{ external_id = $target; hostname = $hostName; os_family = 'windows'; device_type = 'workstation'; addresses = @() }
-    details = [ordered]@{ run_id = 'lowimpact-' + $hostKey + '-' + $started.ToUniversalTime().ToString('yyyyMMddHHmmss'); plan_id = $PlanId; started_at = (Get-Iso $started); ended_at = (Get-Iso $ended); executed_by = $ExecutedBy; results = [object[]]$results.ToArray() }
+    details = [ordered]@{ run_id = 'lowimpact-' + $hostKey + '-' + $started.ToUniversalTime().ToString('yyyyMMddHHmmss', [System.Globalization.CultureInfo]::InvariantCulture); plan_id = $PlanId; started_at = (Get-Iso $started); ended_at = (Get-Iso $ended); executed_by = $ExecutedBy; results = [object[]]$results.ToArray() }
 }
 [System.IO.File]::WriteAllText($destination, ([ordered]@{ schema_version = 'cg.telemetry/1'; events = @($event) } | ConvertTo-Json -Depth 8 -Compress), (New-Object System.Text.UTF8Encoding($false)))
 $summary = $results | ForEach-Object { $_['outcome'] } | Group-Object | ForEach-Object { $_.Name + '=' + $_.Count }
