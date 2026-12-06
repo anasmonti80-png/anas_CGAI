@@ -1775,5 +1775,28 @@
       "docs/engineering/CG-239_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-240": {
+    "reason": "lib/tool-response-guard.js treats incident logs, GitHub output, HTML pages, threat feeds and tool responses (ai.untrusted_content) as untrusted text. Each item is split into what a person sees and the hidden channels a model also reads: HTML and Markdown comments, script/style/template content, nesting-aware hidden elements (display:none, visibility:hidden, font-size:0, opacity:0, white text, hidden, aria-hidden), alt/title/aria-label/content/data attributes, link targets and titles, and every string field of a JSON feed. Every channel is scanned with the CG-121 patterns and an instruction in a hidden channel is high severity. Ingest raises CG-TOOL-INJECTION-240 (mapped to ATLAS AML.T0051 and D3-FCR) per injected item. screenDerivedChange refuses any management command or policy change whose origin is not a person and any change whose values appear only in injected text; aiProposeAction refuses (and audits) a proposal whose target appears in injected tool output but not in the alert's own evidence. /api/untrusted-content and a response-view panel show verdicts, hidden channels and refusals. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/tool-response-guard.js",
+      "lib/attack-mapping.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/tool-response-guard.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real tool outputs, GitHub content, web pages and threat feeds from an authorized environment, and an adversarial red-team corpus beyond the regex patterns."
+    ],
+    "evidence": [
+      "docs/engineering/CG-240_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
