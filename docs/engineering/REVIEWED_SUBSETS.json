@@ -1575,5 +1575,27 @@
       "docs/engineering/CG-230_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-231": {
+    "reason": "Derived view over existing asset.compatibility, asset.lifecycle, asset.compensating_controls and endpoint.app_control evidence. An asset is legacy when out of or unknown support, unable to take an agent, or past security updates. Six measures (segmentation, allowlist, jump host, internet restriction, monitoring, replacement roadmap with overdue detection) get evidence states and bilingual proposals; residual risk is high, medium or reduced-not-eliminated, always with a statement that unpatched weaknesses remain, and green_status_allowed is false. Nothing is enforced. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/legacy-isolation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/legacy-isolation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real compatibility, lifecycle and compensating-control evidence for a legacy asset in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-231_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -345,6 +345,14 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-230 NIST SP 800-82 Rev. 4 draft is watched and not binding', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const lg = JSON.parse(fs.readFileSync(FX('legacy/legacy.json'), 'utf8')), la = { external_id: 'smoke-legacy-231', hostname: 'smoke-legacy-231', os_family: 'windows', device_type: 'server', addresses: [] };
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-231-a', kind: 'asset.compatibility', observed_at: new Date().toISOString(), asset: la, details: lg.compatibility }, { event_id: 'smoke-231-b', kind: 'asset.compensating_controls', observed_at: new Date().toISOString(), asset: la, details: lg.controls }] });
+    const view = await req('/api/legacy-isolation'), it = view.json?.items?.find(i => i.asset.external_id === 'smoke-legacy-231');
+    check('CG-231 legacy assets get compensating measures and a residual risk, never green', view.status === 200 && view.json.green_status_allowed === false && it?.measures.length === 6 && it.residual_risk !== 'none' && /do not remove it/.test(it.residual_statement));
+  } catch (error) {
+    check('CG-231 legacy assets get compensating measures and a residual risk, never green', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

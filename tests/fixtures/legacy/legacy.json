@@ -1,0 +1,70 @@
+{
+ "compatibility": {
+  "profile": "windows-server-2008-r2",
+  "support_state": "end-of-support",
+  "agent": {
+   "status": "unsupported",
+   "reason": "Synthetic agent does not support this profile"
+  },
+  "access_mode": "read-only-remote",
+  "read_only_supported": true,
+  "network_isolation": {
+   "required": true,
+   "status": "partial",
+   "zone": "Synthetic legacy VLAN"
+  },
+  "tested_capabilities": [],
+  "performance_constraints": [
+   "Limit collection frequency on the synthetic legacy host"
+  ],
+  "licensing_constraints": [
+   "Synthetic extended support entitlement not verified"
+  ],
+  "recommendation": "Keep isolated and schedule replacement",
+  "evidence_basis": {
+   "level": "not-tested",
+   "reference": null
+  }
+ },
+ "controls": {
+  "network_segmentation": {
+   "status": "enforced",
+   "boundary": "Synthetic legacy microsegment",
+   "evidence_ref": "SYNTHETIC-FW"
+  },
+  "jump_host": {
+   "status": "enforced",
+   "host_ref": "SYNTHETIC-JUMP-01",
+   "evidence_ref": "SYNTHETIC-JUMP"
+  },
+  "internet_access": {
+   "status": "blocked",
+   "exceptions": [],
+   "evidence_ref": "SYNTHETIC-EGRESS"
+  },
+  "entry_mfa": {
+   "status": "enforced",
+   "method": "Synthetic TOTP at jump host",
+   "evidence_ref": "SYNTHETIC-MFA"
+  },
+  "backups": {
+   "status": "operational",
+   "last_success_at": "2026-11-10T02:00:00.000Z",
+   "restore_test_status": "not-tested",
+   "last_restore_test_at": null,
+   "evidence_ref": "SYNTHETIC-BACKUP"
+  },
+  "monitoring": {
+   "status": "operational",
+   "coverage": "Synthetic host and network events",
+   "last_signal_at": "2026-11-11T20:00:00.000Z",
+   "evidence_ref": "SYNTHETIC-MONITOR"
+  },
+  "migration": {
+   "status": "approved",
+   "owner_id": "platform-team",
+   "target": "Synthetic supported replacement",
+   "due_at": "2027-06-01T00:00:00.000Z"
+  }
+ }
+}
