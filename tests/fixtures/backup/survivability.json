@@ -1,0 +1,121 @@
+{
+ "assessment_ref": "fixture-backup-survivability",
+ "systems": [
+  {
+   "system_ref": "fixture-erp",
+   "criticality": "critical",
+   "job": {
+    "last_run_at": "2026-11-30T01:00:00Z",
+    "last_result": "success"
+   },
+   "restore_point": {
+    "created_at": "2026-11-30T01:00:00Z",
+    "size_bytes": 53687091200,
+    "catalog_verified": true
+   },
+   "copies": [
+    {
+     "copy_ref": "vault-locked",
+     "location": "cloud",
+     "connectivity": "logically-isolated",
+     "deletion_protection": "object-lock-compliance",
+     "retention_days": 35,
+     "encrypted": "yes",
+     "key_outside_production_domain": true
+    },
+    {
+     "copy_ref": "local-repo",
+     "location": "same-site",
+     "connectivity": "online",
+     "deletion_protection": "none",
+     "retention_days": 7,
+     "encrypted": "yes",
+     "key_outside_production_domain": false
+    }
+   ],
+   "repository_access": {
+    "principals": 2,
+    "domain_joined": "no",
+    "separate_identity_provider": true,
+    "mfa": "enforced",
+    "credential_age_days": 30,
+    "last_review_at": "2026-11-15T00:00:00Z"
+   },
+   "restore_test": {
+    "tested_at": "2026-11-10T00:00:00Z",
+    "result": "passed",
+    "evidence_ref": "fixture:restore-erp"
+   }
+  },
+  {
+   "system_ref": "fixture-files",
+   "criticality": "high",
+   "job": {
+    "last_run_at": "2026-11-30T02:00:00Z",
+    "last_result": "success"
+   },
+   "restore_point": {
+    "created_at": "2026-11-30T02:00:00Z",
+    "size_bytes": 1073741824,
+    "catalog_verified": false
+   },
+   "copies": [
+    {
+     "copy_ref": "vault-locked",
+     "location": "cloud",
+     "connectivity": "logically-isolated",
+     "deletion_protection": "object-lock-compliance",
+     "retention_days": 35,
+     "encrypted": "yes",
+     "key_outside_production_domain": true
+    }
+   ],
+   "repository_access": {
+    "principals": 2,
+    "domain_joined": "no",
+    "separate_identity_provider": true,
+    "mfa": "enforced",
+    "credential_age_days": 30,
+    "last_review_at": "2026-11-15T00:00:00Z"
+   },
+   "restore_test": null
+  },
+  {
+   "system_ref": "fixture-crm",
+   "criticality": "standard",
+   "job": {
+    "last_run_at": "2026-11-30T03:00:00Z",
+    "last_result": "success"
+   },
+   "restore_point": {
+    "created_at": "2026-11-30T03:00:00Z",
+    "size_bytes": 2147483648,
+    "catalog_verified": true
+   },
+   "copies": [
+    {
+     "copy_ref": "nas",
+     "location": "offsite",
+     "connectivity": "online",
+     "deletion_protection": "object-lock-governance",
+     "retention_days": 30,
+     "encrypted": "unknown",
+     "key_outside_production_domain": false
+    }
+   ],
+   "repository_access": {
+    "principals": 12,
+    "domain_joined": "yes",
+    "separate_identity_provider": false,
+    "mfa": "not-enforced",
+    "credential_age_days": 400,
+    "last_review_at": null
+   },
+   "restore_test": {
+    "tested_at": "2026-11-20T00:00:00Z",
+    "result": "passed",
+    "evidence_ref": "fixture:restore-crm"
+   }
+  }
+ ]
+}

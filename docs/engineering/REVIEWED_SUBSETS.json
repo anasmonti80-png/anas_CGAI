@@ -1417,5 +1417,27 @@
       "docs/engineering/CG-223_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-224": {
+    "reason": "resilience.backup_survivability import per protected system: job last run and result, latest restore point with catalog verification, copies (location, connectivity, deletion protection, retention, encryption, key outside the production identity domain), repository access lifecycle (domain-joined or separate IdP, MFA, credential age, last review) and the last restore test. Verdicts: no restorable backup, job only (no verified point or passed restore test within 90 days), restorable but not survivable, survivable (isolated or offline copy under compliance lock or air-gapped media, encrypted with a separate key, 14+ days retention, separately governed access). Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/backup-survivability.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/backup-survivability.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real exports from an authorized backup platform with copy settings, repository access and a restore test record."
+    ],
+    "evidence": [
+      "docs/engineering/CG-224_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
