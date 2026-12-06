@@ -1597,5 +1597,26 @@
       "docs/engineering/CG-231_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-232": {
+    "reason": "Builds on CG-174 without changing its behaviour. Adds dns-server (impact role dns) and ot-controller (OT profile PLC, RTU, SCADA/HMI, safety system) to the protected roles; POLICY_BY_ROLE sets sensitivity, two approvals other than the requester and the recovery requirement per role, with OT controllers needing both a maintenance window and out-of-band recovery plus the separate OT safety approval. Plans expose their change log from the audit trail; automated disruption is not allowed. Local Linux Node 24 tests (CG-174 test unchanged), smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/critical-shutdown.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/critical-change-safeguards.test.js",
+      "tests/critical-shutdown.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real approved change plan for a critical asset in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-232_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

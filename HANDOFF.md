@@ -46,6 +46,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-229 locally verified (Claude): OT passive-first policy per site with owner and safety sensitivity per asset; port and host shutdown and isolation of PLC/RTU/SCADA blocked by default. Linux 748 pass/3 skip/0 fail, 284/284 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-229_CHECKPOINT_AR.md.
 - CG-230 locally verified (Claude): NIST SP 800-82 Rev. 4 tracked as a non-binding draft (IPD 2026-09-21, comments to 2026-11-30); Rev. 3 stays the binding OT reference. Linux 749 pass/3 skip/0 fail, 285/285 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-230_CHECKPOINT_AR.md.
 - CG-231 locally verified (Claude): legacy or agentless assets get six compensating measures with evidence states and a residual risk statement; never shown green. Linux 751 pass/3 skip/0 fail, 287/287 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-231_CHECKPOINT_AR.md.
+- CG-232 locally verified (Claude): critical infrastructure change safeguards by service sensitivity: DNS and OT controllers protected, dual approval, out-of-band recovery and change log; no automated disruption. Linux 752 pass/3 skip/0 fail, 288/288 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-232_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -148,6 +149,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-229 | Local Unit Tested; CI and external evidence pending | A real OT site policy and passive sensor evidence from an authorized OT environment. | docs/engineering/CG-229_CHECKPOINT_AR.md |
 | CG-230 | Local Unit Tested; CI and external evidence pending | Re-review when NIST publishes SP 800-82 Rev. 4 final. | docs/engineering/CG-230_CHECKPOINT_AR.md |
 | CG-231 | Local Unit Tested; CI and external evidence pending | Real compatibility, lifecycle and compensating-control evidence for a legacy asset in an authorized environment. | docs/engineering/CG-231_CHECKPOINT_AR.md |
+| CG-232 | Local Unit Tested; CI and external evidence pending | A real approved change plan for a critical asset in an authorized environment. | docs/engineering/CG-232_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -159,7 +161,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-232 (critical infrastructure change safeguards). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-233 (protection-verified status model). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
