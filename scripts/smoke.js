@@ -238,6 +238,15 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-218 Trivy evidence locations, coverage limits and no secret values through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-219', kind: 'devsecops.tool_usage', observed_at: new Date().toISOString(),
+      asset: { external_id: 'ci:fixture', hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details: JSON.parse(fs.readFileSync(FX('supply-chain-ir/tool-usage.json'), 'utf8')) }] });
+    const view = await req('/api/supply-chain-incidents');
+    check('CG-219 supply-chain incident matching with rotation and pinning review through scoped API', view.status === 200 && view.json?.counts.exposed === 2 && view.json.counts.response_open === 2 &&
+      view.json.advisories[0].cve === 'CVE-2026-33634' && view.json.execution_allowed === false);
+  } catch (error) {
+    check('CG-219 supply-chain incident matching with rotation and pinning review through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

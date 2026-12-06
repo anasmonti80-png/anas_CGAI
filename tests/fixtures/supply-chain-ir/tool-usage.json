@@ -1,0 +1,10 @@
+{ "inventory_ref": "fixture-ci-tool-inventory", "collected_at": "2026-04-01T00:00:00Z", "uses": [
+  { "pipeline_ref": "fixture/app:.github/workflows/scan.yml", "tool": "aquasecurity/trivy-action", "kind": "action", "reference": "0.33.1", "commit_sha": null, "image_digest": null, "registry": null,
+    "signature": "not-verified", "provenance": "none", "first_run_at": "2026-03-19T20:00:00Z", "last_run_at": "2026-03-19T20:05:00Z", "credentials_reachable": 6,
+    "rotation": { "completed_at": "2026-03-21T09:00:00Z", "rotated": 4, "evidence_ref": "fixture:rotation-ticket" }, "indicator_audit": null },
+  { "pipeline_ref": "fixture/app:.github/workflows/scan.yml", "tool": "aquasecurity/setup-trivy", "kind": "action", "reference": "v0.2.6", "commit_sha": "0123456789abcdef0123456789abcdef01234567", "image_digest": null, "registry": null,
+    "signature": "not-verified", "provenance": "none", "first_run_at": "2026-03-19T20:00:00Z", "last_run_at": "2026-03-19T20:05:00Z", "credentials_reachable": 6, "rotation": null, "indicator_audit": null },
+  { "pipeline_ref": "fixture/platform:nightly", "tool": "aquasecurity/trivy", "kind": "image", "reference": "0.69.3", "commit_sha": null, "image_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666", "registry": "ghcr.io",
+    "signature": "cosign-verified", "provenance": "verified", "first_run_at": "2026-03-01T00:00:00Z", "last_run_at": "2026-03-31T00:00:00Z", "credentials_reachable": 2, "rotation": null, "indicator_audit": null },
+  { "pipeline_ref": "fixture/legacy:manual", "tool": "aquasecurity/trivy", "kind": "binary", "reference": "latest", "commit_sha": null, "image_digest": null, "registry": null,
+    "signature": "unknown", "provenance": "unknown", "first_run_at": null, "last_run_at": null, "credentials_reachable": 1, "rotation": null, "indicator_audit": null } ] }

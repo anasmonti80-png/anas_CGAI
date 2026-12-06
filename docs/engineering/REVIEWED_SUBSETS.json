@@ -1301,5 +1301,29 @@
       "docs/engineering/CG-218_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-219": {
+    "reason": "Dated, sourced tool-compromise registry starting with Trivy GHSA-69fq-xp46-6x23 / CVE-2026-33634 (2026-03-21): affected binary, image, trivy-action and setup-trivy references, exposure windows, behaviour and indicators. Offline devsecops.tool_usage inventory per pipeline (reference, commit SHA or digest, signature, provenance, run window, reachable credential count, rotation, indicator audit; never credential values). Potential exposure for affected mutable references run inside the window or with unknown run time; open until full rotation after the window and a clean indicator audit, with CG-SUPPLY-CHAIN-219 alerts (T1195.002). Pinning, cosign and provenance controls reviewed for every use. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/supply-chain-incident.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/supply-chain-incident.test.js",
+      "tests/attack-mapping.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real authorized pipeline tool inventory with run history, credential rotation records and an indicator audit."
+    ],
+    "evidence": [
+      "docs/engineering/CG-219_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
