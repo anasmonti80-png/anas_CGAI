@@ -1212,5 +1212,26 @@
       "docs/engineering/CG-214_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-215": {
+    "reason": "Extends the CG-153 cloud attack path graph: Inspector/CVE findings become a separate provider-reported vulnerability link, CG-214 public data exposure reports add entry points and classified data targets through the CG-109 store, every link carries its source, stored record and confidence (observed 1.0, reported 0.8, declared 0.7, inferred 0.6), the path confidence is their product with a high/medium/low label and weakest link, and every path carries compromise_claimed:false. CG-153 tests unchanged and passing. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-attack-paths.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-attack-paths.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized lab exports (Inspector findings, inventory, grants, an authorized external observation and a data exposure report) from one environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-215_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

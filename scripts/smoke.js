@@ -196,6 +196,15 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-214 cloud data exposure with masked samples through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const asset = { external_id: 'aws:444455556666', hostname: 'AWS', os_family: 'unknown', device_type: 'unknown', addresses: [] };
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-215', kind: 'data.store', observed_at: new Date().toISOString(), asset: asset, details: { store_id: 'fixture-finance-reports', store_type: 'object-storage', classification: 'confidential', owner: 'finance-team', location: 'fixture-finance-location', encryption_at_rest: 'enabled', public_access: true, contains_personal_data: true, legal_basis: 'contract', retention_days: 365, content_inspection: null, evidence_ref: 'fixture:dpia-215' } }] });
+    const view = await req('/api/cloud-attack-paths'), p = view.json?.paths.find(x => x.entry === 'arn:aws:s3:::fixture-public-reports');
+    check('CG-215 cloud attack path with per-link confidence and no compromise claim through scoped API', view.status === 200 && !!p && p.confidence > 0 && p.confidence <= 1 &&
+      p.compromise_claimed === false && p.link_sources.every(l => l.sources.length) && view.json.summary.compromise_claimed === false);
+  } catch (error) {
+    check('CG-215 cloud attack path with per-link confidence and no compromise claim through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

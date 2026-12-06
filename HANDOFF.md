@@ -29,6 +29,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-212 locally verified (Claude): AWS GuardDuty S3/EKS/RDS protection plans per account and Region, realistic coverage (missing data and unassessed accounts count as uncovered), Cost Explorer security service spend. Linux 700 pass/3 skip/0 fail, 250/250 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-212_CHECKPOINT_AR.md.
 - CG-213 locally verified (Claude): unified cloud identity policy rows over Entra risk CA, OAuth, cloud IAM grants and workload identities; per-family, single-resource proposals behind the approval gateway, no execution. Linux 703 pass/3 skip/0 fail, 252/252 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
 - CG-214 locally verified (Claude): cloud bucket/database/secret exposure and encryption-bypass inventory joined to CG-109 owner and classification; masked object names; no execution. Linux 706 pass/3 skip/0 fail, 254/254 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-214_CHECKPOINT_AR.md.
+- CG-215 locally verified (Claude): cloud attack paths link exposure, IAM, vulnerability and data target with per-link source and confidence; never classified as compromise. Linux 708 pass/3 skip/0 fail, 255/255 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-215_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -114,6 +115,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-212 | Local Unit Tested; CI and external evidence pending | Authorized organization list-regions, get-detector and Cost Explorer exports pending. | docs/engineering/CG-212_CHECKPOINT_AR.md |
 | CG-213 | Local Unit Tested; CI and external evidence pending | Authorized live Entra/AWS/GCP identity exports from one lab tenant and a gateway-approved proposal pending. | docs/engineering/CG-213_CHECKPOINT_AR.md |
 | CG-214 | Local Unit Tested; CI and external evidence pending | Authorized provider exports of real bucket, database and secret exposure and encryption settings, with declared owners and classifications. | docs/engineering/CG-214_CHECKPOINT_AR.md |
+| CG-215 | Local Unit Tested; CI and external evidence pending | Authorized lab exports (Inspector findings, inventory, grants, an authorized external observation and a data exposure report) from one environment. | docs/engineering/CG-215_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -125,7 +127,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-215 (cloud attack graph with confidence). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-216 (cloud API and credential budgeting). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
