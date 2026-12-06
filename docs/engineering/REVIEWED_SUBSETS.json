@@ -1077,5 +1077,28 @@
       "docs/engineering/CG-208_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-209": {
+    "reason": "Offline temporary permit review bound to a known zone: enforcement rule mapping, owner and ticket, device-side expiry no later than the approved expiry, independent post-expiry path closure evidence within a 15-minute grace, and VoIP/DNS/directory impact requiring a reported passing recovery. Complements the CG-172 lease engine. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js",
+      "lib/rule-lease.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized firewall timer exports, independent post-expiry reachability checks and VoIP/DNS/AD recovery drill evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-209_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

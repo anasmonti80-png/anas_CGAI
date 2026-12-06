@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture, ipv6ParityFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture, ipv6ParityFixture, ruleLifetimeFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -148,4 +148,43 @@ test('CG-208 rejects an IPv6 allow on a zone reported as IPv4-only and flags unv
   zone.rules[0].ipv6 = 'deny';
   zone.ra_guard = 'unknown';
   assert.ok(assessMicrosegmentation(normalize(data)).ipv6_parity.zones[0].reasons.includes('ipv4-only-rogue-ra-exposure-unverified'));
+});
+
+test('CG-209 a mapped, owned and ticketed permit with device expiry and timely independent closure evidence needs no review', () => {
+  const report = assessMicrosegmentation(normalize(ruleLifetimeFixture(at))).rule_lifetimes;
+  assert.deepEqual(report.items.map(item => [item.closure_state, item.review_required]), [['closed-within-grace', false], ['active-until-expiry', false]]);
+  assert.equal(report.execution_allowed, false);
+});
+
+test('CG-209 flags unmapped permits, missing owner or ticket, unenforced device expiry and a path still open after expiry', () => {
+  const data = ruleLifetimeFixture(at), permit = data.rule_lifetimes[0];
+  Object.assign(permit, { enforcement_rule_sha256: null, ticket_sha256: null, enforcement_expires_at: null });
+  permit.closure.result = 'path-open';
+  assert.deepEqual(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].reasons,
+    ['not-mapped-to-enforcement-rule', 'owner-or-ticket-missing', 'expiry-not-enforced-on-device', 'path-still-open']);
+  permit.closure = null;
+  assert.equal(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].closure_state, 'closure-unverified');
+});
+
+test('CG-209 late or premature closure checks and closure evidence reused from the permit are not accepted as proof', () => {
+  const data = ruleLifetimeFixture(at), permit = data.rule_lifetimes[0];
+  permit.closure.checked_at = new Date(Date.parse(at) - 60_000).toISOString();
+  assert.equal(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].closure_state, 'closure-checked-late');
+  permit.closure.checked_at = new Date(Date.parse(permit.expires_at) - 1000).toISOString();
+  assert.throws(() => normalize(data), /rule_lifetime_closure_before_expiry/);
+  permit.closure.checked_at = permit.expires_at;
+  permit.closure.evidence_sha256 = permit.evidence_sha256;
+  assert.throws(() => normalize(data), /rule_lifetime_independent_closure_required/);
+});
+
+test('CG-209 VoIP, DNS or directory impact needs a reported passing recovery and unknown impact always needs review', () => {
+  const data = ruleLifetimeFixture(at), permit = data.rule_lifetimes[0];
+  permit.service_impact.dns = 'affected';
+  assert.ok(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].reasons.includes('critical-service-recovery-not-evidenced'));
+  permit.recovery = { plan_sha256: '9'.repeat(64), outcome: 'reported-pass', evidence_sha256: 'a'.repeat(64) };
+  assert.deepEqual(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].reasons, []);
+  permit.service_impact.voip = 'unknown';
+  assert.deepEqual(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].reasons, ['critical-service-impact-unknown']);
+  permit.zone_sha256 = '0'.repeat(64);
+  assert.throws(() => normalize(data), /rule_lifetime_zone_binding/);
 });

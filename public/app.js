@@ -1614,6 +1614,27 @@ function ipv6ParityEvidence(report, ref) {
         zone.rule_gaps.map(rule => ref(rule.intent_sha256) + ' ' + lab(rule.gap)).join('<br>') || '—',
         zone.reasons.map(lab).join(' · ') || '—', ref(zone.evidence_sha256)])) : '') + '</section>';
 }
+function ruleLifetimeEvidence(report, ref) {
+  if (!report) return '';
+  const labels = { 'source-reported': 'مبلّغ عنه من المصدر', 'not-collected': 'لم يجمع', 'stale-or-revoked': 'قديم أو ملغى',
+    'active-until-expiry': 'نشط حتى الانتهاء', 'closure-unverified': 'الإغلاق غير متحقق', 'path-still-open': 'المسار ما زال مفتوحًا',
+    'closed-within-grace': 'أغلق ضمن المهلة', 'closure-checked-late': 'فحص الإغلاق متأخر',
+    'not-mapped-to-enforcement-rule': 'غير مربوط بقاعدة تنفيذ', 'owner-or-ticket-missing': 'المالك أو التذكرة مفقود',
+    'expiry-not-enforced-on-device': 'الانتهاء غير مفروض على الجهاز', 'critical-service-impact-unknown': 'أثر الخدمات الحرجة غير معروف',
+    'critical-service-recovery-not-evidenced': 'استعادة الخدمة الحرجة غير مثبتة',
+    'not-affected': 'غير متأثر', affected: 'متأثر', unknown: 'غير معروف' };
+  const lab = key => key ? h(tr(labels[key] || key, key.replaceAll('-', ' '))) : '—';
+  return '<section data-rule-lifetime><h3>CG-209 · ' + tr('مدة صلاحية قواعد الجدار', 'Firewall rule lifetime and expiry') + '</h3><p class="hint">' +
+    tr('التصاريح المؤقتة مقابل قاعدة التنفيذ ومؤقتها والمالك والتذكرة، ودليل مستقل على إغلاق المسار، وأثرها على VoIP وDNS والدليل.',
+      'Temporary permits against the enforcement rule and its timer, owner and ticket, independent path re-closure evidence, and VoIP / DNS / directory impact.') +
+    '</p><p>' + lab(report.state) + '</p>' +
+    (report.items.length ? dnsEvidenceTable([tr('التصريح / القاعدة','Permit / rule'), tr('الانتهاء','Expires'), tr('الإغلاق','Closure'),
+      'VoIP / DNS / AD', tr('الأسباب','Reasons')], report.items.map(row => [
+        ref(row.permit_sha256) + ' / ' + ref(row.enforcement_rule_sha256), h(row.expires_at),
+        lab(row.closure_state) + ' · ' + ref(row.closure?.evidence_sha256),
+        lab(row.service_impact.voip) + ' / ' + lab(row.service_impact.dns) + ' / ' + lab(row.service_impact.directory),
+        row.reasons.map(lab).join(' · ') || '—'])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1637,7 +1658,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + ipv6ParityEvidence(item.ipv6_parity, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + ipv6ParityEvidence(item.ipv6_parity, ref) + ruleLifetimeEvidence(item.rule_lifetimes, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',
