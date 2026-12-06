@@ -1461,5 +1461,28 @@
       "docs/engineering/CG-225_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-226": {
+    "reason": "endpoint.ransomware_signals import of per-host signal windows (max 240 min) from Wazuh FIM, Defender CFA/AV, EDR, Sysmon and Windows events with analyst verification. Signals are grouped into encryption (200+ files or CFA blocks), recovery inhibition, defense evasion and lateral movement (3+ targets); two behaviours are a suspicious combination, three or encryption plus recovery inhibition are probable ransomware. No containment is proposed before verification, critical roles get targeted containment instead of isolation, fleet isolation is never allowed and nothing executes. Mapped alert CG-RANSOMWARE-SIGNALS-226. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ransomware-signals.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ransomware-signals.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real FIM, CFA and EDR records from an authorized environment or an approved ransomware simulation exercise."
+    ],
+    "evidence": [
+      "docs/engineering/CG-226_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

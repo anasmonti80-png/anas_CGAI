@@ -630,6 +630,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/tamper-resilience'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'tamper_full_scope_required');return send(res,200,domain.tamperResilience(page(url.searchParams)));}
       if(p==='/api/defense-tamper'&&method==='GET') return send(res,200,domain.defenseTamper(page(url.searchParams)));
       if(p==='/api/ransomware-profile'&&method==='GET') return send(res,200,domain.ransomwareProfile());
+      if(p==='/api/ransomware-signals'&&method==='GET') return send(res,200,domain.ransomwareSignals());
       if(p==='/api/ransomware-posture'&&method==='GET') return send(res,200,domain.ransomwarePosture(page(url.searchParams)));
       if(p==='/api/discovery-sequences'&&method==='GET') return send(res,200,domain.discoverySequences(page(url.searchParams)));
       if(p==='/api/collector-capacity'&&method==='GET') return send(res,200,domain.collectorCapacity());
