@@ -436,6 +436,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/rule-feedback'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ruleFeedback());}
       if(p==='/api/rule-tuning'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeRuleTuning(user.id,await body(req)));}
       {const tm=p.match(/^\/api\/rule-tuning\/(\d{1,9})\/decision$/);if(tm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideRuleTuning(user.id,Number(tm[1]),await body(req)));}}
+      // CG-254 threat source review zone: submit (admin/analyst), review by another person.
+      if(p==='/api/source-review'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.sourceReviewZone());}
+      if(p==='/api/source-review'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.submitSource(user.id,await body(req)));}
+      {const sm=p.match(/^\/api\/source-review\/(\d{1,9})\/review$/);if(sm&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.reviewSource(user.id,Number(sm[1]),await body(req)));}}
       // CG-249 threat evidence completeness per case; promotion of a weak suspicion with missing logs is refused.
       if(p==='/api/evidence-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompletenessView());}
       {const em=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/evidence-completeness$/);if(em&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompleteness(em[1]));}}

@@ -2108,5 +2108,29 @@
       "docs/engineering/CG-253_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-254": {
+    "reason": "New lib/source-intake.js treats advisories, vendor and research reports, GitHub pages and language-model output as untrusted inputs in a review zone. Each source host is classified as government, standards body, vendor, community, model-generated or unlisted. Plain HTTP, address-literal and punycode hosts are blocked from acceptance. A look-alike host, a claimed government source on another host, or a date that disagrees with its advisory identifier or dated URL needs the reviewer's acknowledgement. The publication date is required, never in the future, and flagged as stale after two years. The text is scanned with the CG-121 prompt-injection detector, hashed in full and kept only as a sanitized excerpt. Duplicates by content hash are refused. A different person accepts it as a reference or rejects it: high-severity injection findings need explicit acknowledgement, and model output needs an accepted non-model source that corroborates it. Accepted material is a reference, never an instruction. Every step is audited. /api/source-review with submit and review routes and a threats panel; the excerpt renders as text only. Reference: OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/source-intake.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/source-intake.test.js",
+      "tests/prompt-guard.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Requiring an accepted source in the review zone before threat intelligence, casebook entries, hypotheses and knowledge packages cite it, SOC review of the source lists, and fetching material through a sandboxed retriever instead of pasted text."
+    ],
+    "evidence": [
+      "docs/engineering/CG-254_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
