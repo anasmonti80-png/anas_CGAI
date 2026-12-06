@@ -53,6 +53,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-236 locally verified (Claude): safe protection validation in lab or canary: event emitted, actually blocked, latency impact; production and destructive tests refused. Linux 761 pass/3 skip/0 fail, 296/296 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-236_CHECKPOINT_AR.md.
 - CG-237 locally verified (Claude): false positive and service impact budget per protection policy; breach halts promotion, incidents propose last known good. Linux 764 pass/3 skip/0 fail, 298/298 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-237_CHECKPOINT_AR.md.
 - CG-238 locally verified (Claude): evidence quality and staleness per rule, source and connector; unconfirmed research is labelled and never promoted to an execution decision. Linux tests pass, 300/300 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-238_CHECKPOINT_AR.md.
+- CG-239 locally verified (Claude): AI holds no privilege: source-verified isolation from secrets and connectors, execution decided by policy, human approval, target and time; secret-shaped values never reach or leave the AI. Linux tests pass, 302/302 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-239_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -162,6 +163,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-236 | Local Unit Tested; CI and external evidence pending | Real validation results from an authorized lab or canary host. | docs/engineering/CG-236_CHECKPOINT_AR.md |
 | CG-237 | Local Unit Tested; CI and external evidence pending | Real policy rollout measurements from an authorized environment. | docs/engineering/CG-237_CHECKPOINT_AR.md |
 | CG-238 | Local Unit Tested; CI and external evidence pending | Real evidence profiles for production rules, sources and connectors, reviewed by an owner. | docs/engineering/CG-238_CHECKPOINT_AR.md |
+| CG-239 | Local Unit Tested; CI and external evidence pending | Review of the boundary by an independent security reviewer and a real model connector exercised against it in an authorized environment. | docs/engineering/CG-239_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -173,7 +175,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-239 (AI no-privilege-by-default). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-240 (prompt-injection and tool-response defense). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

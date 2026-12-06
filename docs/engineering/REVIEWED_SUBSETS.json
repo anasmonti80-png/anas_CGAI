@@ -1753,5 +1753,27 @@
       "docs/engineering/CG-238_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-239": {
+    "reason": "lib/ai-privilege-boundary.js separates the AI analyst from every execution interface. A static check of the real source computes the transitive import closure of the AI modules (ai-analyst, ai-action-gateway, ai-model-policy, prompt-guard, ai-privilege-boundary) and refuses any path to the secret store, connector grants, connectors, the domain layer or evidence vault, and any process, HTTP, socket, fetch or dynamic-code use. A manifest lists the four execution checks outside the AI (policy engine, human approval with recent MFA, validated target on the alert asset, expiring time window) and each points at a function that is verified to exist in the code. Secret-shaped values (private keys, AWS, GitHub, Slack, Google keys, JWT, Azure account keys, bearer and inline secrets, secret-named fields) are redacted from every AI analysis, and a model-connector proposal carrying one is refused and audited (ai_proposal_contains_secret). /api/ai-privilege-boundary and a response-view panel show isolation, the manifest and audited refusals. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/ai-privilege-boundary.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ai-privilege-boundary.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of the boundary by an independent security reviewer and a real model connector exercised against it in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-239_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

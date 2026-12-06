@@ -412,6 +412,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-238 evidence quality labels unconfirmed research and never promotes it to an execution decision', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/ai-privilege-boundary');
+    check('CG-239 AI holds no privilege: source isolation verified, manifest tied to code, AI cannot execute, approve or read secrets', view.status === 200 && view.json.isolated === true &&
+      view.json.imports.violations.length === 0 && view.json.manifest.verified === true && view.json.ai_can_execute === false && view.json.ai_can_approve === false && view.json.ai_reads_raw_secrets === false);
+  } catch (error) {
+    check('CG-239 AI holds no privilege: source isolation verified, manifest tied to code, AI cannot execute, approve or read secrets', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }
