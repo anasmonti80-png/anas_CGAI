@@ -384,6 +384,15 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-235 control-to-threat trace links technique, control, mitigation, evidence, test, remediation and owner', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-236', kind: 'protection.validation_run', observed_at: new Date().toISOString(),
+      asset: { external_id: 'lab:fixture', hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details: JSON.parse(fs.readFileSync(FX('protection-validation/runs.json'), 'utf8')) }] });
+    const view = await req('/api/protection-validation'), trace = await req('/api/control-traceability');
+    check('CG-236 safe protection validation records event, actual block and performance, and feeds the trace', view.status === 200 && view.json.counts.runs === 5 && view.json.counts.passed === 2 &&
+      view.json.runs.some(r => r.outcome === 'blocked-without-event') && trace.json.rows.find(r => r.technique === 'T1059.001' && r.control === 'asr')?.validation?.result === 'passed');
+  } catch (error) {
+    check('CG-236 safe protection validation records event, actual block and performance, and feeds the trace', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

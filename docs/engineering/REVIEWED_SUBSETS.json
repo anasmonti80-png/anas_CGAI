@@ -1685,5 +1685,27 @@
       "docs/engineering/CG-235_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-236": {
+    "reason": "protection.validation_run import from an authorized lab or canary: control, technique, authorization, a method from a per-control list of safe non-destructive vendor test artefacts or probes, expected block or audit, whether the enforcement point emitted an event, whether it actually blocked, and p95 latency before and during. Production runs, destructive runs and unlisted methods are refused. Outcomes: prevented, audit confirmed, detected not blocked, blocked without event (visibility gap), missed; latency increase above 20% is flagged. Passed or failed results feed the CG-235 trace. Local Linux Node 24 tests, smoke, bilingual Chromium and a clean-checkout verification passed. CI and external evidence pending.",
+    "code": [
+      "lib/protection-validation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/protection-validation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real validation results from an authorized lab or canary host."
+    ],
+    "evidence": [
+      "docs/engineering/CG-236_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

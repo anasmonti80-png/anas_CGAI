@@ -1,0 +1,106 @@
+{
+ "runs": [
+  {
+   "run_ref": "fixture-pv-1",
+   "control": "asr",
+   "technique": "T1059.001",
+   "environment": "lab",
+   "authorization_ref": "fixture:CHG-236",
+   "method": "asr-vendor-test-file",
+   "destructive": false,
+   "expected": "block",
+   "ran_at": "2026-11-25T10:00:00Z",
+   "observed": {
+    "event_emitted": true,
+    "blocked": true,
+    "event_ref": "fixture:event-1"
+   },
+   "performance": {
+    "baseline_p95_ms": 40,
+    "during_p95_ms": 44
+   },
+   "evidence_ref": "fixture:run-1"
+  },
+  {
+   "run_ref": "fixture-pv-2",
+   "control": "controlled-folder-access",
+   "technique": "T1486",
+   "environment": "lab",
+   "authorization_ref": "fixture:CHG-236",
+   "method": "cfa-untrusted-writer-test",
+   "destructive": false,
+   "expected": "block",
+   "ran_at": "2026-11-25T10:00:00Z",
+   "observed": {
+    "event_emitted": true,
+    "blocked": false,
+    "event_ref": "fixture:event-2"
+   },
+   "performance": {
+    "baseline_p95_ms": 40,
+    "during_p95_ms": 44
+   },
+   "evidence_ref": "fixture:run-2"
+  },
+  {
+   "run_ref": "fixture-pv-3",
+   "control": "waf",
+   "technique": "T1190",
+   "environment": "canary",
+   "authorization_ref": "fixture:CHG-236",
+   "method": "waf-benign-test-payload",
+   "destructive": false,
+   "expected": "block",
+   "ran_at": "2026-11-25T10:00:00Z",
+   "observed": {
+    "event_emitted": false,
+    "blocked": true,
+    "event_ref": null
+   },
+   "performance": {
+    "baseline_p95_ms": 80,
+    "during_p95_ms": 120
+   },
+   "evidence_ref": "fixture:run-3"
+  },
+  {
+   "run_ref": "fixture-pv-4",
+   "control": "ips",
+   "technique": "T1190",
+   "environment": "lab",
+   "authorization_ref": "fixture:CHG-236",
+   "method": "ids-benign-test-signature",
+   "destructive": false,
+   "expected": "audit",
+   "ran_at": "2026-11-25T10:00:00Z",
+   "observed": {
+    "event_emitted": true,
+    "blocked": null,
+    "event_ref": "fixture:event-4"
+   },
+   "performance": null,
+   "evidence_ref": "fixture:run-4"
+  },
+  {
+   "run_ref": "fixture-pv-5",
+   "control": "host-firewall",
+   "technique": "T1021.002",
+   "environment": "lab",
+   "authorization_ref": "fixture:CHG-236",
+   "method": "blocked-port-connect-probe",
+   "destructive": false,
+   "expected": "block",
+   "ran_at": "2026-11-25T10:00:00Z",
+   "observed": {
+    "event_emitted": false,
+    "blocked": false,
+    "event_ref": null
+   },
+   "performance": {
+    "baseline_p95_ms": 40,
+    "during_p95_ms": 44
+   },
+   "evidence_ref": "fixture:run-5"
+  }
+ ]
+}
