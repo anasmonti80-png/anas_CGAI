@@ -60,6 +60,17 @@ test('unauthenticated, cross-origin, forged host, CSRF and viewer mutations are 
   assert.equal((await f.req('/api/assets?offset=-1',{user:admin})).status,400);
 });
 
+test('CG-242 the running console reports a loopback listen address, enforced CSRF and no direct exposure',async t=>{
+  const f=await fixture(t);await f.setup();const admin=await f.login();
+  const r=await f.req('/api/console-exposure',{user:admin});assert.equal(r.status,200);
+  const st=id=>r.data.controls.find(c=>c.id===id).status;
+  assert.deepEqual([r.data.direct_internet_exposure,st('listen-address'),st('remote-path'),st('csrf'),st('admin-mfa'),st('session-expiry'),st('audit'),st('browser-headers'),st('access-gate')],[false,'enforced','enforced','enforced','enforced','enforced','enforced','enforced','enforced']);
+  assert.deepEqual([r.data.gaps,r.data.verdict],[['sso'],'gaps']);assert.equal(r.data.this_request.via,'loopback');
+  // The CSRF control is real: a mutation without the token is refused.
+  assert.equal((await f.req('/api/users',{method:'POST',data:{username:'x',password:f.password,role:'viewer'},headers:{Cookie:admin.cookie}})).data.error,'csrf_required');
+  assert.equal((await f.req('/api/users',{method:'POST',user:admin,data:{username:'viewer1',password:f.password,role:'viewer'}})).status,201);
+  assert.equal((await f.req('/api/console-exposure',{user:await f.login('viewer1')})).status,403);
+});
 test('CG-241 over HTTP a phone approval of an isolation needs a session-bound impact review and MFA re-verification',async t=>{
   const f=await fixture(t);await f.setup();const requester=await f.login();
   assert.equal((await f.req('/api/users',{method:'POST',user:requester,data:{username:'approver',password:f.password,role:'admin'}})).status,201);const approver=await f.login('approver');

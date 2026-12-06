@@ -19,6 +19,7 @@ import { SocWorkflow } from './lib/soc-workflow.js';
 import { SelfDefense } from './lib/self-defense.js';
 import { plan as capacityPlan, live as capacityLive, loadProfile } from './lib/capacity-model.js';
 import { classifyClient } from './lib/mobile-step-up.js';
+import { assessConsoleExposure, sourceEvidence } from './lib/console-exposure.js';
 import { registerView } from './lib/research-register.js';
 import { ChangeSafety } from './lib/change-safety.js';
 import { IntendedState } from './lib/intended-state.js';
@@ -127,6 +128,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
   else if(tls&&typeof tls==='object')tlsMaterial=tls.cert&&tls.key?{cert:tls.cert,key:tls.key}:{cert:fs.readFileSync(tls.certFile,'utf8'),key:fs.readFileSync(tls.keyFile,'utf8')};
   // CG-053 remote access: loopback, Zero Trust gateway or VPN (with optional device certificates).
   const accessConfig=remoteAccessConfig(remoteAccess,{tls:Boolean(tlsMaterial),clientCa:Boolean(clientCa&&tlsMaterial)}),gate=new RemoteAccessGate(accessConfig,{fetchJwks:jwksFetcher});
+  let listening=null;
   const secureFor=req=>Boolean(tlsMaterial)||req.cgAccess?.via==='ztna',cookieFor=req=>secureFor(req)?`${COOKIE}; Secure`:COOKIE;
   fail(mode!=='authorized-defense-validation-lab'||(browserQa&&typeof labAuthorizationRef==='string'&&labAuthorizationRef.trim().length>=8),400,'lab_authorization_required');
   fs.mkdirSync(dataDir,{recursive:true,mode:0o700});
@@ -740,6 +742,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       {const cm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/cancel$/);if(cm&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);const input=await body(req);return send(res,200,domain.cancelAction(user.id,cm[1],input?.reason));}}
       // CG-241 phone or tablet approvals of dangerous actions need a fresh impact review and MFA re-verification.
       {const sm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/step-up-review$/);if(sm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.stepUpReview(user.id,sm[1],{client:classifyClient(req.headers),session_hash:user.session_hash}));}}
+      // CG-242 console attack surface: runtime listen address, access path, identity, MFA, sessions, CSRF, audit and headers.
+      if(p==='/api/console-exposure'&&method==='GET'){roles(['admin']);const admins=store.all("SELECT u.id,(SELECT 1 FROM user_mfa m WHERE m.user_id=u.id AND m.enabled_at IS NOT NULL) mfa FROM users u WHERE u.role='admin'").map(r=>({mfa_enabled:Boolean(r.mfa)})),audit=store.verifyAudit();
+        const r=assessConsoleExposure({listen:listening,access:gate.summary(),tls:Boolean(tlsMaterial),sso:sso.publicStatus(),admins,session:{absolute_hours:8,idle_minutes:30},audit,source:sourceEvidence(ROOT)});
+        return send(res,200,{...r,this_request:{via:req.cgAccess?.via||null},claim:'The management console is local-first: it listens on loopback or a private VPN address, and any remote path goes through a Zero Trust access proxy with a signed identity assertion and optional device posture, or a VPN with device certificates. The report checks the running console and its source: listen address, access path, device restriction, TLS, SSO, MFA for every administrator, session expiry, CSRF on every mutation, the audit chain and browser security headers. The management API is never exposed directly.',claim_ar:'لوحة الإدارة محلية أولًا: تستمع على عنوان الجهاز المحلي أو عنوان VPN خاص، وأي وصول عن بعد يمر عبر وكيل وصول Zero Trust بتوكيد هوية موقّع وحالة جهاز اختيارية، أو عبر VPN بشهادات أجهزة. ويفحص التقرير اللوحة العاملة وشيفرتها: عنوان الاستماع، ومسار الوصول، وتقييد الجهاز، وTLS، والدخول الموحد، وMFA لكل مسؤول، وانتهاء الجلسات، وحماية CSRF في كل تعديل، وسلسلة التدقيق، وترويسات أمان المتصفح. ولا تُكشف واجهة الإدارة مباشرة أبدًا.'});}
       if(p==='/api/step-up-approvals'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.stepUpStatus());}
       if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];
         if(action[2]==='approve'){let input={};if(Number(req.headers['content-length']||0)>0)input=await body(req);const review_token=input&&typeof input==='object'&&!Array.isArray(input)&&typeof input.review_token==='string'?input.review_token.slice(0,200):null;return send(res,200,domain.approveAction(user.id,action[1],{client:classifyClient(req.headers),session_hash:user.session_hash,review_token}));}
@@ -794,7 +800,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
     fail(Number.isInteger(port)&&port>=0&&port<=65535,400,'invalid_port');
     // A random port (0) never lands on a port that browsers and fetch refuse by specification (Windows may hand out ports from 1024).
     const once=()=>new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve(server.address());});});
-    return (async()=>{for(let i=0;i<20;i++){const a=await once();if(port!==0||!FETCH_BLOCKED_PORTS.has(a.port))return a;await new Promise(r=>server.close(r));}throw new AppError(500,'no_usable_port');})();
+    return (async()=>{for(let i=0;i<20;i++){const a=await once();if(port!==0||!FETCH_BLOCKED_PORTS.has(a.port)){listening={host,port:a.port};return a;}await new Promise(r=>server.close(r));}throw new AppError(500,'no_usable_port');})();
   },async close(){clearInterval(monitor);clearInterval(permitExpiryMonitor);if(server.listening){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}store.close();}};
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

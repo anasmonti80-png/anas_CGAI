@@ -1821,5 +1821,27 @@
       "docs/engineering/CG-241_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-242": {
+    "reason": "lib/console-exposure.js assesses the running management console against a local-first baseline from runtime state and the shipped source. Runtime: the actual listen address recorded by createApp().listen (loopback, or the private VPN address in VPN mode; anything else is direct exposure), the access path (loopback only, Zero Trust proxy with signed assertion and optional device posture claim, or VPN with device certificates), TLS, OIDC single sign-on, MFA enrolment for every administrator, session expiry (8 h absolute, 30 min idle) and the audit hash chain. Source evidence: nine checks confirm that the CSRF check on mutations, the loopback/VPN listen guard, the access gate on every request, CSP frame-ancestors, X-Frame-Options DENY, no-referrer, idle and absolute session expiry and the HttpOnly SameSite=Strict cookie exist in server.js and lib/auth.js, so the report cannot claim a removed control. Each gap carries its fix; verdict minimized, gaps, gaps-high or exposed. /api/console-exposure (admin only) and a reports panel show the result. Unit tests (including a modified source tree that loses CSRF, a header and idle expiry), an HTTP test proving CSRF refusal and a loopback listen, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/console-exposure.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/console-exposure.test.js",
+      "tests/http.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A deployment behind a real Zero Trust access proxy or VPN with device posture, OIDC single sign-on and an external exposure scan confirming no management port is reachable from the internet."
+    ],
+    "evidence": [
+      "docs/engineering/CG-242_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -435,6 +435,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-241 phone and tablet approvals of dangerous actions need a session-bound single-use impact review and MFA re-verification', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/console-exposure'), st = id => view.json.controls.find(c => c.id === id)?.status;
+    check('CG-242 the running console listens on loopback with CSRF, session expiry, audit and headers enforced and no direct exposure', view.status === 200 && view.json.direct_internet_exposure === false &&
+      ['listen-address', 'remote-path', 'csrf', 'session-expiry', 'audit', 'browser-headers', 'access-gate'].every(id => st(id) === 'enforced') && view.json.source.every(s => s.present));
+  } catch (error) {
+    check('CG-242 the running console listens on loopback with CSRF, session expiry, audit and headers enforced and no direct exposure', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

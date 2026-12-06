@@ -56,6 +56,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-239 locally verified (Claude): AI holds no privilege: source-verified isolation from secrets and connectors, execution decided by policy, human approval, target and time; secret-shaped values never reach or leave the AI. Linux tests pass, 302/302 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-239_CHECKPOINT_AR.md.
 - CG-240 locally verified (Claude): incident logs, GitHub output, HTML and threat feeds are untrusted; hidden-channel instructions are caught and never become commands or policy changes. Linux 773 pass/3 skip/0 fail, 304/304 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-240_CHECKPOINT_AR.md.
 - CG-241 locally verified (Claude): phone and tablet approvals of dangerous actions need a session-bound single-use impact review (affected, duration, rollback) and MFA re-verification; no offline queue. Linux 777 pass/3 skip/0 fail, 306/306 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-241_CHECKPOINT_AR.md.
+- CG-242 locally verified (Claude): local-first console: runtime and source-verified listen address, access path, device restriction, TLS, SSO, admin MFA, session expiry, CSRF, audit and headers; no direct exposure. Linux 781 pass/3 skip/0 fail, 308/308 smoke, Chromium and clean-checkout verification passed. CI and external evidence pending. See docs/engineering/CG-242_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -168,6 +169,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-239 | Local Unit Tested; CI and external evidence pending | Review of the boundary by an independent security reviewer and a real model connector exercised against it in an authorized environment. | docs/engineering/CG-239_CHECKPOINT_AR.md |
 | CG-240 | Local Unit Tested; CI and external evidence pending | Real tool outputs, GitHub content, web pages and threat feeds from an authorized environment, and an adversarial red-team corpus beyond the regex patterns. | docs/engineering/CG-240_CHECKPOINT_AR.md |
 | CG-241 | Local Unit Tested; CI and external evidence pending | Testing on real iOS and Android phones and tablets against the identity provider's phishing-resistant MFA in an authorized environment. | docs/engineering/CG-241_CHECKPOINT_AR.md |
+| CG-242 | Local Unit Tested; CI and external evidence pending | A deployment behind a real Zero Trust access proxy or VPN with device posture, OIDC single sign-on and an external exposure scan confirming no management port is reachable from the internet. | docs/engineering/CG-242_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -179,7 +181,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-242 (security console attack surface minimization). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-243 (attack pattern knowledge graph). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
