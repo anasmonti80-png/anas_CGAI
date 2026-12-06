@@ -436,6 +436,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/rule-feedback'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ruleFeedback());}
       if(p==='/api/rule-tuning'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeRuleTuning(user.id,await body(req)));}
       {const tm=p.match(/^\/api\/rule-tuning\/(\d{1,9})\/decision$/);if(tm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideRuleTuning(user.id,Number(tm[1]),await body(req)));}}
+      // CG-255 DCSync replication baseline: view (admin/analyst); replicators proposed and decided by administrators with MFA.
+      if(p==='/api/dcsync-baseline'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.dcsyncBaseline());}
+      if(p==='/api/dcsync-baseline/replicators'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,201,domain.proposeReplicator(user.id,await body(req)));}
+      {const rm=p.match(/^\/api\/dcsync-baseline\/replicators\/(\d{1,9})\/decision$/);if(rm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideReplicator(user.id,Number(rm[1]),await body(req)));}}
       // CG-254 threat source review zone: submit (admin/analyst), review by another person.
       if(p==='/api/source-review'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.sourceReviewZone());}
       if(p==='/api/source-review'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.submitSource(user.id,await body(req)));}

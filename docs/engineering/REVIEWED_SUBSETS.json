@@ -2132,5 +2132,34 @@
       "docs/engineering/CG-254_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-255": {
+    "reason": "New lib/dcsync-baseline.js and telemetry kind identity.directory_replication. Directory replication requests are compared with the sources allowed to replicate: the reported domain controllers (computer account and addresses) and non-DC replicators such as Entra Connect or privileged access management tools that one administrator proposes and a second administrator approves; no account is trusted by name pattern. Each request keeps the account, source address or host, domain controller and time, with its attribution (event address, address from 4624 by logon ID, or account only). An unauthorised account or address raises CG-DCSYNC-UNEXPECTED-255 (high, T1003.006); WRITE_DAC on the Domain-DNS class raises CG-DCSYNC-RIGHTS-255; a domain controller with no replication auditing raises CG-DCSYNC-BLIND-255. RPC auditing (Event 5712, MS-DRSR e3514235-4b06-11d1-ab04-00c04fc2dcd2 opnum 3) is preferred and needs every DC on Windows Server 2019 or newer with the October 2025 cumulative update or later; with SMB replication 5712 may lack the address, so it is joined to 4624. Directory Service Access auditing (4662) is the fallback; only Get-Changes-All and Get-Changes-In-Filtered-Set count. CyberGuard never changes audit settings or RPC filters. Reference: ASD/CISA and partners, Detecting and mitigating Active Directory compromises (last updated September 2026), DCSync section and Table 8; MITRE ATT&CK 20.0 DET0594. ATT&CK knowledge files regenerated from the local bundles with T1003.006 and DC0071. /api/dcsync-baseline with replicator proposal and decision routes and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/dcsync-baseline.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "lib/attack-detection-model.js",
+      "server.js",
+      "public/app.js",
+      "docs/knowledge/attack-v20.0-detections.json",
+      "docs/knowledge/attack-v16.1-to-v20.0.json"
+    ],
+    "tests": [
+      "tests/dcsync-baseline.test.js",
+      "tests/attack-detection-model.test.js",
+      "tests/ui-contract.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A connector that exports Events 5712, 4662 and 4624 from real domain controllers, a lab domain with SMB replication, and a network sensor decoding DRSUAPI traffic (the third DET0594 log source)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-255_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -532,6 +532,18 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-254 submitted material is untrusted, scanned for injection, dated and kept for a second-person review', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const at = new Date(Date.now() - 60000).toISOString(), drs = 'e3514235-4b06-11d1-ab04-00c04fc2dcd2';
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-cg255', kind: 'identity.directory_replication', observed_at: at, asset: { external_id: 'smoke-dc-collector', hostname: 'SMOKE-DC-COLLECTOR', os_family: 'windows', device_type: 'server', addresses: [] }, details: { collection_id: 'smoke-255', domain: 'smoke.example', domain_controllers: [{ dc_ref: 'dc1', hostname: 'dc1.smoke.example', account: 'DC1$', addresses: ['10.255.0.1'], os_version: '2025', october_2025_cu_or_later: true, rpc_audit: 'configured', directory_service_access_audit: 'unknown' }], events: [
+      { event_id: 5712, at, dc_ref: 'dc1', account: 'smoke-user', logon_id: '0x99', remote_ip: '10.255.9.9', interface_uuid: drs, opnum: 3 }] } }] });
+    const prop = await req('/api/dcsync-baseline/replicators', { method: 'POST', data: { domain: 'smoke.example', account: 'MSOL_smoke', kind: 'entra-connect', allowed_addresses: ['10.255.5.5'], rationale: 'Smoke Entra Connect', approval_ref: 'SMOKE-255' } });
+    const self = await req(`/api/dcsync-baseline/replicators/${prop.json?.id}/decision`, { method: 'POST', data: { decision: 'approved', note: 'self' } });
+    const view = await req('/api/dcsync-baseline');
+    check('CG-255 unauthorised replication is attributed and alerted, and a replicator needs a second administrator', prop.status === 201 && prop.json.status === 'proposed' && self.status === 409 && /replicator_needs_second_admin/.test(self.json?.error || '') &&
+      view.status === 200 && view.json.counts.unexpected >= 1 && view.json.requests.some(r => r.account === 'smoke-user' && r.remote_ip === '10.255.9.9' && r.verdict === 'unexpected') && Boolean(app.store.get("SELECT id FROM alerts WHERE rule_id='CG-DCSYNC-UNEXPECTED-255'")));
+  } catch (error) {
+    check('CG-255 unauthorised replication is attributed and alerted, and a replicator needs a second administrator', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

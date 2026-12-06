@@ -13,7 +13,7 @@
   "source": "https://github.com/mitre/cti/tree/ATT%26CK-v20.0/enterprise-attack/enterprise-attack.json",
   "sha256": "66f3fe3f07ef1a2de0bd2fe4b3e8a9ea06c1d0bb2c46171bdbb57c7f7b666524"
  },
- "mapped_techniques_checked": 89,
+ "mapped_techniques_checked": 90,
  "techniques": [
   {
    "id": "T1070.001",
