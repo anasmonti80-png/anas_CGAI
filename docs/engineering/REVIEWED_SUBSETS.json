@@ -1484,5 +1484,27 @@
       "docs/engineering/CG-226_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-227": {
+    "reason": "resilience.clean_room_plan import: recovery VLAN (routing to production, internet egress), alternate management network (out of band, separate identity), systems with dependencies, pre-reconnection checks (malware scan, integrity, credential rotation, patch level), approvals (incident commander, system owner, security lead) and trial reports. Restore order from dependencies with unknown-dependency refusal and cycle detection; plan gaps and per-system reconnection states. Nothing is reconnected or changed. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/clean-room.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/clean-room.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real approved clean-room plan and trial report from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-227_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
