@@ -1233,5 +1233,27 @@
       "docs/engineering/CG-215_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-216": {
+    "reason": "Offline cloud.api_budget_plan: exact accounts and Regions (wildcards refused), per-API calls per poll with the provider quota as read by the owner (limit, period, quota scope, source), event volume and retention, credential kind and read-only state, and an optional approved cost plan. Computes rate per quota scope, utilisation and headroom, monthly calls, stored GB and cost from entered prices only. Refuses broad multi-account or multi-Region collection without authorization and cost plan, uncomputable cost, over budget, quota exceeded, static or write-capable credentials. Collector pre-call check endpoint; CyberGuard never calls the APIs. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-api-budget.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-api-budget.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized lab account quota values from the provider quota console, a collector honouring the pre-call check, and a real bill compared with the computed cost."
+    ],
+    "evidence": [
+      "docs/engineering/CG-216_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

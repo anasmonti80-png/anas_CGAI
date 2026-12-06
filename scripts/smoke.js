@@ -205,6 +205,17 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-215 cloud attack path with per-link confidence and no compromise claim through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const asset = { external_id: 'aws-plan:smoke', hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] };
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-216', kind: 'cloud.api_budget_plan', observed_at: new Date().toISOString(), asset,
+      details: JSON.parse(fs.readFileSync(FX('cloud-budget/aws-plan.json'), 'utf8')) }] });
+    const view = await req('/api/cloud-api-budget'), inside = await req('/api/cloud-api-budget/check?plan=aws-monitoring-plan-fixture&account=111122223333&region=us-east-1&api=cloudtrail:LookupEvents'),
+      outside = await req('/api/cloud-api-budget/check?plan=aws-monitoring-plan-fixture&account=111122223333&region=ap-south-1&api=cloudtrail:LookupEvents');
+    check('CG-216 cloud API budget plan and pre-call scope check through scoped API', view.status === 200 && view.json?.counts.allowed === 1 && view.json.execution_allowed === false &&
+      inside.json?.allowed === true && outside.json?.allowed === false && outside.json.reason === 'region-outside-plan');
+  } catch (error) {
+    check('CG-216 cloud API budget plan and pre-call scope check through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

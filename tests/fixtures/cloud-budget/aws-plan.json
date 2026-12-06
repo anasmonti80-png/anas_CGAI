@@ -1,0 +1,8 @@
+{ "plan_ref": "aws-monitoring-plan-fixture", "provider": "aws",
+  "scope": { "accounts": ["111122223333", "444455556666"], "regions": ["us-east-1", "eu-west-1"], "authorization_ref": "fixture:CHG-216" },
+  "apis": [
+    { "api": "cloudtrail:LookupEvents", "calls_per_poll": 10, "poll_seconds": 300, "quota": { "limit": 2, "per_seconds": 1, "scope": "account-region", "source_ref": "fixture:owner-read-quota-console" }, "price_per_1000_calls": 0 },
+    { "api": "securityhub:GetFindings", "calls_per_poll": 20, "poll_seconds": 600, "quota": { "limit": 3, "per_seconds": 1, "scope": "account-region", "source_ref": "fixture:owner-read-quota-console" }, "price_per_1000_calls": 0 } ],
+  "events": { "per_day": 200000, "avg_bytes": 1200, "retention_days": 90, "price_per_gb_month": 0.023 },
+  "credential": { "kind": "temporary-role", "read_only": true, "max_session_seconds": 3600, "evidence_ref": "fixture:readonly-role-policy" },
+  "cost_plan": { "monthly_budget": 50, "currency": "USD", "approved_by_ref": "fixture:finance-approval" } }
