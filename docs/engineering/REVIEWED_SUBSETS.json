@@ -1640,5 +1640,28 @@
       "docs/engineering/CG-233_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-234": {
+    "reason": "visibility.coverage_report import per site/network: per asset whether an agent, flow source, DNS, identity and firewall logs cover it, last event, and a required reason for blind assets. Per-site percentages per telemetry type, coverage index, blind and stale assets, reasons and last event. Asset-weighted overall coverage caps the displayed dashboard security score (below 50% at 400, below 80% at 700) with the uncapped value and cap shown; behaviour without reports is unchanged. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/coverage-gaps.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/coverage-gaps.test.js",
+      "tests/domain.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real per-site coverage reports from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-234_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
