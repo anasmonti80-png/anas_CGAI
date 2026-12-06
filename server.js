@@ -423,6 +423,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/behavior-basis'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.behaviorBasis());}
       {const am=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/attribution$/);if(am&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.recordAttribution(user.id,am[1],await body(req)));}}
       {const cm=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/(classification|hypotheses)$/);if(cm&&cm[2]==='classification'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.incidentClassification(cm[1]));}if(cm&&cm[2]==='hypotheses'&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.decideHypothesis(user.id,cm[1],await body(req)));}}
+      // CG-250 knowledge freshness: propose (admin/analyst), apply and roll back (another admin with recent MFA).
+      if(p==='/api/knowledge-freshness'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.knowledgeFreshness());}
+      if(p==='/api/knowledge-packages'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeKnowledgePackage(user.id,await body(req)));}
+      {const km=p.match(/^\/api\/knowledge-packages\/(\d{1,9})\/(apply|rollback)$/);if(km&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,km[2]==='apply'?domain.applyKnowledgePackage(user.id,Number(km[1])):domain.rollbackKnowledgePackage(user.id,Number(km[1]),await body(req)));}}
       // CG-249 threat evidence completeness per case; promotion of a weak suspicion with missing logs is refused.
       if(p==='/api/evidence-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompletenessView());}
       {const em=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/evidence-completeness$/);if(em&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompleteness(em[1]));}}

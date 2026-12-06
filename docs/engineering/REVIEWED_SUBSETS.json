@@ -2010,5 +2010,30 @@
       "docs/engineering/CG-249_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-250": {
+    "reason": "New scripts/attack-change-set.js reads the official MITRE ATT&CK Enterprise STIX bundles (github.com/mitre/cti tags ATT&CK-v16.1 and ATT&CK-v20.0, SHA-256 recorded) and writes docs/knowledge/attack-v16.1-to-v20.0.json: 8 mapped techniques revoked in v20.0 (T1562, T1562.001, .002, .004, .006, .008 and T1070.001 into T1685, T1685.001, .002, .005 and T1686 under the new Defense Impairment tactic TA0112), T1219 renamed Remote Access Tools, TA0005 renamed Stealth, and all 38 data sources deprecated. New lib/knowledge-freshness.js turns a dated notice (ATT&CK release, product leaving vendor support, new control) into a package of rule changes: remap techniques and tactics, or retire a custom correlation rule. Built-in detection logic is refused (builtin_rule_retirement_requires_code_release). Each package records its impact (rules, alerts in 30 days, technique coverage before and after) and expected result; a second administrator with recent MFA applies it, the exact previous state is stored, and rollback runs newest first. /api/knowledge-freshness, /api/knowledge-packages and apply/rollback routes with a threats panel. Remaps change the reported mapping only; the attack graph and Navigator layer still read the code catalog (ATT&CK 16). Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "scripts/attack-change-set.js",
+      "docs/knowledge/attack-v16.1-to-v20.0.json",
+      "lib/knowledge-freshness.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/knowledge-freshness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review and approval of the ATT&CK 20.0 remap package, feeding applied mappings into the attack graph and Navigator layer, product end-of-support feeds, and a scheduled check for new ATT&CK releases."
+    ],
+    "evidence": [
+      "docs/engineering/CG-250_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

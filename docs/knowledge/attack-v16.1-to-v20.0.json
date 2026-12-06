@@ -1,0 +1,197 @@
+{
+ "schema_version": "cg.attack-change-set/1",
+ "domain": "enterprise-attack",
+ "from": {
+  "version": "16.1",
+  "released": "2024-11-12",
+  "source": "https://github.com/mitre/cti/tree/ATT%26CK-v16.1/enterprise-attack/enterprise-attack.json",
+  "sha256": "2ac69e84c4366af274cdff2c406755c781c1865e1e847ae16207d621a2fce5de"
+ },
+ "to": {
+  "version": "20.0",
+  "released": "2026-10-13",
+  "source": "https://github.com/mitre/cti/tree/ATT%26CK-v20.0/enterprise-attack/enterprise-attack.json",
+  "sha256": "66f3fe3f07ef1a2de0bd2fe4b3e8a9ea06c1d0bb2c46171bdbb57c7f7b666524"
+ },
+ "mapped_techniques_checked": 89,
+ "techniques": [
+  {
+   "id": "T1070.001",
+   "status": "revoked",
+   "name": "Clear Windows Event Logs",
+   "version": "1.5",
+   "previous": {
+    "status": "active",
+    "name": "Clear Windows Event Logs",
+    "version": "1.4"
+   },
+   "revoked_by": {
+    "id": "T1685.005",
+    "name": "Clear Windows Event Logs",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1219",
+   "status": "active",
+   "name": "Remote Access Tools",
+   "version": "3.0",
+   "previous": {
+    "status": "active",
+    "name": "Remote Access Software",
+    "version": "2.3"
+   },
+   "tactics": [
+    "TA0011"
+   ]
+  },
+  {
+   "id": "T1562",
+   "status": "revoked",
+   "name": "Impair Defenses",
+   "version": "1.7",
+   "previous": {
+    "status": "active",
+    "name": "Impair Defenses",
+    "version": "1.6"
+   },
+   "revoked_by": {
+    "id": "T1685",
+    "name": "Disable or Modify Tools",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1562.001",
+   "status": "revoked",
+   "name": "Disable or Modify Tools",
+   "version": "1.7",
+   "previous": {
+    "status": "active",
+    "name": "Disable or Modify Tools",
+    "version": "1.5"
+   },
+   "revoked_by": {
+    "id": "T1685",
+    "name": "Disable or Modify Tools",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1562.002",
+   "status": "revoked",
+   "name": "Disable Windows Event Logging",
+   "version": "1.4",
+   "previous": {
+    "status": "active",
+    "name": "Disable Windows Event Logging",
+    "version": "1.3"
+   },
+   "revoked_by": {
+    "id": "T1685.001",
+    "name": "Disable or Modify Windows Event Log",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1562.004",
+   "status": "revoked",
+   "name": "Disable or Modify System Firewall",
+   "version": "1.3",
+   "previous": {
+    "status": "active",
+    "name": "Disable or Modify System Firewall",
+    "version": "1.2"
+   },
+   "revoked_by": {
+    "id": "T1686",
+    "name": "Disable or Modify System Firewall",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1562.006",
+   "status": "revoked",
+   "name": "Indicator Blocking",
+   "version": "1.5",
+   "previous": {
+    "status": "active",
+    "name": "Indicator Blocking",
+    "version": "1.4"
+   },
+   "revoked_by": {
+    "id": "T1685",
+    "name": "Disable or Modify Tools",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  },
+  {
+   "id": "T1562.008",
+   "status": "revoked",
+   "name": "Disable or Modify Cloud Logs",
+   "version": "2.1",
+   "previous": {
+    "status": "active",
+    "name": "Disable or Modify Cloud Logs",
+    "version": "2.1"
+   },
+   "revoked_by": {
+    "id": "T1685.002",
+    "name": "Disable or Modify Cloud Log",
+    "tactics": [
+     "TA0112"
+    ],
+    "status": "active"
+   }
+  }
+ ],
+ "tactics": [
+  {
+   "id": "TA0005",
+   "name": "Stealth",
+   "previous_name": "Defense Evasion"
+  },
+  {
+   "id": "TA0112",
+   "name": "Defense Impairment",
+   "previous_name": null
+  }
+ ],
+ "cyberguard_tactics_checked": 13,
+ "data_model": {
+  "from": {
+   "techniques": 799,
+   "data_sources": 38,
+   "data_sources_deprecated": 1,
+   "data_components": 109,
+   "detection_strategies": 0,
+   "analytics": 0
+  },
+  "to": {
+   "techniques": 867,
+   "data_sources": 38,
+   "data_sources_deprecated": 38,
+   "data_components": 109,
+   "detection_strategies": 705,
+   "analytics": 1770
+  }
+ }
+}

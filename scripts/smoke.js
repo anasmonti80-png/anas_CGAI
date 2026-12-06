@@ -491,6 +491,14 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-249 every case shows the six signal domains, its score and whether a weak suspicion is held back', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/knowledge-freshness');
+    const bad = await req('/api/knowledge-packages', { method: 'POST', data: { notice: { type: 'new-control', ref: 'Smoke control', published_at: '2026-11-30', summary: 'Smoke' }, changes: [{ rule: view.json.stale_rules[0]?.rule || 'CG-AUTH-FAILURES-5-IN-5M', action: 'retire', reason: 'Smoke' }] } });
+    check('CG-250 the ATT&CK change set is dated and hashed, stale mappings are listed and built-in rules are not retired from a package', view.status === 200 && view.json.latest_known.version === '20.0' && /^[a-f0-9]{64}$/.test(view.json.latest_known.sha256) &&
+      view.json.major_versions_behind >= 1 && view.json.stale_rules.length >= 1 && view.json.stale_rules.every(r => r.stale_techniques.length) && bad.status === 409 && /builtin_rule_retirement_requires_code_release/.test(bad.json?.error || ''));
+  } catch (error) {
+    check('CG-250 the ATT&CK change set is dated and hashed, stale mappings are listed and built-in rules are not retired from a package', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }
