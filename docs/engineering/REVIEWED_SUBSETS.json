@@ -1940,5 +1940,28 @@
       "docs/engineering/CG-246_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-247": {
+    "reason": "lib/threat-intelligence.js now keeps when the source observed each indicator (observed_at, never after publication) and bounds its validity by a per-type maximum from the observation, or from publication when no observation time is given (IP and URL 30 days, domain 90, SHA-256 365), whatever the feed expiry says; legacy rows without observation are reported. blockAssessment weighs false positives before any block: trust, corroboration by independent verified sources (one feed is never enough), reserved or internal addresses including 198.18/15, widely shared domains, local prevalence (our assets that reported the value in 30 days) and observation age; the outcome is do-not-block, monitor-and-investigate or eligible for a block proposal that still needs independent approval through the action gateway. No assessment creates an action. /api/ioc-hygiene and /api/threat-intelligence/:id/block-assessment with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/threat-intelligence.js",
+      "lib/store.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ioc-hygiene.test.js",
+      "tests/threat-intelligence.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real feeds with observation times from an authorized subscription, review of the per-type validity policy and the shared-domain list by the SOC, and block proposals measured against real traffic."
+    ],
+    "evidence": [
+      "docs/engineering/CG-247_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

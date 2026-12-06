@@ -469,6 +469,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-246 threat casebook entries are numbered, dated, tested, integrity-clean and carry a review state', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/ioc-hygiene');
+    check('CG-247 IOC hygiene bounds validity per type and never allows an automatic block', view.status === 200 && view.json.policy.auto_block === false && view.json.policy.max_validity_days.ipv4 === 30 &&
+      view.json.assessments.every(a => a.auto_block_allowed === false && a.action_created === false && ['eligible-for-block-proposal', 'monitor-and-investigate', 'do-not-block'].includes(a.recommendation)));
+  } catch (error) {
+    check('CG-247 IOC hygiene bounds validity per type and never allows an automatic block', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

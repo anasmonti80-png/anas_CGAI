@@ -315,6 +315,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/threat-intelligence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,{items:threatIntelligence.list(),claim:'Every indicator keeps its source, publication date, confidence, expiry and redistribution rights. A match is investigation context only; CyberGuard never blocks automatically from an indicator.',claim_ar:'يحتفظ كل مؤشر بمصدره وتاريخ نشره وثقته وانتهائه وحقوق إعادة توزيعه. المطابقة سياق للتحقيق فقط؛ لا يحظر CyberGuard تلقائيًا بسبب مؤشر.'});}
       if(p==='/api/threat-intelligence'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,201,threatIntelligence.add(user.id,await body(req)));}
       if(p==='/api/threat-intelligence/check'&&method==='POST'){roles(['admin','analyst']);return send(res,200,threatIntelligence.check(await body(req)));}
+      // CG-247 IOC hygiene: observation time, bounded validity, and false-positive weighing before any block proposal.
+      if(p==='/api/ioc-hygiene'&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.hygiene());}
+      {const ba=p.match(/^\/api\/threat-intelligence\/([a-f0-9]{64})\/block-assessment$/);if(ba&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.blockAssessment(ba[1]));}}
       if(p==='/api/threat-intelligence/export'&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.exportable());}
       if(p==='/api/hypotheses'&&method==='POST'){roles(['admin','analyst']);return send(res,201,hypotheses.create(user.id,await body(req)));}
       const hypothesisRevise=p.match(/^\/api\/hypotheses\/(\d{1,9})\/revise$/);if(hypothesisRevise&&method==='POST'){roles(['admin','analyst']);return send(res,200,hypotheses.revise(user.id,Number(hypothesisRevise[1]),await body(req)));}
