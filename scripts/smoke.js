@@ -442,6 +442,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-242 the running console listens on loopback with CSRF, session expiry, audit and headers enforced and no direct exposure', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const all = await req('/api/attack-knowledge-graph'), one = await req('/api/attack-knowledge-graph?technique=T1486'), missing = await req('/api/attack-knowledge-graph?technique=T9999');
+    check('CG-243 attack knowledge graph links techniques to stages, rules, D3FEND, controls, assets and tests with valid edges', all.status === 200 && all.json.integrity.valid === true && all.json.counts.techniques >= 50 &&
+      one.status === 200 && one.json.detections.length >= 2 && one.json.controls.length >= 2 && one.json.d3fend.respond.length >= 1 && missing.status === 404);
+  } catch (error) {
+    check('CG-243 attack knowledge graph links techniques to stages, rules, D3FEND, controls, assets and tests with valid edges', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

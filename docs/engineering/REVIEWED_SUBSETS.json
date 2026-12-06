@@ -1843,5 +1843,28 @@
       "docs/engineering/CG-242_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-243": {
+    "reason": "lib/attack-graph.js builds one knowledge graph from the code's own catalogs and live records: technique nodes with the ATT&CK version the mapping targets (ATTACK_VERSION, now exported and used by the Navigator layer; ATLAS for AML ids), tactic nodes for the attack stages the detection rules are mapped to, detection-rule nodes with their sensors, response guidance and success tests (every MAPPINGS row), D3FEND detect and respond nodes, preventive control and ATT&CK mitigation nodes with verified state and validation runs (CG-235/CG-236), and asset nodes linked to techniques through real alerts. Every edge is checked to point at a known node (integrity). techniqueProfile joins stages, rules, D3FEND, controls, mitigations, affected assets, response and tests and lists gaps (no detection rule, no preventive control mapped, no control enforced, no control tested, rule without success test). /api/attack-knowledge-graph (and ?technique=) and a threats panel show it. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/attack-graph.js",
+      "lib/attack-mapping.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/attack-graph.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Per-technique tactic data from the official ATT&CK STIX release for the targeted version, and real alerts and validation runs from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-243_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
