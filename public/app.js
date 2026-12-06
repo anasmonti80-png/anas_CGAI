@@ -1590,6 +1590,30 @@ function ipsTrialEvidence(report, ref) {
         lab(row.block_evidence) + ' · ' + ref(row.ips_receipt?.evidence_sha256)
       ])) : '') + '</section>';
 }
+function ipv6ParityEvidence(report, ref) {
+  if (!report) return '';
+  const labels = { 'source-reported': 'مبلّغ عنه من المصدر', 'not-collected': 'لم يجمع', 'stale-or-revoked': 'قديم أو ملغى',
+    'in-scope': 'ضمن النطاق', 'out-of-scope': 'خارج النطاق', unknown: 'غير معروف',
+    'ipv4-only': 'IPv4 فقط', 'dual-stack': 'مكدس مزدوج', 'ipv6-only': 'IPv6 فقط',
+    enforced: 'مفعّل', 'not-enforced': 'غير مفعّل', 'not-supported': 'غير مدعوم',
+    'ipv6-more-permissive': 'IPv6 أكثر سماحًا', 'ipv6-rule-missing': 'قاعدة IPv6 مفقودة',
+    'ipv6-more-restrictive': 'IPv6 أكثر تقييدًا', 'ipv4-rule-missing': 'قاعدة IPv4 مفقودة',
+    'stack-unknown': 'المكدس غير معروف', 'rule-gaps': 'فجوات في القواعد', 'first-hop-protection-gap': 'فجوة حماية القفزة الأولى',
+    'ipv4-only-rogue-ra-exposure-unverified': 'تعرض RA مزيف غير متحقق',
+    'source-reported-parity': 'تكافؤ مبلّغ عنه من المصدر', 'withheld-ipv6-out-of-scope': 'لا ادعاء أمان: IPv6 خارج النطاق',
+    'withheld-incomplete': 'لا ادعاء أمان: أدلة ناقصة', 'withheld-gaps': 'لا ادعاء أمان: توجد فجوات',
+    'withheld-not-collected': 'لا ادعاء أمان: لم يجمع' };
+  const lab = key => key ? h(tr(labels[key] || key, key.replaceAll('-', ' '))) : '—';
+  return '<section data-ipv6-parity><h3>CG-208 · ' + tr('تكافؤ أمان IPv6', 'IPv6 security parity') + '</h3><p class="hint">' +
+    tr('مقارنة قواعد IPv4 وIPv6 وحماية RA Guard وND كما يبلّغ عنها المصدر. لا يُعلن الجدار آمنًا إذا كان IPv6 خارج النطاق.',
+      'Compares reported IPv4 and IPv6 rules and RA Guard / ND protections. The firewall is never declared secure while IPv6 is out of scope.') +
+    '</p><p>' + lab(report.state) + ' · ' + lab(report.ipv6_scope) + ' · <strong>' + lab(report.secure_claim) + '</strong></p>' +
+    (report.zones.length ? dnsEvidenceTable([tr('القطاع / المكدس','Zone / stack'), 'RA Guard / ND', tr('فروق القواعد','Rule differences'),
+      tr('الأسباب','Reasons'), tr('الدليل','Evidence')], report.zones.map(zone => [
+        ref(zone.zone_sha256) + ' / ' + lab(zone.stack), lab(zone.ra_guard) + ' / ' + lab(zone.nd_inspection),
+        zone.rule_gaps.map(rule => ref(rule.intent_sha256) + ' ' + lab(rule.gap)).join('<br>') || '—',
+        zone.reasons.map(lab).join(' · ') || '—', ref(zone.evidence_sha256)])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1613,7 +1637,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + ipv6ParityEvidence(item.ipv6_parity, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',

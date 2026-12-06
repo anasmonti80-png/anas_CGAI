@@ -1055,5 +1055,27 @@
       "docs/engineering/CG-207_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-208": {
+    "reason": "Offline IPv4/IPv6 rule intent comparison per zone, dual-stack/IPv6-only/IPv4-only stack, RA Guard and ND inspection state with device-unsupported limits, and a withheld secure-firewall claim whenever IPv6 is out of scope, coverage is incomplete or gaps exist. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized dual-stack firewall exports for IPv4 and IPv6, and switch RA Guard / ND inspection evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-208_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -55,3 +55,12 @@ export function ipsTrialFixture(at) {
   }];
   return data;
 }
+
+export function ipv6ParityFixture(at) {
+  const data = ipsTrialFixture(at);
+  data.ipv6_parity = { coverage: 'collected', ipv6_scope: 'in-scope', evidence_sha256: hash('c'), zones: data.zones.map(zone => ({
+    zone_sha256: zone.zone_sha256, stack: 'dual-stack', ra_guard: 'enforced', nd_inspection: 'enforced', evidence_sha256: hash('d'),
+    rules: [{ intent_sha256: hash('5'), ipv4: 'allow', ipv6: 'allow', evidence_sha256: hash('e') }]
+  })) };
+  return data;
+}
