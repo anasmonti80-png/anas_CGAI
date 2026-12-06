@@ -484,6 +484,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-248 correlation rules join several events and unsupported Sigma features are refused with the reason', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/evidence-completeness');
+    check('CG-249 every case shows the six signal domains, its score and whether a weak suspicion is held back', view.status === 200 && view.json.domains.length === 6 && /2024-08-21/.test(view.json.policy.reference) &&
+      view.json.items.every(c => c.domains.length === 6 && c.score >= 0 && c.score <= 100 && c.complete === (c.missing_required.length === 0) && (!c.weak_suspicion_blocked || (c.confidence.band === 'low' && !c.complete))));
+  } catch (error) {
+    check('CG-249 every case shows the six signal domains, its score and whether a weak suspicion is held back', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

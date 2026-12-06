@@ -1986,5 +1986,29 @@
       "docs/engineering/CG-248_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-249": {
+    "reason": "New lib/evidence-completeness.js shows for each case which of the six signal domains (endpoint, identity, network, cloud, email, backup) delivered evidence and which are missing, against the domains its detection family needs (identity: identity, endpoint, network; ransomware: endpoint, backup, network; email: email, identity, endpoint; cloud: cloud, identity; remote access; network). The window runs from 24 hours before the first alert to 1 hour after the last; endpoint, network and backup only count on the case assets, identity, cloud and email across the organization. Promotion goes through Domain.promoteIncident: a case whose CG-244 classified confidence is low and whose required domains are missing cannot be verified or confirmed as a compromise (weak_suspicion_with_incomplete_logs); a stronger case may be promoted and the missing domains are audited with the decision. The verify and confirm-compromise routes use this gate. /api/evidence-completeness and /api/cases/:id/evidence-completeness with an incidents panel. Reference: CISA, ASD and partners, Best practices for event logging and threat detection, 2024-08-21. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/evidence-completeness.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/evidence-completeness.test.js",
+      "tests/incident-confidence.test.js",
+      "tests/incident-classifier.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real collectors in each domain to measure completeness in production, SOC review of the domains each detection family needs, and review of the low-confidence threshold for the promotion gate."
+    ],
+    "evidence": [
+      "docs/engineering/CG-249_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
