@@ -261,6 +261,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-220 signed update offers verified against pinned trust through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/supply-chain-dependencies');
+    check('CG-221 dependency license and maintenance gate through scoped API', view.status === 200 && view.json?.release_gate === 'not-blocked' && view.json.entries.length >= 10 &&
+      view.json.entries.every(e => ['blocked', 'evidence-missing', 'review', 'pass'].includes(e.gate)) && view.json.unregistered_dependencies.length === 0);
+  } catch (error) {
+    check('CG-221 dependency license and maintenance gate through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

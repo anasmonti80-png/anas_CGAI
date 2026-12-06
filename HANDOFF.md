@@ -35,6 +35,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-218 locally verified (Claude): offline Trivy image/fs/repo/SBOM evidence with locations, coverage limits and false-positive risks; secret values never stored and out-of-scope secret results refused. Linux 718 pass/3 skip/0 fail, 262/262 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-218_CHECKPOINT_AR.md.
 - CG-219 locally verified (Claude): dated Trivy compromise registry matched to pipeline tool uses with window overlap, full post-window rotation, indicator audit and pinning/signature/provenance controls. Linux 721 pass/3 skip/0 fail, 264/264 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-219_CHECKPOINT_AR.md.
 - CG-220 locally verified (Claude): signed update channel with pinned publishers, digest, SLSA provenance and trusted URLs, canary soak before stable and rollback only to previously installed digests; never installs by itself. Linux 724 pass/3 skip/0 fail, 266/266 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-220_CHECKPOINT_AR.md.
+- CG-221 locally verified (Claude): versioned open-source register and gate for license, maintenance, SECURITY policy, CVEs and Scorecard; studied tools never redistributed or copied; unchecked evidence never passes. Linux 727 pass/3 skip/0 fail, 268/268 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-221_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -126,6 +127,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-218 | Local Unit Tested; CI and external evidence pending | An actual Trivy run from a verified binary on an authorized image and repository, with secret scanning scope approved by the owner. | docs/engineering/CG-218_CHECKPOINT_AR.md |
 | CG-219 | Local Unit Tested; CI and external evidence pending | A real authorized pipeline tool inventory with run history, credential rotation records and an indicator audit. | docs/engineering/CG-219_CHECKPOINT_AR.md |
 | CG-220 | Local Unit Tested; CI and external evidence pending | A real publishing key kept outside the repository, an actual release with GitHub Actions provenance, and a documented rollback drill. | docs/engineering/CG-220_CHECKPOINT_AR.md |
+| CG-221 | Local Unit Tested; CI and external evidence pending | Maintenance, SECURITY policy, CVE and Scorecard data collected from each project with documented check dates. | docs/engineering/CG-221_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -137,7 +139,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-221 (open-source maintenance and license gate). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-222 (scanning tool sandbox). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

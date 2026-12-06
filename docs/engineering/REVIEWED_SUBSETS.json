@@ -1348,5 +1348,28 @@
       "docs/engineering/CG-220_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-221": {
+    "reason": "Versioned dependency and tool register (docs/supply-chain/dependencies.json, 17 entries) with SPDX license, SECURITY policy, maintenance, open CVEs with check date and source, optional OpenSSF Scorecard, usage and explicit redistribution and feature-copy flags. Gate blocks redistribution under strong-copyleft, restricted or unknown licenses, studied-only entries redistributed or copied, archived or vulnerable bundled components, versions listed in a CG-219 compromise, and package.json dependencies missing from the register; unchecked evidence is evidence-missing, never pass. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/dependency-gate.js",
+      "docs/supply-chain/dependencies.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/dependency-gate.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Maintenance, SECURITY policy, CVE and Scorecard data collected from each project with documented check dates."
+    ],
+    "evidence": [
+      "docs/engineering/CG-221_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
