@@ -1917,5 +1917,28 @@
       "docs/engineering/CG-245_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-246": {
+    "reason": "lib/threat-casebook.js turns every documented incident study (CG-064) into a numbered entry (TCB-001..) with the scenario name, an evidence tree (stage, evidence kinds, detection rules, typed response actions with rollback and approval), dated sources (CISA AA identifiers give the release date, alert URLs carry the date, a living guidance page is reported without a date), the documented stage order, a verification question built from the stages, the test status of every rule (its success test must exist in the repository by exact title) and integrity checks for unmapped rules and unknown actions. The version is the SHA-256 of the entry content; a person reviews the exact current version (casebook_reviews, audited), a changed entry shows changed-since-review and a review older than 365 days is stale. /api/threat-casebook, POST /api/threat-casebook/:id/review and an incidents panel with the review form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/threat-casebook.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/threat-casebook.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of each entry against its advisory by a named analyst, and casebook scenarios exercised in an authorized validation lab."
+    ],
+    "evidence": [
+      "docs/engineering/CG-246_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

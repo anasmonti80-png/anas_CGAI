@@ -592,6 +592,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/linux-security'&&method==='GET') return send(res,200,domain.linuxSecurity());
       if(p==='/api/file-triage'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.fileTriage());}
       if(p==='/api/attack-surface'&&method==='GET') return send(res,200,domain.attackSurface());
+      // CG-246 versioned threat casebook with human reviews bound to the content hash.
+      if(p==='/api/threat-casebook'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.threatCasebook());}
+      {const cb=p.match(/^\/api\/threat-casebook\/(TCB-\d{3})\/review$/);if(cb&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.reviewCasebookEntry(user.id,cb[1],await body(req)));}}
       if(p==='/api/incident-studies'&&method==='GET') return send(res,200,domain.incidentStudies({q:url.searchParams.get('q')||''}));
       if(p==='/api/reconciliation'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.reconciliation());}
       if(p==='/api/quality-metrics'&&method==='GET') return send(res,200,domain.qualityMetrics({days:url.searchParams.get('days')||30}));
