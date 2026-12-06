@@ -216,6 +216,17 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-216 cloud API budget plan and pre-call scope check through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const { validateIacDeclaration, checkovToIacScan } = await import('../lib/iac-gate.js');
+    const details = checkovToIacScan(JSON.parse(fs.readFileSync(FX('iac/checkov-report.json'), 'utf8')), validateIacDeclaration(JSON.parse(fs.readFileSync(FX('iac/declaration.json'), 'utf8'))));
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-217', kind: 'devsecops.iac_scan', observed_at: new Date().toISOString(),
+      asset: { external_id: 'repository:fixture/infrastructure', hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details }] });
+    const view = await req('/api/supply-chain-iac');
+    check('CG-217 Checkov IaC gate with developer feedback and no deployment through scoped API', view.status === 200 && view.json?.counts.block === 1 && view.json.deploy_allowed === false &&
+      view.json.scans[0].developer_feedback.some(v => v.check_id === 'CKV_AWS_20' && v.blocks) && !JSON.stringify(view.json).includes('fixture-secret-should-not-leak'));
+  } catch (error) {
+    check('CG-217 Checkov IaC gate with developer feedback and no deployment through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

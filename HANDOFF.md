@@ -31,6 +31,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-214 locally verified (Claude): cloud bucket/database/secret exposure and encryption-bypass inventory joined to CG-109 owner and classification; masked object names; no execution. Linux 706 pass/3 skip/0 fail, 254/254 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-214_CHECKPOINT_AR.md.
 - CG-215 locally verified (Claude): cloud attack paths link exposure, IAM, vulnerability and data target with per-link source and confidence; never classified as compromise. Linux 708 pass/3 skip/0 fail, 255/255 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-215_CHECKPOINT_AR.md.
 - CG-216 locally verified (Claude): cloud API quota, query rate, storage and cost plan before monitoring; broad multi-account/Region collection refused without scope and cost plan; pre-call check for collectors. Linux 711 pass/3 skip/0 fail, 258/258 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-216_CHECKPOINT_AR.md.
+- CG-217 locally verified (Claude): offline Checkov 3 IaC gate per repository commit with developer feedback, dropped code blocks and merge-block recommendation only; no deployment or auto-fix. Linux 714 pass/3 skip/0 fail, 260/260 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-217_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -118,6 +119,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-214 | Local Unit Tested; CI and external evidence pending | Authorized provider exports of real bucket, database and secret exposure and encryption settings, with declared owners and classifications. | docs/engineering/CG-214_CHECKPOINT_AR.md |
 | CG-215 | Local Unit Tested; CI and external evidence pending | Authorized lab exports (Inspector findings, inventory, grants, an authorized external observation and a data exposure report) from one environment. | docs/engineering/CG-215_CHECKPOINT_AR.md |
 | CG-216 | Local Unit Tested; CI and external evidence pending | Authorized lab account quota values from the provider quota console, a collector honouring the pre-call check, and a real bill compared with the computed cost. | docs/engineering/CG-216_CHECKPOINT_AR.md |
+| CG-217 | Local Unit Tested; CI and external evidence pending | An actual Checkov 3 run on an authorized infrastructure repository tied to a real merge request. | docs/engineering/CG-217_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -129,7 +131,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-217 (Checkov infrastructure-as-code gate). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-218 (Trivy SBOM and image checks). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

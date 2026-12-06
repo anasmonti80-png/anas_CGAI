@@ -1255,5 +1255,28 @@
       "docs/engineering/CG-216_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-217": {
+    "reason": "Offline Checkov 3 JSON importer for Terraform/OpenTofu, Terraform plan, CloudFormation, Kubernetes and Bicep bound to a repository and exact commit. Violations return to the developer with check, repository-relative file, lines, resource, severity (unrated kept explicit) and guideline; Checkov code blocks are dropped and paths escaping the repository refused. Gate: scan-incomplete on parsing errors, block-merge-recommended on blocking severities, review-suppressions on skips without a reason, else pass. Never deploys or auto-fixes and does not replace runtime assessment. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/iac-gate.js",
+      "scripts/iac-to-telemetry.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/iac-gate.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "An actual Checkov 3 run on an authorized infrastructure repository tied to a real merge request."
+    ],
+    "evidence": [
+      "docs/engineering/CG-217_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

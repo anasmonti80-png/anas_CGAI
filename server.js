@@ -561,6 +561,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       }
       if(p==='/api/web-security'&&method==='GET') return send(res,200,domain.webSecurity());
       if(p==='/api/supply-chain'&&method==='GET') return send(res,200,domain.supplyChain());
+      if(p==='/api/supply-chain-iac'&&method==='GET') return send(res,200,domain.iacGate());
       if(p==='/api/kubernetes-security'&&method==='GET') return send(res,200,domain.kubernetesSecurity());
       if(p==='/api/cloud-detection-coverage'&&method==='GET') return send(res,200,domain.cloudDetectionCoverage());
       if(p==='/api/ocsf/export'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ocsfExport({hours:url.searchParams.get('hours')||24,limit:url.searchParams.get('limit')||1000}));}
