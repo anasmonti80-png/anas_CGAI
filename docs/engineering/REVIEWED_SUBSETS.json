@@ -1798,5 +1798,28 @@
       "docs/engineering/CG-240_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-241": {
+    "reason": "lib/mobile-step-up.js classifies the approving client from User-Agent Client Hints and the User-Agent (phone, tablet, desktop) and marks dangerous actions (isolation, quarantine, shutdown, port down, stop or disable service, disable access key, impactful block, permanent removal). A phone or tablet approval of a dangerous action now needs POST /api/actions/:id/step-up-review first: a review showing the action and typed target, the affected asset, business service and owner, the impact duration and the rollback method (inverse action or restore method). The review token is single use, bound to the approver, the action, the action state digest and the browser session, and expires after 120 s. approveAction then requires an MFA assertion on the same session verified strictly after the review, a live session, an unchanged action and an unexpired review; any failure is refused and audited (action.step-up.refused) and nothing is applied. The UI opens the review on handheld devices, asks for a new MFA code, refuses to send when offline and never queues or retries. Desktop approvals keep the existing gate. /api/step-up-approvals and a response-view panel show the policy, reviews, step-up approvals and refusals. Domain and HTTP tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/mobile-step-up.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/mobile-step-up.test.js",
+      "tests/http.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Testing on real iOS and Android phones and tablets against the identity provider's phishing-resistant MFA in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-241_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

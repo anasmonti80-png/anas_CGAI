@@ -18,6 +18,7 @@ import { DataGovernance, bindTenant } from './lib/data-governance.js';
 import { SocWorkflow } from './lib/soc-workflow.js';
 import { SelfDefense } from './lib/self-defense.js';
 import { plan as capacityPlan, live as capacityLive, loadProfile } from './lib/capacity-model.js';
+import { classifyClient } from './lib/mobile-step-up.js';
 import { registerView } from './lib/research-register.js';
 import { ChangeSafety } from './lib/change-safety.js';
 import { IntendedState } from './lib/intended-state.js';
@@ -737,7 +738,12 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(actionDetail&&method==='GET') return send(res,200,domain.action(actionDetail[1]));
       // CG-175 withdraw a request before dispatch (requester or administrator).
       {const cm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/cancel$/);if(cm&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);const input=await body(req);return send(res,200,domain.cancelAction(user.id,cm[1],input?.reason));}}
-      if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];return send(res,200,domain[fn](user.id,action[1]));}
+      // CG-241 phone or tablet approvals of dangerous actions need a fresh impact review and MFA re-verification.
+      {const sm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/step-up-review$/);if(sm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.stepUpReview(user.id,sm[1],{client:classifyClient(req.headers),session_hash:user.session_hash}));}}
+      if(p==='/api/step-up-approvals'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.stepUpStatus());}
+      if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];
+        if(action[2]==='approve'){let input={};if(Number(req.headers['content-length']||0)>0)input=await body(req);const review_token=input&&typeof input==='object'&&!Array.isArray(input)&&typeof input.review_token==='string'?input.review_token.slice(0,200):null;return send(res,200,domain.approveAction(user.id,action[1],{client:classifyClient(req.headers),session_hash:user.session_hash,review_token}));}
+        return send(res,200,domain[fn](user.id,action[1]));}
       if(p==='/api/audit/verify'&&method==='GET') {roles(['admin']);return send(res,200,store.verifyAudit());}
       if(p==='/api/coverage'&&method==='GET') return send(res,200,{...coverage,support:readJson('docs/engineering/SUPPORT_MATRIX.json'),capabilities:readJson('docs/engineering/CAPABILITIES.json')});
       // CG-180: all 1,440 original IDs, explicit unknowns, no invented acceptance.

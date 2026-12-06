@@ -60,6 +60,23 @@ test('unauthenticated, cross-origin, forged host, CSRF and viewer mutations are 
   assert.equal((await f.req('/api/assets?offset=-1',{user:admin})).status,400);
 });
 
+test('CG-241 over HTTP a phone approval of an isolation needs a session-bound impact review and MFA re-verification',async t=>{
+  const f=await fixture(t);await f.setup();const requester=await f.login();
+  assert.equal((await f.req('/api/users',{method:'POST',user:requester,data:{username:'approver',password:f.password,role:'admin'}})).status,201);const approver=await f.login('approver');
+  const created=await f.req('/api/sources',{method:'POST',user:requester,data:{name:'Synthetic response connector',source_type:'response-connector',stale_seconds:300}});
+  const now=new Date().toISOString(),asset={external_id:'response-http-241',hostname:'HTTP-241',os_family:'windows',device_type:'workstation',addresses:['192.0.2.41']},batch={schema_version:'cg.telemetry/1',events:[{event_id:'r241-asset',kind:'asset.observed',observed_at:now,asset,details:{}},{event_id:'r241-cap',kind:'response.capability',observed_at:now,asset,details:{connector_id:'HTTP-EDR-241',owner_system:'cyberguard-connector',capabilities:['endpoint.isolate-device','endpoint.reconnect-device'],target_asset_refs:['response-http-241'],tested_at:now,evidence_ref:'HTTP-CONNECTOR-TEST-241',status:'active'}},{event_id:'r241-mgmt',kind:'response.management_preflight',observed_at:now,asset,details:{connector_id:'HTTP-EDR-241',action_type:'endpoint.isolate-device',target_hash:digest({device_ref:'response-http-241'}),protected_role:'none',management_channel_impact:'none',alternate_management:{status:'not-applicable',evidence_ref:null},captured_at:now,evidence_ref:'HTTP-MANAGEMENT-SAFE-241'}}]};
+  assert.equal((await f.req(`/api/sources/${created.data.id}/events`,{method:'POST',data:batch,user:requester})).status,200);grantDeclaredCapabilities(f.app.store);
+  const assetId=(await f.req('/api/assets?limit=25',{user:requester})).data.items.find(item=>item.external_id==='response-http-241').id;
+  const preview=await f.req('/api/actions/preview',{method:'POST',user:requester,data:{type:'endpoint.isolate-device',asset_id:assetId,target:{device_ref:'response-http-241'},connector_id:'HTTP-EDR-241',authorization_ref:'HTTP-IR-241',reason:'Synthetic mobile step-up',ttl_seconds:600}});assert.equal(preview.status,201);
+  const phone={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148'},approve=data=>f.req(`/api/actions/${preview.data.id}/approve`,{method:'POST',user:approver,data,headers:phone});
+  assert.equal((await approve({})).data.error,'mobile_step_up_review_required');
+  const review=await f.req(`/api/actions/${preview.data.id}/step-up-review`,{method:'POST',user:approver,data:{},headers:phone});assert.equal(review.status,200);
+  assert.deepEqual([review.data.impact.affected.asset_ref,review.data.impact.rollback.action_type,review.data.policy.offline_queue],['response-http-241','endpoint.reconnect-device',false]);
+  f.advance(1000);assert.equal((await approve({review_token:review.data.review_token})).data.error,'mobile_step_up_reverification_required');
+  const r2=await f.req(`/api/actions/${preview.data.id}/step-up-review`,{method:'POST',user:approver,data:{},headers:phone});f.advance(1000);await f.refreshMfa(approver,'approver');
+  const ok=await approve({review_token:r2.data.review_token});assert.equal(ok.status,200);assert.equal(ok.data.status,'approved');
+  const status=await f.req('/api/step-up-approvals',{user:approver});assert.deepEqual([status.data.counts.reviews_issued,status.data.counts.step_up_approvals,status.data.counts.refused],[2,1,2]);
+});
 test('authenticated response connector receives only approved typed jobs and returns execution and rollback evidence',async t=>{
   const f=await fixture(t);await f.setup();const requester=await f.login();
   assert.equal((await f.req('/api/users',{method:'POST',user:requester,data:{username:'approver',password:f.password,role:'admin'}})).status,201);const approver=await f.login('approver');

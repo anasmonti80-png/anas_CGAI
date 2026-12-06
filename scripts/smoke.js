@@ -428,6 +428,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-240 tool output is untrusted, hidden instructions are caught and nothing in it becomes a command or policy change', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/step-up-approvals');
+    check('CG-241 phone and tablet approvals of dangerous actions need a session-bound single-use impact review and MFA re-verification', view.status === 200 && view.json.policy.review_ttl_seconds === 120 &&
+      view.json.policy.offline_queue === false && view.json.policy.single_use === true && view.json.policy.session_bound === true && /no offline queue/.test(view.json.claim));
+  } catch (error) {
+    check('CG-241 phone and tablet approvals of dangerous actions need a session-bound single-use impact review and MFA re-verification', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }
