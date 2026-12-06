@@ -1,0 +1,3 @@
+{ "scan_ref": "fixture-trivy-api-1.4.2", "trivy_version": "0.58.1", "binary_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "artifact_ref": "registry.example.test/fixture/api:1.4.2", "kind": "image", "authorization_ref": "fixture:CHG-218", "scanners": ["vuln", "secret"], "credential_scan_scope": "in-scope",
+  "db_updated_at": "2026-11-20T00:00:00Z", "scanned_at": "2026-12-01T10:00:00Z" }

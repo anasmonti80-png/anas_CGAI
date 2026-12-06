@@ -1278,5 +1278,28 @@
       "docs/engineering/CG-217_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-218": {
+    "reason": "Offline Trivy SchemaVersion 2 importer for image, filesystem, repository and SBOM scans bound to a declared artifact, authorization, Trivy version (0.50+) and binary SHA-256. Each finding keeps evidence location (target, class, package path, layer digest); credential findings keep rule, file lines and layer only, never matched text or code; secret results are refused whole unless secret scanning was declared in scope. Coverage limits (scanners not run, OS not detected or end-of-life, stale DB, lockfile-only) and false-positive risks (vendor backports, no-fix statuses, pattern-matched secrets) are listed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/trivy-adapter.js",
+      "scripts/trivy-to-telemetry.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/trivy-adapter.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "An actual Trivy run from a verified binary on an authorized image and repository, with secret scanning scope approved by the owner."
+    ],
+    "evidence": [
+      "docs/engineering/CG-218_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

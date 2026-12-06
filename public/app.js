@@ -548,6 +548,18 @@ function iacGatePanel(d){if(!d)return '';
   <p class="secondary">${tr('البوابة لا تنشر ولا تصلح تلقائيًا، ولا تغني عن تقييم البيئة الفعلية.','The gate never deploys or auto-fixes and does not replace assessing the running environment.')}</p>
   </div></section>`;}
 const iacVulnerabilitiesView=vulnerabilitiesView;vulnerabilitiesView=async()=>{const [base,d]=await Promise.all([iacVulnerabilitiesView(),optionalApi('/api/supply-chain-iac')]);return base+iacGatePanel(d);};
+function trivyPanel(d){if(!d)return '';
+  const kind={image:tr('صورة حاوية','Container image'),filesystem:tr('نظام ملفات','File system'),repository:tr('مستودع','Repository'),sbom:'SBOM'};
+  return `<div class="divider"></div><section class="panel" data-trivy-scans><div class="panel-head"><h2>CG-218 · ${tr('فحوص Trivy للصور وSBOM والأسرار والثغرات','Trivy image, SBOM, secret and vulnerability checks')}</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
+  <p><span class="pill danger">${d.counts.critical} ${tr('حرجة','critical')}</span> <span class="pill warning">${d.counts.high} ${tr('عالية','high')}</span> <span class="pill info">${d.counts.credential_findings} ${tr('موضع سر محتمل','possible secret locations')}</span></p>
+  ${d.scans.length?d.scans.map(x=>`<h3 dir="auto">${h(kind[x.kind]||x.kind)} · <code dir="ltr">${h(x.artifact_ref)}</code></h3>
+    <p class="secondary">Trivy ${h(x.trivy_version)} · ${tr('الفاحصات','Scanners')}: ${h(x.scanners.join(', '))} · ${tr('قاعدة الثغرات','Vulnerability DB')} ${h(x.db_updated_at.slice(0,10))}${x.os?` · ${h(x.os.family)} ${h(x.os.name)}`:''}</p>
+    ${x.coverage_limits.length?`<p data-trivy-limits>${x.coverage_limits.map(l=>`<span class="pill warning">${h(tr(l.ar,l.en))}</span>`).join(' ')}</p>`:''}
+    ${x.false_positive_risks.length?`<ul>${x.false_positive_risks.map(r=>`<li>${h(tr(r.ar,r.en))} (${r.count})</li>`).join('')}</ul>`:''}
+    ${table([tr('المعرف','ID'),tr('الخطورة','Severity'),tr('الحزمة','Package'),tr('الإصلاح','Fix'),tr('موضع الدليل','Evidence location')],x.vulnerabilities.slice(0,100).map(v=>[`<code dir="ltr">${h(v.id)}</code>`,h(v.severity),`<span dir="ltr">${h(v.package||'—')} ${h(v.installed||'')}</span>`,v.fixed?`<span dir="ltr">${h(v.fixed)}</span>`:h(v.status),`<span class="secondary" dir="ltr">${h(v.package_path||v.target)}${v.layer?` · ${h(v.layer.slice(7,19))}`:''}</span>`]),'',{total:x.vulnerabilities.length,limit:100,offset:0})}
+    ${x.credential_findings.length?`<p>${tr('مواضع أسرار محتملة (بلا القيمة)','Possible secret locations (value not stored)')}: ${x.credential_findings.map(s=>`<code dir="ltr">${h(s.target)}${s.lines?':'+s.lines[0]:''} · ${h(s.rule||'')}</code>`).join(' ')}</p>`:''}`).join(''):`<p>${tr('لا يوجد تقرير Trivy بعد.','No Trivy report yet.')}</p>`}
+  </div></section>`;}
+const trivyVulnerabilitiesView=vulnerabilitiesView;vulnerabilitiesView=async()=>{const [base,d]=await Promise.all([trivyVulnerabilitiesView(),optionalApi('/api/supply-chain-trivy')]);return base+trivyPanel(d);};
 function webSecurityPanel(d){const env=v=>({test:tr('اختبار','Test'),staging:tr('تجهيز','Staging'),production:tr('إنتاج','Production')})[v]||v;
   return `<div class="divider"></div><section class="panel" data-web-security><div class="panel-head"><h2>${tr('أمان واجهات API والويب','API and web security')} · CG-107</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     <p class="secondary">WAF: ${d.waf.events} ${tr('حدث خلال 7 أيام','events in 7 days')} · ${tr('محظور','blocked')} ${d.waf.blocked}${d.waf.top.length?' · '+d.waf.top.slice(0,3).map(s=>`${h(s.signature)} (${s.events})`).join(tr('، ',', ')):''}</p>
