@@ -1189,5 +1189,28 @@
       "docs/engineering/CG-213_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-214": {
+    "reason": "Offline read-only cloud.data_exposure import for buckets, databases and secrets per provider: network, anonymous and cross-account exposure, encryption at rest, in-transit enforcement and bypass. Owner and classification come from the CG-109 data store and are required before any access change; unknown classification on an exposed resource is treated as sensitive. Object names are masked (SHA-256 and extension) unless that store has approved content inspection. Alerts for critical/high. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-data-exposure.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js",
+      "lib/data-security.js"
+    ],
+    "tests": [
+      "tests/cloud-data-exposure.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized provider exports of real bucket, database and secret exposure and encryption settings, with declared owners and classifications."
+    ],
+    "evidence": [
+      "docs/engineering/CG-214_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

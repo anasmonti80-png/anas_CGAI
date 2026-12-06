@@ -1,0 +1,13 @@
+{ "inventory_ref": "aws-data-exposure-fixture", "provider": "aws", "resources": [
+  { "resource_id": "arn:aws:s3:::fixture-public-reports", "account_id": "444455556666", "kind": "bucket",
+    "exposure": { "network": "public", "anonymous_access": "allowed", "cross_account": "absent" },
+    "encryption": { "at_rest": "provider-key", "in_transit": "not-enforced", "bypass_allowed": "unknown" },
+    "store_id": "fixture-finance-reports", "object_samples": ["2026/payroll-export.xlsx", "readme.txt"], "evidence_ref": "fixture:s3-policy-status" },
+  { "resource_id": "arn:aws:rds:eu-west-1:444455556666:db:fixture-orders", "account_id": "444455556666", "kind": "database",
+    "exposure": { "network": "private", "anonymous_access": "blocked", "cross_account": "absent" },
+    "encryption": { "at_rest": "disabled", "in_transit": "enforced", "bypass_allowed": "no" },
+    "store_id": null, "evidence_ref": "fixture:rds-describe" },
+  { "resource_id": "arn:aws:secretsmanager:eu-west-1:444455556666:secret:fixture-api", "account_id": "444455556666", "kind": "secret",
+    "exposure": { "network": "private", "anonymous_access": "blocked", "cross_account": "present" },
+    "encryption": { "at_rest": "customer-key", "in_transit": "enforced", "bypass_allowed": "no" },
+    "store_id": null, "evidence_ref": "fixture:secret-resource-policy" } ] }
