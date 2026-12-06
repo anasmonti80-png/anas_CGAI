@@ -1395,5 +1395,27 @@
       "docs/engineering/CG-222_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-223": {
+    "reason": "Ransomware defense-in-depth profile per device following NIST IR 8374 Rev. 1 (CSF 2.0 Community Profile, final 2026-06-11): seven layers (least privilege PR.AA-05, ASR PR.PS-05, patching ID.RA-01/PR.PS-02, monitoring DE.CM-09, containment RS.MI-01, immutable/offline backup PR.DS-11, tested recovery RC.RP-03) imported as source-reported states with evidence. Gaps listed per device and CSF Function; unknown never counts as present; a device without tested restore is not recoverable. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ransomware-profile.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ransomware-profile.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Layer state exports with evidence from real authorized devices (EDR, ASR, backup and restore tests)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-223_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -33,10 +33,10 @@
   },
   "by_status": {
     "acceptance-verified": 181,
-    "partially-implemented": 56,
-    "planned": 1203
+    "partially-implemented": 57,
+    "planned": 1202
   },
-  "reviewed_subset_boundaries": 78,
+  "reviewed_subset_boundaries": 79,
   "semantic_triage": {
     "batch_ids": [
       "semantic-triage-001-300-v1",
