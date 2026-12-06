@@ -476,6 +476,14 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-247 IOC hygiene bounds validity per type and never allows an automatic block', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/sequence-correlation');
+    const bad = await req('/api/sigma-correlations/preview', { method: 'POST', data: { correlation: { title: 'Sum of bytes per address', correlation: { type: 'value_sum', rules: ['r'], 'group-by': ['source_ip'], timespan: '5m', condition: { gte: 10, field: 'bytes' } } }, rules: [{ name: 'r', logsource: { product: 'cyberguard', category: 'auth.failed' }, detection: { sel: { protocol: 'ssh' }, condition: 'sel' } }] } });
+    check('CG-248 correlation rules join several events and unsupported Sigma features are refused with the reason', view.status === 200 && view.json.spec.version === '2.1.0' && view.json.counts.multi_event >= 1 &&
+      view.json.rules.every(r => r.stages.every(s => ['asset', 'account', 'address', 'process', 'other'].includes(s.join))) && bad.status === 400 && /sigma_not_supported: type value_sum/.test(bad.json?.error || ''));
+  } catch (error) {
+    check('CG-248 correlation rules join several events and unsupported Sigma features are refused with the reason', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

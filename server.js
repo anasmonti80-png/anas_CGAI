@@ -432,6 +432,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(decoyMatch&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);const dc=new Deception(store,{clock});return send(res,200,decoyMatch[2]==='approve'?dc.approve(user.id,decoyMatch[1]):dc.retire(user.id,decoyMatch[1]));}
       if(p==='/api/visibility-loss'&&method==='GET'){roles(['admin','analyst']);return send(res,200,lossView(store));}
       if(p==='/api/data-contracts'&&method==='GET'){roles(['admin','analyst']);return send(res,200,contractView(store,{clock}));}
+      // CG-248 sequence-driven correlation and Sigma correlation import.
+      if(p==='/api/sequence-correlation'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.sequenceCorrelation());}
+      if((p==='/api/sigma-correlations'||p==='/api/sigma-correlations/preview')&&method==='POST'){roles(['admin','analyst']);const out=domain.importSigmaCorrelation(user.id,await body(req),{preview:p.endsWith('/preview')});return send(res,p.endsWith('/preview')?200:201,out);}
       if(p==='/api/correlation-rules'&&method==='GET'){roles(['admin','analyst']);return send(res,200,new CorrelationRules(store,{clock,kinds:[...evidenceKinds,'visibility.loss']}).view());}
       if(p==='/api/correlation-rules'&&method==='POST'){roles(['admin','analyst']);return send(res,201,new CorrelationRules(store,{clock,kinds:[...evidenceKinds,'visibility.loss']}).create(user.id,await body(req)));}
       const corrMatch=p.match(/^\/api\/correlation-rules\/(\d+)\/(approve|disable)$/);

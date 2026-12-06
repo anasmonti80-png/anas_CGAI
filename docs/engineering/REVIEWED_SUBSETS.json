@@ -1963,5 +1963,28 @@
       "docs/engineering/CG-247_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-248": {
+    "reason": "New lib/sigma-correlation.js translates Sigma correlation rules (Sigma Correlation Rules Specification 2.1.0, 2025-08-02) into CyberGuard correlation rules (CG-161) only where the backend has the same semantics: event_count and value_count with gte or gt (gt N becomes a minimum of N+1), temporal (any order) and temporal_ordered (the order of the rules list), one group-by field as the join key of every stage, aliases as per-stage keys, and timespans from 60 s to 1 day. Base rules must use logsource product cyberguard with an evidence kind as category. Several group-by fields, no group-by, lt/lte/eq/neq, value_sum/avg/percentile, timespans above a day, chaining and unsupported modifiers are refused with the reason, never approximated. Conformance tests run each translated rule on event sets with a known Sigma result (inside and outside the timespan, different group values, distinct values, both orders). An import still goes through the CG-245 behavior gate, the CG-161 passing samples and a second approver, and is audited. /api/sequence-correlation reports every rule with its join dimension (asset, account, address or process) and the support matrix; preview and import routes for admin and analyst, with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/sigma-correlation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/sigma-correlation.test.js",
+      "tests/correlation-rules.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Conformance against the official SigmaHQ test corpus or pySigma reference output, real multi-source telemetry to measure the correlation rules, and SOC review of the imported rules."
+    ],
+    "evidence": [
+      "docs/engineering/CG-248_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
