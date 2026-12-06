@@ -6,7 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
-- **2026-12-05 prior-work revalidation (CG-010/CG-111):** 684 passed, 1 skipped, zero fail; 245/245 smoke. Added actual upgrades from 61 historical SQLite versions and acceptance-file reference checking. Fixed missing migration-history detection, leaked Windows file handle on failed startup, and Gregorian timestamp serialization across 12 PowerShell collectors. Real recollected Windows report was accepted in an isolated memory database. New-source CI pending; no new acceptance. See `docs/engineering/REVALIDATION_2026-12-05_AR.md`.
+- **2026-12-05 prior-work revalidation (CG-010/CG-111):** 684 passed, 1 skipped, zero fail; 245/245 smoke. Added actual upgrades from 61 historical SQLite versions and acceptance-file reference checking. Fixed missing migration-history detection, leaked Windows file handle on failed startup, and Gregorian timestamp serialization across 12 PowerShell collectors. Real recollected Windows report was accepted in an isolated memory database. Published source 7d83f23 passed CI 47505374381 on Ubuntu, Windows and macOS; no new acceptance. See `docs/engineering/REVALIDATION_2026-12-05_AR.md`.
+- **2026-12-06 owner decision:** strict sequential acceptance confirmed; CG-208 not started. Blocked on authorized CG-181 evidence; see `docs/engineering/CG-181_EVIDENCE_REQUEST_AR.md`.
 - **Current owner order:** target CG-1440 (requested intermediate ambition CG-600), strict sequential acceptance with prior-work audit. CG-181 remains the first external acceptance gap; the older permission to proceed past it is superseded. Do not claim all prior behavior or all 1,440 requirements were exercised merely because the full local test suite passed.
 - **Historical CI correction:** c6dbbe1 run 47333131417 passed Windows, Ubuntu, macOS and Ubuntu Chromium. The older CG-207 pending-CI note below predates this check.
 
