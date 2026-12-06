@@ -247,6 +247,20 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-219 supply-chain incident matching with rotation and pinning review through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+  const { updateFixture } = await import('../tests/helpers/update-fixture.js'), uf = updateFixture();
+  fs.writeFileSync(path.join(dataDir, 'update-trust.json'), JSON.stringify(uf.trust));
+  const uasset = { external_id: 'cyberguard:self', hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] };
+  app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [
+    { event_id: 'smoke-220-i', kind: 'platform.update_install', observed_at: new Date().toISOString(), asset: uasset, details: { component: 'cyberguard', version: '1.4.0', channel: 'stable', artifact_sha256: uf.sha('v140'), result: 'success', at: '2026-10-01T00:00:00Z' } },
+    { event_id: 'smoke-220-o', kind: 'platform.update_offer', observed_at: new Date().toISOString(), asset: uasset, details: { descriptor: uf.offer('1.5.0', 'canary', 'v150'), artifact_observed_sha256: uf.sha('v150') } },
+    { event_id: 'smoke-220-x', kind: 'platform.update_offer', observed_at: new Date().toISOString(), asset: uasset, details: { descriptor: uf.offer('1.5.1', 'canary', 'v151', { url: 'http://mirror.example.test/cg.tgz' }), artifact_observed_sha256: uf.sha('v151') } }] });
+    const view = await req('/api/supply-chain-updates');
+    check('CG-220 signed update offers verified against pinned trust through scoped API', view.status === 200 && view.json?.trust_pinned === true && view.json.counts.allowed === 1 && view.json.counts.refused === 1 &&
+      view.json.offers.find(o => o.version === '1.5.1')?.refused.includes('trusted-url') && view.json.installs_automatically === false);
+  } catch (error) {
+    check('CG-220 signed update offers verified against pinned trust through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

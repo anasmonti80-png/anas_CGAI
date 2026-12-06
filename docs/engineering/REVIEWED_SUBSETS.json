@@ -1325,5 +1325,28 @@
       "docs/engineering/CG-219_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-220": {
+    "reason": "Update channel decisions for CyberGuard, agents and detection rule packs: Ed25519-signed descriptors from a publisher pinned per component in the installation's update-trust.json, artifact SHA-256 match, SLSA v1 provenance from the pinned repository and builder with the same subject, HTTPS URL on a pinned host only, version order. Stable requires the same digest to soak in Canary (installs, hours, failure limit); a lower version only as a rollback to a version installed here with the same digest. Offers are re-verified on read; nothing is downloaded or installed automatically. Local Linux Node 24 tests with synthetic keys, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/update-channel.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/update-channel.test.js",
+      "tests/helpers/update-fixture.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real publishing key kept outside the repository, an actual release with GitHub Actions provenance, and a documented rollback drill."
+    ],
+    "evidence": [
+      "docs/engineering/CG-220_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
