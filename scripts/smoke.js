@@ -456,6 +456,12 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-244 incident classifications carry confidence, evidence-backed justifications and alternatives and never state an unconfirmed compromise', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/behavior-basis');
+    check('CG-245 every detection rule is behavior-based and attribution stays separate from alerts', view.status === 200 && view.json.counts.rules >= 100 && view.json.counts.behavior === view.json.counts.rules && view.json.separation.separated === true && view.json.indicator_policy.automatic_block_from_feed === false);
+  } catch (error) {
+    check('CG-245 every detection rule is behavior-based and attribution stays separate from alerts', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

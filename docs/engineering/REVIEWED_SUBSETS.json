@@ -1891,5 +1891,31 @@
       "docs/engineering/CG-244_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-245": {
+    "reason": "lib/behavior-basis.js classifies every detection rule by what it matches: behavior (event kinds, actions, sequences, fields), indicators only (every condition a literal hash, IP or domain) or an actor name (APT group, ransomware or malware family). Custom correlation rules (CG-161) and detection hypotheses (CG-065) that name an actor or match only indicators are refused; an indicator next to behavior is allowed, and threat-intelligence matches stay context only with no automatic block (CG-112). The shipped mapped rule that named Salt Typhoon was renamed to the behavior it detects. Attribution is a separate analyst assessment on a case (case_attributions: candidate actor, type, confidence, sources, case evidence, audited) that never creates, suppresses or re-scores an alert; the alerts table carries no attribution column. /api/behavior-basis, POST /api/cases/:id/attribution and a threats panel with the attribution form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/behavior-basis.js",
+      "lib/correlation-rules.js",
+      "lib/hypotheses.js",
+      "lib/attack-mapping.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/behavior-basis.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of the actor-name list and of real custom rules by detection engineers in an authorized environment, and real cases with analyst attribution."
+    ],
+    "evidence": [
+      "docs/engineering/CG-245_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
