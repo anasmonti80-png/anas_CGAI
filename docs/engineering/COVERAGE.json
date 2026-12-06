@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registered": 1440,
   "tracked": 1440,
-  "verified": 0,
+  "verified": 181,
   "production_ready": false,
   "semantic_review_complete": false,
   "by_area": {
@@ -32,7 +32,7 @@
     "Tickets-boundary": 1
   },
   "by_status": {
-    "implemented-unverified": 181,
+    "acceptance-verified": 181,
     "partially-implemented": 47,
     "planned": 1212
   },
