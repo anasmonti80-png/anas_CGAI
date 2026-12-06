@@ -39,6 +39,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-222 locally verified (Claude): scanner runs judged for isolation, network, read-only input, non-root, limits and credential exposure (names only); Core admission after compliant runs within limits. Linux 729 pass/3 skip/0 fail, 270/270 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-222_CHECKPOINT_AR.md.
 - CG-223 locally verified (Claude): per-device ransomware layers mapped to CSF 2.0 per NIST IR 8374 Rev. 1 with exact gaps; unknown never present; no tested restore means not recoverable. Linux 731 pass/3 skip/0 fail, 272/272 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-223_CHECKPOINT_AR.md.
 - CG-224 locally verified (Claude): backup job vs restorable copy vs survivable copy: isolated, compliance-locked, separately keyed copies and separately governed repository access with a recent passed restore. Linux 733 pass/3 skip/0 fail, 274/274 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-224_CHECKPOINT_AR.md.
+- CG-225 locally verified (Claude): recovery drill evidence: achieved RPO/RTO vs objectives, VM boot, AD and key recovery checks, isolated environments only, metadata only. Linux 736 pass/3 skip/0 fail, 276/276 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-225_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -134,6 +135,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-222 | Local Unit Tested; CI and external evidence pending | Real scanner runs inside an authorized isolated sandbox with recorded limits and environment. | docs/engineering/CG-222_CHECKPOINT_AR.md |
 | CG-223 | Local Unit Tested; CI and external evidence pending | Layer state exports with evidence from real authorized devices (EDR, ASR, backup and restore tests). | docs/engineering/CG-223_CHECKPOINT_AR.md |
 | CG-224 | Local Unit Tested; CI and external evidence pending | Real exports from an authorized backup platform with copy settings, repository access and a restore test record. | docs/engineering/CG-224_CHECKPOINT_AR.md |
+| CG-225 | Local Unit Tested; CI and external evidence pending | A real drill record from an authorized isolated lab or clean room with restore timing and check results. | docs/engineering/CG-225_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -145,7 +147,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-225 (recovery drill evidence). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-226 (ransomware early signals correlation). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

@@ -1439,5 +1439,27 @@
       "docs/engineering/CG-224_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-225": {
+    "reason": "resilience.recovery_drill import per drill: system role, encrypted backups, environment, restore point time and size, simulated incident, restore start, service usable time, RPO/RTO objectives and checks (VM boot, AD restore, key recovery, app validation). Production drills, records stating sensitive data was copied to the platform, unknown fields and impossible timelines are refused. Achieved RPO/RTO are computed and compared; required checks depend on role and encryption, and not-tested is not a pass. Verdicts: checks failed, service not restored, objectives missed, checks incomplete, stale (>180 days), proven. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/recovery-drill.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/recovery-drill.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real drill record from an authorized isolated lab or clean room with restore timing and check results."
+    ],
+    "evidence": [
+      "docs/engineering/CG-225_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
