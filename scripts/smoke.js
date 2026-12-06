@@ -449,6 +449,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-243 attack knowledge graph links techniques to stages, rules, D3FEND, controls, assets and tests with valid edges', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/incident-classifications');
+    check('CG-244 incident classifications carry confidence, evidence-backed justifications and alternatives and never state an unconfirmed compromise', view.status === 200 && Array.isArray(view.json.items) &&
+      view.json.items.every(i => i.justifications_without_evidence === 0 && (i.level === 'confirmed-compromise') === i.compromise_stated && i.alternatives.length >= 1 && typeof i.confidence.score === 'number'));
+  } catch (error) {
+    check('CG-244 incident classifications carry confidence, evidence-backed justifications and alternatives and never state an unconfirmed compromise', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

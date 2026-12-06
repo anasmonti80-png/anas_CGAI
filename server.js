@@ -414,6 +414,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
         if(p==='/api/privacy/retention/apply')return send(res,200,pr.retentionPlan(true,user.id));if(p==='/api/privacy/decrypt')return send(res,200,pr.decrypt(user.id,input));}
       // CG-166 incident confidence: analysts verify, a different administrator with MFA confirms or downgrades.
       if(p==='/api/incident-confidence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,new IncidentConfidence(store,{clock}).view());}
+      // CG-244 evidence-first classification and human decisions on alternative hypotheses.
+      if(p==='/api/incident-classifications'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.incidentClassifications());}
+      {const cm=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/(classification|hypotheses)$/);if(cm&&cm[2]==='classification'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.incidentClassification(cm[1]));}if(cm&&cm[2]==='hypotheses'&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.decideHypothesis(user.id,cm[1],await body(req)));}}
       const confMatch=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/(verify|confirm-compromise|confidence-downgrade)$/);
       if(confMatch&&method==='POST'){const ic=new IncidentConfidence(store,{clock});if(confMatch[2]==='verify'){roles(['admin','analyst']);return send(res,200,ic.verify(user.id,confMatch[1],await body(req)));}auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,200,confMatch[2]==='confirm-compromise'?ic.confirm(user.id,confMatch[1],await body(req)):ic.downgrade(user.id,confMatch[1],await body(req)));}
       // CG-164 deception: propose (admin/analyst), approve (another admin with MFA), retire (admin with MFA).

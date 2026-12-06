@@ -1866,5 +1866,30 @@
       "docs/engineering/CG-243_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-244": {
+    "reason": "lib/incident-classifier.js classifies a case only from reviewable evidence: the CG-166 confidence level plus a scored confidence with listed factors (independent sources, corroborating rules, analyst dispositions, verification, alternatives ruled out or supported), justifications each linked to the supporting events with source and sanitized hash, every indicator (ip, account, domain, hash) with the source of each sighting, and alternative hypotheses from a fixed catalog per detection family with the evidence that would discriminate them. A person rules out or supports a hypothesis with a rationale and case evidence (case_hypotheses table, audited). CG-166 confirmation of compromise now also refuses while any alternative hypothesis is not ruled out, and a classification states compromise only after that second-administrator confirmation. /api/cases/:id/classification, /api/cases/:id/hypotheses and /api/incident-classifications, with a threats panel and decision form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/incident-classifier.js",
+      "lib/incident-confidence.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/incident-classifier.test.js",
+      "tests/incident-confidence.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real cases from an authorized environment classified and reviewed by analysts, with the hypothesis catalog checked against the organization's own benign causes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-244_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
