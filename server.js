@@ -457,7 +457,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/change-safety/flows'&&method==='POST'){roles(['admin','analyst']);return send(res,201,changeSafety.addFlow(user.id,await body(req)));}
       if(p==='/api/change-safety/analyse'&&method==='POST'){roles(['admin','analyst']);return send(res,200,changeSafety.analyseChange(user.id,await body(req)));}
       // CG-130 research evidence register (versioned in docs/research/register.json).
-      if(p==='/api/research-register'&&method==='GET'){roles(['admin','analyst']);return send(res,200,registerView(ROOT));}
+      if(p==='/api/research-register'&&method==='GET'){roles(['admin','analyst']);return send(res,200,registerView(ROOT,clock?clock():Date.now()));}
       // CG-129 budget and capacity model from the measured profile.
       if(p==='/api/capacity'&&method==='GET'){roles(['admin','analyst']);const profile=loadProfile(path.join(ROOT,'artifacts','capacity-profile.json')),pol=tenancy.get(),q=Object.fromEntries(url.searchParams.entries());
         const current=capacityLive(store,{maxDbMb:pol.max_db_mb,dbBytes:tenancy.dbMegabytes()*1048576,retentionDays:pol.retention_days});
