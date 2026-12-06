@@ -179,6 +179,13 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-212 AWS workload protection, realistic coverage and security spend through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/cloud-identity-policy');
+    check('CG-213 unified cloud identity policy through scoped API', view.status === 200 && view.json?.execution_allowed === false &&
+      view.json.items.some(i => i.family === 'cloud-iam' && i.provider === 'aws') && view.json.items.every(i => i.evidence_ref));
+  } catch (error) {
+    check('CG-213 unified cloud identity policy through scoped API', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

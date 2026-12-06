@@ -640,6 +640,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/nsg-flow-migration'&&method==='GET') return send(res,200,domain.nsgFlowMigration());
       if(p==='/api/cloud-unified'&&method==='GET') return send(res,200,domain.cloudUnified());
       if(p==='/api/cloud-access'&&method==='GET') return send(res,200,domain.cloudAccessReview());
+      if(p==='/api/cloud-identity-policy'&&method==='GET') return send(res,200,domain.cloudIdentityPolicy());
       if(p==='/api/cloud-posture'&&method==='GET') return send(res,200,domain.cloudPosture(url.searchParams.get('provider')||'aws'));
       if(p==='/api/network-topology'&&method==='GET') return send(res,200,domain.networkTopology());
       if(p==='/api/detection-coverage'&&method==='GET') return send(res,200,domain.detectionCoverage(page(url.searchParams)));

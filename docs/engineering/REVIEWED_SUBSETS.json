@@ -1167,5 +1167,27 @@
       "docs/engineering/CG-212_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-213": {
+    "reason": "One identity-policy row shape over existing evidence: Entra risk-based Conditional Access (CG-193), OAuth tokens and service principals (CG-194), AWS/Azure/Google Cloud IAM grants (CG-049) and workload identities (CG-195), each with family, provider, subject, scope, source finding, review reasons and evidence. Executive actions are separate per family, bound to one resource, gated by second-administrator approval and never executed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-identity-policy.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-identity-policy.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized live Entra, AWS IAM and GCP IAM exports from one lab tenant and an independently approved proposal through the gateway."
+    ],
+    "evidence": [
+      "docs/engineering/CG-213_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
