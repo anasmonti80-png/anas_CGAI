@@ -369,7 +369,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
     check('CG-233 protection status counts enforcement only with enforcement-point evidence', false, String(error.code || error.message).slice(0, 150));
   }
   try {
-    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: JSON.parse(fs.readFileSync(FX('coverage/reports.json'), 'utf8')).reports.map((details, i) => ({ event_id: `smoke-234-${i}`, kind: 'visibility.coverage_report', observed_at: new Date().toISOString(),
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: JSON.parse(fs.readFileSync(FX('coverage-gaps/reports.json'), 'utf8')).reports.map((details, i) => ({ event_id: `smoke-234-${i}`, kind: 'visibility.coverage_report', observed_at: new Date().toISOString(),
       asset: { external_id: `site:${details.site_ref}`, hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details })) });
     const view = await req('/api/coverage-gaps'), dash = await req('/api/dashboard');
     check('CG-234 coverage gaps per site cap the displayed security score', view.status === 200 && view.json.overall?.score_cap === 700 && view.json.sites[0]?.blind_assets.length === 1 &&

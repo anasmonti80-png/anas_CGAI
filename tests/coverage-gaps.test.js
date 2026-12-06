@@ -5,7 +5,7 @@ import { Store } from '../lib/store.js';
 import { Domain } from '../lib/domain.js';
 import { normalizeCoverageReport, assessCoverage } from '../lib/coverage-gaps.js';
 
-const F = () => JSON.parse(fs.readFileSync(new URL('./fixtures/coverage/reports.json', import.meta.url), 'utf8')).reports;
+const F = () => JSON.parse(fs.readFileSync(new URL('./fixtures/coverage-gaps/reports.json', import.meta.url), 'utf8')).reports;
 const NOW = Date.parse('2026-12-01T00:00:00Z');
 const run = r => assessCoverage(normalizeCoverageReport(r, NOW), NOW);
 
