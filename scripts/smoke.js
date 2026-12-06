@@ -1,4 +1,5 @@
 import { nacTrustFixture } from '../tests/helpers/microsegmentation-fixture.js';
+import { prowlerDeclaration, prowlerReport } from '../tests/helpers/prowler-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
@@ -155,6 +156,17 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
       report.nac_trust.items[1].recommendation === 'quarantine-review-with-owner' && !report.nac_trust.execution_allowed);
   } catch (error) {
     check('CG-203 microsegmentation evidence and read-only business flow impact', false, String(error.code || error.message).slice(0, 150));
+  }
+  try {
+    const at = new Date().toISOString(), input = path.join(work, 'cg211-report.json'), decl = path.join(work, 'cg211-decl.json');
+    fs.writeFileSync(input, JSON.stringify(prowlerReport()));
+    fs.writeFileSync(decl, JSON.stringify(prowlerDeclaration(at)));
+    const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(run('prowler-to-telemetry', ['--input', input, '--declaration', decl]), 'utf8')));
+    const posture = await req('/api/cloud-posture?provider=aws');
+    check('CG-211 Prowler OCSF import with temporary read-only declaration through scoped API', imported.accepted === 3 && posture.status === 200 &&
+      posture.json?.counts.by_product.prowler >= 1);
+  } catch (error) {
+    check('CG-211 Prowler OCSF import with temporary read-only declaration through scoped API', false, String(error.code || error.message).slice(0, 150));
   }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));

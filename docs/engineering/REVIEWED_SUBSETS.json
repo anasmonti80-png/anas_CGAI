@@ -1123,5 +1123,27 @@
       "docs/engineering/CG-210_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-211": {
+    "reason": "Offline Prowler OSS JSON-OCSF adapter pinned to Prowler 5 and AWS/Azure/GCP only; requires a scan declaration with temporary read-only credentials (role/policy names only, at most 12 hours, scan inside the session window); one finding from another account refuses the whole report; findings become cloud.finding events under the prowler product in cloud posture. Kubernetes and other Prowler providers are not claimed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/prowler-adapter.js",
+      "scripts/prowler-to-telemetry.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/prowler-adapter.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized real Prowler 5 scan of a lab AWS, Azure or GCP account with a temporary read-only role, and separate evaluation before claiming Kubernetes or other providers."
+    ],
+    "evidence": [
+      "docs/engineering/CG-211_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
