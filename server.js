@@ -595,6 +595,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/legacy-isolation'&&method==='GET') return send(res,200,domain.legacyIsolation());
       if(p==='/api/protection-status'&&method==='GET') return send(res,200,domain.protectionStatus());
       if(p==='/api/coverage-gaps'&&method==='GET') return send(res,200,domain.coverageGaps());
+      if(p==='/api/control-traceability'&&method==='GET') return send(res,200,domain.controlTraceability());
       if(p==='/api/backup-survivability'&&method==='GET') return send(res,200,domain.backupSurvivability());
       if(p==='/api/recovery-drills'&&method==='GET') return send(res,200,domain.recoveryDrills());
       if(p==='/api/clean-room-plans'&&method==='GET') return send(res,200,domain.cleanRoomPlans());
