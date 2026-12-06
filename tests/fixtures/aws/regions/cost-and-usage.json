@@ -1,0 +1,7 @@
+{ "ResultsByTime": [
+  { "TimePeriod": { "Start": "2026-10-01", "End": "2026-11-01" }, "Groups": [
+    { "Keys": ["AWS Security Hub"], "Metrics": { "UnblendedCost": { "Amount": "41.20", "Unit": "USD" } } },
+    { "Keys": ["Amazon GuardDuty"], "Metrics": { "UnblendedCost": { "Amount": "88.505", "Unit": "USD" } } },
+    { "Keys": ["AWS Config"], "Metrics": { "UnblendedCost": { "Amount": "12.00", "Unit": "USD" } } } ] },
+  { "TimePeriod": { "Start": "2026-11-01", "End": "2026-12-01" }, "Groups": [
+    { "Keys": ["Amazon GuardDuty"], "Metrics": { "UnblendedCost": { "Amount": "90.00", "Unit": "USD" } } } ] } ] }

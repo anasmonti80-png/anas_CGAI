@@ -1145,5 +1145,27 @@
       "docs/engineering/CG-211_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-212": {
+    "reason": "Extends CG-155 AWS completeness with GuardDuty S3/EKS/RDS protection plans per account and enabled Region, a realistic coverage percentage that counts disabled, denied and unreported checks as uncovered and unassessed accounts as zero, and the owner's Cost Explorer spend for Security Hub, GuardDuty, CloudTrail and Config (unknown is not free). Read-only exports only. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/aws-completeness.js",
+      "scripts/aws-region-completeness.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/aws-completeness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized real organization exports: list-regions, get-detector per Region and Cost Explorer, plus a Security Hub CSPM controls view for EKS/S3/RDS."
+    ],
+    "evidence": [
+      "docs/engineering/CG-212_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

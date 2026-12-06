@@ -1,0 +1,3 @@
+{ "Status": "ENABLED", "FindingPublishingFrequency": "SIX_HOURS",
+  "Features": [ { "Name": "S3_DATA_EVENTS", "Status": "ENABLED" }, { "Name": "EKS_AUDIT_LOGS", "Status": "ENABLED" },
+    { "Name": "EBS_MALWARE_PROTECTION", "Status": "DISABLED" }, { "Name": "RDS_LOGIN_EVENTS", "Status": "DISABLED" } ] }

@@ -26,6 +26,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-209 locally verified (Claude): temporary permit mapping to enforcement rule, owner, ticket and device-side expiry, independent post-expiry closure within 15 minutes, VoIP/DNS/AD impact with recovery. Linux 690 pass/3 skip/0 fail, 247/247 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-209_CHECKPOINT_AR.md.
 - CG-210 locally verified (Claude): NAC 802.1X/MDM/EDR trust signals with freshness, owner and criticality context; new MAC alone never quarantines; emergency exceptions owned, ticketed, unexpired and isolated. Linux 694 pass/3 skip/0 fail, 248/248 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-210_CHECKPOINT_AR.md.
 - CG-211 locally verified (Claude): offline Prowler 5 JSON-OCSF adapter for AWS/Azure/GCP only, temporary read-only declaration (no secrets, at most 12 h), whole-report refusal on cross-tenant findings, cloud posture product prowler. Linux 698 pass/3 skip/0 fail, 249/249 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-211_CHECKPOINT_AR.md.
+- CG-212 locally verified (Claude): AWS GuardDuty S3/EKS/RDS protection plans per account and Region, realistic coverage (missing data and unassessed accounts count as uncovered), Cost Explorer security service spend. Linux 700 pass/3 skip/0 fail, 250/250 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-212_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -108,6 +109,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-209 | Local Unit Tested; CI and external evidence pending | Authorized firewall timers, independent post-expiry reachability check and VoIP/DNS/AD recovery drill pending. | docs/engineering/CG-209_CHECKPOINT_AR.md |
 | CG-210 | Local Unit Tested; CI and external evidence pending | Authorized NAC export with real 802.1X/MDM/EDR context and a reviewed emergency exception pending. | docs/engineering/CG-210_CHECKPOINT_AR.md |
 | CG-211 | Local Unit Tested; CI and external evidence pending | Authorized real Prowler 5 scan of a lab account with a temporary read-only role pending; Kubernetes and other providers not claimed. | docs/engineering/CG-211_CHECKPOINT_AR.md |
+| CG-212 | Local Unit Tested; CI and external evidence pending | Authorized organization list-regions, get-detector and Cost Explorer exports pending. | docs/engineering/CG-212_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -119,7 +121,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-212 (cloud Security Hub baselines). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-213 (cloud identity policy enforcement). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
