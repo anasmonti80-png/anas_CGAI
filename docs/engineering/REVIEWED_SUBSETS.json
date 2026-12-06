@@ -1506,5 +1506,27 @@
       "docs/engineering/CG-227_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-228": {
+    "reason": "resilience.integrity_proof import per restore point: manifest SHA-256/512 digest and signature result, digest recomputed at a test restore (compared by CyberGuard), object or vault lock mode and retention, encryption key event log and pre-capture validation. Verdicts: tampered or corrupt, key unavailable, captured with anomalies, unproven, integrity at capture unknown, restoration proven. A lock proves only no change after capture, never correctness at capture, and that limitation is shown. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/integrity-proof.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/integrity-proof.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real manifests, restore verification records and KMS key event logs from an authorized backup platform."
+    ],
+    "evidence": [
+      "docs/engineering/CG-228_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
