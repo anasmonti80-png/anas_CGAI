@@ -1,0 +1,191 @@
+{
+ "runs": [
+  {
+   "run_ref": "fixture-run-1",
+   "started_at": "2026-11-21T10:00:00Z",
+   "tool": {
+    "name": "trivy",
+    "version": "0.69.3",
+    "binary_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+   },
+   "input": {
+    "kind": "container-image",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "trust": "untrusted"
+   },
+   "sandbox": {
+    "runtime": "gvisor",
+    "network": "egress-allowlist",
+    "egress_hosts": [
+     "mirror.gcr.io"
+    ],
+    "filesystem": "read-only-input",
+    "user": "non-root",
+    "limits": {
+     "cpu_cores": 2,
+     "memory_mb": 2048,
+     "timeout_seconds": 900,
+     "pids": 256,
+     "disk_mb": 4096
+    }
+   },
+   "environment": {
+    "variable_names": [
+     "HOME",
+     "PATH",
+     "TRIVY_CACHE_DIR"
+    ],
+    "mounted_paths": [
+     "/scan/input",
+     "/cache/trivy"
+    ]
+   },
+   "observed": {
+    "exit_code": 0,
+    "duration_seconds": 120,
+    "peak_memory_mb": 700,
+    "killed_by_limit": false
+   }
+  },
+  {
+   "run_ref": "fixture-run-2",
+   "started_at": "2026-11-22T10:00:00Z",
+   "tool": {
+    "name": "trivy",
+    "version": "0.69.3",
+    "binary_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+   },
+   "input": {
+    "kind": "container-image",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "trust": "untrusted"
+   },
+   "sandbox": {
+    "runtime": "gvisor",
+    "network": "egress-allowlist",
+    "egress_hosts": [
+     "mirror.gcr.io"
+    ],
+    "filesystem": "read-only-input",
+    "user": "non-root",
+    "limits": {
+     "cpu_cores": 2,
+     "memory_mb": 2048,
+     "timeout_seconds": 900,
+     "pids": 256,
+     "disk_mb": 4096
+    }
+   },
+   "environment": {
+    "variable_names": [
+     "HOME",
+     "PATH",
+     "TRIVY_CACHE_DIR"
+    ],
+    "mounted_paths": [
+     "/scan/input",
+     "/cache/trivy"
+    ]
+   },
+   "observed": {
+    "exit_code": 0,
+    "duration_seconds": 120,
+    "peak_memory_mb": 700,
+    "killed_by_limit": false
+   }
+  },
+  {
+   "run_ref": "fixture-run-3",
+   "started_at": "2026-11-23T10:00:00Z",
+   "tool": {
+    "name": "trivy",
+    "version": "0.69.3",
+    "binary_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+   },
+   "input": {
+    "kind": "container-image",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "trust": "untrusted"
+   },
+   "sandbox": {
+    "runtime": "gvisor",
+    "network": "egress-allowlist",
+    "egress_hosts": [
+     "mirror.gcr.io"
+    ],
+    "filesystem": "read-only-input",
+    "user": "non-root",
+    "limits": {
+     "cpu_cores": 2,
+     "memory_mb": 2048,
+     "timeout_seconds": 900,
+     "pids": 256,
+     "disk_mb": 4096
+    }
+   },
+   "environment": {
+    "variable_names": [
+     "HOME",
+     "PATH",
+     "TRIVY_CACHE_DIR"
+    ],
+    "mounted_paths": [
+     "/scan/input",
+     "/cache/trivy"
+    ]
+   },
+   "observed": {
+    "exit_code": 0,
+    "duration_seconds": 120,
+    "peak_memory_mb": 700,
+    "killed_by_limit": false
+   }
+  },
+  {
+   "run_ref": "fixture-run-4",
+   "started_at": "2026-11-24T10:00:00Z",
+   "tool": {
+    "name": "checkov",
+    "version": "3.2.255",
+    "binary_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+   },
+   "input": {
+    "kind": "template",
+    "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "trust": "untrusted"
+   },
+   "sandbox": {
+    "runtime": "container",
+    "network": "full",
+    "egress_hosts": [],
+    "filesystem": "read-write",
+    "user": "root",
+    "limits": {
+     "cpu_cores": 8,
+     "memory_mb": 2048,
+     "timeout_seconds": null,
+     "pids": 256,
+     "disk_mb": 4096
+    }
+   },
+   "environment": {
+    "variable_names": [
+     "HOME",
+     "AWS_SECRET_ACCESS_KEY",
+     "GITHUB_TOKEN"
+    ],
+    "mounted_paths": [
+     "/scan/input",
+     "/home/runner/.kube/config",
+     "/var/run/docker.sock"
+    ]
+   },
+   "observed": {
+    "exit_code": 0,
+    "duration_seconds": 120,
+    "peak_memory_mb": 700,
+    "killed_by_limit": false
+   }
+  }
+ ]
+}

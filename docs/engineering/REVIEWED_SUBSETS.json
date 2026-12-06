@@ -1371,5 +1371,29 @@
       "docs/engineering/CG-221_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-222": {
+    "reason": "devsecops.scanner_run records per scanner run: tool and binary SHA-256, input digest and trust, sandbox runtime, network and egress allowlist, read-only input, user, CPU/memory/time/pids/disk limits, environment variable names only (values refused), mounted paths and observed consumption. Compliance requires real isolation, restricted network, read-only input, non-root, all limits within policy and no credential-bearing variables or mounts; CG-SCANNER-SANDBOX-222 alert for untrusted input with credentials reachable. Core admission needs 3+ compliant runs, one binary digest and consumption under 80% of limits. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/scanner-sandbox.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/scanner-sandbox.test.js",
+      "tests/attack-mapping.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real scanner runs inside an authorized isolated sandbox with recorded limits and environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-222_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
