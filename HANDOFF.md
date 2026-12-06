@@ -20,9 +20,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - The latest owner instruction restores strict sequential acceptance: verify prior work and do not advance past the first incomplete requirement. This supersedes the 2026-12-01 permission to continue independent engineering past external blockers; the older instruction remains historical above.
 - Current checkpoint: repair/revalidate CG-010 and CG-111 before attempting to close CG-181. No new CG IDs accepted. Authorized MDE/Entra evidence for CG-181 is still absent after an actual local collector/ingest attempt.
 - Local evidence: 684 pass, 1 skip, zero fail; 245/245 smoke; 61 historical schema upgrade paths; English/Arabic/Thai date-format tests. Three proven defects fixed: migration-history gap, startup file-handle leak, and non-Gregorian collector timestamps. The earlier absent migration test now exists with real tests.
-- Source fingerprint: `80652660051ae5f8143ec86c92438d357922180cb0b6217de31e475f85d5a8c0`. Published source 7d83f23 passed GitHub Actions run 47505374381 on Ubuntu, Windows and macOS (all three verify jobs successful, completed 2026-12-05). Queried by Claude on 2026-12-06.
+- Source fingerprint: `80652660051ae5f8143ec86c92438d357922180cb0b6217de31e475f85d5a8c0`. Published source 7d83f23 passed GitHub Actions run 47505374381 on Ubuntu, Windows and macOS (all three verify jobs successful, completed 2026-12-05). Queried by Claude on 2026-12-06. See `docs/engineering/REVALIDATION_2026-12-05_AR.md` and `artifacts/revalidation-2026-12-05.json`.
 - Owner instruction 2026-12-06 (Claude thread, latest): the owner first chose strict acceptance, then asked Claude to keep implementing the following CG numbers the way earlier agents did. Claude resumes sequential engineering from CG-208 on branch `claude/project-thread-bnhodd` (PRs into `codex/cg001-600`). Acceptance stays evidence-gated: CG-181 and later external gaps remain partial; owner checklist in `docs/engineering/CG-181_EVIDENCE_REQUEST_AR.md`.
-- CG-208 locally verified (Claude): IPv4/IPv6 rule intent parity, stack, RA Guard / ND inspection, secure claim withheld when IPv6 is out of scope or evidence incomplete. Linux Node 24.22.3: 686 pass/3 skip/0 fail, 246/246 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md. See `docs/engineering/REVALIDATION_2026-12-05_AR.md` and `artifacts/revalidation-2026-12-05.json`.
+- CG-208 locally verified (Claude): IPv4/IPv6 rule intent parity, stack, RA Guard / ND inspection, secure claim withheld when IPv6 is out of scope or evidence incomplete. Linux Node 24.22.3: 686 pass/3 skip/0 fail, 246/246 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md.
+- CG-209 locally verified (Claude): temporary permit mapping to enforcement rule, owner, ticket and device-side expiry, independent post-expiry closure within 15 minutes, VoIP/DNS/AD impact with recovery. Linux 690 pass/3 skip/0 fail, 247/247 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-209_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -102,6 +103,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-206 | Engineering verified; external evidence pending | Three platforms and Chromium passed. Actual authorized paths and MFA remain open. | docs/engineering/CG-206_CHECKPOINT_AR.md |
 | CG-207 | Engineering verified (CI 47333131417); external evidence pending | Authorized quality, rollback drill and IPS receipt pending. | docs/engineering/CG-207_CHECKPOINT_AR.md |
 | CG-208 | Local Unit Tested; CI and external evidence pending | Authorized dual-stack firewall exports and switch RA Guard / ND evidence pending. | docs/engineering/CG-208_CHECKPOINT_AR.md |
+| CG-209 | Local Unit Tested; CI and external evidence pending | Authorized firewall timers, independent post-expiry reachability check and VoIP/DNS/AD recovery drill pending. | docs/engineering/CG-209_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -113,7 +115,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-209 (firewall rule lifetime and expiry). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-210 (NAC device trust signals). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
