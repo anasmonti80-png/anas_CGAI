@@ -2012,7 +2012,7 @@
     ]
   },
   "CG-250": {
-    "reason": "New scripts/attack-change-set.js reads the official MITRE ATT&CK Enterprise STIX bundles (github.com/mitre/cti tags ATT&CK-v16.1 and ATT&CK-v20.0, SHA-256 recorded) and writes docs/knowledge/attack-v16.1-to-v20.0.json: 8 mapped techniques revoked in v20.0 (T1562, T1562.001, .002, .004, .006, .008 and T1070.001 into T1685, T1685.001, .002, .005 and T1686 under the new Defense Impairment tactic TA0112), T1219 renamed Remote Access Tools, TA0005 renamed Stealth, and all 38 data sources deprecated. New lib/knowledge-freshness.js turns a dated notice (ATT&CK release, product leaving vendor support, new control) into a package of rule changes: remap techniques and tactics, or retire a custom correlation rule. Built-in detection logic is refused (builtin_rule_retirement_requires_code_release). Each package records its impact (rules, alerts in 30 days, technique coverage before and after) and expected result; a second administrator with recent MFA applies it, the exact previous state is stored, and rollback runs newest first. /api/knowledge-freshness, /api/knowledge-packages and apply/rollback routes with a threats panel. Remaps change the reported mapping only; the attack graph and Navigator layer still read the code catalog (ATT&CK 16). Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "reason": "New scripts/attack-change-set.js reads the official MITRE ATT&CK Enterprise STIX bundles (github.com/mitre/cti tags ATT&CK-v16.1 and ATT&CK-v20.0, SHA-256 recorded) and writes docs/knowledge/attack-v16.1-to-v20.0.json: 7 mapped techniques revoked in v20.0 (T1562, T1562.001, .002, .004, .006, .008 and T1070.001 into T1685, T1685.001, .002, .005 and T1686 under the new Defense Impairment tactic TA0112), T1219 renamed Remote Access Tools, TA0005 renamed Stealth, and all 38 data sources deprecated. New lib/knowledge-freshness.js turns a dated notice (ATT&CK release, product leaving vendor support, new control) into a package of rule changes: remap techniques and tactics, or retire a custom correlation rule. Built-in detection logic is refused (builtin_rule_retirement_requires_code_release). Each package records its impact (rules, alerts in 30 days, technique coverage before and after) and expected result; a second administrator with recent MFA applies it, the exact previous state is stored, and rollback runs newest first. /api/knowledge-freshness, /api/knowledge-packages and apply/rollback routes with a threats panel. Remaps change the reported mapping only; the attack graph and Navigator layer still read the code catalog (ATT&CK 16). Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
     "code": [
       "scripts/attack-change-set.js",
       "docs/knowledge/attack-v16.1-to-v20.0.json",
@@ -2033,6 +2033,31 @@
     ],
     "evidence": [
       "docs/engineering/CG-250_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-251": {
+    "reason": "New lib/attack-detection-model.js reads an ATT&CK STIX bundle in either detection model. When a bundle has Detection Strategies (ATT&CK v18 and later), it reads them: each strategy detects techniques, its Analytics per platform reference Data Components through log source names and channels, and list the elements to tune. Revoked and deprecated objects are skipped, legacy Data Component detects are ignored and flagged, and deprecated Data Sources are never the basis. Only bundles without strategies are read through the older Data Component model, flagged legacy_model_only_no_detection_strategies. New scripts/attack-detection-model.js wrote docs/knowledge/attack-v20.0-detections.json from the official v20.0 bundle (SHA-256 recorded): the strategies and analytics for the mapped techniques and their CG-250 replacements; Data Sources are 38 of 38 deprecated. DC_KINDS maps 22 Data Components to the CyberGuard evidence kinds that carry them; it is engineering judgement, tested against the v20.0 component names and the evidence kinds. Each rule's effective mapping (after any CG-250 package) is graded: the rule reads a required component, a component is collected but not read by the rule, components are not collected, or there is no detection strategy. Techniques without a strategy state why, for example revoked in 20.0 with the CG-250 package to apply. /api/attack-detection-model with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/attack-detection-model.js",
+      "scripts/attack-detection-model.js",
+      "docs/knowledge/attack-v20.0-detections.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/attack-detection-model.test.js",
+      "tests/knowledge-freshness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review of the data component to evidence kind map, analytics translated into CyberGuard rule logic where a component is collected but not read, and a scheduled re-extraction on each ATT&CK release."
+    ],
+    "evidence": [
+      "docs/engineering/CG-251_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }

@@ -53,22 +53,22 @@ test('CG-248 Sigma features without the same semantics are refused with the reas
   assert.ok(SUPPORT.filter(x => x.status === 'not-supported').length >= 5);
 });
 
-test('CG-248 an imported Sigma correlation becomes a draft that needs passing samples and a second approver, and joins on a process', t => {
+test('CG-248 an imported Sigma correlation becomes a draft that needs passing samples and a second approver, and joins on an account', t => {
   const s = new Store(':memory:'); t.after(() => s.close()); const d = new Domain(s, { clock: () => Date.parse('2026-11-20T10:00:00.000Z') });
   for (const id of ['analyst-1', 'admin-2']) s.run('INSERT INTO users VALUES (?,?,?,?,?)', id, id, 'fixture-not-a-password-hash', id.startsWith('admin') ? 'admin' : 'analyst', '2026-11-20T10:00:00.000Z');
-  const chg = (m, pid, action) => ({ kind: 'change.sensitive', observed_at: at(m), details: { category: 'service', action, process_id: pid } });
-  const rules = [{ name: 'svc_created', logsource: { product: 'cyberguard', category: 'change.sensitive' }, detection: { sel: { category: 'service', action: 'created' }, condition: 'sel' } },
+  const chg = (m, pid, action) => ({ kind: 'change.sensitive', observed_at: at(m), details: { category: 'service', action, actor_ref: pid } });
+  const rules = [{ name: 'svc_added', logsource: { product: 'cyberguard', category: 'change.sensitive' }, detection: { sel: { category: 'service', action: 'added' }, condition: 'sel' } },
     { name: 'svc_modified', logsource: { product: 'cyberguard', category: 'change.sensitive' }, detection: { sel: { category: 'service', action: 'modified' }, condition: 'sel' } }];
-  const correlation = { title: 'One process creates then modifies a service', title_ar: 'عملية واحدة تنشئ خدمة ثم تعدّلها', level: 'high', correlation: { type: 'temporal_ordered', rules: ['svc_created', 'svc_modified'], 'group-by': ['process_id'], timespan: '15m' } };
-  const samples = { malicious: [[chg(0, 'p1', 'created'), chg(2, 'p1', 'modified')]], benign: [[chg(0, 'p1', 'created'), chg(2, 'p2', 'modified')], [chg(0, 'p1', 'modified'), chg(2, 'p1', 'created')]] };
+  const correlation = { title: 'One account adds then modifies a service', title_ar: 'حساب واحد يضيف خدمة ثم يعدّلها', level: 'high', correlation: { type: 'temporal_ordered', rules: ['svc_added', 'svc_modified'], 'group-by': ['actor_ref'], timespan: '15m' } };
+  const samples = { malicious: [[chg(0, 'p1', 'added'), chg(2, 'p1', 'modified')]], benign: [[chg(0, 'p1', 'added'), chg(2, 'p2', 'modified')], [chg(0, 'p1', 'modified'), chg(2, 'p1', 'added')]] };
   const preview = d.importSigmaCorrelation('analyst-1', { correlation, rules, samples }, { preview: true });
-  assert.equal(preview.translated.stages[0].key, 'process_id'); assert.equal(s.get('SELECT COUNT(*) n FROM correlation_rules').n, 0, 'preview stores nothing');
+  assert.equal(preview.translated.stages[0].key, 'actor_ref'); assert.equal(s.get('SELECT COUNT(*) n FROM correlation_rules').n, 0, 'preview stores nothing');
   assert.throws(() => d.importSigmaCorrelation('analyst-1', { correlation: { ...correlation, title: 'LockBit service tampering' }, rules, samples }), /detection_rule_must_not_name_an_actor/);
   const r = d.importSigmaCorrelation('analyst-1', { correlation, rules, samples });
   assert.deepEqual([r.rule.status, r.rule.test.passed, r.sigma.type], ['draft', true, 'temporal_ordered']);
   assert.throws(() => d.correlationRules.approve('analyst-1', r.rule.row_id), /correlation_rule_needs_second_approver/);
   assert.equal(d.correlationRules.approve('admin-2', r.rule.row_id).status, 'active');
   const v = d.sequenceCorrelation(); const mine = v.rules.find(x => x.id === r.rule.id);
-  assert.deepEqual([mine.status, mine.ordered, mine.stages.map(x => x.join), mine.events_joined], ['active', true, ['process', 'process'], true]);
+  assert.deepEqual([mine.status, mine.ordered, mine.stages.map(x => x.join), mine.events_joined], ['active', true, ['account', 'account'], true]);
   assert.equal(v.counts.multi_event, v.counts.correlation_rules); assert.equal(s.get("SELECT COUNT(*) n FROM audit WHERE action='correlation.sigma_imported'").n, 1);
 });
