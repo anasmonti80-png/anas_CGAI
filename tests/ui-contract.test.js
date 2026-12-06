@@ -932,3 +932,8 @@ test('the threats page shows the DCSync replication baseline with per-DC audit l
   const app=read('app.js');assert.ok(app.includes("optionalApi('/api/dcsync-baseline')"));
   for(const marker of ['DCSync replication baseline','RPC technique not available on every DC','Address from 4624 by logon ID','Unexpected source','Approved non-DC replicators','Log availability limits','No account name is trusted by pattern','CG-255']) assert.ok(app.includes(marker),marker);
 });
+
+test('the threats page reviews Shadow Credentials writes with their writer and second-admin approved writers (CG-256)',()=>{
+  const app=read('app.js');assert.ok(app.includes("optionalApi('/api/shadow-credentials')"));
+  for(const marker of ['Shadow Credentials changes','Unauthorised writer','Computer self-enrolment','Session matched from 4624','Approved key credential writers','CyberGuard never removes key credentials','CG-256']) assert.ok(app.includes(marker),marker);
+});

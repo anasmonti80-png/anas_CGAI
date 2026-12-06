@@ -436,6 +436,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/rule-feedback'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ruleFeedback());}
       if(p==='/api/rule-tuning'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeRuleTuning(user.id,await body(req)));}
       {const tm=p.match(/^\/api\/rule-tuning\/(\d{1,9})\/decision$/);if(tm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideRuleTuning(user.id,Number(tm[1]),await body(req)));}}
+      // CG-256 Shadow Credentials: change review (admin/analyst); key credential writers proposed and decided by administrators with MFA.
+      if(p==='/api/shadow-credentials'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.shadowCredentials());}
+      if(p==='/api/shadow-credentials/writers'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,201,domain.proposeKeyCredentialWriter(user.id,await body(req)));}
+      {const wm=p.match(/^\/api\/shadow-credentials\/writers\/(\d{1,9})\/decision$/);if(wm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideKeyCredentialWriter(user.id,Number(wm[1]),await body(req)));}}
       // CG-255 DCSync replication baseline: view (admin/analyst); replicators proposed and decided by administrators with MFA.
       if(p==='/api/dcsync-baseline'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.dcsyncBaseline());}
       if(p==='/api/dcsync-baseline/replicators'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,201,domain.proposeReplicator(user.id,await body(req)));}

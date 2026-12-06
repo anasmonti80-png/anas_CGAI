@@ -544,6 +544,19 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-255 unauthorised replication is attributed and alerted, and a replicator needs a second administrator', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const at = new Date(Date.now() - 60000).toISOString();
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-cg256', kind: 'identity.key_credential_change', observed_at: at, asset: { external_id: 'smoke-dc-collector', hostname: 'SMOKE-DC-COLLECTOR', os_family: 'windows', device_type: 'server', addresses: [] }, details: { collection_id: 'smoke-256', domain: 'smoke.example', changes: [
+      { at, dc: 'dc1.smoke.example', attribute: 'msDS-KeyCredentialLink', operation: 'value-added', object_dn: 'CN=Smoke Admin,OU=Admins,DC=smoke,DC=example', object_class: 'user', writer_account: 'smoke-user', writer_logon_id: '0x56' }],
+      logons: [{ at, dc: 'dc1.smoke.example', account: 'smoke-user', logon_id: '0x56', remote_ip: '10.255.9.6', remote_host: 'smoke-wks' }] } }] });
+    const prop = await req('/api/shadow-credentials/writers', { method: 'POST', data: { domain: 'smoke.example', account: 'MSOL_smoke', kind: 'entra-connect', allowed_object_classes: ['user'], rationale: 'Smoke Entra Connect', approval_ref: 'SMOKE-256' } });
+    const self = await req(`/api/shadow-credentials/writers/${prop.json?.id}/decision`, { method: 'POST', data: { decision: 'approved', note: 'self' } });
+    const view = await req('/api/shadow-credentials');
+    check('CG-256 an unauthorised key credential writer is attributed and alerted, and a writer needs a second administrator', prop.status === 201 && self.status === 409 && /key_credential_writer_needs_second_admin/.test(self.json?.error || '') &&
+      view.status === 200 && view.json.changes.some(c => c.writer_account === 'smoke-user' && c.source_ip === '10.255.9.6' && c.verdict === 'unauthorised') && Boolean(app.store.get("SELECT id FROM alerts WHERE rule_id='CG-SHADOWCRED-256'")));
+  } catch (error) {
+    check('CG-256 an unauthorised key credential writer is attributed and alerted, and a writer needs a second administrator', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

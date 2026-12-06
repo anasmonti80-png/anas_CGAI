@@ -2161,5 +2161,31 @@
       "docs/engineering/CG-255_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-256": {
+    "reason": "New lib/shadow-credentials.js and telemetry kind identity.key_credential_change. Every write to msDS-KeyCredentialLink reported by domain controller Event 5136 (Audit Directory Service Changes) is reviewed with its writer: account, logon session and source address (from the event or joined to 4624 by logon ID), domain controller, object and time. A computer writing its own key credential (Windows Hello for Business or Autopilot enrolment), msDS-Device registration objects and removals are recorded. Writers such as Entra Connect or ADFS are proposed by one administrator and approved by a second for specific object classes and addresses; no account is trusted by name pattern. Any other added key credential raises CG-SHADOWCRED-256 (high, T1556 and T1098). CyberGuard never removes key credentials. References: Elastic prebuilt rule Potential Shadow Credentials added to AD Object; ASD/CISA September 2026 update (Shadow Credentials section not read verbatim). /api/shadow-credentials with writer proposal and decision routes and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/shadow-credentials.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "lib/attack-detection-model.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/shadow-credentials.test.js",
+      "tests/ui-contract.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A connector exporting Events 5136 and 4624 from real domain controllers, a verbatim review of the ASD/CISA Shadow Credentials section, and correlation of later authentication by the modified identity (for example PKINIT)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-256_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
