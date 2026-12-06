@@ -1618,5 +1618,27 @@
       "docs/engineering/CG-232_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-233": {
+    "reason": "protection.control_state import per asset: for each of 12 controls the policy intent (configured, block/audit/off, source) and enforcement-point evidence (block or audit event, platform state, test result, error report). Six unified states: enforced and audited only with enforcement-point evidence no older than 7 days, configured for policy without fresh proof, failed, unknown, not supported; only enforced counts as protection, and policy/enforcement mismatches are flagged. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/protection-status.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/protection-status.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real Defender or EDR enforcement-point events in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-233_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

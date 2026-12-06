@@ -360,6 +360,14 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-232 critical infrastructure safeguards follow service sensitivity and never allow automated disruption', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: [{ event_id: 'smoke-233', kind: 'protection.control_state', observed_at: new Date().toISOString(),
+      asset: { external_id: 'smoke-ws-233', hostname: 'smoke-ws-233', os_family: 'windows', device_type: 'workstation', addresses: [] }, details: JSON.parse(fs.readFileSync(FX('protection-status/controls.json'), 'utf8')) }] });
+    const view = await req('/api/protection-status'), it = view.json?.items?.find(i => i.asset.external_id === 'smoke-ws-233');
+    check('CG-233 protection status counts enforcement only with enforcement-point evidence', view.status === 200 && it?.controls.find(c => c.control === 'tamper-protection')?.state === 'configured' && it.controls.find(c => c.control === 'tamper-protection').protection_counted === false && view.json.states.length === 6);
+  } catch (error) {
+    check('CG-233 protection status counts enforcement only with enforcement-point evidence', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }
