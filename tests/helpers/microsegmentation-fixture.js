@@ -76,3 +76,13 @@ export function ruleLifetimeFixture(at) {
     { ...permit, permit_sha256: hash('8'), expires_at: iso(1_800_000), enforcement_expires_at: iso(1_800_000), closure: null }];
   return data;
 }
+
+export function nacTrustFixture(at) {
+  const data = ruleLifetimeFixture(at);
+  const device = { zone_sha256: data.zones[0].zone_sha256, owner_sha256: hash('3'), new_mac: true, criticality: 'standard',
+    signals: { product: 'cisco-ise', reported_at: at, dot1x_certificate: 'valid', mdm: 'compliant', edr: 'healthy', evidence_sha256: hash('4') },
+    emergency_exception: null, evidence_sha256: hash('5') };
+  data.nac_trust = [{ ...device, device_sha256: hash('1') },
+    { ...device, device_sha256: hash('2'), signals: { ...device.signals, edr: 'unhealthy' } }];
+  return data;
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture, ipv6ParityFixture, ruleLifetimeFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture, ipv6ParityFixture, ruleLifetimeFixture, nacTrustFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -187,4 +187,45 @@ test('CG-209 VoIP, DNS or directory impact needs a reported passing recovery and
   assert.deepEqual(assessMicrosegmentation(normalize(data)).rule_lifetimes.items[0].reasons, ['critical-service-impact-unknown']);
   permit.zone_sha256 = '0'.repeat(64);
   assert.throws(() => normalize(data), /rule_lifetime_zone_binding/);
+});
+
+test('CG-210 a new MAC with fresh valid 802.1X, MDM and EDR signals is trusted, and an unhealthy EDR leads to an owner-bound quarantine review', () => {
+  const report = assessMicrosegmentation(normalize(nacTrustFixture(at))).nac_trust;
+  assert.deepEqual(report.items.map(item => item.recommendation), ['trusted-by-reported-signals', 'quarantine-review-with-owner']);
+  assert.equal(report.items[0].new_mac_only, true);
+  assert.deepEqual(report.items[1].negative, ['edr-unhealthy']);
+  assert.equal(report.execution_allowed, false);
+});
+
+test('CG-210 a new MAC without trust signals asks for signals instead of quarantine, and stale signals are not trusted', () => {
+  const data = nacTrustFixture(at), device = data.nac_trust[0];
+  device.signals = { ...device.signals, dot1x_certificate: 'unknown', mdm: 'unenrolled', edr: 'absent' };
+  let item = assessMicrosegmentation(normalize(data)).nac_trust.items[0];
+  assert.equal(item.recommendation, 'collect-trust-signals');
+  assert.deepEqual(item.missing, ['certificate-unknown', 'mdm-unenrolled', 'edr-absent']);
+  device.signals = { ...data.nac_trust[1].signals, edr: 'healthy', reported_at: new Date(Date.parse(at) - 2 * 86_400_000).toISOString() };
+  item = assessMicrosegmentation(normalize(data)).nac_trust.items[0];
+  assert.deepEqual([item.signals_fresh, item.recommendation], [false, 'collect-trust-signals']);
+});
+
+test('CG-210 revoked certificates on unowned or critical devices need contextual review rather than automatic quarantine', () => {
+  const data = nacTrustFixture(at), device = data.nac_trust[1];
+  device.signals.dot1x_certificate = 'revoked';
+  device.criticality = 'critical';
+  assert.equal(assessMicrosegmentation(normalize(data)).nac_trust.items[1].recommendation, 'quarantine-review-with-owner-critical');
+  device.owner_sha256 = null;
+  assert.equal(assessMicrosegmentation(normalize(data)).nac_trust.items[1].recommendation, 'quarantine-review-owner-unknown');
+});
+
+test('CG-210 emergency exceptions stay visible and must be isolated, owned, ticketed and unexpired', () => {
+  const data = nacTrustFixture(at), device = data.nac_trust[1];
+  device.emergency_exception = { owner_sha256: '6'.repeat(64), ticket_sha256: '7'.repeat(64),
+    expires_at: new Date(Date.parse(at) + 3_600_000).toISOString(), segment: 'isolated', evidence_sha256: '8'.repeat(64) };
+  assert.equal(assessMicrosegmentation(normalize(data)).nac_trust.items[1].recommendation, 'emergency-exception-isolated');
+  device.emergency_exception.segment = 'shared';
+  assert.equal(assessMicrosegmentation(normalize(data)).nac_trust.items[1].recommendation, 'exception-not-isolated-review');
+  device.emergency_exception.expires_at = new Date(Date.parse(at) - 60_000).toISOString();
+  assert.equal(assessMicrosegmentation(normalize(data)).nac_trust.items[1].recommendation, 'exception-expired-review');
+  device.emergency_exception.ticket_sha256 = null;
+  assert.throws(() => normalize(data), /invalid_microsegmentation_digest/);
 });

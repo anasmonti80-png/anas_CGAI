@@ -1100,5 +1100,28 @@
       "docs/engineering/CG-209_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-210": {
+    "reason": "Offline NAC-reported 802.1X certificate, MDM and EDR trust signals per device with 24-hour freshness, owner and criticality context; contextual quarantine review only on negative signals, a new MAC alone asks for signals, and emergency exceptions must be owned, ticketed, unexpired and isolated. No NAC action. Complements CG-098 NAC policy. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js",
+      "lib/nac-policy.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized Cisco ISE / ClearPass / Forescout or PacketFence export with real 802.1X, MDM and EDR context and a reviewed emergency exception."
+    ],
+    "evidence": [
+      "docs/engineering/CG-210_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

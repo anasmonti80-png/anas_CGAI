@@ -1635,6 +1635,26 @@ function ruleLifetimeEvidence(report, ref) {
         lab(row.service_impact.voip) + ' / ' + lab(row.service_impact.dns) + ' / ' + lab(row.service_impact.directory),
         row.reasons.map(lab).join(' · ') || '—'])) : '') + '</section>';
 }
+function nacTrustEvidence(report, ref) {
+  if (!report) return '';
+  const labels = { 'source-reported': 'مبلّغ عنه من المصدر', 'not-collected': 'لم يجمع', 'stale-or-revoked': 'قديم أو ملغى',
+    'trusted-by-reported-signals': 'موثوق حسب الإشارات المبلّغة', 'collect-trust-signals': 'اجمع إشارات الثقة',
+    'quarantine-review-with-owner': 'مراجعة حجر مع المالك', 'quarantine-review-with-owner-critical': 'مراجعة حجر مع المالك لجهاز حرج',
+    'quarantine-review-owner-unknown': 'مراجعة حجر والمالك غير معروف', 'emergency-exception-isolated': 'استثناء طوارئ معزول',
+    'exception-not-isolated-review': 'استثناء غير معزول للمراجعة', 'exception-expired-review': 'استثناء منتهٍ للمراجعة',
+    'signals-stale': 'الإشارات قديمة', 'edr-unhealthy': 'EDR غير سليم', 'mdm-non-compliant': 'MDM غير ملتزم',
+    'certificate-expired': 'الشهادة منتهية', 'certificate-revoked': 'الشهادة ملغاة' };
+  const lab = key => key ? h(tr(labels[key] || key, key.replaceAll('-', ' '))) : '—';
+  return '<section data-nac-trust><h3>CG-210 · ' + tr('إشارات ثقة الأجهزة من NAC', 'NAC device trust signals') + '</h3><p class="hint">' +
+    tr('شهادة 802.1X وحالة MDM وEDR كما يبلّغ عنها NAC. ظهور MAC جديد وحده لا يعني الحجر، واستثناءات الطوارئ تبقى ظاهرة ومعزولة.',
+      '802.1X certificate, MDM and EDR state as reported by NAC. A new MAC alone never means quarantine, and emergency exceptions stay visible and isolated.') +
+    '</p><p>' + lab(report.state) + '</p>' +
+    (report.items.length ? dnsEvidenceTable([tr('الجهاز / المالك','Device / owner'), '802.1X / MDM / EDR', tr('التوصية','Recommendation'),
+      tr('الإشارات','Signals'), tr('الدليل','Evidence')], report.items.map(row => [
+        ref(row.device_sha256) + ' / ' + ref(row.owner_sha256) + (row.new_mac ? ' · ' + tr('MAC جديد', 'New MAC') : ''),
+        h(row.signals.dot1x_certificate) + ' / ' + h(row.signals.mdm) + ' / ' + h(row.signals.edr),
+        lab(row.recommendation), [...row.negative, ...row.missing].map(lab).join(' · ') || '—', ref(row.signals.evidence_sha256)])) : '') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1658,7 +1678,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + ipv6ParityEvidence(item.ipv6_parity, ref) + ruleLifetimeEvidence(item.rule_lifetimes, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + ipv6ParityEvidence(item.ipv6_parity, ref) + ruleLifetimeEvidence(item.rule_lifetimes, ref) + nacTrustEvidence(item.nac_trust, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',

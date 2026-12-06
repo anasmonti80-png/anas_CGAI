@@ -1,4 +1,4 @@
-import { ruleLifetimeFixture } from '../tests/helpers/microsegmentation-fixture.js';
+import { nacTrustFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
@@ -129,7 +129,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   }
   try {
     const input = path.join(work, 'cg203.json');
-    fs.writeFileSync(input, JSON.stringify(ruleLifetimeFixture(new Date().toISOString())));
+    fs.writeFileSync(input, JSON.stringify(nacTrustFixture(new Date().toISOString())));
     const file = run('microsegmentation', ['--input', input]);
     const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
     const read = await req('/api/network-microsegmentation');
@@ -150,6 +150,9 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
     check('CG-209 temporary permit expiry and path closure review through scoped API',
       report?.rule_lifetimes.items[0].closure_state === 'closed-within-grace' &&
       report.rule_lifetimes.items[1].closure_state === 'active-until-expiry' && !report.rule_lifetimes.execution_allowed);
+    check('CG-210 NAC trust signals drive contextual quarantine review through scoped API',
+      report?.nac_trust.items[0].recommendation === 'trusted-by-reported-signals' &&
+      report.nac_trust.items[1].recommendation === 'quarantine-review-with-owner' && !report.nac_trust.execution_allowed);
   } catch (error) {
     check('CG-203 microsegmentation evidence and read-only business flow impact', false, String(error.code || error.message).slice(0, 150));
   }

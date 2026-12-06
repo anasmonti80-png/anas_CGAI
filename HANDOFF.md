@@ -24,6 +24,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Owner instruction 2026-12-06 (Claude thread, latest): the owner first chose strict acceptance, then asked Claude to keep implementing the following CG numbers the way earlier agents did. Claude resumes sequential engineering from CG-208 on branch `claude/project-thread-bnhodd` (PRs into `codex/cg001-600`). Acceptance stays evidence-gated: CG-181 and later external gaps remain partial; owner checklist in `docs/engineering/CG-181_EVIDENCE_REQUEST_AR.md`.
 - CG-208 locally verified (Claude): IPv4/IPv6 rule intent parity, stack, RA Guard / ND inspection, secure claim withheld when IPv6 is out of scope or evidence incomplete. Linux Node 24.22.3: 686 pass/3 skip/0 fail, 246/246 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md.
 - CG-209 locally verified (Claude): temporary permit mapping to enforcement rule, owner, ticket and device-side expiry, independent post-expiry closure within 15 minutes, VoIP/DNS/AD impact with recovery. Linux 690 pass/3 skip/0 fail, 247/247 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-209_CHECKPOINT_AR.md.
+- CG-210 locally verified (Claude): NAC 802.1X/MDM/EDR trust signals with freshness, owner and criticality context; new MAC alone never quarantines; emergency exceptions owned, ticketed, unexpired and isolated. Linux 694 pass/3 skip/0 fail, 248/248 smoke, bilingual Chromium passed. CI and external evidence pending. See docs/engineering/CG-210_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -104,6 +105,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-207 | Engineering verified (CI 47333131417); external evidence pending | Authorized quality, rollback drill and IPS receipt pending. | docs/engineering/CG-207_CHECKPOINT_AR.md |
 | CG-208 | Local Unit Tested; CI and external evidence pending | Authorized dual-stack firewall exports and switch RA Guard / ND evidence pending. | docs/engineering/CG-208_CHECKPOINT_AR.md |
 | CG-209 | Local Unit Tested; CI and external evidence pending | Authorized firewall timers, independent post-expiry reachability check and VoIP/DNS/AD recovery drill pending. | docs/engineering/CG-209_CHECKPOINT_AR.md |
+| CG-210 | Local Unit Tested; CI and external evidence pending | Authorized NAC export with real 802.1X/MDM/EDR context and a reviewed emergency exception pending. | docs/engineering/CG-210_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -115,7 +117,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-210 (NAC device trust signals). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-211 (Prowler cloud posture adapter). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
