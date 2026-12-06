@@ -598,6 +598,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/control-traceability'&&method==='GET') return send(res,200,domain.controlTraceability());
       if(p==='/api/protection-validation'&&method==='GET') return send(res,200,domain.protectionValidation());
       if(p==='/api/policy-impact-budget'&&method==='GET') return send(res,200,domain.policyImpactBudget());
+      if(p==='/api/evidence-quality'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceQuality());}
       if(p==='/api/backup-survivability'&&method==='GET') return send(res,200,domain.backupSurvivability());
       if(p==='/api/recovery-drills'&&method==='GET') return send(res,200,domain.recoveryDrills());
       if(p==='/api/clean-room-plans'&&method==='GET') return send(res,200,domain.cleanRoomPlans());

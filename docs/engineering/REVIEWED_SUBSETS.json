@@ -1729,5 +1729,29 @@
       "docs/engineering/CG-237_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-238": {
+    "reason": "research.evidence_profile import per rule, source or connector: official https link, version, review date, publication status (final/draft/superseded/withdrawn/unknown), required permissions, cost (paid needs a pricing link), licence, supported/unsupported/untested platforms, test results, research verification and requested use. CyberGuard lists missing evidence, flags a review older than 180 days or a latest test older than 90 days, marks a failing latest test, and labels unconfirmed research. Unconfirmed research, a non-final publication, missing evidence, stale evidence or a failing test keep the subject out of any execution decision (not-promoted); a complete, current, tested final profile only becomes eligible for approval-gateway review. The research register now refuses accepting unverified research and requires confirmation_pending on accepted partially verified research (R-010 updated), and lists unconfirmed entries with their label. Nothing executes. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/evidence-quality.js",
+      "lib/research-register.js",
+      "docs/research/register.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/evidence-quality.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real evidence profiles for production rules, sources and connectors, reviewed by an owner."
+    ],
+    "evidence": [
+      "docs/engineering/CG-238_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

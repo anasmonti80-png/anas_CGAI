@@ -243,6 +243,7 @@
       ],
       "decision": "accepted",
       "decision_reason": "Blocking condition before commercial service.",
+      "confirmation_pending": "Non-heading points of the NCA PDFs are drawn as images and still need confirmation against the official Arabic text before they are treated as settled obligations.",
       "requirements": [
         "CG-125"
       ]

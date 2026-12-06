@@ -1,0 +1,73 @@
+{
+  "profiles": [
+    {
+      "subject_type": "connector",
+      "subject_ref": "fixture-defender-reader",
+      "official_url": "https://learn.microsoft.com/en-us/defender-endpoint/api/apis-intro",
+      "version": "v1.0",
+      "reviewed_at": "2026-11-20T00:00:00Z",
+      "publication_status": "final",
+      "permissions": ["Machine.Read.All", "Alert.Read.All"],
+      "cost": { "model": "included", "pricing_url": null },
+      "license": "Microsoft Defender for Endpoint P2 tenant licence",
+      "support": [
+        { "platform": "windows", "state": "supported" },
+        { "platform": "macos", "state": "supported" },
+        { "platform": "linux", "state": "untested" }
+      ],
+      "tests": [
+        { "test_ref": "fixture-connector-contract-1", "result": "pass", "at": "2026-11-28T00:00:00Z" }
+      ],
+      "research_verification": "verified-source",
+      "requested_use": "execution-decision"
+    },
+    {
+      "subject_type": "rule",
+      "subject_ref": "fixture-rule-draft-guidance",
+      "official_url": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "version": "r4-ipd",
+      "reviewed_at": "2026-12-01T00:00:00Z",
+      "publication_status": "draft",
+      "permissions": [],
+      "cost": { "model": "free", "pricing_url": null },
+      "license": "Public domain (US government work)",
+      "support": [{ "platform": "linux", "state": "supported" }],
+      "tests": [{ "test_ref": "fixture-rule-unit-1", "result": "pass", "at": "2026-11-30T00:00:00Z" }],
+      "research_verification": "partially-verified",
+      "requested_use": "execution-decision"
+    },
+    {
+      "subject_type": "source",
+      "subject_ref": "fixture-feed-unknown",
+      "official_url": null,
+      "version": null,
+      "reviewed_at": "2026-03-01T00:00:00Z",
+      "publication_status": "unknown",
+      "permissions": null,
+      "cost": { "model": "paid", "pricing_url": "https://example.com/pricing" },
+      "license": null,
+      "support": [],
+      "tests": null,
+      "research_verification": "unverified",
+      "requested_use": "detection"
+    },
+    {
+      "subject_type": "rule",
+      "subject_ref": "fixture-rule-failing",
+      "official_url": "https://attack.mitre.org/techniques/T1486/",
+      "version": "v18",
+      "reviewed_at": "2026-11-15T00:00:00Z",
+      "publication_status": "final",
+      "permissions": [],
+      "cost": { "model": "free", "pricing_url": null },
+      "license": "MITRE ATT&CK terms of use",
+      "support": [{ "platform": "windows", "state": "supported" }, { "platform": "macos", "state": "unsupported" }],
+      "tests": [
+        { "test_ref": "fixture-rule-unit-2", "result": "pass", "at": "2026-08-01T00:00:00Z" },
+        { "test_ref": "fixture-rule-unit-3", "result": "fail", "at": "2026-11-29T00:00:00Z" }
+      ],
+      "research_verification": "verified-in-code",
+      "requested_use": "detection"
+    }
+  ]
+}
