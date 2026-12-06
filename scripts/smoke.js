@@ -513,6 +513,16 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-252 unmatched new behavior is queued as a low-confidence anomaly that never raises an alert', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    const view = await req('/api/rule-feedback');
+    const alertsNow = (await req('/api/alerts?limit=5')).json.items, target = alertsNow.find(a => a.status === 'open') || alertsNow[0];
+    const unknownNoNote = await req(`/api/alerts/${target.id}/disposition`, { method: 'POST', data: { disposition: 'unknown' } });
+    const global = await req('/api/rule-tuning', { method: 'POST', data: { rule_id: target.rule_id, scope: 'global', action: 'threshold-review', rationale: 'Smoke', alert_ids: [target.id] } });
+    check('CG-253 four dispositions, unknown needs a note, and one reply cannot drive a global rule change', view.status === 200 && view.json.dispositions.length === 4 && view.json.policy.global_minimum.analysts === 2 &&
+      unknownNoNote.status === 400 && /unknown_disposition_requires_note/.test(unknownNoNote.json?.error || '') && global.status >= 400 && global.status < 500);
+  } catch (error) {
+    check('CG-253 four dispositions, unknown needs a note, and one reply cannot drive a global rule change', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

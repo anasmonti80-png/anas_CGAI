@@ -2083,5 +2083,30 @@
       "docs/engineering/CG-252_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-253": {
+    "reason": "Alert dispositions now accept unknown besides true positive, benign true positive and false positive. A schema migration rebuilds alert_dispositions with the new value and keeps existing rows. Unknown needs a note, leaves the alert open, and is not counted as a judgement in precision, the per-rule quality metrics or the hypothesis noise rollback. Every disposition and every change is kept in alert_disposition_history with the previous value. The automatic rollback or suspension of a published detection hypothesis for false positives now needs dispositions from at least two different analysts, so one person's replies never remove a detection for everyone; the alert-volume path is unchanged. New lib/rule-feedback.js summarizes feedback per rule and gates tuning proposals that cite dispositioned alerts of the rule. A global proposal needs 3 false positives from 2 analysts on 2 assets; an asset-scoped proposal needs benign or false-positive evidence on that asset only; an asset exception cannot be global. A different administrator with recent MFA approves or rejects. An approval is a governed request implemented as a signed rule version, environment tuning or knowledge package, and changes no detection by itself. /api/rule-feedback, /api/rule-tuning and the decision route, an Unknown button with a note in the alert dialog, and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/rule-feedback.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/hypotheses.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/rule-feedback.test.js",
+      "tests/detection-lifecycle.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review of the global thresholds, measuring unknown rates per rule on real triage, and wiring approved proposals to the signed tuning workflow."
+    ],
+    "evidence": [
+      "docs/engineering/CG-253_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

@@ -432,6 +432,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       // CG-252 unknown behavior queue: low-confidence behavioral anomalies awaiting enrichment; never alerts.
       if(p==='/api/unknown-behavior'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.unknownBehaviorQueue());}
       {const um=p.match(/^\/api\/unknown-behavior\/([a-f0-9]{24})\/review$/);if(um&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.reviewUnknownBehavior(user.id,um[1],await body(req)));}}
+      // CG-253 analyst feedback: disposition history and governed rule tuning proposals.
+      if(p==='/api/rule-feedback'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ruleFeedback());}
+      if(p==='/api/rule-tuning'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeRuleTuning(user.id,await body(req)));}
+      {const tm=p.match(/^\/api\/rule-tuning\/(\d{1,9})\/decision$/);if(tm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideRuleTuning(user.id,Number(tm[1]),await body(req)));}}
       // CG-249 threat evidence completeness per case; promotion of a weak suspicion with missing logs is refused.
       if(p==='/api/evidence-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompletenessView());}
       {const em=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/evidence-completeness$/);if(em&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompleteness(em[1]));}}
