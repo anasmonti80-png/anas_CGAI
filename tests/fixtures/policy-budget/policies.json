@@ -1,0 +1,167 @@
+{
+ "policies": [
+  {
+   "policy_ref": "fixture-asr-policy",
+   "control": "asr",
+   "versions": [
+    {
+     "version": "1.4.0",
+     "state": "last-known-good",
+     "ring": "broad",
+     "deployed_at": "2026-10-01T00:00:00Z"
+    },
+    {
+     "version": "1.5.0",
+     "state": "current",
+     "ring": "pilot",
+     "deployed_at": "2026-11-20T00:00:00Z"
+    }
+   ],
+   "window": {
+    "start": "2026-11-20T00:00:00Z",
+    "end": "2026-11-30T00:00:00Z"
+   },
+   "metrics": {
+    "alerts_total": 200,
+    "false_positives": 6,
+    "service_incidents": [
+     {
+      "incident_ref": "fixture-inc-0",
+      "started_at": "2026-11-21T08:00:00Z",
+      "restored_at": "2026-11-21T08:30:00Z",
+      "attribution": "ruled-out"
+     }
+    ],
+    "p95_latency_ms_before": 40,
+    "p95_latency_ms_after": 42
+   },
+   "budget": {
+    "max_false_positive_rate": 0.1,
+    "max_confirmed_incidents": 0,
+    "max_latency_increase_pct": 15
+   }
+  },
+  {
+   "policy_ref": "fixture-waf-policy",
+   "control": "waf",
+   "versions": [
+    {
+     "version": "1.4.0",
+     "state": "last-known-good",
+     "ring": "broad",
+     "deployed_at": "2026-10-01T00:00:00Z"
+    },
+    {
+     "version": "1.5.0",
+     "state": "current",
+     "ring": "pilot",
+     "deployed_at": "2026-11-20T00:00:00Z"
+    }
+   ],
+   "window": {
+    "start": "2026-11-20T00:00:00Z",
+    "end": "2026-11-30T00:00:00Z"
+   },
+   "metrics": {
+    "alerts_total": 100,
+    "false_positives": 30,
+    "service_incidents": [
+     {
+      "incident_ref": "fixture-inc-1",
+      "started_at": "2026-11-22T08:00:00Z",
+      "restored_at": "2026-11-22T09:00:00Z",
+      "attribution": "confirmed"
+     },
+     {
+      "incident_ref": "fixture-inc-2",
+      "started_at": "2026-11-23T08:00:00Z",
+      "restored_at": "2026-11-23T08:20:00Z",
+      "attribution": "confirmed"
+     },
+     {
+      "incident_ref": "fixture-inc-3",
+      "started_at": "2026-11-24T08:00:00Z",
+      "restored_at": "2026-11-24T10:00:00Z",
+      "attribution": "confirmed"
+     }
+    ],
+    "p95_latency_ms_before": 80,
+    "p95_latency_ms_after": 120
+   },
+   "budget": {
+    "max_false_positive_rate": 0.1,
+    "max_confirmed_incidents": 0,
+    "max_latency_increase_pct": 15
+   }
+  },
+  {
+   "policy_ref": "fixture-cfa-policy",
+   "control": "controlled-folder-access",
+   "versions": [
+    {
+     "version": "1.5.0",
+     "state": "current",
+     "ring": "pilot",
+     "deployed_at": "2026-11-20T00:00:00Z"
+    }
+   ],
+   "window": {
+    "start": "2026-11-20T00:00:00Z",
+    "end": "2026-11-30T00:00:00Z"
+   },
+   "metrics": {
+    "alerts_total": 50,
+    "false_positives": 2,
+    "service_incidents": [
+     {
+      "incident_ref": "fixture-inc-4",
+      "started_at": "2026-11-28T08:00:00Z",
+      "restored_at": null,
+      "attribution": "confirmed"
+     }
+    ],
+    "p95_latency_ms_before": null,
+    "p95_latency_ms_after": null
+   },
+   "budget": {
+    "max_false_positive_rate": 0.1,
+    "max_confirmed_incidents": 0,
+    "max_latency_increase_pct": 15
+   }
+  },
+  {
+   "policy_ref": "fixture-ips-policy",
+   "control": "ips",
+   "versions": [
+    {
+     "version": "1.4.0",
+     "state": "last-known-good",
+     "ring": "broad",
+     "deployed_at": "2026-10-01T00:00:00Z"
+    },
+    {
+     "version": "1.5.0",
+     "state": "current",
+     "ring": "pilot",
+     "deployed_at": "2026-11-20T00:00:00Z"
+    }
+   ],
+   "window": {
+    "start": "2026-11-20T00:00:00Z",
+    "end": "2026-11-30T00:00:00Z"
+   },
+   "metrics": {
+    "alerts_total": 400,
+    "false_positives": 80,
+    "service_incidents": [],
+    "p95_latency_ms_before": 10,
+    "p95_latency_ms_after": 11
+   },
+   "budget": {
+    "max_false_positive_rate": 0.1,
+    "max_confirmed_incidents": 0,
+    "max_latency_increase_pct": 15
+   }
+  }
+ ]
+}

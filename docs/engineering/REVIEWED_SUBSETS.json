@@ -1707,5 +1707,27 @@
       "docs/engineering/CG-236_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-237": {
+    "reason": "protection.policy_rollout import per policy: versions (last known good, current, candidate) with ring, measurement window, alerts and false positives, service incidents attributed confirmed/suspected/ruled-out with start and restore times, p95 latency before and after, and the policy budget. Computes false positive rate, confirmed and open incidents, median time to restore and latency increase. Any breach halts promotion; confirmed incidents over budget or an open incident propose a revert to the last known good version (approval required); no last known good is flagged; incomplete measurement holds. Nothing executes. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/policy-impact-budget.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/policy-impact-budget.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real policy rollout measurements from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-237_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
