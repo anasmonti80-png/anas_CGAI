@@ -333,8 +333,8 @@
       "server.js:/api/cases/:id/report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "No live endpoint, network, cloud, memory, file, or forensic acquisition connector is implemented."
@@ -348,8 +348,8 @@
       "lib/store.js:verifyAudit"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "External timestamping, WORM anchoring, encrypted evidence vaults, and formal legal custody procedures are not implemented."
@@ -365,8 +365,8 @@
       "public/app.js:caseModal"
     ],
     "tests": [
-      "tests/domain.test.js: cases preserve notes audit and evidence links",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "ATT&CK technique mapping, assigned owners, SLA workflow, and multi-tenant case permissions remain pending."
@@ -381,8 +381,8 @@
       "public/app.js:case-report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "PDF and ZIP packaging, attachment encryption, configurable classification labels, and recipient authorization remain pending."

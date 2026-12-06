@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-06T15:12:26.932Z",
+ "level": "Actual local Chromium role sweep",
+ "routes": 264,
+ "pages": 220,
+ "api_calls": 1584,
+ "max_api_requests_per_page": [
+  [
+   "ar:threats",
+   134
+  ],
+  [
+   "en:threats",
+   134
+  ],
+  [
+   "ar:identity",
+   132
+  ],
+  [
+   "en:identity",
+   132
+  ],
+  [
+   "ar:sources",
+   96
+  ],
+  [
+   "en:sources",
+   96
+  ],
+  [
+   "ar:cloud",
+   94
+  ],
+  [
+   "en:cloud",
+   94
+  ]
+ ],
+ "findings_count": 0,
+ "findings": []
+}
