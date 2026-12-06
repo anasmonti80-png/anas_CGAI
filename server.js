@@ -572,6 +572,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/ocsf/export'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ocsfExport({hours:url.searchParams.get('hours')||24,limit:url.searchParams.get('limit')||1000}));}
       if(p==='/api/management-plane'&&method==='GET') return send(res,200,domain.managementPlane());
       if(p==='/api/ot-safety'&&method==='GET'){roles(['admin','analyst']);return send(res,200,otSafety.overview());}
+      if(p==='/api/ot-passive-policy'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.otPassivePolicies());}
       if(p==='/api/ot-safety/approvers'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,201,otSafety.designate(user.id,await body(req)));}
       if(p==='/api/ot-safety/approvals'&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);return send(res,201,otSafety.approve(user.id,await body(req)));}
       if(p==='/api/network-correlation'&&method==='GET') return send(res,200,domain.networkCorrelation());

@@ -330,6 +330,15 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   } catch (error) {
     check('CG-228 restoration proof needs matching digest, usable keys and clean capture, not only a lock', false, String(error.code || error.message).slice(0, 150));
   }
+  try {
+    app.domain.ingest(admin, source.id, { schema_version: 'cg.telemetry/1', events: JSON.parse(fs.readFileSync(FX('ot-policy/policies.json'), 'utf8')).policies.map((details, i) => ({ event_id: `smoke-229-${i}`, kind: 'ot.passive_policy', observed_at: new Date().toISOString(),
+      asset: { external_id: `ot-site:${details.site_ref}`, hostname: null, os_family: 'unknown', device_type: 'unknown', addresses: [] }, details })) });
+    const view = await req('/api/ot-passive-policy');
+    check('CG-229 OT passive-first policy reports scanning, monitoring, owner and sensitivity gaps', view.status === 200 && view.json?.counts.sites === 3 &&
+      view.json.items[0]?.state === 'non-compliant' && view.json.items[0].default_blocked_controller_actions.includes('network.switch-port-admin-down'));
+  } catch (error) {
+    check('CG-229 OT passive-first policy reports scanning, monitoring, owner and sensitivity gaps', false, String(error.code || error.message).slice(0, 150));
+  }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
   for (const p of [...new Set([...routes, '/api/assets', '/api/events', '/api/alerts', '/api/remote-sessions', '/api/cases', '/api/actions', '/api/audit', '/api/sso/status', '/api/cloud-posture?provider=azure', '/api/cloud-posture?provider=gcp'])]) { const r = await req(p), ndjsonOk = r.type.includes('ndjson') ? r.text.trim().split('\n').every(l => { try { JSON.parse(l); return true; } catch { return false; } }) : true; check(`GET ${p}`, r.status === 200 && (r.json !== null || (r.attachment && r.text.length > 0 && ndjsonOk)), r.status === 200 ? (r.attachment ? 'empty or malformed download' : 'not JSON') : `${r.status} ${r.text.slice(0, 120)}`); }

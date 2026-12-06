@@ -43,6 +43,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-226 locally verified (Claude): ransomware early signals correlated per host into four behaviours; containment only proposed after verification, targeted on critical hosts, never fleet-wide. Linux 739 pass/3 skip/0 fail, 278/278 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-226_CHECKPOINT_AR.md.
 - CG-227 locally verified (Claude): clean-room recovery plan: isolated recovery VLAN, out-of-band management, dependency restore order, reconnection gated on checks and three approvals, trials within 365 days. Linux 742 pass/3 skip/0 fail, 280/280 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-227_CHECKPOINT_AR.md.
 - CG-228 locally verified (Claude): data integrity and restoration proof: recomputed digest, signature, lock state, key events and pre-capture validation; a lock never proves correctness at capture. Linux 745 pass/3 skip/0 fail, 282/282 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-228_CHECKPOINT_AR.md.
+- CG-229 locally verified (Claude): OT passive-first policy per site with owner and safety sensitivity per asset; port and host shutdown and isolation of PLC/RTU/SCADA blocked by default. Linux 748 pass/3 skip/0 fail, 284/284 smoke, Chromium passed. CI and external evidence pending. See docs/engineering/CG-229_CHECKPOINT_AR.md.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## Current state (historical engineering checkpoints)
@@ -142,6 +143,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 | CG-226 | Local Unit Tested; CI and external evidence pending | Real FIM, CFA and EDR records from an authorized environment or an approved ransomware simulation exercise. | docs/engineering/CG-226_CHECKPOINT_AR.md |
 | CG-227 | Local Unit Tested; CI and external evidence pending | A real approved clean-room plan and trial report from an authorized environment. | docs/engineering/CG-227_CHECKPOINT_AR.md |
 | CG-228 | Local Unit Tested; CI and external evidence pending | Real manifests, restore verification records and KMS key event logs from an authorized backup platform. | docs/engineering/CG-228_CHECKPOINT_AR.md |
+| CG-229 | Local Unit Tested; CI and external evidence pending | A real OT site policy and passive sensor evidence from an authorized OT environment. | docs/engineering/CG-229_CHECKPOINT_AR.md |
 
 ## Task for Codex (from Claude Code)
 Read AGENTS.md mandatory reading order first, then start the first engineering deliverable:
@@ -153,7 +155,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-229 (OT passive-first policy). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Done 2026-12-06: the 2026-12-05 recovery checkpoint passed CI 47505374381 on all three OS. Next engineering number: CG-230 (OT Rev.4 draft research watch). Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

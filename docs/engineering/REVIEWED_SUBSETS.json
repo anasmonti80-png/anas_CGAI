@@ -1528,5 +1528,29 @@
       "docs/engineering/CG-228_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-229": {
+    "reason": "Builds on CG-100. ot.passive_policy import per OT site: passive monitoring method (SPAN, TAP, flow export), sensors and decoded industrial protocols, active scanning stance, and owner and safety sensitivity per OT asset; states passive-first, gaps or non-compliant. The response guard now blocks by default port shutdown, port block, host shutdown, isolation and NAC quarantine of PLC, RTU and SCADA/HMI even with a safety approval (ot_controller_action_blocked_by_default); the CG-100 test is unchanged and passes. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ot-passive-policy.js",
+      "lib/ot-safety.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ot-passive-policy.test.js",
+      "tests/ot-safety.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real OT site policy and passive sensor evidence from an authorized OT environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-229_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
