@@ -429,6 +429,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       {const km=p.match(/^\/api\/knowledge-packages\/(\d{1,9})\/(apply|rollback)$/);if(km&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,km[2]==='apply'?domain.applyKnowledgePackage(user.id,Number(km[1])):domain.rollbackKnowledgePackage(user.id,Number(km[1]),await body(req)));}}
       // CG-251 ATT&CK v18+ detection model (detection strategies, analytics, data components) per rule.
       if(p==='/api/attack-detection-model'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.attackDetectionModel());}
+      // CG-252 unknown behavior queue: low-confidence behavioral anomalies awaiting enrichment; never alerts.
+      if(p==='/api/unknown-behavior'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.unknownBehaviorQueue());}
+      {const um=p.match(/^\/api\/unknown-behavior\/([a-f0-9]{24})\/review$/);if(um&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.reviewUnknownBehavior(user.id,um[1],await body(req)));}}
       // CG-249 threat evidence completeness per case; promotion of a weak suspicion with missing logs is refused.
       if(p==='/api/evidence-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompletenessView());}
       {const em=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/evidence-completeness$/);if(em&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompleteness(em[1]));}}

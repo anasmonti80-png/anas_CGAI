@@ -2060,5 +2060,28 @@
       "docs/engineering/CG-251_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-252": {
+    "reason": "New lib/unknown-behavior.js profiles activity kinds (authentication failures, remote sessions, sensitive changes, protection tampering and process trees) into behavior shapes: protocol and account, source and target account, category, action and object, control and method, or image, parent image and signer per process. A shape seen on an asset in the last 7 days, absent from the 30-day baseline before it and not evidence of any alert, is queued as a behavioral anomaly with low confidence. Each entry carries a statement that it is not a known threat, the enrichment requested for its kind, how many other assets show the same shape, and whether the asset had a baseline at all. The queue never raises an alert or changes a severity. A person records whether it was expected and benign (it leaves the queue), needs enrichment, or needs a detection rule; each review is audited. /api/unknown-behavior and the review route, with an incidents panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/unknown-behavior.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/unknown-behavior.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real telemetry to tune the window and baseline lengths and the shapes per kind, more profiled kinds (sign-in batches, cloud and Kubernetes audit), and SOC review of the enrichment steps."
+    ],
+    "evidence": [
+      "docs/engineering/CG-252_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }
