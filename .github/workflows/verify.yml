@@ -82,6 +82,17 @@ jobs:
           ./scripts/Invoke-LowImpactValidation.ps1 -PlanId 'ci-low-impact' -OutputPath "$out/validation.json" -ExecutedBy 'github-actions'; $files += "$out/validation.json"
           ./scripts/Probe-LocalCapabilities.ps1 -OutputPath "$out/capabilities.json"; $files += "$out/capabilities.json"
           node scripts/ci-collector-check.js @files
+      - name: CG-181 Defender lab on the disposable runner (real-time, MAPS, EICAR)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'cg181-lab'; New-Item -ItemType Directory -Force $out | Out-Null
+          ./scripts/ci/Enable-DefenderLab.ps1 -OutputPath "$out/lab.json"
+          ./scripts/ci/Test-DefenderEicar.ps1 -OutputPath "$out/eicar.json"
+          ./scripts/agent/CyberGuard-Agent.ps1 -OutputPath "$out/agent.json" -EnrolledBy 'github-actions-cg181-lab' -ValidateCloudConnectivity -CollectMdeBinding
+          node scripts/ci-collector-check.js "$out/agent.json"
+          node scripts/ci/check-defender-lab.js "$out/agent.json" "$out/lab.json" "$out/eicar.json" "$out/cg181-lab-result.json"
       - name: Emulate password guessing in the disposable runner and measure detection (CG-027)
         if: runner.os == 'Windows'
         shell: pwsh
