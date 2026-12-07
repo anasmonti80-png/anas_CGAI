@@ -28,10 +28,13 @@ test('observed events, suspicious indicators, verified incidents and confirmed c
   const g = enforceConfidence({ summary: 'The server was compromised; this is confirmed. Lateral movement is not confirmed.', ar: 'تم اختراق الخادم بالتأكيد، والانتشار غير مؤكد' }, 'verified-security-incident');
   assert.equal(g.value.summary, 'The server [withheld: verified-security-incident]; this is [withheld: verified-security-incident]. Lateral movement is not confirmed.');
   assert.equal(g.value.ar, '[withheld: verified-security-incident] الخادم [withheld: verified-security-incident]، والانتشار غير مؤكد');
+  // CG-244 a compromise cannot be confirmed while an alternative explanation is still open.
+  assert.throws(() => ic.confirm('admin2', c.id, { compromise_type: 'attacker-access', evidence_refs: ['EVD-2026-166-disk-image'], rationale: 'x' }), /compromise_requires_alternatives_ruled_out:user-error,misconfigured-service,authorized-test/);
+  for (const h of ['user-error', 'misconfigured-service', 'authorized-test']) d.decideHypothesis('analyst', c.id, { hypothesis_id: h, status: 'ruled-out', rationale: `Ruled out ${h} from the source address and timing`, evidence_event_ids: ev.slice(0, 1) });
   const conf = ic.confirm('admin2', c.id, { compromise_type: 'attacker-access', evidence_refs: ['EVD-2026-166-disk-image', 'EVD-2026-166-auth-log'], rationale: 'Attacker shell found on the disk image' });
   assert.deepEqual([conf.level, conf.compromise_type, conf.confirmed_by], ['confirmed-compromise', 'attacker-access', 'admin2']);
   assert.equal(enforceConfidence('The server was compromised.', 'confirmed-compromise').value, 'The server was compromised.', 'once a person confirmed it, the wording may say so');
   v = ic.view(); assert.deepEqual(v.levels.map(l => l.count).slice(2), [0, 1]);
   assert.equal(ic.downgrade('admin1', c.id, { level: 'verified-security-incident', reason: 'Disk image was from another host' }).level, 'verified-security-incident');
-  assert.deepEqual(s.all("SELECT action FROM audit WHERE action LIKE 'incident.%' ORDER BY seq").map(r => r.action), ['incident.verified', 'incident.compromise_confirmed', 'incident.confidence_downgraded']);
+  assert.deepEqual(s.all("SELECT action FROM audit WHERE action LIKE 'incident.%' ORDER BY seq").map(r => r.action), ['incident.verified', 'incident.hypothesis_decided', 'incident.hypothesis_decided', 'incident.hypothesis_decided', 'incident.compromise_confirmed', 'incident.confidence_downgraded']);
 });

@@ -243,6 +243,7 @@
       ],
       "decision": "accepted",
       "decision_reason": "Blocking condition before commercial service.",
+      "confirmation_pending": "Non-heading points of the NCA PDFs are drawn as images and still need confirmation against the official Arabic text before they are treated as settled obligations.",
       "requirements": [
         "CG-125"
       ]
@@ -1203,6 +1204,60 @@
       ],
       "decision": "accepted",
       "decision_reason": "Inventory and readiness without forcing algorithms."
+    },
+    {
+      "id": "R-052",
+      "topic": "ot-security",
+      "title": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security",
+      "source_type": "official",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "source_date": "2023-09-28",
+      "reviewed_at": "2026-12-06",
+      "summary": "Final NIST guide to securing OT: segmentation by zones and conduits, passive monitoring preferred, controlled remote access, qualified patching, offline logic backups and no automated change to safety systems.",
+      "applicability": "Normative baseline for the OT safety mode (CG-100) and the OT passive-first policy (CG-229).",
+      "dependencies": [],
+      "risks": "Superseded only when Rev. 4 is published final; until then Rev. 3 stays the binding reference.",
+      "priority": "P1",
+      "verification": "verified-in-code",
+      "evidence_files": [
+        "lib/ot-safety.js",
+        "lib/ot-passive-policy.js"
+      ],
+      "decision": "accepted",
+      "decision_reason": "Final publication; the OT guards cite it.",
+      "requirements": [
+        "CG-100",
+        "CG-229"
+      ],
+      "document_status": "final",
+      "normative": true
+    },
+    {
+      "id": "R-053",
+      "topic": "ot-security",
+      "title": "NIST SP 800-82 Rev. 4 (Initial Public Draft), Guide to Operational Technology (OT) Security",
+      "source_type": "official",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r4/ipd",
+      "source_date": "2026-09-21",
+      "reviewed_at": "2026-12-06",
+      "summary": "Initial public draft released 2026-09-21 with comments open through 2026-11-30. It restructures the guide around CSF 2.0 (risk management under Govern), aligns OT risk with enterprise risk (NIST IR 8286r1), adds RMF adoption in Appendix F, adds sectors such as building automation, water, freight rail, maritime and IIoT/cloud convergence, and expands asset management, monitoring and zero trust architecture guidance.",
+      "applicability": "Watched only. CyberGuard keeps Rev. 3 as the binding OT reference and does not enforce draft content until NIST publishes Rev. 4 final.",
+      "dependencies": [
+        "R-052"
+      ],
+      "risks": "Draft content can change or be removed before final; treating it as binding would put unreviewed requirements into the OT guards.",
+      "priority": "P2",
+      "verification": "verified-source",
+      "evidence_files": [],
+      "decision": "deferred",
+      "decision_reason": "Draft, not a binding standard; re-review when the final publication appears.",
+      "requirements": [
+        "CG-230"
+      ],
+      "document_status": "draft",
+      "normative": false,
+      "comment_deadline": "2026-11-30",
+      "supersedes": "R-052"
     }
   ],
   "rounds": [
@@ -1253,6 +1308,12 @@
       "at": "2026-11-26",
       "sources_reviewed": 2,
       "new_valuable_ideas": 3
+    },
+    {
+      "topic": "ot-security",
+      "at": "2026-12-06",
+      "sources_reviewed": 2,
+      "new_valuable_ideas": 2
     }
   ]
 }

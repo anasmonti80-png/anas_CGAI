@@ -1,0 +1,149 @@
+{
+ "points": [
+  {
+   "point_ref": "fixture-rp-1",
+   "system_ref": "fixture-erp",
+   "created_at": "2026-11-20T00:00:00Z",
+   "manifest": {
+    "algorithm": "sha256",
+    "digest": "e8a573f1e93e28158101a623b06a53699eea99c7db476b32e6578aa0509230b7",
+    "signature": {
+     "algorithm": "ed25519",
+     "verified": true,
+     "signer_ref": "fixture-backup-signer"
+    }
+   },
+   "restore_verification": {
+    "at": "2026-11-25T00:00:00Z",
+    "recomputed_digest": "e8a573f1e93e28158101a623b06a53699eea99c7db476b32e6578aa0509230b7",
+    "evidence_ref": "fixture:restore-1"
+   },
+   "lock": {
+    "mode": "compliance",
+    "retain_until": "2027-06-01T00:00:00Z",
+    "legal_hold": false
+   },
+   "key_events": [
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "action": "created",
+     "key_ref": "fixture-kms-1"
+    }
+   ],
+   "capture_validation": {
+    "state": "validated-clean",
+    "at": "2026-11-19T23:00:00Z"
+   }
+  },
+  {
+   "point_ref": "fixture-rp-2",
+   "system_ref": "fixture-crm",
+   "created_at": "2026-11-20T00:00:00Z",
+   "manifest": {
+    "algorithm": "sha256",
+    "digest": "d9c21f99c3d45f4b82cda97e5872f0bd01f19a3b0a403d8c91eb23898eb82b5f",
+    "signature": {
+     "algorithm": "ed25519",
+     "verified": true,
+     "signer_ref": "fixture-backup-signer"
+    }
+   },
+   "restore_verification": {
+    "at": "2026-11-25T00:00:00Z",
+    "recomputed_digest": "e8a573f1e93e28158101a623b06a53699eea99c7db476b32e6578aa0509230b7",
+    "evidence_ref": "fixture:restore-2"
+   },
+   "lock": {
+    "mode": "compliance",
+    "retain_until": "2027-06-01T00:00:00Z",
+    "legal_hold": false
+   },
+   "key_events": [
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "action": "created",
+     "key_ref": "fixture-kms-1"
+    }
+   ],
+   "capture_validation": {
+    "state": "validated-clean",
+    "at": "2026-11-19T23:00:00Z"
+   }
+  },
+  {
+   "point_ref": "fixture-rp-3",
+   "system_ref": "fixture-files",
+   "created_at": "2026-11-20T00:00:00Z",
+   "manifest": {
+    "algorithm": "sha512",
+    "digest": "64b0afcb9b3f82142a6315bd05ff2ac1588db25f4f7984e883be9b982a88ce1683e681e7219a566ef88cffc37768afcf2ef71f48c273938ff6d3ee0b05cd9c21",
+    "signature": {
+     "algorithm": "ed25519",
+     "verified": true,
+     "signer_ref": "fixture-backup-signer"
+    }
+   },
+   "restore_verification": {
+    "at": "2026-11-25T00:00:00Z",
+    "recomputed_digest": "64b0afcb9b3f82142a6315bd05ff2ac1588db25f4f7984e883be9b982a88ce1683e681e7219a566ef88cffc37768afcf2ef71f48c273938ff6d3ee0b05cd9c21",
+    "evidence_ref": "fixture:restore-3"
+   },
+   "lock": {
+    "mode": "governance",
+    "retain_until": "2027-01-01T00:00:00Z",
+    "legal_hold": false
+   },
+   "key_events": [
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "action": "created",
+     "key_ref": "fixture-kms-1"
+    }
+   ],
+   "capture_validation": {
+    "state": "not-validated",
+    "at": null
+   }
+  },
+  {
+   "point_ref": "fixture-rp-4",
+   "system_ref": "fixture-hr",
+   "created_at": "2026-11-20T00:00:00Z",
+   "manifest": {
+    "algorithm": "sha256",
+    "digest": "e8a573f1e93e28158101a623b06a53699eea99c7db476b32e6578aa0509230b7",
+    "signature": {
+     "algorithm": "ed25519",
+     "verified": true,
+     "signer_ref": "fixture-backup-signer"
+    }
+   },
+   "restore_verification": {
+    "at": "2026-11-25T00:00:00Z",
+    "recomputed_digest": "e8a573f1e93e28158101a623b06a53699eea99c7db476b32e6578aa0509230b7",
+    "evidence_ref": "fixture:restore-4"
+   },
+   "lock": {
+    "mode": "compliance",
+    "retain_until": "2027-06-01T00:00:00Z",
+    "legal_hold": false
+   },
+   "key_events": [
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "action": "created",
+     "key_ref": "fixture-kms-2"
+    },
+    {
+     "at": "2026-11-28T00:00:00Z",
+     "action": "scheduled-deletion",
+     "key_ref": "fixture-kms-2"
+    }
+   ],
+   "capture_validation": {
+    "state": "validated-clean",
+    "at": "2026-11-19T23:00:00Z"
+   }
+  }
+ ]
+}

@@ -55,3 +55,34 @@ export function ipsTrialFixture(at) {
   }];
   return data;
 }
+
+export function ipv6ParityFixture(at) {
+  const data = ipsTrialFixture(at);
+  data.ipv6_parity = { coverage: 'collected', ipv6_scope: 'in-scope', evidence_sha256: hash('c'), zones: data.zones.map(zone => ({
+    zone_sha256: zone.zone_sha256, stack: 'dual-stack', ra_guard: 'enforced', nd_inspection: 'enforced', evidence_sha256: hash('d'),
+    rules: [{ intent_sha256: hash('5'), ipv4: 'allow', ipv6: 'allow', evidence_sha256: hash('e') }]
+  })) };
+  return data;
+}
+
+export function ruleLifetimeFixture(at) {
+  const data = ipv6ParityFixture(at), t = Date.parse(at), iso = ms => new Date(t + ms).toISOString();
+  const permit = { zone_sha256: data.zones[0].zone_sha256, enforcement_rule_sha256: hash('2'), owner_sha256: hash('3'), ticket_sha256: hash('4'),
+    granted_at: iso(-3_600_000), expires_at: iso(-1_800_000), enforcement_expires_at: iso(-1_800_000),
+    closure: { checked_at: iso(-1_500_000), result: 'path-closed', evidence_sha256: hash('5') },
+    service_impact: { voip: 'not-affected', dns: 'not-affected', directory: 'not-affected', evidence_sha256: hash('6') },
+    recovery: null, evidence_sha256: hash('7') };
+  data.rule_lifetimes = [{ ...permit, permit_sha256: hash('1') },
+    { ...permit, permit_sha256: hash('8'), expires_at: iso(1_800_000), enforcement_expires_at: iso(1_800_000), closure: null }];
+  return data;
+}
+
+export function nacTrustFixture(at) {
+  const data = ruleLifetimeFixture(at);
+  const device = { zone_sha256: data.zones[0].zone_sha256, owner_sha256: hash('3'), new_mac: true, criticality: 'standard',
+    signals: { product: 'cisco-ise', reported_at: at, dot1x_certificate: 'valid', mdm: 'compliant', edr: 'healthy', evidence_sha256: hash('4') },
+    emergency_exception: null, evidence_sha256: hash('5') };
+  data.nac_trust = [{ ...device, device_sha256: hash('1') },
+    { ...device, device_sha256: hash('2'), signals: { ...device.signals, edr: 'unhealthy' } }];
+  return data;
+}

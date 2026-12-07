@@ -1,0 +1,15 @@
+{ "profile_ref": "fixture-ransomware-profile", "devices": [
+  { "device_ref": "fixture-ws-01", "platform": "windows", "criticality": "standard", "layers": {
+    "least-privilege": { "state": "enforced", "source": "intune", "evidence_ref": "fixture:lps" }, "attack-surface-reduction": { "state": "enforced", "source": "mde", "evidence_ref": "fixture:asr" },
+    "patching": { "state": "enforced", "source": "wsus", "evidence_ref": "fixture:patch" }, "monitoring": { "state": "enforced", "source": "mde", "evidence_ref": "fixture:edr" },
+    "response": { "state": "enforced", "source": "mde", "evidence_ref": "fixture:isolation-test" }, "backup": { "state": "enforced", "source": "veeam", "evidence_ref": "fixture:immutable" },
+    "recovery": { "state": "enforced", "source": "veeam", "evidence_ref": "fixture:restore-test" } } },
+  { "device_ref": "fixture-fs-01", "platform": "windows", "criticality": "critical", "layers": {
+    "least-privilege": { "state": "partial", "source": "ad", "evidence_ref": "fixture:admins" }, "attack-surface-reduction": { "state": "absent", "source": "mde", "evidence_ref": "fixture:asr-audit" },
+    "patching": { "state": "enforced", "source": "wsus", "evidence_ref": "fixture:patch" }, "monitoring": { "state": "enforced", "source": "mde", "evidence_ref": "fixture:edr" },
+    "response": null, "backup": { "state": "partial", "source": "veeam", "evidence_ref": "fixture:online-copy" }, "recovery": { "state": "unknown", "source": null, "evidence_ref": null } } },
+  { "device_ref": "fixture-lnx-01", "platform": "linux", "criticality": "high", "layers": {
+    "least-privilege": { "state": "enforced", "source": "sudoers-review", "evidence_ref": "fixture:sudo" }, "attack-surface-reduction": { "state": "partial", "source": "selinux", "evidence_ref": "fixture:selinux" },
+    "patching": { "state": "enforced", "source": "unattended-upgrades", "evidence_ref": "fixture:apt" }, "monitoring": { "state": "enforced", "source": "falco", "evidence_ref": "fixture:falco" },
+    "response": { "state": "partial", "source": "nac", "evidence_ref": "fixture:port" }, "backup": { "state": "enforced", "source": "restic", "evidence_ref": "fixture:offline" },
+    "recovery": { "state": "enforced", "source": "restic", "evidence_ref": "fixture:restore" } } } ] }

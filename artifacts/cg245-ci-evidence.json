@@ -1,0 +1,102 @@
+{
+ "requirement": "CG-245",
+ "acceptance": "partial",
+ "engineering": "verified",
+ "head_commit": "43aff0f",
+ "all_three_os_green": true,
+ "jobs": [
+  {
+   "name": "verify (ubuntu-latest)",
+   "job_id": 146134870601,
+   "conclusion": "success",
+   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/47666275802/job/146134870601",
+   "completed_at": "2026-12-06T15:21:42Z",
+   "unit": {
+    "passed": true,
+    "tests": 793,
+    "pass": 790,
+    "fail": 0,
+    "skipped": 3
+   },
+   "tested_commit": "f0469657e6e7e80da7e38ed8471c5e0bb838eb96",
+   "source_sha256": "bae7e58613e8a91f8dc7620f5e6b5fe78eab519595c7c410b5f84e74b8679763",
+   "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "os_release": "7.0.0-1020-azure",
+    "node": "v24.21.0",
+    "sqlite": "3.53.4"
+   },
+   "smoke": {
+    "passed": true,
+    "total": 314,
+    "failures_empty": true
+   },
+   "chromium": {
+    "requirement_checks": {
+     "cg245_behavior_basis_ui": "pass"
+    },
+    "page_errors": [],
+    "all_pass": true
+   }
+  },
+  {
+   "name": "verify (macos-latest)",
+   "job_id": 146134870571,
+   "conclusion": "success",
+   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/47666275802/job/146134870571",
+   "completed_at": "2026-12-06T15:21:49Z",
+   "unit": {
+    "passed": true,
+    "tests": 793,
+    "pass": 789,
+    "fail": 0,
+    "skipped": 4
+   },
+   "tested_commit": "f0469657e6e7e80da7e38ed8471c5e0bb838eb96",
+   "source_sha256": "bae7e58613e8a91f8dc7620f5e6b5fe78eab519595c7c410b5f84e74b8679763",
+   "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "os_release": "25.6.0",
+    "node": "v24.21.0",
+    "sqlite": "3.53.4"
+   },
+   "smoke": {
+    "passed": true,
+    "total": 314,
+    "failures_empty": true
+   }
+  },
+  {
+   "name": "verify (windows-latest)",
+   "job_id": 146134870437,
+   "conclusion": "success",
+   "run_url": "https://github.com/anasmonti80-png/anas_CGAI/actions/runs/47666275802/job/146134870437",
+   "completed_at": "2026-12-06T15:23:15Z",
+   "unit": {
+    "passed": true,
+    "tests": 793,
+    "pass": 792,
+    "fail": 0,
+    "skipped": 1
+   },
+   "tested_commit": "f0469657e6e7e80da7e38ed8471c5e0bb838eb96",
+   "source_sha256": "bae7e58613e8a91f8dc7620f5e6b5fe78eab519595c7c410b5f84e74b8679763",
+   "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "os_release": "10.0.26100",
+    "node": "v24.21.0",
+    "sqlite": "3.53.4"
+   },
+   "smoke": {
+    "passed": true,
+    "total": 314,
+    "failures_empty": true
+   }
+  }
+ ],
+ "scope": "GitHub Actions on Windows, Ubuntu and macOS with synthetic data: unit/integration/HTTP tests, operational smoke against a real loopback server, and real headless Chromium in Arabic and English on Ubuntu. Not production validation.",
+ "external_evidence": "missing; see the checkpoint and the external verification register in HANDOFF.md"
+}

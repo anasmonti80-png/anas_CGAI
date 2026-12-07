@@ -1,0 +1,86 @@
+{
+ "reports": [
+  {
+   "site_ref": "fixture-hq",
+   "network_ref": "192.0.2.0/24",
+   "assets": [
+    {
+     "asset_ref": "fixture-ws-1",
+     "agent": true,
+     "flow": true,
+     "dns": true,
+     "identity": true,
+     "firewall": true,
+     "last_event_at": "2026-11-30T20:00:00Z",
+     "no_visibility_reason": null
+    },
+    {
+     "asset_ref": "fixture-ws-2",
+     "agent": true,
+     "flow": true,
+     "dns": true,
+     "identity": true,
+     "firewall": true,
+     "last_event_at": "2026-11-30T20:00:00Z",
+     "no_visibility_reason": null
+    },
+    {
+     "asset_ref": "fixture-srv-1",
+     "agent": true,
+     "flow": true,
+     "dns": true,
+     "identity": false,
+     "firewall": true,
+     "last_event_at": "2026-11-30T20:00:00Z",
+     "no_visibility_reason": null
+    },
+    {
+     "asset_ref": "fixture-printer-1",
+     "agent": false,
+     "flow": true,
+     "dns": true,
+     "identity": false,
+     "firewall": true,
+     "last_event_at": "2026-11-25T00:00:00Z",
+     "no_visibility_reason": "agent-not-supported"
+    }
+   ]
+  },
+  {
+   "site_ref": "fixture-branch",
+   "network_ref": "198.51.100.0/24",
+   "assets": [
+    {
+     "asset_ref": "fixture-br-ws-1",
+     "agent": true,
+     "flow": false,
+     "dns": false,
+     "identity": true,
+     "firewall": false,
+     "last_event_at": "2026-11-30T20:00:00Z",
+     "no_visibility_reason": null
+    },
+    {
+     "asset_ref": "fixture-br-cam-1",
+     "agent": false,
+     "flow": false,
+     "dns": false,
+     "identity": false,
+     "firewall": false,
+     "last_event_at": null,
+     "no_visibility_reason": "no-span-or-tap"
+    },
+    {
+     "asset_ref": "fixture-br-ws-2",
+     "agent": false,
+     "flow": false,
+     "dns": false,
+     "identity": true,
+     "firewall": false,
+     "last_event_at": "2026-11-30T10:00:00Z",
+     "no_visibility_reason": "agent-not-deployed"
+    }
+   ]
+  }
+ ]
+}

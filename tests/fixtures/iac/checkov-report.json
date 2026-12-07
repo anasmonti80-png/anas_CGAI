@@ -1,0 +1,23 @@
+[
+  { "check_type": "terraform",
+    "results": {
+      "passed_checks": [ { "check_id": "CKV_AWS_19", "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest", "file_path": "/modules/storage/main.tf", "resource": "aws_s3_bucket.logs" } ],
+      "failed_checks": [
+        { "check_id": "CKV_AWS_20", "check_name": "S3 Bucket has an ACL defined which allows public READ access.", "check_result": { "result": "FAILED" },
+          "code_block": [[12, "  acl = \"public-read\"\n"], [13, "  # fixture-secret-should-not-leak\n"]], "file_path": "/modules/storage/main.tf", "repo_file_path": "/modules/storage/main.tf",
+          "file_line_range": [10, 18], "resource": "aws_s3_bucket.reports", "severity": "HIGH", "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone" },
+        { "check_id": "CKV_AWS_144", "check_name": "Ensure that S3 bucket has cross-region replication enabled", "check_result": { "result": "FAILED" },
+          "file_path": "/modules/storage/main.tf", "file_line_range": [10, 18], "resource": "aws_s3_bucket.reports", "severity": null, "guideline": null } ],
+      "skipped_checks": [ { "check_id": "CKV_AWS_18", "check_result": { "result": "SKIPPED", "suppress_comment": "Access logging handled by the central log bucket" }, "file_path": "/modules/storage/main.tf", "resource": "aws_s3_bucket.logs" } ],
+      "parsing_errors": [] },
+    "summary": { "passed": 1, "failed": 2, "skipped": 1, "parsing_errors": 0, "resource_count": 2, "checkov_version": "3.2.255" } },
+  { "check_type": "kubernetes",
+    "results": {
+      "passed_checks": [],
+      "failed_checks": [
+        { "check_id": "CKV_K8S_20", "check_name": "Containers should not run with allowPrivilegeEscalation", "check_result": { "result": "FAILED" },
+          "file_path": "/deploy/api.yaml", "file_line_range": [1, 30], "resource": "Deployment.default.api", "severity": "MEDIUM", "guideline": null } ],
+      "skipped_checks": [ { "check_id": "CKV_K8S_43", "check_result": { "result": "SKIPPED" }, "file_path": "/deploy/api.yaml", "resource": "Deployment.default.api" } ],
+      "parsing_errors": [] },
+    "summary": { "passed": 0, "failed": 1, "skipped": 1, "parsing_errors": 0, "resource_count": 1, "checkov_version": "3.2.255" } }
+]

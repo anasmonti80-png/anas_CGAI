@@ -1,0 +1,137 @@
+{
+ "windows": [
+  {
+   "host_ref": "fixture-ws-07",
+   "role": "workstation",
+   "window": {
+    "start": "2026-11-30T10:00:00Z",
+    "end": "2026-11-30T11:00:00Z"
+   },
+   "verification": {
+    "state": "confirmed",
+    "by_ref": "fixture-analyst",
+    "at": "2026-11-30T10:50:00Z"
+   },
+   "signals": [
+    {
+     "type": "mass-file-change",
+     "source": "wazuh-fim",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:mass-file-change",
+     "files_changed": 1840,
+     "renamed_extensions": 1,
+     "cfa_blocks": 0
+    },
+    {
+     "type": "recovery-deletion",
+     "source": "sysmon",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:recovery-deletion",
+     "tool": "vssadmin",
+     "outcome": "succeeded"
+    },
+    {
+     "type": "protection-disabled",
+     "source": "defender-av",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:protection-disabled",
+     "control": "realtime-protection"
+    }
+   ]
+  },
+  {
+   "host_ref": "fixture-dc-01",
+   "role": "domain-controller",
+   "window": {
+    "start": "2026-11-30T10:00:00Z",
+    "end": "2026-11-30T11:00:00Z"
+   },
+   "verification": {
+    "state": "confirmed",
+    "by_ref": "fixture-analyst",
+    "at": "2026-11-30T10:55:00Z"
+   },
+   "signals": [
+    {
+     "type": "service-stop",
+     "source": "windows-event",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:service-stop",
+     "service_class": "backup"
+    },
+    {
+     "type": "lateral-movement",
+     "source": "edr",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:lateral-movement",
+     "method": "psexec",
+     "target_count": 12
+    },
+    {
+     "type": "mass-file-change",
+     "source": "defender-cfa",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:mass-file-change",
+     "files_changed": 40,
+     "renamed_extensions": 0,
+     "cfa_blocks": 7
+    }
+   ]
+  },
+  {
+   "host_ref": "fixture-fs-02",
+   "role": "file-server",
+   "window": {
+    "start": "2026-11-30T10:00:00Z",
+    "end": "2026-11-30T11:00:00Z"
+   },
+   "verification": {
+    "state": "unverified",
+    "by_ref": null,
+    "at": null
+   },
+   "signals": [
+    {
+     "type": "mass-file-change",
+     "source": "wazuh-fim",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:mass-file-change",
+     "files_changed": 650,
+     "renamed_extensions": 2,
+     "cfa_blocks": 0
+    },
+    {
+     "type": "service-stop",
+     "source": "windows-event",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:service-stop",
+     "service_class": "security"
+    }
+   ]
+  },
+  {
+   "host_ref": "fixture-ws-11",
+   "role": "workstation",
+   "window": {
+    "start": "2026-11-30T10:00:00Z",
+    "end": "2026-11-30T11:00:00Z"
+   },
+   "verification": {
+    "state": "unverified",
+    "by_ref": null,
+    "at": null
+   },
+   "signals": [
+    {
+     "type": "mass-file-change",
+     "source": "wazuh-fim",
+     "at": "2026-11-30T10:20:00Z",
+     "evidence_ref": "fixture:mass-file-change",
+     "files_changed": 320,
+     "renamed_extensions": 0,
+     "cfa_blocks": 0
+    }
+   ]
+  }
+ ]
+}

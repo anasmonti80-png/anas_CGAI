@@ -24,3 +24,15 @@ test('a topic stops after enough rounds without new valuable ideas, and continue
   const s = Object.fromEntries(saturation(r).map(x => [x.topic, x.status])); assert.deepEqual(s, { a: 'stop-research', b: 'continue-research' });
   assert.equal(saturation({ ...r, rounds: r.rounds.slice(1, 3) }).find(x => x.topic === 'a').status, 'continue-research', 'two quiet rounds alone are not enough');
 });
+
+test('CG-230 a draft standard is watched with its comment period and never treated as binding', async () => {
+  const { validateRegister, standardsWatch } = await import('../lib/research-register.js');
+  const r = reg(); assert.deepEqual(validateRegister(r, ROOT), []);
+  const w = standardsWatch(r, Date.parse('2026-12-06T00:00:00Z')), r4 = w.find(x => x.id === 'R-053'), r3 = w.find(x => x.id === 'R-052');
+  assert.deepEqual([r4.document_status, r4.normative, r4.comment_deadline, r4.watch_state], ['draft', false, '2026-11-30', 'comments-closed-awaiting-final']);
+  assert.deepEqual([r4.binding_reference.id, r4.binding_reference.still_binding, r3.watch_state], ['R-052', true, 'binding']);
+  assert.equal(standardsWatch(r, Date.parse('2026-10-01T00:00:00Z')).find(x => x.id === 'R-053').watch_state, 'comment-period-open');
+  const bad = reg(), d = bad.entries.find(e => e.id === 'R-053'); d.normative = true; d.decision = 'accepted'; delete d.comment_deadline;
+  assert.deepEqual(validateRegister(bad, ROOT).filter(e => e.startsWith('R-053')), ['R-053: a draft cannot be normative', 'R-053: a draft cannot be accepted as a binding source', 'R-053: a draft needs comment_deadline YYYY-MM-DD', 'R-053: only a final publication can be normative']);
+  const { NIST_800_82 } = await import('../lib/ot-safety.js'); assert.deepEqual([NIST_800_82.draft_watch.binding, NIST_800_82.draft_watch.comment_deadline], [false, '2026-11-30']); assert.match(NIST_800_82.reference, /Rev\. 3/);
+});

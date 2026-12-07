@@ -1,0 +1,345 @@
+{
+  "schema_version": "cg.dependency-register/1",
+  "reviewed_at": "2026-12-06",
+  "statement": "Maintenance, SECURITY policy, CVE and Scorecard fields stay null until checked from the project itself; null is shown as missing evidence, never as passing.",
+  "entries": [
+    {
+      "id": "D-001",
+      "name": "Node.js runtime",
+      "repository": "https://github.com/nodejs/node",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "MIT",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [],
+      "note": "Required runtime (engines >=24.21.0 <25); installed by the operator, not bundled."
+    },
+    {
+      "id": "D-002",
+      "name": "Playwright / Chromium (browser QA)",
+      "repository": "https://github.com/microsoft/playwright",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "test-only",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [],
+      "note": "Used only by scripts/qa-requirement-traceability.js and CI browser checks."
+    },
+    {
+      "id": "D-003",
+      "name": "Prowler OSS",
+      "repository": "https://github.com/prowler-cloud/prowler",
+      "source": "prowler-cloud/prowler",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-211"
+      ],
+      "note": "Run by the owner; CyberGuard imports saved JSON-OCSF reports only."
+    },
+    {
+      "id": "D-004",
+      "name": "Checkov",
+      "repository": "https://github.com/bridgecrewio/checkov",
+      "source": "bridgecrewio/checkov",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-217"
+      ],
+      "note": "Run by the owner; CyberGuard imports saved JSON reports only."
+    },
+    {
+      "id": "D-005",
+      "name": "Trivy",
+      "repository": "https://github.com/aquasecurity/trivy",
+      "source": "aquasecurity/trivy",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-218",
+        "CG-219"
+      ],
+      "note": "Pin a safe version and verify the binary (CG-219: 0.69.4 and Docker Hub 0.69.5/0.69.6 were compromised)."
+    },
+    {
+      "id": "D-006",
+      "name": "Falco",
+      "repository": "https://github.com/falcosecurity/falco",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-105"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-007",
+      "name": "Sigstore cosign",
+      "repository": "https://github.com/sigstore/cosign",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-158",
+        "CG-220"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-008",
+      "name": "YARA",
+      "repository": "https://github.com/VirusTotal/yara",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "BSD-3-Clause",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-092"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-009",
+      "name": "ISC BIND 9",
+      "repository": "https://gitlab.isc.org/isc-projects/bind9",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "MPL-2.0",
+      "usage": "test-only",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-197"
+      ],
+      "note": "Isolated loopback RPZ verification in CI only."
+    },
+    {
+      "id": "D-010",
+      "name": "Nmap",
+      "repository": "https://github.com/nmap/nmap",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "LicenseRef-NPSL",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-072"
+      ],
+      "note": "Nmap Public Source License: optional, operator-installed on Linux; never bundled or redistributed."
+    },
+    {
+      "id": "D-011",
+      "name": "Suricata",
+      "repository": "https://github.com/OISF/suricata",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "GPL-2.0-only",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-018"
+      ],
+      "note": "Only its EVE JSON output is parsed; never bundled."
+    },
+    {
+      "id": "D-012",
+      "name": "Zeek",
+      "repository": "https://github.com/zeek/zeek",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "BSD-3-Clause",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-023"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-013",
+      "name": "CISA ScubaGear",
+      "repository": "https://github.com/cisagov/ScubaGear",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "CC0-1.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-146"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-014",
+      "name": "CISA ScubaGoggles",
+      "repository": "https://github.com/cisagov/ScubaGoggles",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "CC0-1.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-147"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-015",
+      "name": "CIS Benchmarks",
+      "repository": "https://www.cisecurity.org/cis-benchmarks",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "CC-BY-NC-SA-4.0",
+      "usage": "studied-only",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-178"
+      ],
+      "note": "Mapped by control identifier only; benchmark text is not redistributed."
+    },
+    {
+      "id": "D-016",
+      "name": "Batfish",
+      "repository": "https://github.com/batfish/batfish",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "studied-only",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-131"
+      ],
+      "note": "Researched as an external analyzer (R-019); not integrated."
+    },
+    {
+      "id": "D-017",
+      "name": "NetBox",
+      "repository": "https://github.com/netbox-community/netbox",
+      "source": "",
+      "package": null,
+      "pinned_version": null,
+      "license": "Apache-2.0",
+      "usage": "invoked-externally",
+      "redistributed": false,
+      "feature_copy_allowed": false,
+      "security_policy": null,
+      "maintenance": null,
+      "cves": null,
+      "scorecard": null,
+      "requirements": [
+        "CG-132"
+      ],
+      "note": "Read-only export import."
+    }
+  ]
+}

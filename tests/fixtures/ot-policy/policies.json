@@ -1,0 +1,81 @@
+{
+ "policies": [
+  {
+   "site_ref": "fixture-plant-a",
+   "reviewed_at": "2026-10-01T00:00:00Z",
+   "monitoring": {
+    "method": "tap",
+    "sensor_refs": [
+     "fixture-sensor-1"
+    ],
+    "protocols_decoded": [
+     "modbus",
+     "s7",
+     "dnp3"
+    ]
+   },
+   "active_scanning": "blocked",
+   "assets": [
+    {
+     "asset_ref": "fixture-plc-1",
+     "ot_class": "plc",
+     "owner_ref": "fixture-ops-lead",
+     "safety_sensitivity": "process-critical"
+    },
+    {
+     "asset_ref": "fixture-sis-1",
+     "ot_class": "safety-system",
+     "owner_ref": "fixture-safety-eng",
+     "safety_sensitivity": "safety-critical"
+    }
+   ],
+   "evidence_ref": "fixture:plant-a"
+  },
+  {
+   "site_ref": "fixture-plant-b",
+   "reviewed_at": "2026-10-01T00:00:00Z",
+   "monitoring": {
+    "method": "flow-export",
+    "sensor_refs": [
+     "fixture-sensor-2"
+    ],
+    "protocols_decoded": []
+   },
+   "active_scanning": "allowed-with-safety-approval",
+   "assets": [
+    {
+     "asset_ref": "fixture-rtu-7",
+     "ot_class": "rtu",
+     "owner_ref": null,
+     "safety_sensitivity": null
+    },
+    {
+     "asset_ref": "fixture-hmi-2",
+     "ot_class": "scada-hmi",
+     "owner_ref": "fixture-ops-lead",
+     "safety_sensitivity": null
+    }
+   ],
+   "evidence_ref": "fixture:plant-b"
+  },
+  {
+   "site_ref": "fixture-plant-c",
+   "reviewed_at": "2026-10-01T00:00:00Z",
+   "monitoring": {
+    "method": "none",
+    "sensor_refs": [],
+    "protocols_decoded": []
+   },
+   "active_scanning": "allowed",
+   "assets": [
+    {
+     "asset_ref": "fixture-bms-1",
+     "ot_class": "bms",
+     "owner_ref": "fixture-facilities",
+     "safety_sensitivity": "monitoring-only"
+    }
+   ],
+   "evidence_ref": "fixture:plant-c"
+  }
+ ]
+}

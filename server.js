@@ -18,6 +18,8 @@ import { DataGovernance, bindTenant } from './lib/data-governance.js';
 import { SocWorkflow } from './lib/soc-workflow.js';
 import { SelfDefense } from './lib/self-defense.js';
 import { plan as capacityPlan, live as capacityLive, loadProfile } from './lib/capacity-model.js';
+import { classifyClient } from './lib/mobile-step-up.js';
+import { assessConsoleExposure, sourceEvidence } from './lib/console-exposure.js';
 import { registerView } from './lib/research-register.js';
 import { ChangeSafety } from './lib/change-safety.js';
 import { IntendedState } from './lib/intended-state.js';
@@ -126,11 +128,12 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
   else if(tls&&typeof tls==='object')tlsMaterial=tls.cert&&tls.key?{cert:tls.cert,key:tls.key}:{cert:fs.readFileSync(tls.certFile,'utf8'),key:fs.readFileSync(tls.keyFile,'utf8')};
   // CG-053 remote access: loopback, Zero Trust gateway or VPN (with optional device certificates).
   const accessConfig=remoteAccessConfig(remoteAccess,{tls:Boolean(tlsMaterial),clientCa:Boolean(clientCa&&tlsMaterial)}),gate=new RemoteAccessGate(accessConfig,{fetchJwks:jwksFetcher});
+  let listening=null;
   const secureFor=req=>Boolean(tlsMaterial)||req.cgAccess?.via==='ztna',cookieFor=req=>secureFor(req)?`${COOKIE}; Secure`:COOKIE;
   fail(mode!=='authorized-defense-validation-lab'||(browserQa&&typeof labAuthorizationRef==='string'&&labAuthorizationRef.trim().length>=8),400,'lab_authorization_required');
   fs.mkdirSync(dataDir,{recursive:true,mode:0o700});
   const dbFile=path.join(dataDir,'cyberguard.sqlite'),store=new Store(dbFile);
-  const auth=new Auth(store,{clock}), domain=new Domain(store,{clock}), sso=new Sso(store,auth,{clock,tenant}), secrets=new SecretStore(store,{clock}), tenancy=new TenantPolicy(store,{clock,tenant,dbFile,domain}); domain.tenantGuard=tenancy;domain.privacy=new Privacy(store,{clock,dataDir}); const rollout=new Rollout(store,{clock,domain,verificationFile:path.join(ROOT,'artifacts','verification.json')}); domain.rolloutGuard=rollout; const hypotheses=new Hypotheses(store,{clock,domain,evidenceKinds,signer:new RuleSigner(dataDir)}); domain.hypothesisEngine=hypotheses; const evidenceVault=new EvidenceVault(store,{dataDir,clock,signer:hypotheses.signer,domain}); const validationLab=new ValidationLab(store,{clock,domain,Domain}); const hunts=new HuntWorkbench(store,{clock}); const huntHypotheses=new HuntHypotheses(store,{workbench:hunts,clock}); const responsePreflight=new ResponsePreflight(store,{domain,clock}); const controlOutcomes=new ControlOutcomes(store,{domain,clock}); const safetyGate=new SafetyGate(store,{clock}); domain.safetyGate=safetyGate; const orchestrator=new Orchestrator(store,{domain,clock}); const evidenceRag=new EvidenceRag(store,{clock}); const aiEvaluation=new AiEvaluation(store,{clock,domain,Domain}); const ncaCompliance=new NcaCompliance(store,{clock}); const msocReadiness=new MsocReadiness(store,{clock}); bindTenant(store,tenant); const dataGovernance=new DataGovernance(store,{clock,tenant,dataDir,dbFile}); const socWorkflow=new SocWorkflow(store,{clock,hypotheses}); const changeSafety=new ChangeSafety(store,{clock}); const intendedState=new IntendedState(store,{clock}); const impactGraph=new ImpactGraph(store,{clock,domain}); const adapters=new AdapterRegistry(store,{root:ROOT,clock}); domain.postPatch=new PostPatchInvestigations(store,{domain,clock}); const permissionReduction=new PermissionReduction(store,{clock}),collectionControl=new CollectionControl(store,{clock,retentionDays:()=>tenancy.get().retention_days}); const coverageEvidence=new CoverageEvidence(store,{clock}); socWorkflow.closeGate=id=>domain.postPatchGate(id); domain.impactGraph=impactGraph; domain.socWorkflow=socWorkflow; const releaseKeyFile=path.join(ROOT,'deploy','release-signing-public.pem'); const selfDefense=new SelfDefense(store,{clock,root:ROOT,dataDir,dbFile,tls:Boolean(tlsMaterial),accessMode:accessConfig.mode,releasePublicKeyPem:fs.existsSync(releaseKeyFile)?fs.readFileSync(releaseKeyFile,'utf8'):null,domain}); const threatIntelligence=new ThreatIntelligence(store,{clock}),sandbox=new Sandbox(store,{clock,domain}), otSafety=new OtSafety(store,{clock,domain}); domain.otGuard=otSafety;
+  const auth=new Auth(store,{clock}), domain=new Domain(store,{clock,updateTrustFile:path.join(dataDir,'update-trust.json')}), sso=new Sso(store,auth,{clock,tenant}), secrets=new SecretStore(store,{clock}), tenancy=new TenantPolicy(store,{clock,tenant,dbFile,domain}); domain.tenantGuard=tenancy;domain.privacy=new Privacy(store,{clock,dataDir}); const rollout=new Rollout(store,{clock,domain,verificationFile:path.join(ROOT,'artifacts','verification.json')}); domain.rolloutGuard=rollout; const hypotheses=new Hypotheses(store,{clock,domain,evidenceKinds,signer:new RuleSigner(dataDir)}); domain.hypothesisEngine=hypotheses; const evidenceVault=new EvidenceVault(store,{dataDir,clock,signer:hypotheses.signer,domain}); const validationLab=new ValidationLab(store,{clock,domain,Domain}); const hunts=new HuntWorkbench(store,{clock}); const huntHypotheses=new HuntHypotheses(store,{workbench:hunts,clock}); const responsePreflight=new ResponsePreflight(store,{domain,clock}); const controlOutcomes=new ControlOutcomes(store,{domain,clock}); const safetyGate=new SafetyGate(store,{clock}); domain.safetyGate=safetyGate; const orchestrator=new Orchestrator(store,{domain,clock}); const evidenceRag=new EvidenceRag(store,{clock}); const aiEvaluation=new AiEvaluation(store,{clock,domain,Domain}); const ncaCompliance=new NcaCompliance(store,{clock}); const msocReadiness=new MsocReadiness(store,{clock}); bindTenant(store,tenant); const dataGovernance=new DataGovernance(store,{clock,tenant,dataDir,dbFile}); const socWorkflow=new SocWorkflow(store,{clock,hypotheses}); const changeSafety=new ChangeSafety(store,{clock}); const intendedState=new IntendedState(store,{clock}); const impactGraph=new ImpactGraph(store,{clock,domain}); const adapters=new AdapterRegistry(store,{root:ROOT,clock}); domain.postPatch=new PostPatchInvestigations(store,{domain,clock}); const permissionReduction=new PermissionReduction(store,{clock}),collectionControl=new CollectionControl(store,{clock,retentionDays:()=>tenancy.get().retention_days}); const coverageEvidence=new CoverageEvidence(store,{clock}); socWorkflow.closeGate=id=>domain.postPatchGate(id); domain.impactGraph=impactGraph; domain.socWorkflow=socWorkflow; const releaseKeyFile=path.join(ROOT,'deploy','release-signing-public.pem'); const selfDefense=new SelfDefense(store,{clock,root:ROOT,dataDir,dbFile,tls:Boolean(tlsMaterial),accessMode:accessConfig.mode,releasePublicKeyPem:fs.existsSync(releaseKeyFile)?fs.readFileSync(releaseKeyFile,'utf8'):null,domain}); const threatIntelligence=new ThreatIntelligence(store,{clock}),sandbox=new Sandbox(store,{clock,domain}), otSafety=new OtSafety(store,{clock,domain}); domain.otGuard=otSafety;
   const setupFile=path.join(dataDir,'setup-token'), anonBuckets=new Map();
   let bootstrap=setupToken;
   if (!store.get('SELECT id FROM users LIMIT 1') && !bootstrap) {
@@ -312,6 +315,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/threat-intelligence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,{items:threatIntelligence.list(),claim:'Every indicator keeps its source, publication date, confidence, expiry and redistribution rights. A match is investigation context only; CyberGuard never blocks automatically from an indicator.',claim_ar:'يحتفظ كل مؤشر بمصدره وتاريخ نشره وثقته وانتهائه وحقوق إعادة توزيعه. المطابقة سياق للتحقيق فقط؛ لا يحظر CyberGuard تلقائيًا بسبب مؤشر.'});}
       if(p==='/api/threat-intelligence'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,201,threatIntelligence.add(user.id,await body(req)));}
       if(p==='/api/threat-intelligence/check'&&method==='POST'){roles(['admin','analyst']);return send(res,200,threatIntelligence.check(await body(req)));}
+      // CG-247 IOC hygiene: observation time, bounded validity, and false-positive weighing before any block proposal.
+      if(p==='/api/ioc-hygiene'&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.hygiene());}
+      {const ba=p.match(/^\/api\/threat-intelligence\/([a-f0-9]{64})\/block-assessment$/);if(ba&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.blockAssessment(ba[1]));}}
       if(p==='/api/threat-intelligence/export'&&method==='GET'){roles(['admin','analyst']);return send(res,200,threatIntelligence.exportable());}
       if(p==='/api/hypotheses'&&method==='POST'){roles(['admin','analyst']);return send(res,201,hypotheses.create(user.id,await body(req)));}
       const hypothesisRevise=p.match(/^\/api\/hypotheses\/(\d{1,9})\/revise$/);if(hypothesisRevise&&method==='POST'){roles(['admin','analyst']);return send(res,200,hypotheses.revise(user.id,Number(hypothesisRevise[1]),await body(req)));}
@@ -411,8 +417,42 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
         if(p==='/api/privacy/retention/apply')return send(res,200,pr.retentionPlan(true,user.id));if(p==='/api/privacy/decrypt')return send(res,200,pr.decrypt(user.id,input));}
       // CG-166 incident confidence: analysts verify, a different administrator with MFA confirms or downgrades.
       if(p==='/api/incident-confidence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,new IncidentConfidence(store,{clock}).view());}
+      // CG-244 evidence-first classification and human decisions on alternative hypotheses.
+      if(p==='/api/incident-classifications'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.incidentClassifications());}
+      // CG-245 behavior-based detection; attribution recorded separately on a case and never touches alerts.
+      if(p==='/api/behavior-basis'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.behaviorBasis());}
+      {const am=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/attribution$/);if(am&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.recordAttribution(user.id,am[1],await body(req)));}}
+      {const cm=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/(classification|hypotheses)$/);if(cm&&cm[2]==='classification'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.incidentClassification(cm[1]));}if(cm&&cm[2]==='hypotheses'&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.decideHypothesis(user.id,cm[1],await body(req)));}}
+      // CG-250 knowledge freshness: propose (admin/analyst), apply and roll back (another admin with recent MFA).
+      if(p==='/api/knowledge-freshness'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.knowledgeFreshness());}
+      if(p==='/api/knowledge-packages'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeKnowledgePackage(user.id,await body(req)));}
+      {const km=p.match(/^\/api\/knowledge-packages\/(\d{1,9})\/(apply|rollback)$/);if(km&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,km[2]==='apply'?domain.applyKnowledgePackage(user.id,Number(km[1])):domain.rollbackKnowledgePackage(user.id,Number(km[1]),await body(req)));}}
+      // CG-251 ATT&CK v18+ detection model (detection strategies, analytics, data components) per rule.
+      if(p==='/api/attack-detection-model'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.attackDetectionModel());}
+      // CG-252 unknown behavior queue: low-confidence behavioral anomalies awaiting enrichment; never alerts.
+      if(p==='/api/unknown-behavior'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.unknownBehaviorQueue());}
+      {const um=p.match(/^\/api\/unknown-behavior\/([a-f0-9]{24})\/review$/);if(um&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.reviewUnknownBehavior(user.id,um[1],await body(req)));}}
+      // CG-253 analyst feedback: disposition history and governed rule tuning proposals.
+      if(p==='/api/rule-feedback'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ruleFeedback());}
+      if(p==='/api/rule-tuning'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.proposeRuleTuning(user.id,await body(req)));}
+      {const tm=p.match(/^\/api\/rule-tuning\/(\d{1,9})\/decision$/);if(tm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideRuleTuning(user.id,Number(tm[1]),await body(req)));}}
+      // CG-256 Shadow Credentials: change review (admin/analyst); key credential writers proposed and decided by administrators with MFA.
+      if(p==='/api/shadow-credentials'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.shadowCredentials());}
+      if(p==='/api/shadow-credentials/writers'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,201,domain.proposeKeyCredentialWriter(user.id,await body(req)));}
+      {const wm=p.match(/^\/api\/shadow-credentials\/writers\/(\d{1,9})\/decision$/);if(wm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideKeyCredentialWriter(user.id,Number(wm[1]),await body(req)));}}
+      // CG-255 DCSync replication baseline: view (admin/analyst); replicators proposed and decided by administrators with MFA.
+      if(p==='/api/dcsync-baseline'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.dcsyncBaseline());}
+      if(p==='/api/dcsync-baseline/replicators'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,201,domain.proposeReplicator(user.id,await body(req)));}
+      {const rm=p.match(/^\/api\/dcsync-baseline\/replicators\/(\d{1,9})\/decision$/);if(rm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.decideReplicator(user.id,Number(rm[1]),await body(req)));}}
+      // CG-254 threat source review zone: submit (admin/analyst), review by another person.
+      if(p==='/api/source-review'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.sourceReviewZone());}
+      if(p==='/api/source-review'&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.submitSource(user.id,await body(req)));}
+      {const sm=p.match(/^\/api\/source-review\/(\d{1,9})\/review$/);if(sm&&method==='POST'){roles(['admin','analyst']);return send(res,200,domain.reviewSource(user.id,Number(sm[1]),await body(req)));}}
+      // CG-249 threat evidence completeness per case; promotion of a weak suspicion with missing logs is refused.
+      if(p==='/api/evidence-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompletenessView());}
+      {const em=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/evidence-completeness$/);if(em&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceCompleteness(em[1]));}}
       const confMatch=p.match(/^\/api\/cases\/([a-f0-9-]{36})\/(verify|confirm-compromise|confidence-downgrade)$/);
-      if(confMatch&&method==='POST'){const ic=new IncidentConfidence(store,{clock});if(confMatch[2]==='verify'){roles(['admin','analyst']);return send(res,200,ic.verify(user.id,confMatch[1],await body(req)));}auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,200,confMatch[2]==='confirm-compromise'?ic.confirm(user.id,confMatch[1],await body(req)):ic.downgrade(user.id,confMatch[1],await body(req)));}
+      if(confMatch&&method==='POST'){const ic=new IncidentConfidence(store,{clock});if(confMatch[2]==='verify'){roles(['admin','analyst']);return send(res,200,domain.promoteIncident(user.id,confMatch[1],'verify',await body(req)));}auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,200,confMatch[2]==='confirm-compromise'?domain.promoteIncident(user.id,confMatch[1],'confirm',await body(req)):ic.downgrade(user.id,confMatch[1],await body(req)));}
       // CG-164 deception: propose (admin/analyst), approve (another admin with MFA), retire (admin with MFA).
       if(p==='/api/deception'&&method==='GET'){roles(['admin','analyst']);return send(res,200,new Deception(store,{clock}).view());}
       if(p==='/api/deception'&&method==='POST'){roles(['admin','analyst']);return send(res,201,new Deception(store,{clock}).propose(user.id,await body(req)));}
@@ -420,6 +460,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(decoyMatch&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);const dc=new Deception(store,{clock});return send(res,200,decoyMatch[2]==='approve'?dc.approve(user.id,decoyMatch[1]):dc.retire(user.id,decoyMatch[1]));}
       if(p==='/api/visibility-loss'&&method==='GET'){roles(['admin','analyst']);return send(res,200,lossView(store));}
       if(p==='/api/data-contracts'&&method==='GET'){roles(['admin','analyst']);return send(res,200,contractView(store,{clock}));}
+      // CG-248 sequence-driven correlation and Sigma correlation import.
+      if(p==='/api/sequence-correlation'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.sequenceCorrelation());}
+      if((p==='/api/sigma-correlations'||p==='/api/sigma-correlations/preview')&&method==='POST'){roles(['admin','analyst']);const out=domain.importSigmaCorrelation(user.id,await body(req),{preview:p.endsWith('/preview')});return send(res,p.endsWith('/preview')?200:201,out);}
       if(p==='/api/correlation-rules'&&method==='GET'){roles(['admin','analyst']);return send(res,200,new CorrelationRules(store,{clock,kinds:[...evidenceKinds,'visibility.loss']}).view());}
       if(p==='/api/correlation-rules'&&method==='POST'){roles(['admin','analyst']);return send(res,201,new CorrelationRules(store,{clock,kinds:[...evidenceKinds,'visibility.loss']}).create(user.id,await body(req)));}
       const corrMatch=p.match(/^\/api\/correlation-rules\/(\d+)\/(approve|disable)$/);
@@ -457,7 +500,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/change-safety/flows'&&method==='POST'){roles(['admin','analyst']);return send(res,201,changeSafety.addFlow(user.id,await body(req)));}
       if(p==='/api/change-safety/analyse'&&method==='POST'){roles(['admin','analyst']);return send(res,200,changeSafety.analyseChange(user.id,await body(req)));}
       // CG-130 research evidence register (versioned in docs/research/register.json).
-      if(p==='/api/research-register'&&method==='GET'){roles(['admin','analyst']);return send(res,200,registerView(ROOT));}
+      if(p==='/api/research-register'&&method==='GET'){roles(['admin','analyst']);return send(res,200,registerView(ROOT,clock?clock():Date.now()));}
       // CG-129 budget and capacity model from the measured profile.
       if(p==='/api/capacity'&&method==='GET'){roles(['admin','analyst']);const profile=loadProfile(path.join(ROOT,'artifacts','capacity-profile.json')),pol=tenancy.get(),q=Object.fromEntries(url.searchParams.entries());
         const current=capacityLive(store,{maxDbMb:pol.max_db_mb,dbBytes:tenancy.dbMegabytes()*1048576,retentionDays:pol.retention_days});
@@ -561,11 +604,18 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       }
       if(p==='/api/web-security'&&method==='GET') return send(res,200,domain.webSecurity());
       if(p==='/api/supply-chain'&&method==='GET') return send(res,200,domain.supplyChain());
+      if(p==='/api/supply-chain-iac'&&method==='GET') return send(res,200,domain.iacGate());
+      if(p==='/api/supply-chain-trivy'&&method==='GET') return send(res,200,domain.trivyScans());
+      if(p==='/api/supply-chain-incidents'&&method==='GET') return send(res,200,domain.supplyChainIncidents());
+      if(p==='/api/supply-chain-updates'&&method==='GET') return send(res,200,domain.updateChannel());
+      if(p==='/api/supply-chain-dependencies'&&method==='GET') return send(res,200,domain.dependencyGate());
+      if(p==='/api/supply-chain-sandbox'&&method==='GET') return send(res,200,domain.scannerSandbox());
       if(p==='/api/kubernetes-security'&&method==='GET') return send(res,200,domain.kubernetesSecurity());
       if(p==='/api/cloud-detection-coverage'&&method==='GET') return send(res,200,domain.cloudDetectionCoverage());
       if(p==='/api/ocsf/export'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.ocsfExport({hours:url.searchParams.get('hours')||24,limit:url.searchParams.get('limit')||1000}));}
       if(p==='/api/management-plane'&&method==='GET') return send(res,200,domain.managementPlane());
       if(p==='/api/ot-safety'&&method==='GET'){roles(['admin','analyst']);return send(res,200,otSafety.overview());}
+      if(p==='/api/ot-passive-policy'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.otPassivePolicies());}
       if(p==='/api/ot-safety/approvers'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,201,otSafety.designate(user.id,await body(req)));}
       if(p==='/api/ot-safety/approvals'&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);return send(res,201,otSafety.approve(user.id,await body(req)));}
       if(p==='/api/network-correlation'&&method==='GET') return send(res,200,domain.networkCorrelation());
@@ -576,6 +626,9 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/linux-security'&&method==='GET') return send(res,200,domain.linuxSecurity());
       if(p==='/api/file-triage'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.fileTriage());}
       if(p==='/api/attack-surface'&&method==='GET') return send(res,200,domain.attackSurface());
+      // CG-246 versioned threat casebook with human reviews bound to the content hash.
+      if(p==='/api/threat-casebook'&&method==='GET'){roles(['admin','analyst','viewer']);return send(res,200,domain.threatCasebook());}
+      {const cb=p.match(/^\/api\/threat-casebook\/(TCB-\d{3})\/review$/);if(cb&&method==='POST'){roles(['admin','analyst']);return send(res,201,domain.reviewCasebookEntry(user.id,cb[1],await body(req)));}}
       if(p==='/api/incident-studies'&&method==='GET') return send(res,200,domain.incidentStudies({q:url.searchParams.get('q')||''}));
       if(p==='/api/reconciliation'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.reconciliation());}
       if(p==='/api/quality-metrics'&&method==='GET') return send(res,200,domain.qualityMetrics({days:url.searchParams.get('days')||30}));
@@ -585,6 +638,19 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/risk-register'&&method==='GET') return send(res,200,domain.riskRegister(page(url.searchParams)));
       if(p==='/api/compatibility-matrix'&&method==='GET') return send(res,200,domain.compatibilityMatrix(page(url.searchParams)));
       if(p==='/api/compensating-controls'&&method==='GET') return send(res,200,domain.compensatingControls(page(url.searchParams)));
+      if(p==='/api/legacy-isolation'&&method==='GET') return send(res,200,domain.legacyIsolation());
+      if(p==='/api/protection-status'&&method==='GET') return send(res,200,domain.protectionStatus());
+      if(p==='/api/coverage-gaps'&&method==='GET') return send(res,200,domain.coverageGaps());
+      if(p==='/api/control-traceability'&&method==='GET') return send(res,200,domain.controlTraceability());
+      if(p==='/api/protection-validation'&&method==='GET') return send(res,200,domain.protectionValidation());
+      if(p==='/api/policy-impact-budget'&&method==='GET') return send(res,200,domain.policyImpactBudget());
+      if(p==='/api/untrusted-content'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.untrustedContent());}
+      if(p==='/api/ai-privilege-boundary'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.aiPrivilegeBoundary(ROOT));}
+      if(p==='/api/evidence-quality'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.evidenceQuality());}
+      if(p==='/api/backup-survivability'&&method==='GET') return send(res,200,domain.backupSurvivability());
+      if(p==='/api/recovery-drills'&&method==='GET') return send(res,200,domain.recoveryDrills());
+      if(p==='/api/clean-room-plans'&&method==='GET') return send(res,200,domain.cleanRoomPlans());
+      if(p==='/api/integrity-proofs'&&method==='GET') return send(res,200,domain.integrityProofs());
       if(p==='/api/backup-security'&&method==='GET') return send(res,200,domain.backupSecurity(page(url.searchParams)));
       if(p==='/api/restore-readiness'&&method==='GET') return send(res,200,domain.restoreReadiness(page(url.searchParams)));
       if(p==='/api/incident-recovery'&&method==='GET') return send(res,200,domain.incidentRecovery(page(url.searchParams)));
@@ -621,6 +687,8 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       {const m=p.match(/^\/api\/app-control\/reviews\/([a-f0-9-]{36})\/(approve|reject)$/);if(m&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);fail(!scope.restricted&&scope.domains.includes('*'),403,'app_control_full_scope_required');return send(res,200,new AppControlReview(store,domain,{clock}).decide(user.id,m[1],m[2]));}}
       if(p==='/api/tamper-resilience'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'tamper_full_scope_required');return send(res,200,domain.tamperResilience(page(url.searchParams)));}
       if(p==='/api/defense-tamper'&&method==='GET') return send(res,200,domain.defenseTamper(page(url.searchParams)));
+      if(p==='/api/ransomware-profile'&&method==='GET') return send(res,200,domain.ransomwareProfile());
+      if(p==='/api/ransomware-signals'&&method==='GET') return send(res,200,domain.ransomwareSignals());
       if(p==='/api/ransomware-posture'&&method==='GET') return send(res,200,domain.ransomwarePosture(page(url.searchParams)));
       if(p==='/api/discovery-sequences'&&method==='GET') return send(res,200,domain.discoverySequences(page(url.searchParams)));
       if(p==='/api/collector-capacity'&&method==='GET') return send(res,200,domain.collectorCapacity());
@@ -640,6 +708,10 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/nsg-flow-migration'&&method==='GET') return send(res,200,domain.nsgFlowMigration());
       if(p==='/api/cloud-unified'&&method==='GET') return send(res,200,domain.cloudUnified());
       if(p==='/api/cloud-access'&&method==='GET') return send(res,200,domain.cloudAccessReview());
+      if(p==='/api/cloud-identity-policy'&&method==='GET') return send(res,200,domain.cloudIdentityPolicy());
+      if(p==='/api/cloud-data-exposure'&&method==='GET') return send(res,200,domain.cloudDataExposure());
+      if(p==='/api/cloud-api-budget'&&method==='GET') return send(res,200,domain.cloudApiBudget());
+      if(p==='/api/cloud-api-budget/check'&&method==='GET') return send(res,200,domain.cloudApiBudgetCheck(Object.fromEntries(['plan','account','region','api'].map(k=>[k,url.searchParams.get(k)||null]))));
       if(p==='/api/cloud-posture'&&method==='GET') return send(res,200,domain.cloudPosture(url.searchParams.get('provider')||'aws'));
       if(p==='/api/network-topology'&&method==='GET') return send(res,200,domain.networkTopology());
       if(p==='/api/detection-coverage'&&method==='GET') return send(res,200,domain.detectionCoverage(page(url.searchParams)));
@@ -711,7 +783,17 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(actionDetail&&method==='GET') return send(res,200,domain.action(actionDetail[1]));
       // CG-175 withdraw a request before dispatch (requester or administrator).
       {const cm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/cancel$/);if(cm&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);const input=await body(req);return send(res,200,domain.cancelAction(user.id,cm[1],input?.reason));}}
-      if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];return send(res,200,domain[fn](user.id,action[1]));}
+      // CG-241 phone or tablet approvals of dangerous actions need a fresh impact review and MFA re-verification.
+      {const sm=p.match(/^\/api\/actions\/([a-f0-9-]{36})\/step-up-review$/);if(sm&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,domain.stepUpReview(user.id,sm[1],{client:classifyClient(req.headers),session_hash:user.session_hash}));}}
+      // CG-242 console attack surface: runtime listen address, access path, identity, MFA, sessions, CSRF, audit and headers.
+      if(p==='/api/attack-knowledge-graph'&&method==='GET'){roles(['admin','analyst']);const t=url.searchParams.get('technique');return send(res,200,domain.attackKnowledgeGraph(t||null));}
+      if(p==='/api/console-exposure'&&method==='GET'){roles(['admin']);const admins=store.all("SELECT u.id,(SELECT 1 FROM user_mfa m WHERE m.user_id=u.id AND m.enabled_at IS NOT NULL) mfa FROM users u WHERE u.role='admin'").map(r=>({mfa_enabled:Boolean(r.mfa)})),audit=store.verifyAudit();
+        const r=assessConsoleExposure({listen:listening,access:gate.summary(),tls:Boolean(tlsMaterial),sso:sso.publicStatus(),admins,session:{absolute_hours:8,idle_minutes:30},audit,source:sourceEvidence(ROOT)});
+        return send(res,200,{...r,this_request:{via:req.cgAccess?.via||null},claim:'The management console is local-first: it listens on loopback or a private VPN address, and any remote path goes through a Zero Trust access proxy with a signed identity assertion and optional device posture, or a VPN with device certificates. The report checks the running console and its source: listen address, access path, device restriction, TLS, SSO, MFA for every administrator, session expiry, CSRF on every mutation, the audit chain and browser security headers. The management API is never exposed directly.',claim_ar:'لوحة الإدارة محلية أولًا: تستمع على عنوان الجهاز المحلي أو عنوان VPN خاص، وأي وصول عن بعد يمر عبر وكيل وصول Zero Trust بتوكيد هوية موقّع وحالة جهاز اختيارية، أو عبر VPN بشهادات أجهزة. ويفحص التقرير اللوحة العاملة وشيفرتها: عنوان الاستماع، ومسار الوصول، وتقييد الجهاز، وTLS، والدخول الموحد، وMFA لكل مسؤول، وانتهاء الجلسات، وحماية CSRF في كل تعديل، وسلسلة التدقيق، وترويسات أمان المتصفح. ولا تُكشف واجهة الإدارة مباشرة أبدًا.'});}
+      if(p==='/api/step-up-approvals'&&method==='GET'){roles(['admin','analyst']);return send(res,200,domain.stepUpStatus());}
+      if(action&&method==='POST') {roles(['admin']);auth.requireRecentMfa(user);const fn={approve:'approveAction','safety-approve':'safetyApproveAction',execute:'executeAction',rollback:'rollbackAction'}[action[2]];
+        if(action[2]==='approve'){let input={};if(Number(req.headers['content-length']||0)>0)input=await body(req);const review_token=input&&typeof input==='object'&&!Array.isArray(input)&&typeof input.review_token==='string'?input.review_token.slice(0,200):null;return send(res,200,domain.approveAction(user.id,action[1],{client:classifyClient(req.headers),session_hash:user.session_hash,review_token}));}
+        return send(res,200,domain[fn](user.id,action[1]));}
       if(p==='/api/audit/verify'&&method==='GET') {roles(['admin']);return send(res,200,store.verifyAudit());}
       if(p==='/api/coverage'&&method==='GET') return send(res,200,{...coverage,support:readJson('docs/engineering/SUPPORT_MATRIX.json'),capabilities:readJson('docs/engineering/CAPABILITIES.json')});
       // CG-180: all 1,440 original IDs, explicit unknowns, no invented acceptance.
@@ -762,7 +844,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
     fail(Number.isInteger(port)&&port>=0&&port<=65535,400,'invalid_port');
     // A random port (0) never lands on a port that browsers and fetch refuse by specification (Windows may hand out ports from 1024).
     const once=()=>new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve(server.address());});});
-    return (async()=>{for(let i=0;i<20;i++){const a=await once();if(port!==0||!FETCH_BLOCKED_PORTS.has(a.port))return a;await new Promise(r=>server.close(r));}throw new AppError(500,'no_usable_port');})();
+    return (async()=>{for(let i=0;i<20;i++){const a=await once();if(port!==0||!FETCH_BLOCKED_PORTS.has(a.port)){listening={host,port:a.port};return a;}await new Promise(r=>server.close(r));}throw new AppError(500,'no_usable_port');})();
   },async close(){clearInterval(monitor);clearInterval(permitExpiryMonitor);if(server.listening){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}store.close();}};
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

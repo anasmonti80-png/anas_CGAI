@@ -333,8 +333,8 @@
       "server.js:/api/cases/:id/report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "No live endpoint, network, cloud, memory, file, or forensic acquisition connector is implemented."
@@ -348,8 +348,8 @@
       "lib/store.js:verifyAudit"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "External timestamping, WORM anchoring, encrypted evidence vaults, and formal legal custody procedures are not implemented."
@@ -365,8 +365,8 @@
       "public/app.js:caseModal"
     ],
     "tests": [
-      "tests/domain.test.js: cases preserve notes audit and evidence links",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "ATT&CK technique mapping, assigned owners, SLA workflow, and multi-tenant case permissions remain pending."
@@ -381,8 +381,8 @@
       "public/app.js:case-report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "PDF and ZIP packaging, attachment encryption, configurable classification labels, and recipient authorization remain pending."
@@ -1053,6 +1053,1138 @@
     ],
     "evidence": [
       "docs/engineering/CG-207_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-208": {
+    "reason": "Offline IPv4/IPv6 rule intent comparison per zone, dual-stack/IPv6-only/IPv4-only stack, RA Guard and ND inspection state with device-unsupported limits, and a withheld secure-firewall claim whenever IPv6 is out of scope, coverage is incomplete or gaps exist. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized dual-stack firewall exports for IPv4 and IPv6, and switch RA Guard / ND inspection evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-208_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-209": {
+    "reason": "Offline temporary permit review bound to a known zone: enforcement rule mapping, owner and ticket, device-side expiry no later than the approved expiry, independent post-expiry path closure evidence within a 15-minute grace, and VoIP/DNS/directory impact requiring a reported passing recovery. Complements the CG-172 lease engine. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js",
+      "lib/rule-lease.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized firewall timer exports, independent post-expiry reachability checks and VoIP/DNS/AD recovery drill evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-209_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-210": {
+    "reason": "Offline NAC-reported 802.1X certificate, MDM and EDR trust signals per device with 24-hour freshness, owner and criticality context; contextual quarantine review only on negative signals, a new MAC alone asks for signals, and emergency exceptions must be owned, ticketed, unexpired and isolated. No NAC action. Complements CG-098 NAC policy. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "lib/domain.js",
+      "public/app.js",
+      "lib/nac-policy.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized Cisco ISE / ClearPass / Forescout or PacketFence export with real 802.1X, MDM and EDR context and a reviewed emergency exception."
+    ],
+    "evidence": [
+      "docs/engineering/CG-210_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-211": {
+    "reason": "Offline Prowler OSS JSON-OCSF adapter pinned to Prowler 5 and AWS/Azure/GCP only; requires a scan declaration with temporary read-only credentials (role/policy names only, at most 12 hours, scan inside the session window); one finding from another account refuses the whole report; findings become cloud.finding events under the prowler product in cloud posture. Kubernetes and other Prowler providers are not claimed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/prowler-adapter.js",
+      "scripts/prowler-to-telemetry.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/prowler-adapter.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized real Prowler 5 scan of a lab AWS, Azure or GCP account with a temporary read-only role, and separate evaluation before claiming Kubernetes or other providers."
+    ],
+    "evidence": [
+      "docs/engineering/CG-211_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-212": {
+    "reason": "Extends CG-155 AWS completeness with GuardDuty S3/EKS/RDS protection plans per account and enabled Region, a realistic coverage percentage that counts disabled, denied and unreported checks as uncovered and unassessed accounts as zero, and the owner's Cost Explorer spend for Security Hub, GuardDuty, CloudTrail and Config (unknown is not free). Read-only exports only. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/aws-completeness.js",
+      "scripts/aws-region-completeness.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/aws-completeness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized real organization exports: list-regions, get-detector per Region and Cost Explorer, plus a Security Hub CSPM controls view for EKS/S3/RDS."
+    ],
+    "evidence": [
+      "docs/engineering/CG-212_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-213": {
+    "reason": "One identity-policy row shape over existing evidence: Entra risk-based Conditional Access (CG-193), OAuth tokens and service principals (CG-194), AWS/Azure/Google Cloud IAM grants (CG-049) and workload identities (CG-195), each with family, provider, subject, scope, source finding, review reasons and evidence. Executive actions are separate per family, bound to one resource, gated by second-administrator approval and never executed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-identity-policy.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-identity-policy.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized live Entra, AWS IAM and GCP IAM exports from one lab tenant and an independently approved proposal through the gateway."
+    ],
+    "evidence": [
+      "docs/engineering/CG-213_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-214": {
+    "reason": "Offline read-only cloud.data_exposure import for buckets, databases and secrets per provider: network, anonymous and cross-account exposure, encryption at rest, in-transit enforcement and bypass. Owner and classification come from the CG-109 data store and are required before any access change; unknown classification on an exposed resource is treated as sensitive. Object names are masked (SHA-256 and extension) unless that store has approved content inspection. Alerts for critical/high. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-data-exposure.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js",
+      "lib/data-security.js"
+    ],
+    "tests": [
+      "tests/cloud-data-exposure.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized provider exports of real bucket, database and secret exposure and encryption settings, with declared owners and classifications."
+    ],
+    "evidence": [
+      "docs/engineering/CG-214_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-215": {
+    "reason": "Extends the CG-153 cloud attack path graph: Inspector/CVE findings become a separate provider-reported vulnerability link, CG-214 public data exposure reports add entry points and classified data targets through the CG-109 store, every link carries its source, stored record and confidence (observed 1.0, reported 0.8, declared 0.7, inferred 0.6), the path confidence is their product with a high/medium/low label and weakest link, and every path carries compromise_claimed:false. CG-153 tests unchanged and passing. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-attack-paths.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-attack-paths.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized lab exports (Inspector findings, inventory, grants, an authorized external observation and a data exposure report) from one environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-215_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-216": {
+    "reason": "Offline cloud.api_budget_plan: exact accounts and Regions (wildcards refused), per-API calls per poll with the provider quota as read by the owner (limit, period, quota scope, source), event volume and retention, credential kind and read-only state, and an optional approved cost plan. Computes rate per quota scope, utilisation and headroom, monthly calls, stored GB and cost from entered prices only. Refuses broad multi-account or multi-Region collection without authorization and cost plan, uncomputable cost, over budget, quota exceeded, static or write-capable credentials. Collector pre-call check endpoint; CyberGuard never calls the APIs. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/cloud-api-budget.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/cloud-api-budget.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Authorized lab account quota values from the provider quota console, a collector honouring the pre-call check, and a real bill compared with the computed cost."
+    ],
+    "evidence": [
+      "docs/engineering/CG-216_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-217": {
+    "reason": "Offline Checkov 3 JSON importer for Terraform/OpenTofu, Terraform plan, CloudFormation, Kubernetes and Bicep bound to a repository and exact commit. Violations return to the developer with check, repository-relative file, lines, resource, severity (unrated kept explicit) and guideline; Checkov code blocks are dropped and paths escaping the repository refused. Gate: scan-incomplete on parsing errors, block-merge-recommended on blocking severities, review-suppressions on skips without a reason, else pass. Never deploys or auto-fixes and does not replace runtime assessment. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/iac-gate.js",
+      "scripts/iac-to-telemetry.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/iac-gate.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "An actual Checkov 3 run on an authorized infrastructure repository tied to a real merge request."
+    ],
+    "evidence": [
+      "docs/engineering/CG-217_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-218": {
+    "reason": "Offline Trivy SchemaVersion 2 importer for image, filesystem, repository and SBOM scans bound to a declared artifact, authorization, Trivy version (0.50+) and binary SHA-256. Each finding keeps evidence location (target, class, package path, layer digest); credential findings keep rule, file lines and layer only, never matched text or code; secret results are refused whole unless secret scanning was declared in scope. Coverage limits (scanners not run, OS not detected or end-of-life, stale DB, lockfile-only) and false-positive risks (vendor backports, no-fix statuses, pattern-matched secrets) are listed. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/trivy-adapter.js",
+      "scripts/trivy-to-telemetry.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/trivy-adapter.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "An actual Trivy run from a verified binary on an authorized image and repository, with secret scanning scope approved by the owner."
+    ],
+    "evidence": [
+      "docs/engineering/CG-218_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-219": {
+    "reason": "Dated, sourced tool-compromise registry starting with Trivy GHSA-69fq-xp46-6x23 / CVE-2026-33634 (2026-03-21): affected binary, image, trivy-action and setup-trivy references, exposure windows, behaviour and indicators. Offline devsecops.tool_usage inventory per pipeline (reference, commit SHA or digest, signature, provenance, run window, reachable credential count, rotation, indicator audit; never credential values). Potential exposure for affected mutable references run inside the window or with unknown run time; open until full rotation after the window and a clean indicator audit, with CG-SUPPLY-CHAIN-219 alerts (T1195.002). Pinning, cosign and provenance controls reviewed for every use. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/supply-chain-incident.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/supply-chain-incident.test.js",
+      "tests/attack-mapping.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real authorized pipeline tool inventory with run history, credential rotation records and an indicator audit."
+    ],
+    "evidence": [
+      "docs/engineering/CG-219_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-220": {
+    "reason": "Update channel decisions for CyberGuard, agents and detection rule packs: Ed25519-signed descriptors from a publisher pinned per component in the installation's update-trust.json, artifact SHA-256 match, SLSA v1 provenance from the pinned repository and builder with the same subject, HTTPS URL on a pinned host only, version order. Stable requires the same digest to soak in Canary (installs, hours, failure limit); a lower version only as a rollback to a version installed here with the same digest. Offers are re-verified on read; nothing is downloaded or installed automatically. Local Linux Node 24 tests with synthetic keys, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/update-channel.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/update-channel.test.js",
+      "tests/helpers/update-fixture.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real publishing key kept outside the repository, an actual release with GitHub Actions provenance, and a documented rollback drill."
+    ],
+    "evidence": [
+      "docs/engineering/CG-220_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-221": {
+    "reason": "Versioned dependency and tool register (docs/supply-chain/dependencies.json, 17 entries) with SPDX license, SECURITY policy, maintenance, open CVEs with check date and source, optional OpenSSF Scorecard, usage and explicit redistribution and feature-copy flags. Gate blocks redistribution under strong-copyleft, restricted or unknown licenses, studied-only entries redistributed or copied, archived or vulnerable bundled components, versions listed in a CG-219 compromise, and package.json dependencies missing from the register; unchecked evidence is evidence-missing, never pass. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/dependency-gate.js",
+      "docs/supply-chain/dependencies.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/dependency-gate.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Maintenance, SECURITY policy, CVE and Scorecard data collected from each project with documented check dates."
+    ],
+    "evidence": [
+      "docs/engineering/CG-221_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-222": {
+    "reason": "devsecops.scanner_run records per scanner run: tool and binary SHA-256, input digest and trust, sandbox runtime, network and egress allowlist, read-only input, user, CPU/memory/time/pids/disk limits, environment variable names only (values refused), mounted paths and observed consumption. Compliance requires real isolation, restricted network, read-only input, non-root, all limits within policy and no credential-bearing variables or mounts; CG-SCANNER-SANDBOX-222 alert for untrusted input with credentials reachable. Core admission needs 3+ compliant runs, one binary digest and consumption under 80% of limits. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/scanner-sandbox.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/scanner-sandbox.test.js",
+      "tests/attack-mapping.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real scanner runs inside an authorized isolated sandbox with recorded limits and environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-222_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-223": {
+    "reason": "Ransomware defense-in-depth profile per device following NIST IR 8374 Rev. 1 (CSF 2.0 Community Profile, final 2026-06-11): seven layers (least privilege PR.AA-05, ASR PR.PS-05, patching ID.RA-01/PR.PS-02, monitoring DE.CM-09, containment RS.MI-01, immutable/offline backup PR.DS-11, tested recovery RC.RP-03) imported as source-reported states with evidence. Gaps listed per device and CSF Function; unknown never counts as present; a device without tested restore is not recoverable. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ransomware-profile.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ransomware-profile.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Layer state exports with evidence from real authorized devices (EDR, ASR, backup and restore tests)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-223_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-224": {
+    "reason": "resilience.backup_survivability import per protected system: job last run and result, latest restore point with catalog verification, copies (location, connectivity, deletion protection, retention, encryption, key outside the production identity domain), repository access lifecycle (domain-joined or separate IdP, MFA, credential age, last review) and the last restore test. Verdicts: no restorable backup, job only (no verified point or passed restore test within 90 days), restorable but not survivable, survivable (isolated or offline copy under compliance lock or air-gapped media, encrypted with a separate key, 14+ days retention, separately governed access). Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/backup-survivability.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/backup-survivability.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real exports from an authorized backup platform with copy settings, repository access and a restore test record."
+    ],
+    "evidence": [
+      "docs/engineering/CG-224_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-225": {
+    "reason": "resilience.recovery_drill import per drill: system role, encrypted backups, environment, restore point time and size, simulated incident, restore start, service usable time, RPO/RTO objectives and checks (VM boot, AD restore, key recovery, app validation). Production drills, records stating sensitive data was copied to the platform, unknown fields and impossible timelines are refused. Achieved RPO/RTO are computed and compared; required checks depend on role and encryption, and not-tested is not a pass. Verdicts: checks failed, service not restored, objectives missed, checks incomplete, stale (>180 days), proven. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/recovery-drill.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/recovery-drill.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real drill record from an authorized isolated lab or clean room with restore timing and check results."
+    ],
+    "evidence": [
+      "docs/engineering/CG-225_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-226": {
+    "reason": "endpoint.ransomware_signals import of per-host signal windows (max 240 min) from Wazuh FIM, Defender CFA/AV, EDR, Sysmon and Windows events with analyst verification. Signals are grouped into encryption (200+ files or CFA blocks), recovery inhibition, defense evasion and lateral movement (3+ targets); two behaviours are a suspicious combination, three or encryption plus recovery inhibition are probable ransomware. No containment is proposed before verification, critical roles get targeted containment instead of isolation, fleet isolation is never allowed and nothing executes. Mapped alert CG-RANSOMWARE-SIGNALS-226. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ransomware-signals.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ransomware-signals.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real FIM, CFA and EDR records from an authorized environment or an approved ransomware simulation exercise."
+    ],
+    "evidence": [
+      "docs/engineering/CG-226_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-227": {
+    "reason": "resilience.clean_room_plan import: recovery VLAN (routing to production, internet egress), alternate management network (out of band, separate identity), systems with dependencies, pre-reconnection checks (malware scan, integrity, credential rotation, patch level), approvals (incident commander, system owner, security lead) and trial reports. Restore order from dependencies with unknown-dependency refusal and cycle detection; plan gaps and per-system reconnection states. Nothing is reconnected or changed. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/clean-room.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/clean-room.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real approved clean-room plan and trial report from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-227_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-228": {
+    "reason": "resilience.integrity_proof import per restore point: manifest SHA-256/512 digest and signature result, digest recomputed at a test restore (compared by CyberGuard), object or vault lock mode and retention, encryption key event log and pre-capture validation. Verdicts: tampered or corrupt, key unavailable, captured with anomalies, unproven, integrity at capture unknown, restoration proven. A lock proves only no change after capture, never correctness at capture, and that limitation is shown. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/integrity-proof.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/integrity-proof.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real manifests, restore verification records and KMS key event logs from an authorized backup platform."
+    ],
+    "evidence": [
+      "docs/engineering/CG-228_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-229": {
+    "reason": "Builds on CG-100. ot.passive_policy import per OT site: passive monitoring method (SPAN, TAP, flow export), sensors and decoded industrial protocols, active scanning stance, and owner and safety sensitivity per OT asset; states passive-first, gaps or non-compliant. The response guard now blocks by default port shutdown, port block, host shutdown, isolation and NAC quarantine of PLC, RTU and SCADA/HMI even with a safety approval (ot_controller_action_blocked_by_default); the CG-100 test is unchanged and passes. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/ot-passive-policy.js",
+      "lib/ot-safety.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ot-passive-policy.test.js",
+      "tests/ot-safety.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real OT site policy and passive sensor evidence from an authorized OT environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-229_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-230": {
+    "reason": "Source checked on nist.gov (news 2026-09-21; CSRC r4/ipd): Rev. 4 initial public draft released 2026-09-21, comments through 2026-11-30, not final as of 2026-12-06. Research register gains R-052 (Rev. 3 final, normative) and R-053 (Rev. 4 draft, normative false, deferred, comment deadline, supersedes R-052). Validation now refuses normative or accepted drafts and drafts without a comment deadline; standardsWatch reports binding, comment-period-open or comments-closed-awaiting-final with the still-binding reference. The OT guard keeps Rev. 3 and states Rev. 4 as a non-binding draft watch. Local Linux Node 24 tests, smoke and bilingual Chromium passed. CI pending; re-review when NIST publishes final.",
+    "code": [
+      "docs/research/register.json",
+      "lib/research-register.js",
+      "lib/ot-safety.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/research-register.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Re-review when NIST publishes SP 800-82 Rev. 4 final."
+    ],
+    "evidence": [
+      "docs/engineering/CG-230_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-231": {
+    "reason": "Derived view over existing asset.compatibility, asset.lifecycle, asset.compensating_controls and endpoint.app_control evidence. An asset is legacy when out of or unknown support, unable to take an agent, or past security updates. Six measures (segmentation, allowlist, jump host, internet restriction, monitoring, replacement roadmap with overdue detection) get evidence states and bilingual proposals; residual risk is high, medium or reduced-not-eliminated, always with a statement that unpatched weaknesses remain, and green_status_allowed is false. Nothing is enforced. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/legacy-isolation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/legacy-isolation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real compatibility, lifecycle and compensating-control evidence for a legacy asset in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-231_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-232": {
+    "reason": "Builds on CG-174 without changing its behaviour. Adds dns-server (impact role dns) and ot-controller (OT profile PLC, RTU, SCADA/HMI, safety system) to the protected roles; POLICY_BY_ROLE sets sensitivity, two approvals other than the requester and the recovery requirement per role, with OT controllers needing both a maintenance window and out-of-band recovery plus the separate OT safety approval. Plans expose their change log from the audit trail; automated disruption is not allowed. Local Linux Node 24 tests (CG-174 test unchanged), smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/critical-shutdown.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/critical-change-safeguards.test.js",
+      "tests/critical-shutdown.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A real approved change plan for a critical asset in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-232_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-233": {
+    "reason": "protection.control_state import per asset: for each of 12 controls the policy intent (configured, block/audit/off, source) and enforcement-point evidence (block or audit event, platform state, test result, error report). Six unified states: enforced and audited only with enforcement-point evidence no older than 7 days, configured for policy without fresh proof, failed, unknown, not supported; only enforced counts as protection, and policy/enforcement mismatches are flagged. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/protection-status.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/protection-status.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real Defender or EDR enforcement-point events in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-233_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-234": {
+    "reason": "visibility.coverage_report import per site/network: per asset whether an agent, flow source, DNS, identity and firewall logs cover it, last event, and a required reason for blind assets. Per-site percentages per telemetry type, coverage index, blind and stale assets, reasons and last event. Asset-weighted overall coverage caps the displayed dashboard security score (below 50% at 400, below 80% at 700) with the uncapped value and cap shown; behaviour without reports is unchanged. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI and external evidence pending.",
+    "code": [
+      "lib/coverage-gaps.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/coverage-gaps.test.js",
+      "tests/domain.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real per-site coverage reports from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-234_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-235": {
+    "reason": "Versioned map of 13 rows linking an ATT&CK technique to a preventive control, its ATT&CK mitigation (official source link), remediation and owner role; checked at load against TECHNIQUES and CG-233 controls. Each row joins verified protection status (CG-233) and the latest validation test (CG-236 hook): tested only with a passed validation within 90 days, unsupported when every reporting asset cannot run the control, untested otherwise, with the gap named. The map does not claim prevention. Local Linux Node 24 tests with fixed clock, smoke and bilingual Chromium passed. CI pending.",
+    "code": [
+      "lib/control-traceability.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/control-traceability.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Passed validation tests and enforcement evidence from an authorized environment for each mapped control."
+    ],
+    "evidence": [
+      "docs/engineering/CG-235_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-236": {
+    "reason": "protection.validation_run import from an authorized lab or canary: control, technique, authorization, a method from a per-control list of safe non-destructive vendor test artefacts or probes, expected block or audit, whether the enforcement point emitted an event, whether it actually blocked, and p95 latency before and during. Production runs, destructive runs and unlisted methods are refused. Outcomes: prevented, audit confirmed, detected not blocked, blocked without event (visibility gap), missed; latency increase above 20% is flagged. Passed or failed results feed the CG-235 trace. Local Linux Node 24 tests, smoke, bilingual Chromium and a clean-checkout verification passed. CI and external evidence pending.",
+    "code": [
+      "lib/protection-validation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/protection-validation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real validation results from an authorized lab or canary host."
+    ],
+    "evidence": [
+      "docs/engineering/CG-236_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-237": {
+    "reason": "protection.policy_rollout import per policy: versions (last known good, current, candidate) with ring, measurement window, alerts and false positives, service incidents attributed confirmed/suspected/ruled-out with start and restore times, p95 latency before and after, and the policy budget. Computes false positive rate, confirmed and open incidents, median time to restore and latency increase. Any breach halts promotion; confirmed incidents over budget or an open incident propose a revert to the last known good version (approval required); no last known good is flagged; incomplete measurement holds. Nothing executes. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/policy-impact-budget.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/policy-impact-budget.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real policy rollout measurements from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-237_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-238": {
+    "reason": "research.evidence_profile import per rule, source or connector: official https link, version, review date, publication status (final/draft/superseded/withdrawn/unknown), required permissions, cost (paid needs a pricing link), licence, supported/unsupported/untested platforms, test results, research verification and requested use. CyberGuard lists missing evidence, flags a review older than 180 days or a latest test older than 90 days, marks a failing latest test, and labels unconfirmed research. Unconfirmed research, a non-final publication, missing evidence, stale evidence or a failing test keep the subject out of any execution decision (not-promoted); a complete, current, tested final profile only becomes eligible for approval-gateway review. The research register now refuses accepting unverified research and requires confirmation_pending on accepted partially verified research (R-010 updated), and lists unconfirmed entries with their label. Nothing executes. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/evidence-quality.js",
+      "lib/research-register.js",
+      "docs/research/register.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/evidence-quality.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real evidence profiles for production rules, sources and connectors, reviewed by an owner."
+    ],
+    "evidence": [
+      "docs/engineering/CG-238_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-239": {
+    "reason": "lib/ai-privilege-boundary.js separates the AI analyst from every execution interface. A static check of the real source computes the transitive import closure of the AI modules (ai-analyst, ai-action-gateway, ai-model-policy, prompt-guard, ai-privilege-boundary) and refuses any path to the secret store, connector grants, connectors, the domain layer or evidence vault, and any process, HTTP, socket, fetch or dynamic-code use. A manifest lists the four execution checks outside the AI (policy engine, human approval with recent MFA, validated target on the alert asset, expiring time window) and each points at a function that is verified to exist in the code. Secret-shaped values (private keys, AWS, GitHub, Slack, Google keys, JWT, Azure account keys, bearer and inline secrets, secret-named fields) are redacted from every AI analysis, and a model-connector proposal carrying one is refused and audited (ai_proposal_contains_secret). /api/ai-privilege-boundary and a response-view panel show isolation, the manifest and audited refusals. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/ai-privilege-boundary.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ai-privilege-boundary.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of the boundary by an independent security reviewer and a real model connector exercised against it in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-239_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-240": {
+    "reason": "lib/tool-response-guard.js treats incident logs, GitHub output, HTML pages, threat feeds and tool responses (ai.untrusted_content) as untrusted text. Each item is split into what a person sees and the hidden channels a model also reads: HTML and Markdown comments, script/style/template content, nesting-aware hidden elements (display:none, visibility:hidden, font-size:0, opacity:0, white text, hidden, aria-hidden), alt/title/aria-label/content/data attributes, link targets and titles, and every string field of a JSON feed. Every channel is scanned with the CG-121 patterns and an instruction in a hidden channel is high severity. Ingest raises CG-TOOL-INJECTION-240 (mapped to ATLAS AML.T0051 and D3-FCR) per injected item. screenDerivedChange refuses any management command or policy change whose origin is not a person and any change whose values appear only in injected text; aiProposeAction refuses (and audits) a proposal whose target appears in injected tool output but not in the alert's own evidence. /api/untrusted-content and a response-view panel show verdicts, hidden channels and refusals. Local Linux Node 24 tests, smoke, bilingual Chromium and clean-checkout verification passed. CI pending.",
+    "code": [
+      "lib/tool-response-guard.js",
+      "lib/attack-mapping.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/tool-response-guard.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real tool outputs, GitHub content, web pages and threat feeds from an authorized environment, and an adversarial red-team corpus beyond the regex patterns."
+    ],
+    "evidence": [
+      "docs/engineering/CG-240_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-241": {
+    "reason": "lib/mobile-step-up.js classifies the approving client from User-Agent Client Hints and the User-Agent (phone, tablet, desktop) and marks dangerous actions (isolation, quarantine, shutdown, port down, stop or disable service, disable access key, impactful block, permanent removal). A phone or tablet approval of a dangerous action now needs POST /api/actions/:id/step-up-review first: a review showing the action and typed target, the affected asset, business service and owner, the impact duration and the rollback method (inverse action or restore method). The review token is single use, bound to the approver, the action, the action state digest and the browser session, and expires after 120 s. approveAction then requires an MFA assertion on the same session verified strictly after the review, a live session, an unchanged action and an unexpired review; any failure is refused and audited (action.step-up.refused) and nothing is applied. The UI opens the review on handheld devices, asks for a new MFA code, refuses to send when offline and never queues or retries. Desktop approvals keep the existing gate. /api/step-up-approvals and a response-view panel show the policy, reviews, step-up approvals and refusals. Domain and HTTP tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/mobile-step-up.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/mobile-step-up.test.js",
+      "tests/http.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Testing on real iOS and Android phones and tablets against the identity provider's phishing-resistant MFA in an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-241_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-242": {
+    "reason": "lib/console-exposure.js assesses the running management console against a local-first baseline from runtime state and the shipped source. Runtime: the actual listen address recorded by createApp().listen (loopback, or the private VPN address in VPN mode; anything else is direct exposure), the access path (loopback only, Zero Trust proxy with signed assertion and optional device posture claim, or VPN with device certificates), TLS, OIDC single sign-on, MFA enrolment for every administrator, session expiry (8 h absolute, 30 min idle) and the audit hash chain. Source evidence: nine checks confirm that the CSRF check on mutations, the loopback/VPN listen guard, the access gate on every request, CSP frame-ancestors, X-Frame-Options DENY, no-referrer, idle and absolute session expiry and the HttpOnly SameSite=Strict cookie exist in server.js and lib/auth.js, so the report cannot claim a removed control. Each gap carries its fix; verdict minimized, gaps, gaps-high or exposed. /api/console-exposure (admin only) and a reports panel show the result. Unit tests (including a modified source tree that loses CSRF, a header and idle expiry), an HTTP test proving CSRF refusal and a loopback listen, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/console-exposure.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/console-exposure.test.js",
+      "tests/http.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A deployment behind a real Zero Trust access proxy or VPN with device posture, OIDC single sign-on and an external exposure scan confirming no management port is reachable from the internet."
+    ],
+    "evidence": [
+      "docs/engineering/CG-242_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-243": {
+    "reason": "lib/attack-graph.js builds one knowledge graph from the code's own catalogs and live records: technique nodes with the ATT&CK version the mapping targets (ATTACK_VERSION, now exported and used by the Navigator layer; ATLAS for AML ids), tactic nodes for the attack stages the detection rules are mapped to, detection-rule nodes with their sensors, response guidance and success tests (every MAPPINGS row), D3FEND detect and respond nodes, preventive control and ATT&CK mitigation nodes with verified state and validation runs (CG-235/CG-236), and asset nodes linked to techniques through real alerts. Every edge is checked to point at a known node (integrity). techniqueProfile joins stages, rules, D3FEND, controls, mitigations, affected assets, response and tests and lists gaps (no detection rule, no preventive control mapped, no control enforced, no control tested, rule without success test). /api/attack-knowledge-graph (and ?technique=) and a threats panel show it. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/attack-graph.js",
+      "lib/attack-mapping.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/attack-graph.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Per-technique tactic data from the official ATT&CK STIX release for the targeted version, and real alerts and validation runs from an authorized environment."
+    ],
+    "evidence": [
+      "docs/engineering/CG-243_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-244": {
+    "reason": "lib/incident-classifier.js classifies a case only from reviewable evidence: the CG-166 confidence level plus a scored confidence with listed factors (independent sources, corroborating rules, analyst dispositions, verification, alternatives ruled out or supported), justifications each linked to the supporting events with source and sanitized hash, every indicator (ip, account, domain, hash) with the source of each sighting, and alternative hypotheses from a fixed catalog per detection family with the evidence that would discriminate them. A person rules out or supports a hypothesis with a rationale and case evidence (case_hypotheses table, audited). CG-166 confirmation of compromise now also refuses while any alternative hypothesis is not ruled out, and a classification states compromise only after that second-administrator confirmation. /api/cases/:id/classification, /api/cases/:id/hypotheses and /api/incident-classifications, with a threats panel and decision form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/incident-classifier.js",
+      "lib/incident-confidence.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/incident-classifier.test.js",
+      "tests/incident-confidence.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real cases from an authorized environment classified and reviewed by analysts, with the hypothesis catalog checked against the organization's own benign causes."
+    ],
+    "evidence": [
+      "docs/engineering/CG-244_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-245": {
+    "reason": "lib/behavior-basis.js classifies every detection rule by what it matches: behavior (event kinds, actions, sequences, fields), indicators only (every condition a literal hash, IP or domain) or an actor name (APT group, ransomware or malware family). Custom correlation rules (CG-161) and detection hypotheses (CG-065) that name an actor or match only indicators are refused; an indicator next to behavior is allowed, and threat-intelligence matches stay context only with no automatic block (CG-112). The shipped mapped rule that named Salt Typhoon was renamed to the behavior it detects. Attribution is a separate analyst assessment on a case (case_attributions: candidate actor, type, confidence, sources, case evidence, audited) that never creates, suppresses or re-scores an alert; the alerts table carries no attribution column. /api/behavior-basis, POST /api/cases/:id/attribution and a threats panel with the attribution form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/behavior-basis.js",
+      "lib/correlation-rules.js",
+      "lib/hypotheses.js",
+      "lib/attack-mapping.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/behavior-basis.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of the actor-name list and of real custom rules by detection engineers in an authorized environment, and real cases with analyst attribution."
+    ],
+    "evidence": [
+      "docs/engineering/CG-245_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-246": {
+    "reason": "lib/threat-casebook.js turns every documented incident study (CG-064) into a numbered entry (TCB-001..) with the scenario name, an evidence tree (stage, evidence kinds, detection rules, typed response actions with rollback and approval), dated sources (CISA AA identifiers give the release date, alert URLs carry the date, a living guidance page is reported without a date), the documented stage order, a verification question built from the stages, the test status of every rule (its success test must exist in the repository by exact title) and integrity checks for unmapped rules and unknown actions. The version is the SHA-256 of the entry content; a person reviews the exact current version (casebook_reviews, audited), a changed entry shows changed-since-review and a review older than 365 days is stale. /api/threat-casebook, POST /api/threat-casebook/:id/review and an incidents panel with the review form. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/threat-casebook.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/threat-casebook.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Review of each entry against its advisory by a named analyst, and casebook scenarios exercised in an authorized validation lab."
+    ],
+    "evidence": [
+      "docs/engineering/CG-246_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-247": {
+    "reason": "lib/threat-intelligence.js now keeps when the source observed each indicator (observed_at, never after publication) and bounds its validity by a per-type maximum from the observation, or from publication when no observation time is given (IP and URL 30 days, domain 90, SHA-256 365), whatever the feed expiry says; legacy rows without observation are reported. blockAssessment weighs false positives before any block: trust, corroboration by independent verified sources (one feed is never enough), reserved or internal addresses including 198.18/15, widely shared domains, local prevalence (our assets that reported the value in 30 days) and observation age; the outcome is do-not-block, monitor-and-investigate or eligible for a block proposal that still needs independent approval through the action gateway. No assessment creates an action. /api/ioc-hygiene and /api/threat-intelligence/:id/block-assessment with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/threat-intelligence.js",
+      "lib/store.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/ioc-hygiene.test.js",
+      "tests/threat-intelligence.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real feeds with observation times from an authorized subscription, review of the per-type validity policy and the shared-domain list by the SOC, and block proposals measured against real traffic."
+    ],
+    "evidence": [
+      "docs/engineering/CG-247_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-248": {
+    "reason": "New lib/sigma-correlation.js translates Sigma correlation rules (Sigma Correlation Rules Specification 2.1.0, 2025-08-02) into CyberGuard correlation rules (CG-161) only where the backend has the same semantics: event_count and value_count with gte or gt (gt N becomes a minimum of N+1), temporal (any order) and temporal_ordered (the order of the rules list), one group-by field as the join key of every stage, aliases as per-stage keys, and timespans from 60 s to 1 day. Base rules must use logsource product cyberguard with an evidence kind as category. Several group-by fields, no group-by, lt/lte/eq/neq, value_sum/avg/percentile, timespans above a day, chaining and unsupported modifiers are refused with the reason, never approximated. Conformance tests run each translated rule on event sets with a known Sigma result (inside and outside the timespan, different group values, distinct values, both orders). An import still goes through the CG-245 behavior gate, the CG-161 passing samples and a second approver, and is audited. /api/sequence-correlation reports every rule with its join dimension (asset, account, address or process) and the support matrix; preview and import routes for admin and analyst, with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/sigma-correlation.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/sigma-correlation.test.js",
+      "tests/correlation-rules.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Conformance against the official SigmaHQ test corpus or pySigma reference output, real multi-source telemetry to measure the correlation rules, and SOC review of the imported rules."
+    ],
+    "evidence": [
+      "docs/engineering/CG-248_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-249": {
+    "reason": "New lib/evidence-completeness.js shows for each case which of the six signal domains (endpoint, identity, network, cloud, email, backup) delivered evidence and which are missing, against the domains its detection family needs (identity: identity, endpoint, network; ransomware: endpoint, backup, network; email: email, identity, endpoint; cloud: cloud, identity; remote access; network). The window runs from 24 hours before the first alert to 1 hour after the last; endpoint, network and backup only count on the case assets, identity, cloud and email across the organization. Promotion goes through Domain.promoteIncident: a case whose CG-244 classified confidence is low and whose required domains are missing cannot be verified or confirmed as a compromise (weak_suspicion_with_incomplete_logs); a stronger case may be promoted and the missing domains are audited with the decision. The verify and confirm-compromise routes use this gate. /api/evidence-completeness and /api/cases/:id/evidence-completeness with an incidents panel. Reference: CISA, ASD and partners, Best practices for event logging and threat detection, 2024-08-21. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/evidence-completeness.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/evidence-completeness.test.js",
+      "tests/incident-confidence.test.js",
+      "tests/incident-classifier.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real collectors in each domain to measure completeness in production, SOC review of the domains each detection family needs, and review of the low-confidence threshold for the promotion gate."
+    ],
+    "evidence": [
+      "docs/engineering/CG-249_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-250": {
+    "reason": "New scripts/attack-change-set.js reads the official MITRE ATT&CK Enterprise STIX bundles (github.com/mitre/cti tags ATT&CK-v16.1 and ATT&CK-v20.0, SHA-256 recorded) and writes docs/knowledge/attack-v16.1-to-v20.0.json: 7 mapped techniques revoked in v20.0 (T1562, T1562.001, .002, .004, .006, .008 and T1070.001 into T1685, T1685.001, .002, .005 and T1686 under the new Defense Impairment tactic TA0112), T1219 renamed Remote Access Tools, TA0005 renamed Stealth, and all 38 data sources deprecated. New lib/knowledge-freshness.js turns a dated notice (ATT&CK release, product leaving vendor support, new control) into a package of rule changes: remap techniques and tactics, or retire a custom correlation rule. Built-in detection logic is refused (builtin_rule_retirement_requires_code_release). Each package records its impact (rules, alerts in 30 days, technique coverage before and after) and expected result; a second administrator with recent MFA applies it, the exact previous state is stored, and rollback runs newest first. /api/knowledge-freshness, /api/knowledge-packages and apply/rollback routes with a threats panel. Remaps change the reported mapping only; the attack graph and Navigator layer still read the code catalog (ATT&CK 16). Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "scripts/attack-change-set.js",
+      "docs/knowledge/attack-v16.1-to-v20.0.json",
+      "lib/knowledge-freshness.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/knowledge-freshness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review and approval of the ATT&CK 20.0 remap package, feeding applied mappings into the attack graph and Navigator layer, product end-of-support feeds, and a scheduled check for new ATT&CK releases."
+    ],
+    "evidence": [
+      "docs/engineering/CG-250_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-251": {
+    "reason": "New lib/attack-detection-model.js reads an ATT&CK STIX bundle in either detection model. When a bundle has Detection Strategies (ATT&CK v18 and later), it reads them: each strategy detects techniques, its Analytics per platform reference Data Components through log source names and channels, and list the elements to tune. Revoked and deprecated objects are skipped, legacy Data Component detects are ignored and flagged, and deprecated Data Sources are never the basis. Only bundles without strategies are read through the older Data Component model, flagged legacy_model_only_no_detection_strategies. New scripts/attack-detection-model.js wrote docs/knowledge/attack-v20.0-detections.json from the official v20.0 bundle (SHA-256 recorded): the strategies and analytics for the mapped techniques and their CG-250 replacements; Data Sources are 38 of 38 deprecated. DC_KINDS maps 22 Data Components to the CyberGuard evidence kinds that carry them; it is engineering judgement, tested against the v20.0 component names and the evidence kinds. Each rule's effective mapping (after any CG-250 package) is graded: the rule reads a required component, a component is collected but not read by the rule, components are not collected, or there is no detection strategy. Techniques without a strategy state why, for example revoked in 20.0 with the CG-250 package to apply. /api/attack-detection-model with a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/attack-detection-model.js",
+      "scripts/attack-detection-model.js",
+      "docs/knowledge/attack-v20.0-detections.json",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/attack-detection-model.test.js",
+      "tests/knowledge-freshness.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review of the data component to evidence kind map, analytics translated into CyberGuard rule logic where a component is collected but not read, and a scheduled re-extraction on each ATT&CK release."
+    ],
+    "evidence": [
+      "docs/engineering/CG-251_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-252": {
+    "reason": "New lib/unknown-behavior.js profiles activity kinds (authentication failures, remote sessions, sensitive changes, protection tampering and process trees) into behavior shapes: protocol and account, source and target account, category, action and object, control and method, or image, parent image and signer per process. A shape seen on an asset in the last 7 days, absent from the 30-day baseline before it and not evidence of any alert, is queued as a behavioral anomaly with low confidence. Each entry carries a statement that it is not a known threat, the enrichment requested for its kind, how many other assets show the same shape, and whether the asset had a baseline at all. The queue never raises an alert or changes a severity. A person records whether it was expected and benign (it leaves the queue), needs enrichment, or needs a detection rule; each review is audited. /api/unknown-behavior and the review route, with an incidents panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/unknown-behavior.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/unknown-behavior.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Real telemetry to tune the window and baseline lengths and the shapes per kind, more profiled kinds (sign-in batches, cloud and Kubernetes audit), and SOC review of the enrichment steps."
+    ],
+    "evidence": [
+      "docs/engineering/CG-252_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-253": {
+    "reason": "Alert dispositions now accept unknown besides true positive, benign true positive and false positive. A schema migration rebuilds alert_dispositions with the new value and keeps existing rows. Unknown needs a note, leaves the alert open, and is not counted as a judgement in precision, the per-rule quality metrics or the hypothesis noise rollback. Every disposition and every change is kept in alert_disposition_history with the previous value. The automatic rollback or suspension of a published detection hypothesis for false positives now needs dispositions from at least two different analysts, so one person's replies never remove a detection for everyone; the alert-volume path is unchanged. New lib/rule-feedback.js summarizes feedback per rule and gates tuning proposals that cite dispositioned alerts of the rule. A global proposal needs 3 false positives from 2 analysts on 2 assets; an asset-scoped proposal needs benign or false-positive evidence on that asset only; an asset exception cannot be global. A different administrator with recent MFA approves or rejects. An approval is a governed request implemented as a signed rule version, environment tuning or knowledge package, and changes no detection by itself. /api/rule-feedback, /api/rule-tuning and the decision route, an Unknown button with a note in the alert dialog, and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/rule-feedback.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/hypotheses.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/rule-feedback.test.js",
+      "tests/detection-lifecycle.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "SOC review of the global thresholds, measuring unknown rates per rule on real triage, and wiring approved proposals to the signed tuning workflow."
+    ],
+    "evidence": [
+      "docs/engineering/CG-253_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-254": {
+    "reason": "New lib/source-intake.js treats advisories, vendor and research reports, GitHub pages and language-model output as untrusted inputs in a review zone. Each source host is classified as government, standards body, vendor, community, model-generated or unlisted. Plain HTTP, address-literal and punycode hosts are blocked from acceptance. A look-alike host, a claimed government source on another host, or a date that disagrees with its advisory identifier or dated URL needs the reviewer's acknowledgement. The publication date is required, never in the future, and flagged as stale after two years. The text is scanned with the CG-121 prompt-injection detector, hashed in full and kept only as a sanitized excerpt. Duplicates by content hash are refused. A different person accepts it as a reference or rejects it: high-severity injection findings need explicit acknowledgement, and model output needs an accepted non-model source that corroborates it. Accepted material is a reference, never an instruction. Every step is audited. /api/source-review with submit and review routes and a threats panel; the excerpt renders as text only. Reference: OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/source-intake.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/source-intake.test.js",
+      "tests/prompt-guard.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "Requiring an accepted source in the review zone before threat intelligence, casebook entries, hypotheses and knowledge packages cite it, SOC review of the source lists, and fetching material through a sandboxed retriever instead of pasted text."
+    ],
+    "evidence": [
+      "docs/engineering/CG-254_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-255": {
+    "reason": "New lib/dcsync-baseline.js and telemetry kind identity.directory_replication. Directory replication requests are compared with the sources allowed to replicate: the reported domain controllers (computer account and addresses) and non-DC replicators such as Entra Connect or privileged access management tools that one administrator proposes and a second administrator approves; no account is trusted by name pattern. Each request keeps the account, source address or host, domain controller and time, with its attribution (event address, address from 4624 by logon ID, or account only). An unauthorised account or address raises CG-DCSYNC-UNEXPECTED-255 (high, T1003.006); WRITE_DAC on the Domain-DNS class raises CG-DCSYNC-RIGHTS-255; a domain controller with no replication auditing raises CG-DCSYNC-BLIND-255. RPC auditing (Event 5712, MS-DRSR e3514235-4b06-11d1-ab04-00c04fc2dcd2 opnum 3) is preferred and needs every DC on Windows Server 2019 or newer with the October 2025 cumulative update or later; with SMB replication 5712 may lack the address, so it is joined to 4624. Directory Service Access auditing (4662) is the fallback; only Get-Changes-All and Get-Changes-In-Filtered-Set count. CyberGuard never changes audit settings or RPC filters. Reference: ASD/CISA and partners, Detecting and mitigating Active Directory compromises (last updated September 2026), DCSync section and Table 8; MITRE ATT&CK 20.0 DET0594. ATT&CK knowledge files regenerated from the local bundles with T1003.006 and DC0071. /api/dcsync-baseline with replicator proposal and decision routes and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/dcsync-baseline.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "lib/attack-detection-model.js",
+      "server.js",
+      "public/app.js",
+      "docs/knowledge/attack-v20.0-detections.json",
+      "docs/knowledge/attack-v16.1-to-v20.0.json"
+    ],
+    "tests": [
+      "tests/dcsync-baseline.test.js",
+      "tests/attack-detection-model.test.js",
+      "tests/ui-contract.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A connector that exports Events 5712, 4662 and 4624 from real domain controllers, a lab domain with SMB replication, and a network sensor decoding DRSUAPI traffic (the third DET0594 log source)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-255_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
+  },
+  "CG-256": {
+    "reason": "New lib/shadow-credentials.js and telemetry kind identity.key_credential_change. Every write to msDS-KeyCredentialLink reported by domain controller Event 5136 (Audit Directory Service Changes) is reviewed with its writer: account, logon session and source address (from the event or joined to 4624 by logon ID), domain controller, object and time. A computer writing its own key credential (Windows Hello for Business or Autopilot enrolment), msDS-Device registration objects and removals are recorded. Writers such as Entra Connect or ADFS are proposed by one administrator and approved by a second for specific object classes and addresses; no account is trusted by name pattern. Any other added key credential raises CG-SHADOWCRED-256 (high, T1556 and T1098). CyberGuard never removes key credentials. References: Elastic prebuilt rule Potential Shadow Credentials added to AD Object; ASD/CISA September 2026 update (Shadow Credentials section not read verbatim). /api/shadow-credentials with writer proposal and decision routes and a threats panel. Tests, smoke, bilingual Chromium and clean-checkout verification passed locally. CI pending.",
+    "code": [
+      "lib/shadow-credentials.js",
+      "lib/store.js",
+      "lib/domain.js",
+      "lib/attack-mapping.js",
+      "lib/attack-detection-model.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/shadow-credentials.test.js",
+      "tests/ui-contract.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Exact-source three-platform CI and bilingual Chromium.",
+      "A connector exporting Events 5136 and 4624 from real domain controllers, a verbatim review of the ASD/CISA Shadow Credentials section, and correlation of later authentication by the modified identity (for example PKINIT)."
+    ],
+    "evidence": [
+      "docs/engineering/CG-256_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }

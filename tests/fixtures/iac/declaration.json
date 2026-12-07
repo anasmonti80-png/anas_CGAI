@@ -1,0 +1,1 @@
+{ "repository_ref": "fixture/infrastructure", "commit_sha": "0123456789abcdef0123456789abcdef01234567", "checkov_version": "3.2.255", "scanned_at": "2026-12-01T10:00:00Z", "fail_on": ["CRITICAL", "HIGH"] }

@@ -1,0 +1,91 @@
+{
+ "controls": [
+  {
+   "control": "asr",
+   "platform_support": "supported",
+   "policy": {
+    "configured": true,
+    "mode": "block",
+    "source": "intune",
+    "at": "2026-11-20T00:00:00Z"
+   },
+   "enforcement_point": {
+    "evidence": "block-event",
+    "result": "blocking",
+    "at": "2026-11-29T00:00:00Z",
+    "evidence_ref": "fixture:block-event"
+   }
+  },
+  {
+   "control": "controlled-folder-access",
+   "platform_support": "supported",
+   "policy": {
+    "configured": true,
+    "mode": "block",
+    "source": "intune",
+    "at": "2026-11-20T00:00:00Z"
+   },
+   "enforcement_point": {
+    "evidence": "audit-event",
+    "result": "audit-only",
+    "at": "2026-11-29T00:00:00Z",
+    "evidence_ref": "fixture:audit-event"
+   }
+  },
+  {
+   "control": "tamper-protection",
+   "platform_support": "supported",
+   "policy": {
+    "configured": true,
+    "mode": "block",
+    "source": "intune",
+    "at": "2026-11-20T00:00:00Z"
+   },
+   "enforcement_point": null
+  },
+  {
+   "control": "edr",
+   "platform_support": "supported",
+   "policy": {
+    "configured": true,
+    "mode": "block",
+    "source": "intune",
+    "at": "2026-11-20T00:00:00Z"
+   },
+   "enforcement_point": {
+    "evidence": "platform-state",
+    "result": "not-running",
+    "at": "2026-11-29T00:00:00Z",
+    "evidence_ref": "fixture:platform-state"
+   }
+  },
+  {
+   "control": "app-control",
+   "platform_support": "supported",
+   "policy": {
+    "configured": true,
+    "mode": "block",
+    "source": "intune",
+    "at": "2026-11-20T00:00:00Z"
+   },
+   "enforcement_point": {
+    "evidence": "platform-state",
+    "result": "blocking",
+    "at": "2026-11-01T00:00:00Z",
+    "evidence_ref": "fixture:platform-state"
+   }
+  },
+  {
+   "control": "credential-guard",
+   "platform_support": "not-supported",
+   "policy": null,
+   "enforcement_point": null
+  },
+  {
+   "control": "waf",
+   "platform_support": "unknown",
+   "policy": null,
+   "enforcement_point": null
+  }
+ ]
+}

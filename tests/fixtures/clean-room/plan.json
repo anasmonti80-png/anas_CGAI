@@ -1,0 +1,119 @@
+{
+ "plan_ref": "fixture-clean-room-plan",
+ "recovery_vlan": {
+  "vlan_id": 999,
+  "routed_to_production": false,
+  "internet_egress": "allowlisted",
+  "evidence_ref": "fixture:vlan"
+ },
+ "management_network": {
+  "out_of_band": true,
+  "identity": "separate",
+  "evidence_ref": "fixture:oob"
+ },
+ "systems": [
+  {
+   "system_ref": "fixture-erp",
+   "depends_on": [
+    "fixture-dc-01",
+    "fixture-sql"
+   ],
+   "checks": {
+    "malware_scan": "passed",
+    "integrity_check": "passed",
+    "credential_rotation": "passed",
+    "patch_level": "passed"
+   },
+   "approvals": [
+    {
+     "role": "incident-commander",
+     "by_ref": "fixture-incident-commander",
+     "at": "2026-11-20T12:00:00Z"
+    },
+    {
+     "role": "system-owner",
+     "by_ref": "fixture-system-owner",
+     "at": "2026-11-20T12:00:00Z"
+    },
+    {
+     "role": "security-lead",
+     "by_ref": "fixture-security-lead",
+     "at": "2026-11-20T12:00:00Z"
+    }
+   ]
+  },
+  {
+   "system_ref": "fixture-dc-01",
+   "depends_on": [],
+   "checks": {
+    "malware_scan": "passed",
+    "integrity_check": "passed",
+    "credential_rotation": "passed",
+    "patch_level": "passed"
+   },
+   "approvals": [
+    {
+     "role": "incident-commander",
+     "by_ref": "fixture-incident-commander",
+     "at": "2026-11-20T12:00:00Z"
+    },
+    {
+     "role": "system-owner",
+     "by_ref": "fixture-system-owner",
+     "at": "2026-11-20T12:00:00Z"
+    },
+    {
+     "role": "security-lead",
+     "by_ref": "fixture-security-lead",
+     "at": "2026-11-20T12:00:00Z"
+    }
+   ]
+  },
+  {
+   "system_ref": "fixture-sql",
+   "depends_on": [
+    "fixture-dc-01"
+   ],
+   "checks": {
+    "malware_scan": "passed",
+    "integrity_check": "passed",
+    "credential_rotation": "not-done",
+    "patch_level": "passed"
+   },
+   "approvals": [
+    {
+     "role": "incident-commander",
+     "by_ref": "fixture-incident-commander",
+     "at": "2026-11-20T12:00:00Z"
+    }
+   ]
+  },
+  {
+   "system_ref": "fixture-files",
+   "depends_on": [
+    "fixture-dc-01"
+   ],
+   "checks": {
+    "malware_scan": "failed",
+    "integrity_check": "passed",
+    "credential_rotation": "passed",
+    "patch_level": "passed"
+   },
+   "approvals": []
+  }
+ ],
+ "trials": [
+  {
+   "at": "2026-09-15T00:00:00Z",
+   "result": "partial",
+   "systems_restored": 3,
+   "evidence_ref": "fixture:trial-1"
+  },
+  {
+   "at": "2026-10-20T00:00:00Z",
+   "result": "passed",
+   "systems_restored": 4,
+   "evidence_ref": "fixture:trial-2"
+  }
+ ]
+}
