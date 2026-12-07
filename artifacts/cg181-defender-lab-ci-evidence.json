@@ -1,0 +1,123 @@
+{
+  "requirement": "CG-181",
+  "scope": "Microsoft Defender Antivirus part only, on a disposable GitHub-hosted windows-latest runner (Windows Server 2025 Datacenter) destroyed after the job. Not the MDE/Entra part.",
+  "source_commit": "a1724b7",
+  "workflow_run": 47945314079,
+  "job": 147069153331,
+  "job_conclusion": "success",
+  "platform_jobs": {
+    "windows-latest": "success",
+    "ubuntu-latest": "success",
+    "macos-latest": "success"
+  },
+  "lab_before_after": {
+    "before": {
+      "at": "2026-12-07T23:35:01.0943310Z",
+      "AMServiceEnabled": true,
+      "AntivirusEnabled": true,
+      "RealTimeProtectionEnabled": false,
+      "AMRunningMode": "Normal",
+      "IsTamperProtected": false,
+      "AntivirusSignatureAge": 0,
+      "AntivirusSignatureVersion": "1.463.656.0",
+      "MAPSReporting": 0,
+      "SubmitSamplesConsent": 2,
+      "DisableRealtimeMonitoring": true
+    },
+    "after": {
+      "at": "2026-12-07T23:35:13.2181457Z",
+      "AMServiceEnabled": true,
+      "AntivirusEnabled": true,
+      "RealTimeProtectionEnabled": true,
+      "AMRunningMode": "Normal",
+      "IsTamperProtected": false,
+      "AntivirusSignatureAge": 0,
+      "AntivirusSignatureVersion": "1.463.656.0",
+      "MAPSReporting": 2,
+      "SubmitSamplesConsent": 1,
+      "DisableRealtimeMonitoring": false
+    },
+    "steps": [
+      "Set-MpPreference: ok",
+      "Update-MpSignature: ok"
+    ]
+  },
+  "result": {
+    "requirement": "CG-181",
+    "environment": "GitHub-hosted disposable windows-latest runner (destroyed after the job)",
+    "collected_at": "2026-12-07T23:35:48.997Z",
+    "lab_steps": [
+      "Set-MpPreference: ok",
+      "Update-MpSignature: ok"
+    ],
+    "before": {
+      "realtime": false,
+      "maps": 0,
+      "mode": "Normal"
+    },
+    "after": {
+      "realtime": true,
+      "maps": 2,
+      "mode": "Normal",
+      "tamper_protected": false
+    },
+    "coverage": {
+      "antivirus": {
+        "state": "reported-on",
+        "source": "Get-MpComputerStatus",
+        "detail": "Normal"
+      },
+      "realtime": {
+        "state": "reported-on",
+        "source": "Get-MpComputerStatus",
+        "detail": null
+      },
+      "signatures": {
+        "state": "reported-current",
+        "source": "Get-MpComputerStatus",
+        "detail": 0
+      },
+      "cloud": {
+        "state": "connectivity-validated",
+        "source": "Get-MpPreference (MAPSReporting); optional MpCmdRun -ValidateMapsConnection",
+        "detail": {
+          "maps_reporting": 2,
+          "connectivity": "validated"
+        }
+      },
+      "edr": {
+        "state": "sensor-stopped",
+        "sense_service": "stopped",
+        "onboarding_state": null
+      }
+    },
+    "eicar": {
+      "exclusions_covering_test_folder": 1,
+      "exclusions_lifted_during_test": 1,
+      "exclusion_path_count": 2,
+      "write_error": null,
+      "detected": true,
+      "threat_name": "Virus:DOS/EICAR_Test_File",
+      "action_success": true,
+      "file_still_present": false,
+      "removed_after_seconds": 28,
+      "threat_status_id": 3,
+      "cleaning_action_id": 2,
+      "remediation_time": "2026-12-07T23:35:48.1580000Z",
+      "detection_time": "2026-12-07T23:35:18.5730000Z"
+    },
+    "checks": {
+      "antivirus_active_normal_mode": true,
+      "realtime_on": true,
+      "signatures_current": true,
+      "maps_on_and_connection_validated": true,
+      "eicar_detected_by_defender": true,
+      "eicar_file_removed": true
+    },
+    "defender_av_part_positive": true,
+    "mde_part": "not-covered-here: needs an onboarded device, SENSE running, Entra join and a Machines API export"
+  },
+  "acceptance_effect": "Defender AV criteria positive (real-time on, MAPS validated, signatures current, EICAR detected by real-time and quarantined). CG-181 stays partially-implemented until an onboarded MDE device with SENSE running, Entra join and a Machines API export are evidenced.",
+  "recorded_by": "Claude",
+  "recorded_at": "2026-12-07"
+}
