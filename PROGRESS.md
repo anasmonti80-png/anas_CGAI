@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-210 — local engineering verified:** Central asset NAC trust evidence with 802.1X certificate, MDM and EDR results, owner context, and separate emergency review. Scoped read-only API and bilingual Network Map. Local Windows 690 passed, 0 failures, one platform skip; 247/247 smoke and bilingual Chromium passed. CI and authorized external evidence pending.
+
 - **CG-209 — local engineering verified:** Reuses the existing rule lease and connector evidence. Distinguishes reported closure within TTL, within grace, late and unverified; exposes VoIP/DNS/AD and recovery references. Local Windows 688 passed, one platform skip, no failures; 246/246 smoke and bilingual Chromium passed. Exact-source CI and external evidence pending.
 
 - **CG-208 — published verification:** Published source 455619c passed Windows, Ubuntu and macOS in CI 48811361232, with 246/246 smoke checks each and CG-208 bilingual Chromium. Authorized external evidence remains pending.

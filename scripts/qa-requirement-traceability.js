@@ -1,3 +1,4 @@
+import { nacTrustFixture } from '../tests/helpers/nac-trust-fixture.js';
 import { RuleLeases } from '../lib/rule-lease.js';
 import { addressParityFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
@@ -57,6 +58,10 @@ try{
  // CG-181 UI verification uses explicitly synthetic telemetry; real collector validation is a separate Windows CI step.
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
+  const trustAsset = {external_id:'CG210-FIXTURE',hostname:'CG210-FIXTURE',os_family:'windows',device_type:'workstation',addresses:[]};
+  app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{
+    event_id:'CG210-FIXTURE',kind:'nac.device_trust',observed_at:new Date().toISOString(),asset:trustAsset,details:nacTrustFixture
+  }]});
  {
    let fixtureClock = Date.now() - 20 * 60_000;
    const leases = new RuleLeases(app.store, { clock: () => fixtureClock, domain: app.domain });
@@ -216,6 +221,8 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await paw.waitFor();for(const phrase of ['Privileged Access Workstation Policy','Personal device','Unmanaged device','Observed policy violation','Policy block required','CG190-SIGNIN-EVIDENCE'])assert.ok((await paw.innerText()).includes(phrase),phrase);
  await page.locator('.sidebar [data-action="nav"][data-id="network-map"]').click();
  const pdnsPanel=page.locator('[data-protective-dns]');await pdnsPanel.waitFor();for(const phrase of ['CG-197','Protective DNS enforcement','Explicit block','Explicit allow','Alert only; query permitted','Reported threat intelligence','SERVFAIL','Failure without attributed policy decision','does not prove infection or blocking'])assert.ok((await pdnsPanel.innerText()).includes(phrase),phrase);
+ const nacTrust = page.locator('[data-nac-trust]');
+ await nacTrust.filter({hasText:'Review quarantine recommendation'}).waitFor();
  const segments = page.locator('[data-microsegmentation]');
  await segments.locator('summary').click();
  for (const phrase of ['Internal microsegmentation', 'Context shared between roles', 'required flow at risk', 'Default deny review', 'review in simulation', '8443', 'Outbound egress review', 'outside baseline', 'CDN', 'IDS and IPS staging review', 'block not evidenced', 'IPv4 and IPv6 policy parity', 'policy mismatch']) {
@@ -233,6 +240,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  assert.ok((await segments.innerText()).includes('خارج خط الأساس'));
  assert.ok((await segments.innerText()).includes('الحجب غير مثبت'));
  assert.ok((await segments.innerText()).includes('اختلاف بين السياستين'));
+ await nacTrust.filter({hasText:'راجع توصية العزل'}).waitFor();
  await dnsIntegrity.locator('summary').click();
  for (const phrase of ['سلامة DNS وDNSSEC', 'اختلاف الإعداد', 'تعارض مع السياسة', 'سماح من المصدر', 'DOH', 'جرد DNS المشفّر', 'نقل غير مؤكد', 'DoT']) {
    assert.ok((await dnsIntegrity.innerText()).includes(phrase), phrase);
@@ -278,5 +286,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

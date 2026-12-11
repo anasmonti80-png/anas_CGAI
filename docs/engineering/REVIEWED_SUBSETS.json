@@ -1096,5 +1096,28 @@
       "docs/engineering/CG-209_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-210": {
+    "reason": "Central asset NAC trust evidence with 802.1X certificate, MDM and EDR results, owner context, and separate emergency review. Scoped read-only API and bilingual Network Map. Local Windows 690 passed, 0 failures, one platform skip; 247/247 smoke and bilingual Chromium passed. CI and authorized external evidence pending.",
+    "code": [
+      "lib/nac-policy.js",
+      "lib/domain.js",
+      "server.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/nac-device-trust.test.js",
+      "tests/access-scope.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Published source CI.",
+      "Authorized NAC device certificate, MDM and EDR evidence and separately reviewed emergency exception."
+    ],
+    "evidence": [
+      "docs/engineering/CG-210_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

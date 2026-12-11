@@ -494,7 +494,36 @@ function nacPosturePanel(d){const o=d.observed;
     ${table([tr('الموقع','Site'),tr('الدرجة','Score'),tr('المستخدم/الجهاز','User / device'),tr('الأجهزة الجديدة/الضيوف/غير المُدارة','New / guest / unmanaged'),tr('الملاحظات','Findings')],d.items.map(x=>[h(x.site),`<strong>${x.score}</strong>/100`,`<span class="mono">${h(x.user_authentication)} / ${h(x.device_authentication)}</span>`,`<span class="mono">${h(x.unknown_devices)} / ${h(x.guest.network)} / ${h(x.unmanaged_devices)}</span>`,x.findings.map(f=>`<div>${pill(f.severity)} ${h(tr(f.title_ar,f.title))}</div>`).join('')||tr('لا ملاحظات','No findings')]),tr('لا توجد سياسة NAC مصرح بها لأي موقع.','No NAC policy declared for any site.'),{total:d.items.length,limit:d.items.length,offset:0})}
     ${d.sites_without_policy.length?`<p class="form-note">${tr('مواقع بلا سياسة NAC','Sites without a NAC policy')}: ${h(d.sites_without_policy.join(tr('، ',', ')))}</p>`:''}
   </div></section>`;}
-const nacNetworkView=visibilityGapsView;visibilityGapsView=async()=>{const [base,d]=await Promise.all([nacNetworkView(),api('/api/nac-posture')]);return base+nacPosturePanel(d);};
+function nacTrustPanel(report) {
+  if (!report) return '';
+  const choices = {
+    'stale-evidence': tr('دليل قديم أو ملغى','Stale or revoked evidence'),
+    'review-evidence': tr('راجع الأدلة','Review evidence'),
+    'emergency-exception-review': tr('مراجعة استثناء الطوارئ','Review emergency exception'),
+    'critical-owner-review': tr('راجع مالك الأصل الحرج','Review with critical asset owner'),
+    'review-quarantine': tr('راجع توصية العزل','Review quarantine recommendation'),
+    'reported-signals-pass': tr('الإشارات سليمة حسب البلاغ','Source-reported signals passed'),
+    pass:tr('ناجح','Pass'),fail:tr('فشل','Fail'),unknown:tr('غير معروف','Unknown')
+  };
+  const val = key => h(choices[key] || key || '—');
+  const rows = report.items.map(row => {
+    const e = row.evidence;
+    return [button('asset',h(row.asset_id.slice(0,8)),row.asset_id,'text-button'),
+      val(e?.certificate) + ' / ' + val(e?.mdm) + ' / ' + val(e?.edr), h(e?.owner_ref || '—'),
+      val(row.recommendation) + (e?.emergency ? ' · ' + h(e.emergency.ticket_ref) : ''),h(e?.evidence_ref || '—')];
+  });
+  return '<section class="panel" data-nac-trust><div class="panel-head"><h2>CG-210 · ' +
+    tr('إشارات ثقة الجهاز من NAC','NAC device trust signals') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('قراءة الأدلة للمراجعة فقط. إشارات الجهاز وسياق المالك يوجهان التوصية.',
+      'Evidence is read-only. Device signals and owner context guide the recommendation.') + '</p>' +
+    table([tr('الجهاز','Device'),'802.1X / MDM / EDR',tr('المالك','Owner'),tr('التوصية','Recommendation'),
+      tr('الدليل','Evidence')],rows,tr('لا توجد أدلة NAC','No NAC evidence'),report) + '</div></section>';
+}
+const nacNetworkView=visibilityGapsView;
+visibilityGapsView=async()=>{
+ const [base,policy,trust]=await Promise.all([nacNetworkView(),api('/api/nac-posture'),optionalApi('/api/network-nac-trust')]);
+ return base+nacPosturePanel(policy)+nacTrustPanel(trust);
+};
 function networkCorrelationPanel(d){const sn={dns:'DNS',tls:'TLS',proxy:tr('الوكيل','Proxy'),flow:tr('التدفقات','Flows'),ids:'IDS'},an={'ids-alert':tr('تنبيه IDS','IDS alert'),'algorithm-like-domain':tr('نطاق يشبه المولّد آليًا','Algorithm-like domain'),'proxy-blocked':tr('حظر الوكيل','Proxy block'),'tls-without-server-name':tr('TLS بلا اسم خادم','TLS without server name')};
   return `<div class="divider"></div><section class="panel" data-network-correlation><div class="panel-head"><h2>${tr('ربط التهديدات الشبكية عبر المصادر','Network threat correlation across sources')} · CG-099</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     <p class="secondary">${d.sources_present.map(s=>`${sn[s.source]}: ${s.present?s.records:tr('غير متاح','absent')}`).join(' · ')}</p>

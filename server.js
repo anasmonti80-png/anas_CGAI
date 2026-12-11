@@ -570,6 +570,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/ot-safety/approvals'&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);return send(res,201,otSafety.approve(user.id,await body(req)));}
       if(p==='/api/network-correlation'&&method==='GET') return send(res,200,domain.networkCorrelation());
       if(p==='/api/multi-signal-correlation'&&method==='GET') return send(res,200,domain.multiSignalCorrelation());
+      if (p === '/api/network-nac-trust' && method === 'GET') {
+        auth.require(user, ['admin', 'analyst']);
+        fail(!scope.restricted && scope.domains.includes('*'), 403, 'nac_trust_full_scope_required');
+        return send(res, 200, domain.nacDeviceTrust(page(url.searchParams)));
+      }
       if(p==='/api/nac-posture'&&method==='GET') return send(res,200,domain.nacPosture());
       if(p==='/api/network-posture'&&method==='GET') return send(res,200,domain.networkPosture());
       if(p==='/api/mobile-coverage'&&method==='GET') return send(res,200,domain.mobileCoverage());

@@ -43,6 +43,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Reuses the existing rule lease and connector evidence. Distinguishes reported closure within TTL, within grace, late and unverified; exposes VoIP/DNS/AD and recovery references. Local Windows 688 passed, one platform skip, no failures; 246/246 smoke and bilingual Chromium passed. Exact-source CI and external evidence pending. See docs/engineering/CG-209_CHECKPOINT_AR.md.
 - Published source 455619c passed Windows, Ubuntu and macOS in CI 48811361232, with 246/246 smoke checks each and CG-208 bilingual Chromium. Authorized external evidence remains pending.
 
+## CG-210 engineering checkpoint (2026-12-11)
+- Central asset NAC trust evidence with 802.1X certificate, MDM and EDR results, owner context, and separate emergency review. Scoped read-only API and bilingual Network Map. Local Windows 690 passed, 0 failures, one platform skip; 247/247 smoke and bilingual Chromium passed. CI and authorized external evidence pending. See docs/engineering/CG-210_CHECKPOINT_AR.md.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -130,7 +133,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Verify CG-209 published CI, then continue CG-210 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Verify published CI for CG-209 and CG-210, then continue CG-211 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

@@ -1,3 +1,4 @@
+import { nacTrustFixture } from '../tests/helpers/nac-trust-fixture.js';
 import { addressParityFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
@@ -148,6 +149,17 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
       report?.address_parity.items[0].status === 'policy-mismatch' && !report.address_parity.enforcement_verified);
   } catch (error) {
     check('CG-203 microsegmentation evidence and read-only business flow impact', false, String(error.code || error.message).slice(0, 150));
+  }
+  try {
+  const trustAsset = {external_id:'CG210-FIXTURE',hostname:'CG210-FIXTURE',os_family:'windows',device_type:'workstation',addresses:[]};
+  app.domain.ingest(admin,source.id,{schema_version:'cg.telemetry/1',events:[{
+    event_id:'CG210-FIXTURE',kind:'nac.device_trust',observed_at:new Date().toISOString(),asset:trustAsset,details:nacTrustFixture
+  }]});
+    const trust=await req('/api/network-nac-trust');
+    check('CG-210 evaluates device trust without executing quarantine',trust.status===200 &&
+      trust.json?.items?.[0]?.recommendation==='review-quarantine' && !trust.json.items[0].execution_allowed);
+  } catch(error) {
+    check('CG-210 evaluates device trust without executing quarantine',false,String(error.code||error.message).slice(0,150));
   }
   // Every read API and every list must answer 200 with JSON.
   const routes = [...fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8').matchAll(/p==='(\/api\/[a-z0-9/-]+)'&&method==='GET'/g)].map(m => m[1]).filter(p => !p.startsWith('/api/sso/'));
