@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-208 — local engineering verified:** Offline paired IPv4/IPv6 intent evidence, dual-stack coverage and explicit RA Guard/Neighbor Discovery states. Local 687 passed, 0 failed, 1 platform-only skip; 246/246 smoke and bilingual Chromium passed. No effective enforcement claim. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md.
+
 - **CG-181 clock validation (2026-12-11):** Reused the application clock when validating Windows portal evidence. Focused 9/9 and full Windows 685 pass, 0 fail, 1 Linux-only skip. CI 48808982428 passed all three platforms and the new test on each. No authorized enrolled Windows endpoint or matching Machines export available. No new acceptance.
 
 - **2026-12-11 CG-101..CG-180 evidence audit:** 284 references matched 274 executed passing named tests across 80 IDs. Corrected references for CG-111 and CG-180. Full verification 684 passed, 0 failed, 1 platform-specific skip. See artifacts/cg101-180-reference-audit-2026-12-11.json. No acceptance promoted.

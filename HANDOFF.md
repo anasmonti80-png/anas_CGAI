@@ -35,6 +35,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-181 timestamp validation (2026-12-11)
 - Portal timestamps now use the same clock as Windows telemetry. The regression failed before the fix and passed after it. Targeted 9/9; Windows full verification 685 passed, 0 failed, 1 Linux-only skip. CI 48808982428 passed on Windows, Ubuntu and macOS; the new clock regression passed on all three and smoke passed 245/245 each. Current host is not Entra joined and its SENSE service is stopped. Authorized lab evidence remains required.
 
+## CG-208 engineering checkpoint (2026-12-11)
+- Offline paired IPv4/IPv6 intent evidence, dual-stack coverage and explicit RA Guard/Neighbor Discovery states. Local 687 passed, 0 failed, 1 platform-only skip; 246/246 smoke and bilingual Chromium passed. No effective enforcement claim. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md.
+- Owner asked to continue engineering. Keep CG-181 as the earliest open acceptance blocker and preserve all incomplete acceptance states.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -122,7 +126,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Verify the 2026-12-05 recovery checkpoint on the newly published exact source. Continue prior-requirement audits and obtain authorized CG-181 evidence before progressing. CG-208 is the next unimplemented engineering number, but is not authorized to bypass earlier incomplete acceptance under the latest owner instruction.
+1. Verify CG-208 published CI, then continue CG-209 engineering. Keep full acceptance in sequence and collect authorized CG-181 lab evidence.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 

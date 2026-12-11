@@ -1055,5 +1055,26 @@
       "docs/engineering/CG-207_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-208": {
+    "reason": "Offline paired IPv4/IPv6 intent evidence, dual-stack coverage and explicit RA Guard/Neighbor Discovery states. Local 687 passed, 0 failed, 1 platform-only skip; 246/246 smoke and bilingual Chromium passed. No effective enforcement claim. CI and external evidence pending.",
+    "code": [
+      "lib/microsegmentation.js",
+      "scripts/microsegmentation.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/microsegmentation.test.js",
+      "scripts/smoke.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Published source CI.",
+      "Authorized dual-stack policy exports and actual RA Guard and Neighbor Discovery evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-208_CHECKPOINT_AR.md",
+      "artifacts/verification.json"
+    ]
   }
 }

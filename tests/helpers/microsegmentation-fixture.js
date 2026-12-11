@@ -55,3 +55,14 @@ export function ipsTrialFixture(at) {
   }];
   return data;
 }
+
+export function addressParityFixture(at) {
+  const data = ipsTrialFixture(at);
+  data.address_parity = [{
+    zone_sha256: data.zones[0].zone_sha256, stack: 'dual', ipv4_coverage: 'collected',
+    ipv6_coverage: 'collected', ra_guard: 'unsupported', neighbor_discovery: 'reported-enforced',
+    evidence_sha256: hash('8'),
+    rules: [{ intent_sha256: hash('1'), ipv4: 'deny', ipv6: 'allow', evidence_sha256: hash('3') }]
+  }];
+  return data;
+}

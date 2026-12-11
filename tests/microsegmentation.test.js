@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessMicrosegmentation, normalizeMicrosegmentation } from '../lib/microsegmentation.js';
-import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture } from './helpers/microsegmentation-fixture.js';
+import { microsegmentationFixture, defaultDenyFixture, egressFixture, ipsTrialFixture, addressParityFixture } from './helpers/microsegmentation-fixture.js';
 
 const at = new Date().toISOString();
 const normalize = data => normalizeMicrosegmentation(data, at);
@@ -104,4 +104,23 @@ test('CG-207 accepts only independently referenced inline block evidence bound t
   assert.throws(() => normalize(data), /microsegmentation_ips_independent_receipt_required/);
   trial.ips_receipt.evidence_sha256 = '3'.repeat(64);
   assert.equal(assessMicrosegmentation(normalize(data)).ips_trials.items[0].block_evidence, 'inline-block-reported');
+});
+
+test('CG-208 compares dual-stack decisions without claiming enforcement and surfaces unsupported controls', () => {
+  const report = assessMicrosegmentation(normalize(addressParityFixture(at))).address_parity;
+  assert.equal(report.items[0].status, 'policy-mismatch');
+  assert.equal(report.items[0].rules[0].comparison, 'reported-mismatch');
+  assert.equal(report.items[0].ipv6_controls_review, true);
+  assert.equal(report.enforcement_verified, false);
+});
+
+test('CG-208 missing IPv6 coverage cannot declare parity and evidence must bind to an existing zone', () => {
+  const data = addressParityFixture(at), zone = data.address_parity[0];
+  zone.ipv6_coverage = 'unavailable';
+  assert.throws(() => normalize(data), /address_parity_coverage_conflict/);
+  zone.rules[0].ipv6 = 'unknown';
+  assert.equal(assessMicrosegmentation(normalize(data)).address_parity.items[0].status, 'coverage-incomplete');
+  zone.zone_sha256 = '0'.repeat(64);
+  assert.throws(() => normalize(data), /address_parity_unknown_zone/);
+  assert.deepEqual(assessMicrosegmentation(normalize(addressParityFixture(at)), {stale:true}).address_parity.items, []);
 });

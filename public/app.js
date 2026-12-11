@@ -1590,6 +1590,27 @@ function ipsTrialEvidence(report, ref) {
         lab(row.block_evidence) + ' · ' + ref(row.ips_receipt?.evidence_sha256)
       ])) : '') + '</section>';
 }
+function addressParityEvidence(report, ref) {
+  const labels = {
+    'not-collected': 'لم يُجمع', 'stale-or-revoked': 'قديم أو ملغى', 'source-reported': 'مبلّغ عنه من المصدر',
+    'coverage-incomplete': 'التغطية ناقصة', 'reported-parity': 'تكافؤ بحسب المصدر', 'policy-mismatch': 'اختلاف بين السياستين',
+    'reported-match': 'تطابق بحسب المصدر', 'reported-mismatch': 'اختلاف بحسب المصدر',
+    uncompared: 'لم تتم المقارنة', collected: 'مجمّع', partial: 'جزئي', unavailable: 'غير متوفر',
+    dual: 'مزدوج', 'ipv4-only': 'IPv4 فقط', 'ipv6-only': 'IPv6 فقط', unknown: 'غير معروف',
+    allow: 'سماح', deny: 'منع', 'reported-enforced': 'مطبّق بحسب المصدر', 'reported-off': 'معطّل بحسب المصدر',
+    unsupported: 'غير مدعوم'
+  };
+  const lab = key => h(tr(labels[key] || key, key.replaceAll('-', ' ')));
+  return '<section data-address-parity><h3>CG-208 · ' + tr('تكافؤ حماية IPv4 وIPv6', 'IPv4 and IPv6 policy parity') + '</h3><p>' +
+    lab(report.state) + '</p><p class="hint">' + tr('المقارنة تخص الأدلة المستوردة. نقص تغطية IPv6 يبقى ظاهرًا.',
+      'Comparison uses imported evidence. Missing IPv6 coverage stays visible.') + '</p>' +
+    report.items.map(zone => '<div><p>' + ref(zone.zone_sha256) + ' · ' + lab(zone.stack) + ' · ' + lab(zone.status) +
+      ' · IPv4 ' + lab(zone.ipv4_coverage) + ' / IPv6 ' + lab(zone.ipv6_coverage) + ' · ' + ref(zone.evidence_sha256) +
+      '</p><p>RA Guard: ' + lab(zone.ra_guard) + ' / Neighbor Discovery: ' + lab(zone.neighbor_discovery) + '</p>' +
+      (zone.rules.length ? dnsEvidenceTable([tr('مرجع السياسة','Policy intent'), 'IPv4', 'IPv6', tr('المقارنة','Comparison'), tr('الدليل','Evidence')],
+        zone.rules.map(row => [ref(row.intent_sha256), lab(row.ipv4), lab(row.ipv6), lab(row.comparison), ref(row.evidence_sha256)])) : '') +
+      '</div>').join('') + '</section>';
+}
 function microsegmentationPanel(result) {
   if (!result) return '';
   const labels = {
@@ -1613,7 +1634,7 @@ function microsegmentationPanel(result) {
       item.flows.map(flow => [lab(flow.from_role) + ' / ' + lab(flow.to_role), ref(flow.service_sha256),
         lab(flow.policy) + ' / ' + lab(flow.proposed?.decision), h(String(flow.observed_count)),
         lab(flow.change_impact) + (flow.policy_review ? ' · ' + tr('راجع السماح الحالي', 'Review current allow') : ''),
-        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + '</details>');
+        ref(flow.evidence_sha256)])) + defaultDenyEvidence(item.default_deny, ref) + outboundEgressEvidence(item.egress, ref) + ipsTrialEvidence(item.ips_trials, ref) + addressParityEvidence(item.address_parity, ref) + '</details>');
   return '<section class="panel" data-microsegmentation><div class="panel-head"><h2>CG-203 · ' +
     tr('فصل القطاعات الداخلية', 'Internal microsegmentation') + '</h2></div><div class="panel-body"><p class="hint">' +
     tr('تقييم مبني على السياسة والرصد المصدّرين. راجع تدفقات العمل المتأثرة قبل أي تغيير.',

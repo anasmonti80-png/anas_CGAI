@@ -1,4 +1,4 @@
-import { ipsTrialFixture } from '../tests/helpers/microsegmentation-fixture.js';
+import { addressParityFixture } from '../tests/helpers/microsegmentation-fixture.js';
 import { secureAdminFixture } from '../tests/helpers/browser-posture-fixture.js';
 import { phishingExposureFixture } from '../tests/helpers/phishing-exposure-fixture.js';
 import { mailGuardFixture } from '../tests/helpers/mail-guard-fixture.js';
@@ -129,7 +129,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
   }
   try {
     const input = path.join(work, 'cg203.json');
-    fs.writeFileSync(input, JSON.stringify(ipsTrialFixture(new Date().toISOString())));
+    fs.writeFileSync(input, JSON.stringify(addressParityFixture(new Date().toISOString())));
     const file = run('microsegmentation', ['--input', input]);
     const imported = app.domain.ingest(admin, source.id, JSON.parse(fs.readFileSync(file, 'utf8')));
     const read = await req('/api/network-microsegmentation');
@@ -144,6 +144,8 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
     check('CG-207 IDS trial staging distinguishes unproven IPS blocking',
       report?.ips_trials.items[0].recommendation === 'review-limited-ips-pilot' &&
       report.ips_trials.items[0].block_evidence === 'block-not-evidenced' && !report.ips_trials.execution_allowed);
+    check('CG-208 records IPv4 and IPv6 mismatch without claiming enforcement',
+      report?.address_parity.items[0].status === 'policy-mismatch' && !report.address_parity.enforcement_verified);
   } catch (error) {
     check('CG-203 microsegmentation evidence and read-only business flow impact', false, String(error.code || error.message).slice(0, 150));
   }
