@@ -82,6 +82,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Signed Stable/Canary manifest and offline update/rollback preflight. Verifies Ed25519 signature, channel, component, package and attestation file digests, and exact rollback from current to recorded previous version. Local 706 passed, zero failed, one platform skip; 249/249 smoke. Actual rollout and provenance issuer validation remain open. CG-218 published CI 48833102066 succeeded.
 - Audited test references for all 1,440 registered IDs and corrected shortened references to actual passed test titles. See artifacts/cg001-1440-reference-audit-2026-12-11.json. A passing reference does not promote an ID. The separate evidence and platform-only skip are explicit.
 
+## CG-221 engineering checkpoint (2026-12-11)
+- Offline dependency review accepts version-specific PURL evidence, tracks policy, maintenance, cadence, advisories and license/redistribution review. Holds incomplete, stale or wrong-version evidence. Local 708 passed, zero failed, one Linux-only skip; 249/249 smoke. Actual dependency and redistribution evidence remains open. CG-219 and CG-220 exact-source Actions 48833590350 and 48834574842 succeeded.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -169,7 +172,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-221 engineering. Check published CG-219/220 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-222 engineering. Check published CG-221 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -182,6 +185,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-221 version-bound OSS maintenance, advisory and licensing evidence preflight. | current checkpoint |
 | 2026-12-11 | Codex | CG-220 signed update/rollback preflight plus the complete reference audit over CG-001..CG-1440. | current checkpoint |
 | 2026-12-11 | Codex | CG-219 scanner recovery evidence review, tests and CLI. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-218 Trivy/SBOM evidence minimization and CG-201..CG-300 batch audit. | current checkpoint |

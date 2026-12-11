@@ -1189,5 +1189,12 @@
     "tests": ["tests/update-channel.test.js"],
     "remaining": ["Published source CI and authorized rollout, provenance issuer validation and actual rollback evidence."],
     "evidence": ["docs/engineering/CG-220_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-221": {
+    "reason": "Offline review of exact dependency versions, security policy, maintenance, advisories, cadence and license evidence.",
+    "code": ["lib/dependency-review.js", "scripts/dependency-review.js"],
+    "tests": ["tests/dependency-review.test.js"],
+    "remaining": ["Authorized actual release inventory and approved redistribution evidence."],
+    "evidence": ["docs/engineering/CG-221_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
