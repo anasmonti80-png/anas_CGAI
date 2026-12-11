@@ -337,11 +337,20 @@ test('backup security keeps multiple separated copies, platform immutability, ch
   const repository_access={granted_at:'2026-11-11T08:00:00Z',expires_at:'2026-11-11T10:00:00Z',closed_at:'2026-11-11T09:30:00Z',
     approval_ref:'SYNTHETIC-APPROVAL',evidence_ref:'SYNTHETIC-224-ACCESS'};
   const survivability={restores:[restore],repository_access};
+  const data_integrity={snapshots:[{copy_id:'offline',snapshot_at:'2026-11-10T08:00:00Z',artifact_sha256:'b'.repeat(64),
+    checksum:'failed',signature:'matched',object_lock:'compliance',evidence_ref:'SYNTH-228-ARCHIVE'}],
+    key_changes:[{changed_at:'2026-11-11T07:00:00Z',action:'rotated',previous_ref_sha256:'c'.repeat(64),
+      next_ref_sha256:'d'.repeat(64),evidence_ref:'SYNTH-228-KEY-CHANGE'}]};
   assert.throws(()=>ingest([event('backup-224-wrong-copy','resilience.backup_security',
     {...details,survivability:{...survivability,restores:[{...restore,copy_id:'other'}]}})]),/invalid_backup_restore_copy/);
   advance(1);ingest([event('backup-224','resilience.backup_security',{...details,survivability})]);
   const assessment=d.backupSecurity().items[0].survivability_assessment;
   assert.equal(assessment.protected_restore_reported,true);
+  advance(1);ingest([event('backup-228','resilience.backup_security',{...details,survivability,data_integrity})]);
+  const integrity=d.backupSecurity().items[0].integrity_review;
+  assert.equal(integrity.snapshots[0].object_lock,'compliance');
+  assert.equal(integrity.snapshots[0].checksum,'failed');assert.equal(integrity.restoration_verified,false);
+  assert.equal(d.backupSecurity().items[0].survivability_assessment.protected_restore_reported,false);
   assert.equal(assessment.recovery_validated,false);
   assert.equal(assessment.copies[0].restore_state,'job-only');
   advance(120000);

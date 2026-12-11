@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {backupManifestPayload,verifyBackupDigest} from '../lib/backup-integrity.js';
+
+test('CG-228 verifies signed backup metadata and the actual file while keeping restoration unverified',t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cg228-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=name=>path.join(dir,name);
+  const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+  const pub=publicKey.export({type:'spki',format:'pem'});
+  const contents='non-sensitive synthetic backup';
+  const artifact_sha256=createHash('sha256').update(contents).digest('hex');
+  const manifest={copy_id:'synthetic-snapshot',snapshot_at:'2026-01-01T00:00:00.000Z',artifact_sha256};
+  const signature=sign(null,backupManifestPayload(manifest),privateKey).toString('base64');
+  fs.writeFileSync(file('artifact'),contents);
+  fs.writeFileSync(file('pub.pem'),pub);fs.writeFileSync(file('proof.json'),JSON.stringify({manifest,signature}));
+  const script=fileURLToPath(new URL('../scripts/verify-backup-digest.js',import.meta.url));
+  const run=()=>spawnSync(process.execPath,[script,file('artifact'),file('proof.json'),file('pub.pem')],{encoding:'utf8'});
+  const result=run();
+  assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).restoration_verified,false);
+  fs.writeFileSync(file('artifact'),'changed bytes');
+  const mismatch=run();assert.equal(mismatch.status,3);
+  assert.equal(JSON.parse(mismatch.stdout).checksum_matches,false);
+  assert.equal(verifyBackupDigest({manifest:{...manifest,copy_id:'different'},signature,publicKey:pub,observedDigest:artifact_sha256}).signature_verified,false);
+});

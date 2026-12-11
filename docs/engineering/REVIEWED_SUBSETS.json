@@ -1238,5 +1238,12 @@
     "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized real clean-room exercise, network isolation and approval evidence."],
     "evidence": ["docs/engineering/CG-227_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-228": {
+    "reason": "Local signed backup file verification and source-reported snapshot, Object Lock and key-change evidence, with restore contradictions flagged.",
+    "code": ["lib/backup-integrity.js", "scripts/verify-backup-digest.js", "lib/backup-survivability.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/backup-integrity.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized real backup manifests, provider lock and key-change exports, and recovery validation."],
+    "evidence": ["docs/engineering/CG-228_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

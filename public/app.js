@@ -105,10 +105,29 @@ function backupSurvivabilityPanel(d){
     <div class="panel-body">${table([tr('مجموعة النسخ','Backup set'),tr('النسخ ودليل الاستعادة','Copies and restore evidence'),tr('دورة الوصول','Access lifecycle')],
       d.items.filter(row=>row.survivability_assessment).map(row=>[h(row.backup_set_id),
         row.survivability_assessment.copies.map(c=>`<div>${h(c.copy_id)} · ${h(states[c.restore_state])} · ${c.protection_reported?
-          tr('حماية مبلّغ عنها','Protection reported'):tr('الحماية تحتاج دليلًا','Protection evidence needed')}${c.evidence_ref?` <span class="secondary">${h(c.evidence_ref)}</span>`:''}</div>`).join(''),
+          tr('حماية مبلّغ عنها','Protection reported'):tr('الحماية تحتاج دليلًا','Protection evidence needed')}${c.integrity_conflict?
+          ` · ${tr('دليل السلامة متعارض','Conflicting integrity evidence')}`:''}${c.evidence_ref?` <span class="secondary">${h(c.evidence_ref)}</span>`:''}</div>`).join(''),
         h(states[row.survivability_assessment.access_state])]),tr('لا يوجد سجل نسخ احتياطية','No backup records'))}</div></section>`;
 }
-riskRegisterView=async()=>{const [base,backups]=await Promise.all([riskRegisterControlsView(),api('/api/backup-security?limit=100')]);return base+backupSecurityPanel(backups)+backupSurvivabilityPanel(backups);};
+function backupIntegrityPanel(d){
+  const checks={matched:tr('مطابق','Matched'),failed:tr('فشل','Failed'),'not-tested':tr('لم يُختبر','Not tested')};
+  const locks={compliance:tr('قفل امتثال','Compliance lock'),governance:tr('قفل حوكمة','Governance lock'),
+    'not-enabled':tr('القفل معطل','Lock disabled'),unknown:tr('القفل غير معروف','Lock unknown')};
+  const actions={rotated:tr('دُوّر المفتاح','Key rotated'),disabled:tr('عُطّل المفتاح','Key disabled'),
+    're-enabled':tr('أُعيد تفعيل المفتاح','Key re-enabled'),changed:tr('تغيّر المفتاح','Key changed')};
+  return `<section class="panel" data-backup-integrity><div class="panel-head"><h2>CG-228 · ${tr('سلامة النسخ وتاريخ المفاتيح','Backup integrity and key history')}</h2></div>
+    <div class="panel-body"><p>${tr('القفل يحمي النسخة المحفوظة. سلامة محتواها وقابلية الاستعادة تحتاجان أدلة مستقلة.',
+      'A lock protects the archived copy. Content integrity and restoration require separate evidence.')}</p>
+    ${table([tr('مجموعة النسخ','Backup set'),tr('البصمة والتوقيع والقفل','Checksum, signature and lock'),tr('تاريخ تغييرات المفاتيح','Key change history')],
+      d.items.filter(row=>row.integrity_review).map(row=>{
+        const integrity=row.integrity_review;
+        return [h(row.backup_set_id),integrity.snapshots.map(s=>`<div>${h(s.copy_id)} · ${h(date(s.snapshot_at))} · ${h(locks[s.object_lock])}
+          <div class="secondary">${tr('البصمة','Checksum')} ${h(checks[s.checksum])} · ${tr('التوقيع','Signature')} ${h(checks[s.signature])} · ${h(s.evidence_ref)}</div></div>`).join('')||
+          (integrity.state==='stale-or-revoked'?tr('مصدر قديم أو ملغى','Stale or revoked source'):tr('لا يوجد دليل حديث','No current evidence')),
+          integrity.key_changes.map(k=>`<div>${h(actions[k.action])} · ${h(date(k.changed_at))} · ${h(k.evidence_ref)}</div>`).join('')||'—'];
+      }),tr('لا توجد سجلات نسخ','No backup records'))}</div></section>`;
+}
+riskRegisterView=async()=>{const [base,backups]=await Promise.all([riskRegisterControlsView(),api('/api/backup-security?limit=100')]);return base+backupSecurityPanel(backups)+backupSurvivabilityPanel(backups)+backupIntegrityPanel(backups);};
 function restoreReadinessPanel(d){return `<div class="divider"></div><section class="panel"><div class="panel-head"><h2>${tr('جاهزية الاستعادة','Restore readiness')}</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar||d.claim,d.claim))}</div>${table([tr('الخدمة والمالك','Service / owner'),tr('وجود النسخة والجاهزية','Backup presence / readiness'),tr('RPO المستهدف والمقاس','Target / measured RPO'),tr('RTO المستهدف والمقاس','Target / measured RTO'),tr('سلامة النسخة','Backup integrity'),tr('اختبار الاستعادة الدوري','Periodic restore test'),tr('الدليل','Evidence')],d.items.map(item=>[`${button('asset',h(item.service.name),item.asset.id,'text-button')}<div class="secondary mono">${h(item.service.service_id)} · ${h(item.service.owner_id)}</div>`,`${pill(item.backup_presence)} ${pill(item.recoverability_state)}`,`${item.objectives.rpo_minutes} ${tr('دقيقة','min')}<div class="secondary">${item.rpo_actual_minutes===null?'—':`${item.rpo_actual_minutes} ${tr('دقيقة','min')}`}</div>`,`${item.objectives.rto_minutes} ${tr('دقيقة','min')}<div class="secondary">${item.rto_actual_minutes===null?'—':`${item.rto_actual_minutes} ${tr('دقيقة','min')}`}</div>`,`${pill(item.integrity.status)}<div class="secondary">${item.integrity.checked_at?h(date(item.integrity.checked_at)):'—'}</div>`,`${pill(item.latest_test.status)} ${h(item.latest_test.scope)}<div class="secondary">${item.latest_test.executed_at?h(date(item.latest_test.executed_at)):tr('لم يُنفذ','Not run')} · ${item.schedule.frequency_days} ${tr('يومًا','days')}</div><div class="secondary">${tr('الاستحقاق التالي','Next due')}: ${h(date(item.schedule.next_due_at))}</div>`,`${h(item.latest_test.evidence_ref||tr('لا دليل اختبار','No test evidence'))}<br>${h(item.integrity.evidence_ref||tr('لا دليل سلامة','No integrity evidence'))}<br>${button('event',tr('دليل جاهزية الاستعادة','Restore-readiness evidence'),item.event_id,'text-button')}`]),tr('لا توجد سجلات جاهزية استعادة','No restore-readiness records'),d)}</div></section>`;}
 const riskRegisterBackupView=riskRegisterView;
 function recoveryDrillPanel(d){

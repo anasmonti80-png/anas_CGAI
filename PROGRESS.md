@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-228 — local engineering verified:** Signed backup digest verification and snapshot lock/key-change evidence; conflicting integrity and restore reports are separated. CG-226 and CG-227 published CI succeeded.
+
 - **CG-227 — local engineering verified:** Clean-room network and exercise evidence, independent approval, and early-reconnection review. Authorized lab and actual approval evidence remain open.
 
 - **CG-226 — local engineering verified:** Early ransomware signal correlation for the same asset and time window, with evidence links and no automatic isolation. External evidence remains open.
