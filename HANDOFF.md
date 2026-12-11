@@ -103,6 +103,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Bounded same-device ransomware signal correlation using file bursts, nearby protection/service events, reported shadow copy loss and defensive traffic evidence. Stale, revoked, other-host and authorized change data are guarded; output is for review with no automatic isolation. Authorized exercised telemetry remains open.
 - The full local batch with Chromium and audit took 30.9 seconds after single-process syntax parsing, versus 50.5 seconds before that change. 710 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. 239 of 1440 IDs had a linked local pass, with 181 accepted, 60 partial and 1199 planned.
 
+## CG-227 engineering checkpoint (2026-12-12)
+- Clean-room recovery reports separate VLANs, exercise checks and independent approval; a reported early reconnection is flagged. No network changes are executed. Local full verification and bilingual Chromium; authorized test-lab and approval evidence remain open.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -190,7 +193,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-227 engineering. Check published CG-225 and CG-226 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-228 engineering. Check published CG-225 through CG-227 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -203,6 +206,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-12 | Codex | CG-227 clean-room recovery evidence and approval review in Reports. | current checkpoint |
 | 2026-12-12 | Codex | CG-226 bounded same-asset early ransomware hints with bilingual evidence presentation. | current checkpoint |
 | 2026-12-12 | Codex | CG-225 drill evidence, chronological validation, bilingual Reports and parallel verification command. | current checkpoint |
 | 2026-12-11 | Codex | CG-224 copy-specific restore evidence and repository access lifecycle with bilingual verification. | current checkpoint |

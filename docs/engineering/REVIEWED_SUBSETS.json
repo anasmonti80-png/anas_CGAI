@@ -1231,5 +1231,12 @@
     "tests": ["tests/ransomware-correlation.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized exercised endpoint and network telemetry."],
     "evidence": ["docs/engineering/CG-226_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-227": {
+    "reason": "Clean-room VLAN and alternate management evidence, restoration exercise checks and independent approval review.",
+    "code": ["lib/clean-room-recovery.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized real clean-room exercise, network isolation and approval evidence."],
+    "evidence": ["docs/engineering/CG-227_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

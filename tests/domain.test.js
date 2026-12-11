@@ -375,6 +375,21 @@ test('incident recovery enforces containment, identity configuration and device 
   const complete={...base,identity_recovery:done('SYNTHETIC-IDENTITY-080'),configuration_recovery:done('SYNTHETIC-CONFIG-080'),device_recovery:done('SYNTHETIC-DEVICE-080'),threat_clearance:{...done('SYNTHETIC-CLEAR-080'),findings_remaining:0},reconnection:{...done('SYNTHETIC-RECONNECT-080'),approved_by:'recovery-approver',approved_at:'2026-11-11T03:00:00.000Z'}};advance(1);ingest([event('recovery-2','resilience.incident_recovery',complete,{device_type:'server'})]);rows=d.incidentRecovery({q:'INCIDENT-080'});assert.equal(rows.items[0].workflow_state,'reconnected');assert.equal(rows.items[0].reconnection.approved_by,'recovery-approver');
   assert.throws(()=>ingest([event('bad-reconnect','resilience.incident_recovery',{...base,reconnection:{...done('EARLY-RECONNECT'),approved_by:'approver',approved_at:'2026-11-11T03:00:00.000Z'}})]),/reconnection_requires_completed_threat_clearance/);
   assert.throws(()=>ingest([event('bad-clearance','resilience.incident_recovery',{...complete,threat_clearance:{...done('FAILED-CLEAR'),findings_remaining:1}})]),/threat_clearance_requires_zero_findings/);
+  const check={result:'passed',evidence_ref:'SYNTH-CLEAN-227'};
+  const clean_room={lab_vlan:120,management_vlan:121,network_ref:'SYNTH-ISOLATED',
+    exercise_at:'2026-11-11T01:00:00Z',exercise_ref:'SYNTH-EXERCISE',
+    checks:{isolation:check,alternate_management:check,software_review:check,credential_review:check},
+    approval:{owner_ref:'operator',reviewer_ref:'reviewer',approved_at:'2026-11-11T03:00:00Z',evidence_ref:'SYNTH-REVIEW'}};
+  assert.throws(()=>ingest([event('CG227-same-vlan','resilience.incident_recovery',
+    {...complete,clean_room:{...clean_room,management_vlan:120}})]),/clean_room_requires_separate_management_vlan/);
+  assert.throws(()=>ingest([event('CG227-own-approval','resilience.incident_recovery',
+    {...complete,clean_room:{...clean_room,approval:{...clean_room.approval,reviewer_ref:'operator'}}})]),/clean_room_independent_approval_required/);
+  advance(1);ingest([event('CG227-before-review','resilience.incident_recovery',{...complete,clean_room})]);
+  assert.equal(d.incidentRecovery().items[0].clean_room_review.state,'reconnected-before-review');
+  advance(1);ingest([event('CG227-ready','resilience.incident_recovery',{...complete,clean_room,
+    reconnection:{...complete.reconnection,started_at:'2026-11-11T03:30:00Z',completed_at:'2026-11-11T04:00:00Z'}})]);
+  const reviewed=d.incidentRecovery().items[0].clean_room_review;
+  assert.equal(reviewed.state,'exercise-and-approval-reported');assert.equal(reviewed.network_change_allowed,false);
 });
 test('resilience controls require separated configuration backups, tested alternate paths, an exercised SOC outage playbook and active automatic fail-safe evidence',t=>{
   const {d,event,ingest,advance}=fixture(t),base={control_id:'RESILIENCE-081',scope:'Synthetic network management plane',network_configuration_backups:{status:'current',scope:'Synthetic routers and firewalls',last_success_at:'2026-11-11T08:00:00.000Z',storage_separation:'offline',evidence_ref:'SYNTHETIC-NET-CONFIG-081'},out_of_band_management:{status:'ready',path_ref:'SYNTHETIC-OOB-CONSOLE',last_test_at:'2026-11-11T08:30:00.000Z',evidence_ref:'SYNTHETIC-OOB-081'},alternate_management_connector:{status:'ready',connector_ref:'SYNTHETIC-ALT-CONNECTOR',last_test_at:'2026-11-11T08:45:00.000Z',evidence_ref:'SYNTHETIC-ALT-081'},soc_engine_outage_playbook:{status:'ready',playbook_ref:'SYNTHETIC-SOC-OUTAGE-PLAYBOOK',last_exercised_at:'2026-11-11T09:00:00.000Z',evidence_ref:'SYNTHETIC-SOC-EXERCISE-081'},temporary_policy_fail_safe:{status:'armed',mode:'restore-baseline',policy_scope:'Synthetic temporary isolation policies',owner_id:'soc-duty-manager',expires_at:'2026-11-12T10:00:00.000Z',evidence_ref:'SYNTHETIC-FAIL-SAFE-081'}};

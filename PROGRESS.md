@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-227 — local engineering verified:** Clean-room network and exercise evidence, independent approval, and early-reconnection review. Authorized lab and actual approval evidence remain open.
+
 - **CG-226 — local engineering verified:** Early ransomware signal correlation for the same asset and time window, with evidence links and no automatic isolation. External evidence remains open.
 - **Faster verification:** Syntax now compiles all 420 files without running them in one Node parser process. Observed full local batch dropped from 50.5 to 30.9 seconds. 710 passed, zero failed, one Linux-only skip. The audit covered 1440 IDs with 239 linked local passes.
 

@@ -64,6 +64,20 @@ try{
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
  {
+   const observed_at=new Date().toISOString(),exercise_at=new Date(Date.parse(observed_at)-60000).toISOString();
+   const pending={status:'not-started',started_at:null,completed_at:null,evidence_refs:[]};
+   const check={result:'passed',evidence_ref:'SYNTH-227-CHECK'};
+   app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{
+     event_id:'CG227-UI',kind:'resilience.incident_recovery',observed_at,
+     asset:{external_id:'CG227-UI',hostname:'CG227-FIXTURE',os_family:'windows',device_type:'server',addresses:[]},
+     details:{recovery_id:'CG227-RECOVERY',incident_ref:'CG227-FIXTURE',containment:pending,
+       identity_recovery:pending,configuration_recovery:pending,device_recovery:pending,
+       threat_clearance:{...pending,findings_remaining:0},reconnection:{...pending,approved_by:null,approved_at:null},
+       clean_room:{lab_vlan:120,management_vlan:121,network_ref:'synthetic-network',exercise_at,exercise_ref:'SYNTH-227-EXERCISE',
+         checks:{isolation:check,alternate_management:check,software_review:check,credential_review:check},approval:null}}
+   }]});
+ }
+ {
    const at=mins=>new Date(Date.now()+mins*60000).toISOString();
    const check={status:'passed',evidence_ref:'SYNTH-225-CHECK'};
    app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{
@@ -414,6 +428,9 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  const backups=page.locator('[data-backup-survivability]');
  await backups.filter({hasText:'Backup survivability'}).waitFor();
  const recoveryDrill=page.locator('[data-recovery-drill]');
+ const cleanRoom=page.locator('[data-clean-room]');
+ await cleanRoom.filter({hasText:'Approval missing'}).waitFor();
+ assert.ok((await cleanRoom.innerText()).includes('VLAN 121'));
  await recoveryDrill.filter({hasText:'Recovery drill evidence'}).waitFor();
  for(const phrase of ['CG225-FIXTURE','Exercise passed, source reported','VM boot','Encryption key recovery'])
    assert.ok((await recoveryDrill.innerText()).includes(phrase),phrase);
@@ -422,6 +439,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('.sidebar [data-action="language"]').click();
  await backups.filter({hasText:'أُبلغ عن استعادة ناجحة'}).waitFor();
  await recoveryDrill.filter({hasText:'أدلة تجربة الاستعادة'}).waitFor();
+ await cleanRoom.filter({hasText:'الاعتماد مفقود'}).waitFor();
  await page.locator('.sidebar [data-action="language"]').click();
  await backups.filter({hasText:'Backup survivability'}).waitFor();
  await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
@@ -429,5 +447,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg226_ransomware_signals_ui:'pass',cg225_recovery_drill_ui:'pass',cg224_backup_survivability_ui:'pass',cg223_ransomware_profile_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg227_clean_room_ui:'pass',cg226_ransomware_signals_ui:'pass',cg225_recovery_drill_ui:'pass',cg224_backup_survivability_ui:'pass',cg223_ransomware_profile_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}
