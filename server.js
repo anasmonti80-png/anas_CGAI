@@ -60,7 +60,7 @@ import { SimulationCoverage } from './lib/simulation-coverage.js';
 import { ConnectorGrants } from './lib/connector-grants.js';
 import { cisView } from './lib/cis-mapping.js';
 import { cryptoView } from './lib/crypto-inventory.js';
-import { CollectionControl, preview as collectionPreview } from './lib/collection-preview.js';
+import { CollectionControl, preview as collectionPreview, collectionBudget } from './lib/collection-preview.js';
 import { AdapterRegistry } from './lib/adapter-registry.js';
 import { attackCasesView } from './lib/attack-cases.js';
 import { telecomView } from './lib/telecom-hardening.js';
@@ -365,6 +365,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/permission-reduction/dry-run'&&method==='GET'){roles(['admin','analyst']);res.writeHead(200,{'content-type':'application/json; charset=utf-8','content-disposition':'attachment; filename="cyberguard-permission-reduction-dry-run.json"','cache-control':'no-store'});return res.end(JSON.stringify(permissionReduction.dryRun(),null,2));}
       if(p==='/api/permission-reduction/transition'&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);const input=await body(req);return send(res,200,permissionReduction.transition(user.id,String(input?.key||''),String(input?.to||''),input));}
       // CG-160 cloud collection cost and permissions preview, and stopping a source without deleting evidence.
+      if(p==='/api/cloud-collection-budget'&&method==='POST'){
+        roles(['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'cloud_collection_budget_full_scope_required');
+        return send(res,200,collectionBudget(await body(req)));
+      }
       if(p==='/api/collection-preview'&&method==='GET'){roles(['admin','analyst']);const q=Object.fromEntries(url.searchParams.entries()),v=collectionControl.view();if(!q.source)return send(res,200,v);
         const prices=Object.fromEntries(['ingest','api','storage','egress','analysis'].filter(k=>q['price_'+k]).map(k=>[k,q['price_'+k]]));
         return send(res,200,{...v,preview:collectionPreview({source:q.source,...(q.sample_events?{sample_events:q.sample_events,sample_bytes:q.sample_bytes,sample_hours:q.sample_hours}:{events_per_day:q.events_per_day,avg_event_bytes:q.avg_event_bytes}),regions:q.regions||undefined,trail_multi_region:q.trail_multi_region==='false'?false:undefined,retention_days:q.retention_days||undefined,poll_seconds:q.poll_seconds||undefined,prices})});}

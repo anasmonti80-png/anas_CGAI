@@ -2,7 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Store } from '../lib/store.js';
 import { Domain } from '../lib/domain.js';
-import { CATALOG, preview, CollectionControl } from '../lib/collection-preview.js';
+import { CATALOG, preview, CollectionControl, collectionBudget } from '../lib/collection-preview.js';
+import { collectionPlan } from './helpers/collection-budget-fixture.js';
+
+test('CG-216 preflight blocks unknown, excessive or broad budgets and cannot start a collector',()=>{
+  const ready=collectionBudget(collectionPlan);
+  assert.equal(ready.decision,'ready-for-owner-review');
+  assert.equal(ready.launch_allowed,false);
+  assert.equal(ready.rows[0].monthly_requests,25920);
+  assert.equal(ready.rows[0].peak_requests_per_minute,3);
+  assert.ok(ready.monthly_cost>0);
+  const first=collectionPlan.scopes[0];
+  const blocked=collectionBudget({...collectionPlan,monthly_limit:0,storage_limit_gib:0,credential_mode:'write',
+    scopes:[{...first,available_requests_per_minute:2},{...first,region:'us-west-2',available_requests_per_minute:null}]});
+  assert.equal(blocked.decision,'blocked');
+  for (const warning of ['credential-limits','quota-exceeded','quota-unknown','shared-quota-unknown','monthly-budget-exceeded','storage-budget-exceeded'])
+    assert.ok(blocked.warnings.includes(warning),warning);
+  const shared={...first,available_shared_requests_per_minute:5};
+  assert.deepEqual(collectionBudget({...collectionPlan,scopes:[shared,{...shared,region:'us-west-2'}]}).warnings,['quota-exceeded']);
+  assert.equal(collectionBudget({...collectionPlan,scopes:[{...first,prices:{ingest:0.1}}]}).monthly_cost,null);
+  assert.throws(()=>collectionBudget({...collectionPlan,scopes:[first,first]}),/duplicate_collection_scope/);
+  assert.throws(()=>collectionBudget({...collectionPlan,scopes:[{...first,region:'all'}]}),/explicit_collection_scope_required/);
+});
 
 test('a cloud source preview shows volume from a measured sample, billed components with free allowances, permissions and regions, and computes cost only from entered prices (CG-160)', () => {
   for (const id of ['aws-cloudtrail-management', 'aws-vpc-flow', 'aws-guardduty', 'azure-activity-log', 'azure-vnet-flow', 'gcp-admin-activity', 'gcp-data-access', 'gcp-vpc-flow']) assert.ok(CATALOG.find(c => c.id === id), id);

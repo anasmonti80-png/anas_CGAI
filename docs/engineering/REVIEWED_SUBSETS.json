@@ -1154,5 +1154,12 @@
     "tests": ["tests/cloud-attack-paths.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Published source CI.", "Authorized current evidence covering independently validated source and resource scope."],
     "evidence": ["docs/engineering/CG-215_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-216": {
+    "reason": "Read-only budget preview for explicit account and region scopes, shared quota, declared credential lifetime, requests, storage and cost ceilings.",
+    "code": ["lib/collection-preview.js", "server.js", "public/app.js"],
+    "tests": ["tests/collection-preview.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized quota, temporary credential and billing evidence. Actual provider-side collector activation remains separate."],
+    "evidence": ["docs/engineering/CG-216_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

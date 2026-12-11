@@ -55,13 +55,16 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Exact-source CI 48819401588 passed Ubuntu and macOS. Windows CG-185 native collector failed at the 25-second command limit. CG-213 verification caps Windows test file concurrency at four while retaining the actual collector test. Verify the published Windows result before concluding the CI failure is resolved.
 
 ## CG-213 engineering checkpoint (2026-12-11)
-- Shared read-only review of Entra Conditional Access, service principals, OAuth bindings and AWS/GCP IAM grants with provider and scope isolation. Local Windows 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. CI 48820452053 passed Windows and Ubuntu; macOS queued when checked. Authorized provider enforcement evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
+- Shared read-only review of Entra Conditional Access, service principals, OAuth bindings and AWS/GCP IAM grants with provider and scope isolation. Local Windows 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. CI 48820452053 passed Windows, Ubuntu and macOS. Authorized provider enforcement evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
 
 ## CG-214 engineering checkpoint (2026-12-11)
-- Scoped metadata for cloud databases, object stores and secret stores. Owner and classification, public access, encryption and bypass status distinguish conflicting, stale and revoked evidence. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and authorized provider evidence pending. See docs/engineering/CG-214_CHECKPOINT_AR.md.
+- Scoped metadata for cloud databases, object stores and secret stores. Owner and classification, public access, encryption and bypass status distinguish conflicting, stale and revoked evidence. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. CI 48821067046 passed Windows, Ubuntu and macOS. Authorized provider evidence pending. See docs/engineering/CG-214_CHECKPOINT_AR.md.
 
-## CG-215 current engineering checkpoint (2026-12-11)
+## CG-215 engineering checkpoint (2026-12-11)
 - Hardens defensive evidence review. Stale and revoked records do not support the view; unverified observations cannot validate entry reachability; API requires full scope. Compromise remains unconfirmed. Local Windows 696 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and authorized external evidence remain open. See docs/engineering/CG-215_CHECKPOINT_AR.md.
+
+## CG-216 current engineering checkpoint (2026-12-11)
+- Cloud collection budget preview requires explicit account/region rows, scoped and shared quotas, declared temporary read-only credential, regional unit prices and storage/cost ceilings. Blocks incomplete or excessive plans and leaves collection launch separate. Local Windows 697 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. CI and authorized provider quota, credential and billing evidence pending. See docs/engineering/CG-216_CHECKPOINT_AR.md.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
@@ -150,7 +153,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Check CG-213/214/215 published CI. Continue CG-216 engineering, starting with the current collector quota and cost controls. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Check CG-215/216 published CI. Continue CG-217 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -163,6 +166,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-216 cloud quota, cost, storage and credential preflight for scoped plans. Confirmed CG-213 and CG-214 on three CI platforms. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-215 defensive source freshness and confidence, full-scope read guard, and bilingual review. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-214 scoped cloud data exposure, 695 pass, 249 smoke and bilingual Chromium. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-213 cloud identity policy review. 694 pass, 248 smoke and bilingual Chromium. Limited Windows test concurrency after CG-212 Windows CI collector failure. | current checkpoint |

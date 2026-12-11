@@ -6,6 +6,10 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-216 — local engineering verified:** Cloud collection budget before activation, with explicit scope, quota, declared credentials, unit costs and storage. 697 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and actual quota/credential/billing evidence remain pending.
+
+- **Published CI:** CG-213 (48820452053) and CG-214 (48821067046) passed Windows, Ubuntu and macOS. The native Windows App Control test returned to passing on these published checkpoints.
+
 - **CG-215 — local engineering verified:** Requires current source evidence and full read scope for the defensive cloud evidence graph. External observation supports entry reachability only. 696 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and authorized external evidence pending.
 
 - **CG-214 — local engineering verified:** Scoped cloud data metadata for databases, buckets and secret stores. Shows public access, owner/classification, encryption bypass reports and conflict/staleness. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Authorized provider evidence pending.

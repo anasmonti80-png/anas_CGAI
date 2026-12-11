@@ -850,6 +850,7 @@ function collectionPreviewPanel(d){const q=state.collectionQuery||{},pv=d.previe
     <p class="secondary">${tr('الإجمالي الشهري','Monthly total')}: ${pv.total===null?tr('غير محسوب — لا أسعار','Not computed — no prices'):num(pv.total)+(pv.total_complete?'':tr(' (جزئي: بعض الأسعار ناقصة)',' (partial: some prices missing)'))}</p>
     ${pv.warnings.map(w=>`<div class="hint warning">${h(tr(w.ar,w.en))}</div>`).join('')}
     <p class="secondary">${tr('الإيقاف','Stopping')}: ${h(tr(pv.stop_ar,pv.stop))}</p>`:''}
+  ${collectionBudgetPanel()}
   <h4>${tr('إيقاف الجمع دون فقد سجل الحوادث','Stopping collection without losing the incident record')}</h4>
   ${table([tr('المصدر','Source'),tr('الحالة','State'),tr('الأحداث','Events'),tr('أدلة محمية','Protected evidence'),tr('تنبيهات مفتوحة','Open alerts'),tr('قضايا مفتوحة','Open cases')],d.sources.map(x=>[h(x.name),x.revoked?`<span class="pill info">${tr('موقوف','Stopped')}</span>`:`<span class="pill success">${tr('يجمع','Collecting')}</span>`,num(x.events_total),num(x.protected_events),num(x.open_alerts),x.open_cases?`<span class="pill warning">${x.open_cases} — ${tr('يتطلب مالك الحادث','needs the incident owner')}</span>`:'0']),'',{total:d.sources.length,limit:d.sources.length,offset:0})}
   ${d.stops.length?table([tr('أوقفه','Stopped by'),tr('المصدر','Source'),tr('الوقت','At'),tr('التفويض','Authorization'),tr('السبب','Reason'),tr('أدلة محمية','Protected evidence')],d.stops.map(x=>[h(x.stopped_by),h(x.source_name),date(x.stopped_at),h(x.authorization_ref),h(x.reason),num(x.protected_events)]),'',{total:d.stops.length,limit:d.stops.length,offset:0}):''}
@@ -858,6 +859,47 @@ function collectionPreviewPanel(d){const q=state.collectionQuery||{},pv=d.previe
 const cpCloudView=cloudView;cloudView=async()=>{const q=new URLSearchParams(Object.entries(state.collectionQuery||{}).filter(([,v])=>v!=='')).toString();const [base,d]=await Promise.all([cpCloudView(),optionalApi('/api/collection-preview'+(q?'?'+q:''))]);return base+(d?collectionPreviewPanel(d):'');};
 document.addEventListener('submit',e=>{const form=e.target.closest('form[data-form="collection-preview"]');if(!form)return;e.preventDefault();e.stopImmediatePropagation();state.collectionQuery=Object.fromEntries(new FormData(form).entries());render();},true);
 const capCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([capCloudView(),optionalApi('/api/cloud-attack-paths')]);return base+(d?cloudAttackPathPanel(d):'');};
+function collectionBudgetPanel() {
+  const r=state.collectionBudgetResult?.session===state.csrf?state.collectionBudgetResult?.value:null;
+  const num=v=>v===null?'—':Number(v).toLocaleString();
+  const messages={'credential-limits':tr('يتطلب اعتماد قراءة مؤقتًا لساعة أو أقل','Requires temporary read-only credentials of one hour or less'),
+    'quota-unknown':tr('الحصة المتاحة مجهولة','Available quota unknown'),'quota-exceeded':tr('عدد الطلبات يتجاوز الحصة','Request quota exceeded'),
+    'shared-quota-unknown':tr('الحصة المشتركة للحساب مفقودة أو متعارضة','Shared account quota is missing or inconsistent'),
+    'pricing-incomplete':tr('أسعار ناقصة','Incomplete pricing'),'monthly-budget-exceeded':tr('الحد الشهري للتكلفة متجاوز','Monthly cost limit exceeded'),
+    'storage-budget-exceeded':tr('حد التخزين متجاوز','Storage limit exceeded')};
+  return `<div data-collection-budget><h3>CG-216 · ${tr('ميزانية الجمع السحابي','Cloud collection budget')}</h3>
+    <form data-form="collection-budget"><label>${tr('خطة النطاق والميزانية بصيغة JSON','Scope and budget plan as JSON')}
+      <textarea name="plan" rows="6" required></textarea></label>
+      <button type="submit" class="button">${tr('راجع الخطة','Review plan')}</button>
+    </form>
+    ${r?`<p>${r.decision==='blocked'?tr('الخطة محجوبة','Plan blocked'):tr('الخطة جاهزة لمراجعة المالك','Plan ready for owner review')} ·
+      ${tr('التكلفة المقدّرة قبل الإعفاءات','Estimated cost before allowances')} ${num(r.monthly_cost)} ${h(r.currency)} · ${num(r.storage_gib)} GiB</p>
+      ${r.warnings.length?`<ul>${r.warnings.map(w=>`<li>${h(messages[w]||w)}</li>`).join('')}</ul>`:''}
+      ${table([tr('الحساب أو المشروع','Account or project'),tr('المنطقة','Region'),tr('الطلبات في الذروة/دقيقة','Peak requests/minute'),
+        tr('الحصة المتاحة/دقيقة','Available/minute'),tr('الطلبات/شهر','Requests/month')],
+        r.rows.map(v=>[h(v.account_ref),h(v.region),num(v.peak_requests_per_minute),num(v.available_requests_per_minute),num(v.monthly_requests)]),
+        tr('لا يوجد نطاق محدد','No explicit scope'))}`:''}</div>`;
+}
+document.addEventListener('submit',async e=>{
+  const form=e.target.closest('form[data-form="collection-budget"]');
+  if(!form)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const submit=form.querySelector('button[type="submit"]'),plan=new FormData(form).get('plan');
+  delete state.collectionBudgetResult;
+  submit.disabled=true;
+  try{
+    let input;
+    try{input=JSON.parse(plan);}catch{throw Error(tr('صيغة JSON غير صالحة','Invalid JSON plan'));}
+    const session=state.csrf,value=await api('/api/cloud-collection-budget',input,'POST');
+    state.collectionBudgetResult={session,value};
+    await render();
+  }catch(err){
+    toast(err.message,true);
+    await render();
+    const field=document.querySelector('form[data-form="collection-budget"] textarea');
+    if(field)field.value=plan;
+  }
+},true);
 const s2sCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([s2sCloudView(),optionalApi('/api/service-zero-trust')]);return base+(d?s2sPanel(d):'');};
 const dataCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([dataCloudView(),api('/api/data-security')]);return base+dataSecurityPanel(d);};
 function cloudDataExposurePanel(d) {

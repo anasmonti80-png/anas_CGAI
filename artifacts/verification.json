@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T16:08:26.266Z",
+  "at": "2026-12-11T16:12:23.724Z",
   "level": "Unit Tested",
   "environment": {
     "platform": "win32",
@@ -8,17 +8,17 @@
     "node": "v24.21.0",
     "sqlite": "3.53.4"
   },
-  "base_commit": "9b0ac0dec4fcc1505d43c0b21ce1913d1af4ea8b",
+  "base_commit": "a0e2643b5b7c92d95375e7c8b74f7e229013c1e1",
   "source": {
-    "sha256": "4380fc3a0474dd6791420be4525bd1661375a0d0c62d9138728053c9d5674fbc",
-    "files": 562,
+    "sha256": "9d5c71d4db6d38668c85fc7c7750d29d4ec5469958948ba51c541f53aad09546",
+    "files": 563,
     "normalization": "UTF-8 text with LF"
   },
   "includes_uncommitted_work": true,
   "command": "node scripts/verify.js",
   "passed": true,
-  "tests": 697,
-  "pass": 696,
+  "tests": 698,
+  "pass": 697,
   "fail": 0,
   "skipped": 1,
   "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
