@@ -23,6 +23,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Source fingerprint: `80652660051ae5f8143ec86c92438d357922180cb0b6217de31e475f85d5a8c0`. New-source CI pending publication. See `docs/engineering/REVALIDATION_2026-12-05_AR.md` and `artifacts/revalidation-2026-12-05.json`.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
+## CG-001..CG-100 revalidation (2026-12-11)
+- Matched all 327 declared Node test references: 326 Windows pass references and one CG-094 Linux-native reference backed by Ubuntu CI 47505374381. Re-ran the two CG-100 tests and real bilingual Chromium on synthetic OT evidence. Smoke 245/245. No external OT claim and no new acceptance.
+- Corrected stale test titles and added CG-100 bilingual smoke coverage to the recurring browser suite. See docs/engineering/REVALIDATION_CG001_100_2026-12-11_AR.md.
+- First open acceptance remains CG-181. The current Windows host lacks active MDE/Entra lab prerequisites. Use authorized registered lab evidence before advancing. Do not start CG-208 under the current strict order.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -123,6 +128,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | Revalidated CG-001..CG-100 reference coverage and exercised CG-100 OT safety via local integration and bilingual Chromium. No acceptance promoted. | current checkpoint |
 | 2026-12-05 | Codex | Reproduced and fixed migration-ledger gap, failed-startup file lock, and Hijri collector timestamps; restored missing CG-111 migration tests; 684 pass/1 skip, 245 smoke, actual local collector ingest. No new acceptance; CG-181 external gate remains open. | current checkpoint |
 | 2026-12-04 | Codex | Added CG-207 IDS/IPS and rollback evidence review; 677 local tests, 245 smoke checks and bilingual Chromium passed. Recorded corrected CG-205 and CG-206 cross-platform CI. | current checkpoint |
 | 2026-12-04 | Codex | CG-206 secure administrative access review and Chromium localization wait; 674 local tests, 244 smoke checks and bilingual Chromium passed. | current checkpoint |

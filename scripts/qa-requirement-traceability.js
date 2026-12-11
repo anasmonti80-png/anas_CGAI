@@ -56,6 +56,14 @@ try{
  // CG-181 UI verification uses explicitly synthetic telemetry; real collector validation is a separate Windows CI step.
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
+ const otAsset = { external_id: 'cg100-browser-plc', hostname: 'CG100-BROWSER-PLC', os_family: 'unknown',
+   device_type: 'iot', addresses: ['192.0.2.120'] };
+ app.domain.ingest(actor, source.id, { schema_version: 'cg.telemetry/1', events: [{
+   event_id: 'cg100-browser-profile', kind: 'ot.asset_profile', observed_at: new Date().toISOString(), asset: otAsset,
+   details: { ot_class: 'plc', vendor: 'Synthetic', model: 'Fixture', firmware: '1.0', purdue_level: 1,
+     protocols: ['modbus'], process_impact: 'production', reachable_from_it: true, remote_access: 'direct',
+     passive_monitoring: false, logic_backup: 'none', evidence_ref: 'CG100-SYNTHETIC-BROWSER' }
+ }] });
  {
    const observed_at = new Date().toISOString(), details = ipsTrialFixture(observed_at);
    const external_id = 'microsegmentation:' + details.scope_sha256;
@@ -217,10 +225,24 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  assert.ok((await browserPosture.innerText()).includes('راجع MFA عند البوابة الوسيطة'));
  assert.equal(await browserPosture.locator('a[href]').count(), 0);
  await page.locator('.sidebar [data-action="language"]').click();
-  await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
+  await page.locator('.sidebar [data-action="nav"][data-id="discover"]').click();
+ const ot = page.locator('[data-ot-safety]');
+ const assertOt = async phrases => {
+   await ot.filter({hasText:phrases[0]}).waitFor();
+   const rendered = await ot.innerText();
+   for (const phrase of phrases) assert.ok(rendered.includes(phrase), phrase);
+ };
+ await assertOt(['OT/ICS safety mode','Passive first','CG100-BROWSER-PLC','192.0.2.120',
+   'Addresses excluded from any active scan','Actions awaiting safety approval','SP 800-82 Rev. 3']);
+ await page.locator('.sidebar [data-action="language"]').click();
+ await assertOt(['وضع سلامة أنظمة التشغيل','قراءة سلبية أولًا','CG100-BROWSER-PLC','192.0.2.120',
+   'عناوين مستثناة من أي مسح نشط','إجراءات بانتظار موافقة السلامة','SP 800-82 Rev. 3']);
+ await page.locator('.sidebar [data-action="language"]').click();
+ await ot.filter({hasText:'OT/ICS safety mode'}).waitFor();
+ await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
  await page.setViewportSize({width:390,height:844});
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

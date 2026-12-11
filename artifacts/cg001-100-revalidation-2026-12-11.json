@@ -1,0 +1,1959 @@
+{
+  "range": "CG-001..CG-100",
+  "date": "2026-12-11",
+  "level": "Unit Tested",
+  "verification": {
+    "at": "2026-12-11T14:54:09.550Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "os_release": "10.0.26200",
+      "node": "v24.21.0",
+      "sqlite": "3.53.4"
+    },
+    "base_commit": "7d83f2340ad8c33ba8def96503c9949c43d25c34",
+    "source": {
+      "sha256": "0f8f8bc238c7c6b001e534cbaf25c0e702a6d83207ea80cf2920cc9ed0168d5d",
+      "files": 550,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 685,
+    "pass": 684,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "operational_smoke": {
+    "passed": 245,
+    "total": 245
+  },
+  "linux_ci": {
+    "run_id": 47505374381,
+    "job_id": 145628342705,
+    "source_commit": "7d83f2340ad8c33ba8def96503c9949c43d25c34",
+    "test": "the Linux collector script runs read-only on Linux and produces valid evidence (CG-094)",
+    "status": "passed"
+  },
+  "ot100": {
+    "focused_passed": 2,
+    "focused_total": 2,
+    "bilingual_chromium": "pass",
+    "page_errors": [],
+    "fixtures": "Synthetic PLC/SIS API fixtures; browser synthetic PLC; no device or plant connection"
+  },
+  "scope": "Counts list entries and declared Node test references. A shared test may cover multiple IDs. Historical browser references and actual external deployments were not all rerun.",
+  "rows": [
+    {
+      "id": "CG-001",
+      "refs": [
+        {
+          "ref": "tests/ui-contract.test.js: SOC shell exposes every required navigation destination",
+          "result": "passed-windows-unique-title-prefix"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-002",
+      "refs": [
+        {
+          "ref": "tests/ui-contract.test.js: SOC shell exposes every required navigation destination",
+          "result": "passed-windows-unique-title-prefix"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-003",
+      "refs": [
+        {
+          "ref": "tests/ui-contract.test.js: bilingual RTL and responsive contracts",
+          "result": "passed-windows-unique-title-prefix"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-004",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: SOC dashboard uses actual counts and exposes a bounded evidence-readiness score without claiming security",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: security posture UI keeps unknown, not configured and unverified evidence explicit",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-005",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: authorized passive discovery preserves topology evidence and reports additions, changes and outages",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: discovery view exposes authorization, evidence boundaries and central asset observations",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-006",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: sequential discovery runs every method in order, merges devices across methods, keeps neighbour links and rejects out-of-scope or unordered evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: discover view shows the sequential discovery run with ordered stages, merged devices, neighbour links and a read-only local exporter",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-007",
+      "refs": [
+        {
+          "ref": "tests/http.test.js: three explicit operating modes expose their capabilities and visibility boundaries without leaking lab authorization",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings exposes all operating modes and the PC visibility boundary",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-008",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: visibility evidence accepts SPAN/TAP, flow-log and managed-agent acquisition paths independently",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: three explicit operating modes expose their capabilities and visibility boundaries without leaking lab authorization",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings exposes all operating modes and the PC visibility boundary",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-009",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: distributed collector capacity plan checks the 20,000-device target, overload, uncovered sites, single points of failure and upstreams",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: scale benchmark stores and pages 2,000 devices correctly with bounded view latency",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: data sources view shows the distributed 20,000-device collector plan and the measured single-node benchmark",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-010",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: optional agents report event-log channels, Sysmon, services, processes and AV/EDR state with explicit gaps and no command lines",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: data sources view shows optional managed-device agents and both agents stay read only",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/windows-agent-locale.test.js: all PowerShell collector date formats preserve Gregorian years across supported locales",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-011",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: sensitive change monitoring records registry, file, service, software, firewall, account and policy changes with before/after state and risk",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: policies view shows sensitive change monitoring and the snapshot monitor stays read only",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-012",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: versioned detection rules raise evidence-linked alerts for malicious commands, unsigned persistence, tampering, ransomware and unprotected devices",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats view lists the versioned malware, ransomware and tamper detection rules with alert counts",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-013",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: software and update inventory links installed versions to imported vulnerability catalogs, honours fixing updates and reports unknown versions",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view shows software and update inventory linked to imported catalogs by installed version, and the exporter is read only",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-014",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: identity directory snapshots integrate local, AD, Entra and cloud IAM read-only and alert on privileged group additions and privilege grants",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view shows directory integration with group and privilege change monitoring, and the snapshot exporter is read only",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-015",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: identity threat detection finds missing MFA, stale accounts, spraying, brute force, impossible travel, risky OAuth and unauthorized IdP changes",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view shows identity threat findings and the account posture exporter is read only",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: no evidence schema field name is one that the secret redactor would erase",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-016",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: remote access separates application presence from confirmed sessions and evidence-backed authorized or suspicious assessment",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: open port is exposure only; active sessions require session evidence and relay keeps A unknown",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: remote access UI distinguishes application presence, connection phase and evidence assessment",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-017",
+      "refs": [
+        {
+          "ref": "tests/jit.test.js: just-in-time elevation needs a reason, a higher role, a different standing admin, and ends at expiry or the action cap with audit",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings view offers just-in-time privilege requests with approval, revocation and visible expiry",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-018",
+      "refs": [
+        {
+          "ref": "tests/log-normalizer.test.js: syslog RFC 5424, RFC 3164 and journald lines normalise with host, program and severity",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/log-normalizer.test.js: NetFlow/IPFIX exports from nfdump CSV and goflow2 JSON become flow records with bytes and packets",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/log-normalizer.test.js: Suricata EVE alerts, DNS and flows; BIND queries; ISC dhcpd leases; OpenVPN logins normalise to their categories",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/log-normalizer.test.js: iptables, Windows Firewall and pfSense filterlog lines normalise allow/block decisions with five-tuples and redact secrets",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: log batches are normalised on ingest, raw lines are not stored, IDS severity raises alerts and the common model is searchable",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: events view shows normalised logs from every supported source family",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-019",
+      "refs": [
+        {
+          "ref": "tests/network-analysis.test.js: connections are grouped by zone and Internet exposure flags allowed inbound administrative services",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-analysis.test.js: lateral movement needs one internal host reaching five or more internal hosts on administrative ports",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-analysis.test.js: unusual DNS flags random-looking labels, very long names, TXT queries and many unique subdomains, but not ordinary names",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: network analysis runs over stored normalised logs and raises lateral-movement and exposure alerts",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: every browser script parses as valid JavaScript",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-020",
+      "refs": [
+        {
+          "ref": "tests/firewall-analyzer.test.js: coverage understands CIDR containment, port ranges, protocol any and direction",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-analyzer.test.js: first-match rulesets report duplicates, shadowed and redundant rules; broad, stale and expiring rules are flagged",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-analyzer.test.js: deny-overrides rulesets flag allow rules overridden by a covering block, skip unreadable rules, and change impact detects new admin exposure",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-analyzer.test.js: scope constraints (user, package, service, owner) stop false conflicts and false any-any findings",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-analyzer.test.js: administrative exposure needs explicit admin ports, or any port on TCP/UDP without an application, service or keyword scope",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: firewall rulesets are validated, analysed per device against the previous ruleset and raise any-any, expired-exception and new-exposure alerts",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-021",
+      "refs": [
+        {
+          "ref": "tests/device-config.test.js: Cisco IOS-XE show version and running-config parse into version, model, DNS, NTP, VPN peers and management flags without secrets",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/device-config.test.js: device analysis flags insecure or exposed management, vulnerable firmware and DNS/VPN/management/firmware changes",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: device configuration snapshots are monitored per device and DNS, management and firmware downgrade changes raise alerts",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: network map view shows device versions, DNS, VPN and management monitoring and both collectors keep secrets out",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-022",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: network service ports never replace or merge with physical switch interfaces",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: discovery view exposes authorization, evidence boundaries and central asset observations",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-023",
+      "refs": [
+        {
+          "ref": "tests/security-integrations.test.js: ModSecurity and AWS WAF logs normalise to WAF records with block decisions and rule signatures",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/security-integrations.test.js: dnsmasq/Pi-hole, Zeek conn, FreeRADIUS and Cloudflare Access logs normalise to DNS security, NDR, NAC and ZTNA records",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: security integrations compare declared controls with received logs and alert on WAF critical blocks and repeated NAC/ZTNA failures",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: data sources view shows security control integrations for DNS security, WAF, IDS/IPS, NAC, NDR and ZTNA",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-024",
+      "refs": [
+        {
+          "ref": "tests/vulnerability-intel.test.js: CISA KEV, FIRST EPSS and NVD CVE 2.0 feeds parse into dated intelligence entries with CVSS, attack vector and ransomware use",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/vulnerability-intel.test.js: NVD application CPE matches become catalog version ranges; OS/hardware CPEs and single-word products need a version after them or the vendor alias",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/vulnerability-intel.test.js: authorized scope networks match IPv4 and IPv6 addresses by prefix",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/vulnerability-intel.test.js: feed converter writes vulnerability.intel and vulnerability.catalog telemetry, filtered to requested CVEs, without uploading",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: vulnerability assessment runs only inside an approved scope and window and enriches findings with NVD, EPSS, CISA KEV and exposure evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: vulnerability catalog cache follows catalog updates: a newer catalog version replaces the cached ranges",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view shows authorized assessment scopes, feed freshness, KEV/EPSS/CVSS enrichment and exposure evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-025",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: vulnerability risk ranks by exploitation evidence, exposure, asset importance and evidenced controls, not CVSS alone",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view ranks risk with visible factors, evidence and the CVSS-only rank for comparison",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-026",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: validation tiers enforce passive, low-impact and lab-only adversary emulation rules and flag runs outside their approved plan",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view shows the three validation tiers, their enforced rules and out-of-plan runs",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-027",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: detection coverage measures alerts during validation runs and records rule and visibility gaps instead of assuming exploitability",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view measures detection during tests and lists detection gaps",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-028",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: critical production assets enforce a non-bypassable validation safety floor even for administrators",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities view shows the non-bypassable critical production validation safety floor",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-029",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: response view exposes every typed CG-029 action and authenticated connector evidence without raw commands",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-030",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: permanent service removal and change reject blind execution and require current preflight, recovery plan and separate safety approval",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: high-risk permanent service work needs fresh recovery evidence and a third standing administrator safety approval",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: response view marks permanent service work as CG-030 high risk with preflight, recovery and separate safety approval",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-031",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: temporary permits bind every CG-031 scope field and automatically expire with append-only revocation evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: temporary permit API requires exact scope and independent approval then proves automatic expiry",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: response view exposes CG-031 exact temporary permits, independent approval and expiration evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-032",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: expired approvals and changed preflight state prevent execution",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: action review exposes dry run, impact, approval lifecycle, verification, audit and rollback evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-033",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: management safety preflight preserves channels and prohibits disruption of core switches domain controllers and the security platform",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: response safety contract enforces CG-033 management-channel and protected-infrastructure guards",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-034",
+      "refs": [
+        {
+          "ref": "tests/http.test.js: recent TOTP, two-person control and bounded break-glass protect sensitive operations with append-only evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: database survives reopen; migration rerun preserves records; audit rejects modification and detects tampering",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings exposes CG-034 recent MFA two-person control bounded break-glass and append-only evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-035",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: incident playbooks cover every supported incident type and automate only approved low-risk local case creation",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: incident playbook API requires recent MFA and independent approval before low-risk local automation",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: CG-035 incident playbooks cover supported incident types and gate low-risk automation behind approval",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-036",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: local evidence analyst explains what why evidence confidence and solution in Arabic and English without claiming an attack",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: CG-036 local analyst exposes bilingual what why evidence confidence and solution without an external model",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-037",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: AI grounding gives every claim recorded log rule advisory or documented references and rejects unsupported facts",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: CG-037 analyst shows a recorded source for every claim and withholds unsupported facts",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-038",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: local analysis stays primary and cloud preparation requires current customer consent with a fixed redacted schema",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: cloud AI is optional and receives only the fixed redacted payload after current customer consent",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: CG-038 keeps local analysis primary and gates optional cloud use behind consent and fixed redaction",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-039",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: AI may only propose bounded catalog actions as typed targets; raw commands and policy violations are rejected and audited; humans promote and approve",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: AI analyst shows typed catalog proposals, their human decision state and rejected raw-command attempts",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-040",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: incident reconstruction separates a proven timeline and evidence graph from a scored attack-path hypothesis",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: case view reconstructs the incident with proven timeline and graph separate from the attack-path hypothesis",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-041",
+      "refs": [
+        {
+          "ref": "tests/cisco-connector.test.js: Cisco Catalyst Center inventory, physical topology and device health convert from the Intent API responses",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/cisco-connector.test.js: Secure Firewall FMC access rules and IOS XE RESTCONF configuration convert without guessing unresolved objects",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/cisco-connector.test.js: Cisco telemetry feeds topology, health alerts, the firewall analyzer and device configuration checks; ISE ANC isolation runs only as an approved governed job",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: network map shows controller topology with device health and no guessed links",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-042",
+      "refs": [
+        {
+          "ref": "tests/huawei-connector.test.js: Huawei NCE-Campus devices, VRP configuration and LLDP neighbours convert without copying secrets",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/huawei-connector.test.js: Huawei telemetry drives device health alerts, configuration checks and LLDP topology",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: network map shows controller topology with device health and no guessed links",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-043",
+      "refs": [
+        {
+          "ref": "tests/firewall-vendors.test.js: PAN-OS, FortiOS, MikroTik, OPNsense, Junos and iptables policies convert to the firewall rule shape without guessing objects",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-vendors.test.js: vendor rulesets are analysed by the CG-020 firewall analyzer",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-044",
+      "refs": [
+        {
+          "ref": "tests/capability-negotiation.test.js: capability negotiation requires a confirming probe, the minimum version, a current licence feature and a fresh probe",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/capability-negotiation.test.js: a response action is refused when the target probe shows the needed capability is unavailable",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: data sources view shows device capability negotiation with the reason for every unavailable capability",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-045",
+      "refs": [
+        {
+          "ref": "tests/capability-negotiation.test.js: read collectors and response connectors are separate privilege classes with explicit asset authorization (CG-045)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: data sources view shows device capability negotiation with the reason for every unavailable capability",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-046",
+      "refs": [
+        {
+          "ref": "tests/aws-connector.test.js: AWS converters read Organizations, ASFF, GuardDuty, security groups and EventBridge without guessing (CG-046)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/aws-connector.test.js: CloudTrail, VPC Flow Logs and Network Firewall logs normalise into the common event model (CG-046)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/aws-connector.test.js: AWS inventory, findings and logs raise cloud alerts and show coverage gaps per account and service (CG-046)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/aws-connector.test.js: the AWS read-only role template grants SecurityAudit only, denies writes and limits sessions to one hour (CG-046)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view shows AWS coverage per account and service with every gap and active finding",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-047",
+      "refs": [
+        {
+          "ref": "tests/azure-connector.test.js: Azure converters read subscriptions, Resource Graph, Defender, Sentinel and Entra without guessing (CG-047)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/azure-connector.test.js: NSG and Azure Firewall policies feed the CG-020 analyzer with ASGs, service tags and IP groups left unevaluated (CG-047)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/azure-connector.test.js: Activity log, VNet flow logs and Azure Firewall logs normalise into the common event model (CG-047)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/azure-connector.test.js: Azure inventory, findings, Entra and logs raise alerts and show coverage gaps per subscription and service (CG-047)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/azure-connector.test.js: the Azure read-only role allows only read operations and no data actions (CG-047)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view shows AWS coverage per account and service with every gap and active finding",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-048",
+      "refs": [
+        {
+          "ref": "tests/gcp-connector.test.js: Google Cloud converters read projects, SCC, IAM and service state without guessing (CG-048)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/gcp-connector.test.js: VPC firewall rules and Cloud Armor policies feed the CG-020 analyzer in GCP evaluation order (CG-048)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/gcp-connector.test.js: Cloud Audit Logs, VPC Flow Logs, Firewall Rules Logging and Cloud Armor logs normalise into the common event model (CG-048)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/gcp-connector.test.js: Google Cloud inventory, SCC, IAM and logs raise alerts and show coverage gaps per project and service (CG-048)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/gcp-connector.test.js: the Google Cloud access list grants viewer and reviewer roles only (CG-048)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view shows AWS coverage per account and service with every gap and active finding",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-049",
+      "refs": [
+        {
+          "ref": "tests/cloud-access.test.js: cloud access review flags root keys, standing administrators and standing or organisation-wide write access (CG-049)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/cloud-access.test.js: cloud access reviews raise alerts for violations and the API orders violations first (CG-049)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/cloud-access.test.js: connector templates and live modes keep CyberGuard on temporary read-only access (CG-049)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view reviews temporary least-privilege access with the reason for every violation (CG-049)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-050",
+      "refs": [
+        {
+          "ref": "tests/cloud-inventory.test.js: AWS Resource Explorer, Azure Resource Graph and Cloud Asset Inventory become one categorised inventory (CG-050)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/cloud-inventory.test.js: the unified view joins inventory, alerts, policies, access and gaps across providers, accounts and regions (CG-050)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view unifies inventory, alerts, policies, access, regional gaps and charges across providers (CG-050)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-051",
+      "refs": [
+        {
+          "ref": "tests/nsg-flow-migration.test.js: every NSG flow log is matched to its VNets: migrate, covered (disable to avoid double charges) or NIC-only (CG-051)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/nsg-flow-migration.test.js: existing NSG flow log files stay readable in the common flow model until retirement (CG-051)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/nsg-flow-migration.test.js: uncovered NSG flow logs raise alerts that become high in the last 90 days, and the plan is served with live days left (CG-051)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: cloud view plans the NSG to VNet flow log migration with days left and an action per NSG (CG-051)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-052",
+      "refs": [
+        {
+          "ref": "tests/https.test.js: the self-signed certificate is a valid X.509 v3 server certificate for localhost only (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/https.test.js: HTTPS serves CyberGuard with TLS 1.2+, HSTS and Secure session cookies, and keeps the key out of the repository (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/sso.test.js: OIDC SSO signs users in only with a verified, MFA-backed ID token and maps IdP groups to the least role and site scope (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/sso.test.js: ID token verification also accepts the acr route to MFA and rejects unsupported algorithms (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/access-scope.test.js: paths map to functional domains and only investigation paths are open to site-limited users (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/access-scope.test.js: tenant, site and domain scope are enforced on every API call on top of roles (CG-052)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: login offers SSO with clear refusal reasons, settings manage SSO and per-user tenant/site/area scope, and site-limited users get a scoped workspace (CG-052)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-053",
+      "refs": [
+        {
+          "ref": "tests/remote-access.test.js: remote access is loopback by default and ZTNA or VPN must be configured completely (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: VPN mode accepts only TLS clients from the VPN pools and, with a device CA, only certificate-holding devices (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: mutual TLS refuses devices without a certificate from the organisation device CA (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: behind a Zero Trust gateway only signed, unexpired assertions for this audience from compliant devices get through (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: the app installs on Windows desktop, tablets and phones as a standalone web app (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings explain how CyberGuard is reached remotely and whether devices must prove compliance (CG-053)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-054",
+      "refs": [
+        {
+          "ref": "tests/http.test.js: unsupported HTTP methods cannot mutate routes that accept both reads and writes",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: remote access is loopback by default and ZTNA or VPN must be configured completely (CG-053)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remote-access.test.js: VPN mode accepts only TLS clients from the VPN pools and, with a device CA, only certificate-holding devices (CG-053)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-055",
+      "refs": [
+        {
+          "ref": "tests/secret-store.test.js: connector secrets are encrypted at rest, write-only, released only to delegated sources and rotated on schedule (CG-055)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/capability-negotiation.test.js: read collectors and response connectors are separate privilege classes with explicit asset authorization (CG-045)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings manage connector secrets as write-only metadata with rotation status and explain separation of duties (CG-055)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-056",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: managed-agent loss and log-delivery failure have distinct health states, alerts and coverage statistics",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: lost source visibility creates a distinct alert, not a healthy no-threat claim",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: database survives reopen; migration rerun preserves records; audit rejects modification and detects tampering",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: source health UI distinguishes managed agents, log forwarders and delivery failures",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-057",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: SOC dashboard uses actual counts and exposes a bounded evidence-readiness score without claiming security",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: security posture UI keeps unknown, not configured and unverified evidence explicit",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-058",
+      "refs": [
+        {
+          "ref": "tests/quality-metrics.test.js: precision, false positives, MTTD/MTTR, device and rule coverage and response failures are measured from real triage (CG-058)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats show measured detection and response quality and alerts take an analyst disposition (CG-058)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-059",
+      "refs": [
+        {
+          "ref": "tests/tenancy.test.js: each tenant is a separate instance with its own data, keys, audit chain and identities (CG-059)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/tenancy.test.js: tenant limits refuse telemetry with an alert, retention ages out activity only, both admin with MFA (CG-059)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings show the tenant isolation model, resource usage against limits and retention (CG-059)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-060",
+      "refs": [
+        {
+          "ref": "tests/outage.test.js: collectors queue locally through an outage, retry with backoff and resend without duplicates (CG-060)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/outage.test.js: response jobs stale after an outage expire for re-approval while rollbacks wait and are verified (CG-060)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: response shows outage reconciliation: waiting jobs, expired jobs, verified rollbacks and delivery backlog (CG-060)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-061",
+      "refs": [
+        {
+          "ref": "tests/dependency-policy.test.js: the current distributable has no undeclared npm dependency or accidental publish path",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-062",
+      "refs": [
+        {
+          "ref": "tests/rollout.test.js: rollout moves from isolated lab to authorized pilot to expansion only on measured gates with a second administrator (CG-062)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: settings show rollout stages with measured gates and second-administrator approval (CG-062)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-063",
+      "refs": [
+        {
+          "ref": "tests/development-prompt.test.js: the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: achievements state whether the final development prompt may be generated and what blocks it (CG-063)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-064",
+      "refs": [
+        {
+          "ref": "tests/incident-studies.test.js: every incident study cites an official advisory and maps each stage to real evidence kinds, rules, actions and controls (CG-064)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/incident-studies.test.js: incident studies show per installation which stages are visible and how often their rules fired (CG-064)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: incidents show the documented incident study library with stage visibility here, rules, response and prevention (CG-064)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-065",
+      "refs": [
+        {
+          "ref": "tests/hypotheses.test.js: published evidence becomes a declarative hypothesis that alerts only after a passing manual test and independent approval (CG-065)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats manage detection hypotheses from published evidence with manual testing and independent approval (CG-065)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-066",
+      "refs": [
+        {
+          "ref": "tests/rule-versions.test.js: rule changes are versioned and signed, the approved version keeps running, rollback restores a signed version and tampering is refused (CG-066)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/rule-versions.test.js: rule packs move between installations only signed by a trusted publisher and arrive as drafts (CG-066)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats show signed rule versions with rollback and signed update packs from trusted publishers (CG-066)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-067",
+      "refs": [
+        {
+          "ref": "tests/remediation.test.js: remediation picks the best fix for the issue, asset type and environment and states why other options do not apply (CG-067)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/remediation.test.js: the alert API returns remediation built from the recorded asset context and evidence age (CG-067)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: alert details show the best fix for the environment with non-applicable options, verification and uncertainty (CG-067)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-068",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: NIST CSF 2.0 outcome map exposes evidence and explicit gaps for all six functions without claiming compliance",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: policies view maps all six NIST CSF 2.0 functions to evidence and coverage gaps",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-069",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: versioned threat model covers valuable assets, trust boundaries, attack scenarios and both impact classes per environment",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: policies view exposes a versioned threat model for every registered environment",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-070",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: asset context links the central device to owner, service, site, sensitivity, maintenance and service criticality evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: asset detail renders ownership, business context, site, sensitivity, maintenance and criticality evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-071",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: visibility-gap registry records known systems, networks and accounts with reason, last sighting, recommendation and resolution",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: network map view renders a bounded visibility-gap registry without guessed topology",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-072",
+      "refs": [
+        {
+          "ref": "tests/attack-surface.test.js: the attack surface scope must be authorized, current, owned and narrow (CG-072)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/attack-surface.test.js: a real TLS service and DNS records are checked; names resolving outside the authorized ranges are never contacted (CG-072)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/attack-surface.test.js: exposed admin services and legacy TLS are findings, nmap XML is parsed, and the CLI refuses an expired authorization (CG-072)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities show the external attack surface of authorized assets with not-probed targets (CG-072)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-073",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: institutional risk register links coverage, resolved evidence, owner, remediation, exception and time-bounded acceptance",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes the institutional risk register and review deadlines",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-074",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: prioritized vulnerabilities are governed with owners, risk-band or KEV due dates, time-boxed exceptions and measured quality (CG-074)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/domain.test.js: vulnerability risk ranks by exploitation evidence, exposure, asset importance and evidenced controls, not CVSS alone",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: vulnerabilities show prevention governance with owners, due dates, time-boxed exceptions and quality measures (CG-074)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-075",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: asset lifecycle records versions, vendor support, security-update end, extended support and an owned upgrade or replacement plan",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: asset detail renders lifecycle versions, support dates, extended support and the owned upgrade or replacement plan",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-076",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: legacy compatibility matrix keeps agent, read-only, isolation, tested capability, performance and licensing evidence explicit",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes a legacy compatibility matrix without converting not-tested into support",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-077",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: legacy compensating controls require evidence for segmentation, jump host, internet restriction, MFA, backup and monitoring until migration",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes evidence-backed legacy compensating controls through migration",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-078",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: backup security keeps multiple separated copies, platform immutability, change monitoring and permissions explicit",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes backup copy separation, immutability, change monitoring and permission review",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-079",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: restore readiness keeps periodic tests, service RPO and RTO, integrity and backup presence independent",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view keeps backup presence separate from restore readiness and measured RPO or RTO",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-080",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: incident recovery enforces containment, identity configuration and device recovery, threat clearance, then approved reconnection",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes ordered incident recovery and blocks reconnection before threat clearance",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-081",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: resilience controls require separated configuration backups, tested alternate paths, an exercised SOC outage playbook and active automatic fail-safe evidence",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: reports view exposes evidence-gated network and SOC resilience controls with an expiring automatic policy fail-safe",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-082",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: AD and Entra audit separates Tier 0, Domain Admin changes, service accounts, trusts and sign-in policy evidence without secrets",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view exposes AD and Entra privilege, change, service-account, trust and sign-in policy audit evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-083",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: Windows LAPS posture tracks per-device policy, rotation failures and secret-view audits without collecting passwords",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view exposes per-device Windows LAPS policy, rotation failures and secret-view audit metadata without secret values",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-084",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: AD CS and Kerberos posture keeps certificate services, issuance, delegation, NTLM and access-decided authentication changes explicit",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view exposes AD CS services and issuance, Kerberos delegation, legacy NTLM and access-decided authentication changes",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-085",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: privileged access requires bounded JIT or PIM, compliant dedicated PAW, controlled temporary session and independent authorization",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view exposes JIT and PIM, PAW posture, temporary administrative sessions and high-sensitivity review evidence",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-086",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: SaaS OAuth and service identity inventory tracks owners, credential rotation, permissions and activities without credential values",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view inventories SaaS OAuth applications and service identities with owners, credential rotation, permissions and activities",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-087",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: identity attack correlation orders sign-in and identity changes before file resource and network movement without claiming an attack",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view correlates sign-in MFA token privilege file resource and network evidence without confirming an attack",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-088",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: help desk reset controls require requester verification, independent approval, audit and temporary-access follow-up without secret values",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: identity view shows help desk reset verification approval audit and temporary-access follow-up without secret values",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-089",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: process causality builds a parent-child tree with services tasks and connections, masks personal data and states confidence without a verdict",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats view shows process causality tree, persistence changes, connections and masked command lines without a malware verdict",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-090",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: defense tamper detection separates authorized change, likely fault and suspected deliberate tampering without responding",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats view shows defense tamper classification between authorized change, fault and suspected deliberate tampering",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-091",
+      "refs": [
+        {
+          "ref": "tests/domain.test.js: anti-ransomware posture flags file-activity indicators, platform limits, backup integrity and recovery-store gaps without a verdict",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats view shows anti-ransomware posture with CFA/ASR availability, file-activity indicators, backup integrity and recovery store",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 1
+    },
+    {
+      "id": "CG-092",
+      "refs": [
+        {
+          "ref": "tests/file-triage.test.js: the built-in YARA subset matches text, hex and nocase strings and refuses syntax it cannot evaluate (CG-092)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/file-triage.test.js: files are judged without execution, quarantined unchanged with a verifiable chain of custody, and raise alerts (CG-092)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats show suspicious file triage without execution with YARA, signature, reputation and quarantine (CG-092)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-093",
+      "refs": [
+        {
+          "ref": "tests/sandbox.test.js: detonation runs only in a registered isolated sandbox after independent approval and stops on any isolation breach (CG-093)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats show isolated lab detonation as not enabled until a sandbox is registered, with independent approval (CG-093)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-094",
+      "refs": [
+        {
+          "ref": "tests/linux-security.test.js: Linux posture covers auditd, journald, eBPF and Falco and alerts on new persistence, sudoers changes and NOPASSWD (CG-094)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/linux-security.test.js: Falco JSON runtime alerts are normalized with priority as severity (CG-094)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/linux-security.test.js: the Linux collector script runs read-only on Linux and produces valid evidence (CG-094)",
+          "result": "passed-ubuntu-ci"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: sources show Linux security coverage with eBPF reasons, sudo and persistence changes (CG-094)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-095",
+      "refs": [
+        {
+          "ref": "tests/mdm.test.js: Intune managed devices become platform coverage with personal devices pseudonymised (CG-095)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/mdm.test.js: mobile posture raises jailbreak, compliance, encryption and stale alerts and states what each platform cannot see (CG-095)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: sources show macOS, mobile and BYOD coverage with platform visibility limits and privacy (CG-095)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-096",
+      "refs": [
+        {
+          "ref": "tests/network-posture.test.js: network posture assesses every area from a real IOS configuration and names each weakness (CG-096)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-posture.test.js: areas not collected, absent or unreadable are never assumed secure (CG-096)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-posture.test.js: the converter produces evidence that raises per-finding alerts and estate coverage (CG-096)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: the network map shows posture by area with not-collected and not-readable states (CG-096)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-097",
+      "refs": [
+        {
+          "ref": "tests/firewall-review.test.js: firewall review separates ingress, egress and east-west and finds overlaps, open lateral movement and open egress (CG-097)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-review.test.js: what-if shows the impact of a change before it is applied (CG-097)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-review.test.js: the what-if API evaluates against the latest stored ruleset and changes nothing (CG-097)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/firewall-analyzer.test.js: first-match rulesets report duplicates, shadowed and redundant rules; broad, stale and expiring rules are flagged",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: firewall review separates traffic classes and computes the impact of a change before applying it (CG-097)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-098",
+      "refs": [
+        {
+          "ref": "tests/nac-policy.test.js: NAC policy assessment checks device and user authenticity and the handling of new, guest and unmanaged devices (CG-098)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/nac-policy.test.js: the declared policy is compared with NAC authentications actually observed in FreeRADIUS logs (CG-098)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: the network map shows NAC and Zero Trust posture per site against observed authentications (CG-098)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-099",
+      "refs": [
+        {
+          "ref": "tests/network-correlation.test.js: TLS metadata and proxy logs are parsed with privacy: no path, no query string (CG-099)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-correlation.test.js: an anchor is raised only when another independent source confirms it, with stated encryption limits (CG-099)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/network-correlation.test.js: correlation runs over ingested logs from every source and raises alerts (CG-099)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: threats show cross-source network correlation with confirming sources and encryption limits (CG-099)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    },
+    {
+      "id": "CG-100",
+      "refs": [
+        {
+          "ref": "tests/ot-safety.test.js: OT safety mode: passive first, no active scanning or validation of OT, separate safety approval, safety systems never changed (CG-100)",
+          "result": "passed-windows"
+        },
+        {
+          "ref": "tests/ui-contract.test.js: discovery shows OT/ICS safety mode with passive-first, scan exclusions, safety approvals and NIST SP 800-82 guidance (CG-100)",
+          "result": "passed-windows"
+        }
+      ],
+      "historical_browser_refs_count": 0
+    }
+  ]
+}
