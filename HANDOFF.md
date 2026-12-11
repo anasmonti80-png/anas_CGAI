@@ -24,7 +24,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Historical c6dbbe1 CI run 47333131417 was independently queried and is successful on all three OS, with Ubuntu Chromium; previous CG-207 pending-CI wording below is historical.
 
 ## CG-001..CG-100 revalidation (2026-12-11)
-- Matched all 327 declared Node test references: 326 Windows pass references and one CG-094 Linux-native reference backed by Ubuntu CI 47505374381. Re-ran the two CG-100 tests and real bilingual Chromium on synthetic OT evidence. Smoke 245/245. No external OT claim and no new acceptance.
+- Matched all 327 declared Node test references: 326 Windows pass references and one CG-094 Linux-native reference backed by Ubuntu CI 47505374381. Re-ran the two CG-100 tests and real bilingual Chromium on synthetic OT evidence. Smoke 245/245. Published audit source 9c7b6cc passed run 48807458417 on Windows, Ubuntu and macOS, including bilingual CG-100 Chromium on Ubuntu. No external OT claim and no new acceptance.
 - Corrected stale test titles and added CG-100 bilingual smoke coverage to the recurring browser suite. See docs/engineering/REVALIDATION_CG001_100_2026-12-11_AR.md.
 - First open acceptance remains CG-181. The current Windows host lacks active MDE/Entra lab prerequisites. Use authorized registered lab evidence before advancing. Do not start CG-208 under the current strict order.
 
