@@ -1196,5 +1196,12 @@
     "tests": ["tests/dependency-review.test.js"],
     "remaining": ["Authorized actual release inventory and approved redistribution evidence."],
     "evidence": ["docs/engineering/CG-221_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-222": {
+    "reason": "Local Checkov template isolation launcher with pinned image and explicit networking/resource restrictions; argument contract and missing-engine refusal checked.",
+    "code": ["lib/scanner-sandbox.js", "scripts/scanner-sandbox.js"],
+    "tests": ["tests/scanner-sandbox.test.js"],
+    "remaining": ["Actual approved image/engine run, resource enforcement and additional scanner profiles."],
+    "evidence": ["docs/engineering/CG-222_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

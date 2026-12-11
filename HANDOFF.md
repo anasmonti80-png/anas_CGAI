@@ -85,6 +85,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-221 engineering checkpoint (2026-12-11)
 - Offline dependency review accepts version-specific PURL evidence, tracks policy, maintenance, cadence, advisories and license/redistribution review. Holds incomplete, stale or wrong-version evidence. Local 708 passed, zero failed, one Linux-only skip; 249/249 smoke. Actual dependency and redistribution evidence remains open. CG-219 and CG-220 exact-source Actions 48833590350 and 48834574842 succeeded.
 
+## CG-222 engineering checkpoint (2026-12-11)
+- Docker Checkov launcher for one local template with pinned image, disabled networking/pull and resource limits. Argument contract and missing-engine refusal exercised. Local 709 passed, zero failed, one Linux-only skip; 249/249 smoke. Actual container execution NOT_TESTED; requires an approved image and live local engine. See docs/engineering/CG-222_CHECKPOINT_AR.md.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -172,7 +175,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-222 engineering. Check published CG-221 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-223 engineering. Check published CG-221 and CG-222 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -185,6 +188,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-222 bounded local Checkov container launcher and fail-closed contract tests; actual engine unavailable. | current checkpoint |
 | 2026-12-11 | Codex | CG-221 version-bound OSS maintenance, advisory and licensing evidence preflight. | current checkpoint |
 | 2026-12-11 | Codex | CG-220 signed update/rollback preflight plus the complete reference audit over CG-001..CG-1440. | current checkpoint |
 | 2026-12-11 | Codex | CG-219 scanner recovery evidence review, tests and CLI. No new acceptance. | current checkpoint |
