@@ -6,7 +6,7 @@
       "public/app.js"
     ],
     "tests": [
-      "tests/domain.test.js: approval requires another administrator",
+      "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback",
       "tests/domain.test.js: expired approvals"
     ],
     "remaining": [
@@ -20,7 +20,7 @@
       "lib/store.js"
     ],
     "tests": [
-      "tests/domain.test.js: approval requires another administrator",
+      "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback",
       "tests/domain.test.js: database survives reopen"
     ],
     "remaining": [
@@ -34,8 +34,8 @@
       "server.js"
     ],
     "tests": [
-      "tests/http.test.js: unauthenticated, cross-origin",
-      "tests/http.test.js: unsupported HTTP methods"
+      "tests/http.test.js: unauthenticated, cross-origin, forged host, CSRF and viewer mutations are rejected",
+      "tests/http.test.js: unsupported HTTP methods cannot mutate routes that accept both reads and writes"
     ],
     "remaining": [
       "No HTTPS deployment, SSO, MFA, ABAC, tenant/site/scope isolation."
@@ -47,7 +47,7 @@
       "server.js"
     ],
     "tests": [
-      "tests/http.test.js: unauthenticated, cross-origin"
+      "tests/http.test.js: unauthenticated, cross-origin, forged host, CSRF and viewer mutations are rejected"
     ],
     "remaining": [
       "Host hardening, encrypted storage and deployed exposure audit are pending."
@@ -101,8 +101,8 @@
       "lib/store.js"
     ],
     "tests": [
-      "tests/domain.test.js: ingestion is durable",
-      "tests/domain.test.js: approval requires another administrator"
+      "tests/domain.test.js: ingestion is durable, idempotent, atomic and rejects changed event identifiers",
+      "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback"
     ],
     "remaining": [
       "Collector spool, retry queue, DLQ and external change reconciliation are pending."
@@ -125,7 +125,7 @@
       "scripts/ui-lab.js"
     ],
     "tests": [
-      "tests/http.test.js: real HTTP ingestion"
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "Authorized real device lab and limited pilot gates remain pending."
@@ -137,7 +137,7 @@
       "lib/domain.js"
     ],
     "tests": [
-      "tests/domain.test.js: shared IP does not merge"
+      "tests/domain.test.js: shared IP does not merge DHCP identities and older observations do not overwrite new identity"
     ],
     "remaining": [
       "Cross-source graph, conflict resolution, attestation and identity confidence are pending."
@@ -150,8 +150,8 @@
       "lib/windows-events.js"
     ],
     "tests": [
-      "tests/domain.test.js: ingestion is durable",
-      "tests/windows-events.test.js: Windows 4624 type10 maps"
+      "tests/domain.test.js: ingestion is durable, idempotent, atomic and rejects changed event identifiers",
+      "tests/windows-events.test.js: Windows 4624 type10 maps to authentication, preserves A/B separation and raw provenance"
     ],
     "remaining": [
       "Service/user/port dependency provenance graph is not implemented."
@@ -170,7 +170,7 @@
       "lib/domain.js"
     ],
     "tests": [
-      "tests/http.test.js: real HTTP ingestion"
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "Full signed audit/policy/response evidence bundle and missing-event reconciliation remain pending."
@@ -213,7 +213,7 @@
       "scripts/source-fingerprint.js"
     ],
     "tests": [
-      "tests/requirements.test.js: subset evidence"
+      "tests/requirements.test.js: subset evidence does not count as full acceptance and stale evidence is not promoted"
     ],
     "remaining": [
       "Full agreed product acceptance suite, independent security review and release gate remain pending."
@@ -225,7 +225,7 @@
       "lib/domain.js"
     ],
     "tests": [
-      "tests/domain.test.js: approval requires another administrator"
+      "tests/domain.test.js: approval requires another administrator, binds state/TTL, verifies local changes and supports guarded rollback"
     ],
     "remaining": [
       "Network isolation, disconnect recovery and external reconciliation are not implemented."
@@ -249,7 +249,7 @@
       "public/styles.css"
     ],
     "tests": [
-      "tests/http.test.js: unauthenticated, cross-origin"
+      "tests/http.test.js: unauthenticated, cross-origin, forged host, CSRF and viewer mutations are rejected"
     ],
     "remaining": [
       "Manual browser checks are documented separately; full accessibility, device and capability matrix acceptance remain pending."
@@ -262,8 +262,8 @@
       "lib/local-collector.js"
     ],
     "tests": [
-      "tests/http.test.js: unsupported HTTP methods",
-      "tests/local-collector.test.js: local collection requires"
+      "tests/http.test.js: unsupported HTTP methods cannot mutate routes that accept both reads and writes",
+      "tests/local-collector.test.js: local collection requires no shell and records only available identity without inferring prevention"
     ],
     "remaining": [
       "Real authorized endpoint lab qualification is pending."
@@ -303,8 +303,8 @@
       "docs/engineering/CAPABILITIES.json"
     ],
     "tests": [
-      "tests/requirements.test.js: traceability preserves",
-      "tests/requirements.test.js: subset evidence"
+      "tests/requirements.test.js: traceability preserves raw text and never turns inventory into verified product coverage",
+      "tests/requirements.test.js: subset evidence does not count as full acceptance and stale evidence is not promoted"
     ],
     "remaining": [
       "Semantic review of all 1440 requirements and every product acceptance decision remains pending."
@@ -318,8 +318,8 @@
       "public/app.js"
     ],
     "tests": [
-      "tests/http.test.js: real HTTP ingestion",
-      "tests/http.test.js: Windows export HTTP import"
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+      "tests/http.test.js: Windows export HTTP import records parser provenance, reports skipped records and deduplicates safely"
     ],
     "remaining": [
       "Advanced resilience/DevSecOps/AI validation event schemas remain pending."
@@ -333,8 +333,8 @@
       "server.js:/api/cases/:id/report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "No live endpoint, network, cloud, memory, file, or forensic acquisition connector is implemented."
@@ -348,8 +348,8 @@
       "lib/store.js:verifyAudit"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "External timestamping, WORM anchoring, encrypted evidence vaults, and formal legal custody procedures are not implemented."
@@ -365,8 +365,8 @@
       "public/app.js:caseModal"
     ],
     "tests": [
-      "tests/domain.test.js: cases preserve notes audit and evidence links",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "ATT&CK technique mapping, assigned owners, SLA workflow, and multi-tenant case permissions remain pending."
@@ -381,8 +381,8 @@
       "public/app.js:case-report"
     ],
     "tests": [
-      "tests/domain.test.js: case evidence report",
-      "tests/http.test.js: case report HTTP flow"
+      "tests/domain.test.js: cases preserve notes, audit and evidence links; ACK is not incident closure",
+      "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads"
     ],
     "remaining": [
       "PDF and ZIP packaging, attachment encryption, configurable classification labels, and recipient authorization remain pending."
@@ -1182,5 +1182,12 @@
     "tests": ["tests/scanner-recovery.test.js"],
     "remaining": ["Published source CI and authorized actual incident, signature, provenance and rotation evidence."],
     "evidence": ["docs/engineering/CG-219_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-220": {
+    "reason": "Offline signed Stable/Canary update information, component and digests, guarded rollback to exactly the previous release.",
+    "code": ["lib/update-channel.js", "scripts/release-sign.js", "scripts/update-preflight.js"],
+    "tests": ["tests/update-channel.test.js"],
+    "remaining": ["Published source CI and authorized rollout, provenance issuer validation and actual rollback evidence."],
+    "evidence": ["docs/engineering/CG-220_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

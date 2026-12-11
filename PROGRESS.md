@@ -6,6 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-220 and full inventory audit:** Signed update and rollback preflight tested with local packages. All 1,440 IDs audited for declared test links; one Linux-only test explicitly skipped on Windows. 706 passed, zero failed, 249/249 smoke. All acceptance changes remain evidence-gated.
+- **Batch command:** After `node scripts/verify.js` and `node scripts/requirements.js`, run `node scripts/audit-requirement-tests.js 201 300 <new-output.json>` for a 100-ID report, or pass `1 1440` for the entire inventory.
+
 - **CG-219 — local engineering verified:** Scanner artifact recovery check with advisory, immutable pin, signature/provenance binding and exposure/rotation review. 703 passed, zero failed, one Linux-only skip; 249/249 smoke. Authorized incident evidence still needed.
 
 - **CG-218 / second 100-ID audit:** Local Trivy SchemaVersion 2 minimization and optional SBOM. Batch CG-201..CG-300 shows 18 partial with passing references, 82 planned without one; no acceptance promoted.
