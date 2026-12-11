@@ -59,3 +59,14 @@ test('CG-181 offline CLI creates one private enriched file and actual ingest exp
  d.ingest('a',origin.id,JSON.parse(fs.readFileSync(o,'utf8')));
  const result=d.windowsProtection().items[0];assert.equal(result.edr.detail.portal_health,'portal-reported-active');assert.equal(result.edr_portal_verified,false);assert.ok(result.event_id);assert.equal(result.source_id,origin.id);
 });
+
+test('CG-181 portal evidence uses the same injected clock as Windows telemetry validation', () => {
+ const verifiedAt = Date.UTC(2026, 0, 12, 10);
+ const observedAt = new Date(verifiedAt).toISOString();
+ const portal = portalOf(importMdeHealth(agent, raw({...machine, lastSeen: observedAt}), observedAt, verifiedAt));
+ assert.equal(normalizeWindowsProtection(portal, observedAt, verifiedAt).edr_portal_evidence.exported_at, observedAt);
+ const later = new Date(verifiedAt + 300001).toISOString();
+ assert.throws(() => normalizeWindowsProtection({
+   ...portal, edr_portal_evidence: {...portal.edr_portal_evidence, exported_at: later}
+ }, observedAt, verifiedAt), /invalid_mde_exported_at/);
+});

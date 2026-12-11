@@ -32,6 +32,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Matched 284 declared references across 80 IDs to 274 passing named tests and checked each test against its referenced source file. Corrected four descriptive references for CG-111 and CG-180, including the two separate migration regressions. Full Windows verification passed 684, failed 0, skipped 1 Linux-only. Evidence: artifacts/cg101-180-reference-audit-2026-12-11.json.
 - The reference audit adds no acceptance. CG-181 remains first open and requires authorized enrolled Windows evidence.
 
+## CG-181 timestamp validation (2026-12-11)
+- Portal timestamps now use the same clock as Windows telemetry. The regression failed before the fix and passed after it. Targeted 9/9; Windows full verification 685 passed, 0 failed, 1 Linux-only skip. Current host is not Entra joined and its SENSE service is stopped. Authorized lab evidence remains required.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -77,7 +80,7 @@ Engineering verification is distinct from requirement acceptance. All available 
 
 | Requirement | Acceptance state | Exact remaining evidence / limitation | Checkpoint |
 |---|---|---|---|
-| CG-181 | External verification missing / تحقق خارجي ناقص | Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial; continue independent implementation. | docs/engineering/CG-181_CHECKPOINT_AR.md |
+| CG-181 | External verification missing / تحقق خارجي ناقص | Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial and resolve it before advancing. | docs/engineering/CG-181_CHECKPOINT_AR.md |
 | CG-182 | External verification missing / تحقق خارجي ناقص | Authorized real ASR pilot with measured business impact and separately authorized external policy execution; no production claim. | docs/engineering/CG-182_CHECKPOINT_AR.md |
 | CG-183 | External verification missing / تحقق خارجي ناقص | Authorized enterprise-managed CFA pilot, positive Audit events, validated allowed-app/business/backup reviews and separate authorized external deployment. Never claim backup replacement. | docs/engineering/CG-183_CHECKPOINT_AR.md |
 | CG-184 | External verification missing / تحقق خارجي ناقص | Licensed authorized isolated Windows/macOS positive block observations, Linux supported preview audit, authentic bound Advanced Hunting export; review prevention versus audit and sensor-file/registry/exclusion attempt outcomes. No production tampering. | docs/engineering/CG-184_CHECKPOINT_AR.md |

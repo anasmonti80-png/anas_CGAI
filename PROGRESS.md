@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-181 clock validation (2026-12-11):** Reused the application clock when validating Windows portal evidence. Focused 9/9 and full Windows 685 pass, 0 fail, 1 Linux-only skip. No authorized enrolled Windows endpoint or matching Machines export available. No new acceptance.
+
 - **2026-12-11 CG-101..CG-180 evidence audit:** 284 references matched 274 executed passing named tests across 80 IDs. Corrected references for CG-111 and CG-180. Full verification 684 passed, 0 failed, 1 platform-specific skip. See artifacts/cg101-180-reference-audit-2026-12-11.json. No acceptance promoted.
 
 - **2026-12-11 CG-001..CG-100 audit:** Matched 326 Windows pass references and one exact-source Ubuntu native reference; 100 IDs, 327 references. CG-100 focused 2/2 and bilingual Chromium passed with synthetic OT evidence. Smoke 245/245. Published source 9c7b6cc passed CI 48807458417 on Windows, Ubuntu and macOS, including bilingual Chromium. No advancement beyond first open CG-181. See docs/engineering/REVALIDATION_CG001_100_2026-12-11_AR.md.

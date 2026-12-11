@@ -417,7 +417,7 @@
     ]
   },
   "CG-181": {
-    "reason": "Read-only Windows protection and optional MAPS diagnostic; offline MDE Machines export ingestion and hashed unique Entra binding implemented. Local 568/568 passed; actual CI 46604155213 all platforms and Chromium passed. Real runner MAPS and realtime off, SENSE stopped, no live MDE portal export. Positive authorized evidence remains absent.",
+    "reason": "Read-only Windows protection and optional MAPS diagnostic; offline MDE Machines export ingestion and hashed unique Entra binding implemented. Local 568/568 passed; actual CI 46604155213 all platforms and Chromium passed. Real runner MAPS and realtime off, SENSE stopped, no live MDE portal export. Portal timestamp validation now uses the application clock, with 9 focused tests and 685 full Windows tests passing (one Linux-only skip). Positive authorized evidence remains absent.",
     "code": [
       "lib/windows-protection.js",
       "lib/domain.js",
@@ -434,7 +434,7 @@
       "tests/mde-health-evidence.test.js"
     ],
     "remaining": [
-      "Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial; continue independent implementation."
+      "Authorized Windows lab with enabled realtime/MAPS, onboarded MDE sensor and Entra join; verified unique actual authorized Machines API export. No production claim; keep CG-181 acceptance partial and resolve it before advancing."
     ],
     "evidence": [
       "artifacts/cg181-ci-evidence.json",
