@@ -1133,5 +1133,12 @@
     "tests": ["tests/aws-completeness.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Published source CI.", "Authorized workload control, coverage and actual cost evidence."],
     "evidence": ["docs/engineering/CG-212_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-213": {
+    "reason": "Unifies scoped Entra risk policy, service principal, OAuth binding and AWS/GCP IAM grant evidence for read-only review. No effective provider decision is inferred.",
+    "code": ["lib/cloud-identity-policy.js", "server.js", "public/app.js"],
+    "tests": ["tests/cloud-identity-policy.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized provider enforcement results and separately validated resource-specific execution."],
+    "evidence": ["docs/engineering/CG-213_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

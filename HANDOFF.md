@@ -50,8 +50,12 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Offline Prowler 5.3.0 / AWS OCSF 1.3.0 import, strict account/profile validation, minimized telemetry and read-only bilingual Cloud display. Windows 692 passed, zero failed, one Linux-only skip; 247/247 smoke; local bilingual Chromium passed. Published run 48818742413 passed Windows, Ubuntu and macOS. Authorized exports and other provider profiles remain open. See docs/engineering/CG-211_CHECKPOINT_AR.md.
 - Published CG-210 CI 48812637437 passed Windows, Ubuntu and macOS. Exact CG-209 run 48811990677 passed Windows and Ubuntu; macOS was cancelled. No new acceptance promoted.
 
-## CG-212 current engineering checkpoint (2026-12-11)
+## CG-212 engineering checkpoint (2026-12-11)
 - AWS baseline reuses account/Region inventory. It shows four service evidence states, observed EKS/S3/RDS counts and official pricing references. The service enablement ratio stays unknown for incomplete scope; stale and inconsistent imports cannot produce a ratio. Local Windows 693 passed, zero failed, one Linux-only skip; 247/247 smoke and bilingual Chromium. Pending published CI and authorized AWS control and cost evidence. See docs/engineering/CG-212_CHECKPOINT_AR.md.
+- Exact-source CI 48819401588 passed Ubuntu and macOS. Windows CG-185 native collector failed at the 25-second command limit. CG-213 verification caps Windows test file concurrency at four while retaining the actual collector test. Verify the published Windows result before concluding the CI failure is resolved.
+
+## CG-213 current engineering checkpoint (2026-12-11)
+- Shared read-only review of Entra Conditional Access, service principals, OAuth bindings and AWS/GCP IAM grants with provider and scope isolation. Local Windows 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. Published CI and authorized provider enforcement evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
@@ -140,7 +144,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-213 engineering. Check CG-212 published CI. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Check CG-213 published CI, particularly the real Windows App Control collector. Continue CG-214 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -153,6 +157,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-213 cloud identity policy review. 694 pass, 248 smoke and bilingual Chromium. Limited Windows test concurrency after CG-212 Windows CI collector failure. | current checkpoint |
 | 2026-12-11 | Codex | CG-212 AWS baseline and scoped workload observations, 693 pass, 247 smoke and bilingual Chromium. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-211 pinned Prowler offline import and bilingual display. 692 pass, 247 smoke, local Chromium. Confirmed CG-210 CI and recorded CG-209 macOS cancellation. | current checkpoint |
 | 2026-12-11 | Codex | Revalidated CG-001..CG-100 reference coverage and exercised CG-100 OT safety via local integration and bilingual Chromium. No acceptance promoted. | current checkpoint |

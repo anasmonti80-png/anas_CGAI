@@ -1,4 +1,5 @@
 import { nacTrustFixture } from '../tests/helpers/nac-trust-fixture.js';
+import { policyGrants } from '../tests/helpers/cloud-identity-policy-fixture.js';
 import { prowlerReport,prowlerScope } from '../tests/helpers/prowler-fixture.js';
 import { importProwlerPosture } from '../lib/prowler-posture.js';
 import { RuleLeases } from '../lib/rule-lease.js';
@@ -60,6 +61,18 @@ try{
  // CG-181 UI verification uses explicitly synthetic telemetry; real collector validation is a separate Windows CI step.
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
+ {
+   const asset={external_id:'cg213-fixture',hostname:null,os_family:'unknown',device_type:'unknown',addresses:[]};
+   const observed_at=new Date().toISOString();
+   app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[
+     {kind:'cloud.access_grant',event_id:'cg213-grants',observed_at,asset,details:policyGrants},
+     {kind:'identity.workload_identities',event_id:'cg213-principal',observed_at,asset,details:{
+       tenant_id:'00000000-0000-0000-0000-000000000213',authorization_ref:'synthetic-only',
+       service_principals:[{id:'synthetic-principal',app_id:'synthetic-app',name:'Synthetic app',kind:'single-tenant',enabled:true}],
+       applications:[],signins:[],audits:[],ca_policies:[]
+     }}
+   ]});
+ }
  {
    const assets={external_id:'aws-org:o-example',hostname:'AWS fixture',os_family:'unknown',device_type:'unknown',addresses:[]};
    const inventory=JSON.parse(fs.readFileSync(new URL('../tests/fixtures/aws/regions/inventory.json',import.meta.url),'utf8'));
@@ -220,6 +233,10 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  const migration=page.locator('[data-mfa-migration]');await migration.waitFor();for(const phrase of ['CG-192','مصفوفة FIDO2 ومفاتيح المرور','مفتاح مرور مرتبط بجهاز','غير مقاوم للتصيد','أكمل الجرد ومراجعة الطوارئ','بديل أو غير مثبت','لا تنفيذ أو تجاوز طوارئ تلقائي'])assert.ok((await migration.innerText()).includes(phrase),phrase);
  const risk=page.locator('[data-conditional-risk]');await risk.waitFor();for(const phrase of ['CG-193','الوصول المشروط المبني على الخطورة','Entra ID P2','مخفية وليست آمنة','خطر قفل المسؤولين','تغطية الترخيص غير مثبتة','حظر واسع — للمراجعة فقط','عالج فجوات الرؤية أو الترخيص أو القفل'])assert.ok((await risk.innerText()).includes(phrase),phrase);
  const oauthPanel=page.locator('[data-oauth-lifecycle]');await oauthPanel.waitFor();for(const phrase of ['CG-194','دورة حياة OAuth والرموز والجلسات','إقرار الطلب فقط','ما زال نشطًا بحسب المصدر','جلسة دعم','إعادة استخدام رمز تحديث','لا جمع لرموز أو مفاتيح خام'])assert.ok((await oauthPanel.innerText()).includes(phrase),phrase);
+ const cloudPolicy=page.locator('[data-cloud-identity-policy]');
+ await cloudPolicy.filter({hasText:'سياسات الهوية السحابية'}).waitFor();
+ for (const phrase of ['كيانات الخدمة','الوصول المشروط','ارتباطات OAuth','Google Cloud','AWS'])
+   assert.ok((await cloudPolicy.innerText()).includes(phrase),phrase);
  const secretPanel=page.locator('[data-service-secrets]');await secretPanel.waitFor();for(const phrase of ['CG-195','تقليل أسرار حسابات الخدمات','بلا انتهاء محدد','صلاحيات واسعة بحسب المصدر','مراجعة الانتقال إلى هوية مُدارة','لا نسخ للأسرار الخام'])assert.ok((await secretPanel.innerText()).includes(phrase),phrase);
  const emergencyPanel=page.locator('[data-emergency-access]');await emergencyPanel.waitFor();for(const phrase of ['CG-196','حوكمة حسابات الطوارئ','تغيير عامل المصادقة','اختبار ناجح بحسب المصدر','موافقتان مستقلتان بحسب المصدر','مراجعة فقط؛ ممنوع التنفيذ'])assert.ok((await emergencyPanel.innerText()).includes(phrase),phrase);
  const guardPanel = page.locator('[data-mail-domain-guard]');
@@ -235,6 +252,8 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await migration.waitFor();for(const phrase of ['FIDO2 / passkey migration matrix','Device-bound passkey','SMS / voice','Legacy client','Migration proposal — review only','Alternative or unverified','No automatic execution or emergency bypass','AAL3 are unverified'])assert.ok((await migration.innerText()).includes(phrase),phrase);
  await risk.waitFor();for(const phrase of ['Risk-adaptive Conditional Access','Entra ID P2','Hidden, not safe','Administrator lockout risk','License coverage unverified','Broad block — review only','Resolve visibility, licensing or lockout gaps','No execution, automatic broad block or emergency bypass'])assert.ok((await risk.innerText()).includes(phrase),phrase);
  await oauthPanel.waitFor();for(const phrase of ['OAuth token and session life cycle','RS256','Acknowledgment only','Reported still active','Support-tool session','Refresh-token reuse','No raw tokens or keys collected'])assert.ok((await oauthPanel.innerText()).includes(phrase),phrase);
+ await cloudPolicy.filter({hasText:'Cloud identity policies'}).waitFor();
+ assert.ok((await cloudPolicy.innerText()).includes('Provider enforcement is unverified'));
  await secretPanel.waitFor();for(const phrase of ['Service-account secret minimization','Non-expiring','Reported broad privileges','Review managed identity migration','No raw secrets or key material copied'])assert.ok((await secretPanel.innerText()).includes(phrase),phrase);
  await emergencyPanel.waitFor();for(const phrase of ['Emergency access governance','Authentication factor change','Reported drill pass','Reported dual independent approvals','Review only; execution prohibited'])assert.ok((await emergencyPanel.innerText()).includes(phrase),phrase);
  await guardPanel.waitFor();
@@ -321,5 +340,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

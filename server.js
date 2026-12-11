@@ -36,6 +36,7 @@ import { PermissionReduction } from './lib/permission-reduction.js';
 import { attackPathView } from './lib/cloud-attack-paths.js';
 import { gcpExposureView } from './lib/gcp-attack-exposure.js';
 import { completenessView } from './lib/aws-completeness.js';
+import { identityPolicyView } from './lib/cloud-identity-policy.js';
 import { jitView } from './lib/azure-jit.js';
 import { vaultLockView } from './lib/backup-vault-lock.js';
 import { ArtifactAdmission } from './lib/artifact-admission.js';
@@ -598,6 +599,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/mfa-migration'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'mfa_migration_full_scope_required');return send(res,200,domain.mfaMigration(page(url.searchParams)));}
       if(p==='/api/conditional-access-risk'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'conditional_access_risk_full_scope_required');return send(res,200,domain.conditionalAccessRisk(page(url.searchParams)));}
       if(p==='/api/oauth-lifecycle'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'oauth_lifecycle_full_scope_required');return send(res,200,domain.oauthLifecycle(page(url.searchParams)));}
+      if(p==='/api/identity-cloud-policy'&&method==='GET'){
+        auth.require(user,['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'cloud_identity_policy_full_scope_required');
+        return send(res,200,identityPolicyView(store,page(url.searchParams),domain.clock()));
+      }
       if(p==='/api/service-account-secrets'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'service_secret_full_scope_required');return send(res,200,domain.serviceAccountSecrets(page(url.searchParams)));}
       if(p==='/api/emergency-access'&&method==='GET'){auth.require(user,['admin','analyst']);fail(!scope.restricted&&scope.domains.includes('*'),403,'emergency_access_full_scope_required');return send(res,200,domain.emergencyAccess(page(url.searchParams)));}
       if (p === '/api/dns-integrity' && method === 'GET') {

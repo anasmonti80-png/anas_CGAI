@@ -70,6 +70,9 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   // CG-195 service-account metadata requires all-sites and all-domains, and analyst/admin role.
   for(const [username,role] of [['full-analyst','analyst'],['full-viewer','viewer']])await app.auth.createUser(adminId,{username,password,role});
   const fullAnalyst=await login('full-analyst'),fullViewer=await login('full-viewer');
+  for (const [user,status] of [[admin,200],[fullAnalyst,200],[fullViewer,403],[idn,403],[ryd,403]]) {
+    assert.equal((await req('/api/identity-cloud-policy',{user})).status,status);
+  }
   assert.equal((await req('/api/service-account-secrets',{user:fullAnalyst})).status,200);
   assert.equal((await req('/api/service-account-secrets',{user:fullViewer})).status,403);
   assert.equal((await req('/api/service-account-secrets',{user:admin})).status,200);

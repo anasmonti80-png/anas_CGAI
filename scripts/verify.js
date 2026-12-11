@@ -9,7 +9,10 @@ sourceInventory();
 const syntax=spawnSync(process.execPath,['scripts/check.js'],{cwd:ROOT,encoding:'utf8',windowsHide:true});
 process.stdout.write(syntax.stdout);if(syntax.status!==0){process.stderr.write(syntax.stderr);process.exit(1);}
 const tests=fs.readdirSync(path.join(ROOT,'tests')).filter(n=>n.endsWith('.test.js')).sort().map(n=>`tests/${n}`);
-const run=spawnSync(process.execPath,['--test','--test-reporter=tap',...tests],{cwd:ROOT,encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024});
+// Windows collectors run real PowerShell, CIM and event-log reads. Limit concurrent test files
+// so the hosted runner can execute those commands within their production timeouts.
+const concurrency=process.platform==='win32'?['--test-concurrency=4']:[];
+const run=spawnSync(process.execPath,['--test','--test-reporter=tap',...concurrency,...tests],{cwd:ROOT,encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024});
 const db=new DatabaseSync(':memory:');const sqlite=db.prepare('SELECT sqlite_version() version').get().version;db.close();
 const count=name=>Number(run.stdout.match(new RegExp(`^# ${name} (\\d+)`,'m'))?.[1]||0);
 let commit=null;try{commit=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8',windowsHide:true}).trim();}catch{}
