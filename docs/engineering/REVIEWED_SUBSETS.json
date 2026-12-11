@@ -1057,7 +1057,7 @@
     ]
   },
   "CG-208": {
-    "reason": "Offline paired IPv4/IPv6 intent evidence, dual-stack coverage and explicit RA Guard/Neighbor Discovery states. Local 687 passed, 0 failed, 1 platform-only skip; 246/246 smoke and bilingual Chromium passed. No effective enforcement claim. CI and external evidence pending.",
+    "reason": "Published source 455619c passed Windows, Ubuntu and macOS in CI 48811361232, with 246/246 smoke checks each and CG-208 bilingual Chromium. Authorized external evidence remains pending.",
     "code": [
       "lib/microsegmentation.js",
       "scripts/microsegmentation.js",
@@ -1069,11 +1069,31 @@
       "scripts/qa-requirement-traceability.js"
     ],
     "remaining": [
-      "Published source CI.",
       "Authorized dual-stack policy exports and actual RA Guard and Neighbor Discovery evidence."
     ],
     "evidence": [
       "docs/engineering/CG-208_CHECKPOINT_AR.md",
+      "artifacts/verification.json",
+      "artifacts/cg208-ci-evidence.json"
+    ]
+  },
+  "CG-209": {
+    "reason": "Reuses the existing rule lease and connector evidence. Distinguishes reported closure within TTL, within grace, late and unverified; exposes VoIP/DNS/AD and recovery references. Local Windows 688 passed, one platform skip, no failures; 246/246 smoke and bilingual Chromium passed. Exact-source CI and external evidence pending.",
+    "code": [
+      "lib/rule-lease.js",
+      "lib/domain.js",
+      "public/app.js"
+    ],
+    "tests": [
+      "tests/rule-lease.test.js",
+      "scripts/qa-requirement-traceability.js"
+    ],
+    "remaining": [
+      "Published source CI.",
+      "Authorized rule, independent path closure and service impact evidence."
+    ],
+    "evidence": [
+      "docs/engineering/CG-209_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
   }

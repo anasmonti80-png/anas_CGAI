@@ -6,6 +6,10 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-209 — local engineering verified:** Reuses the existing rule lease and connector evidence. Distinguishes reported closure within TTL, within grace, late and unverified; exposes VoIP/DNS/AD and recovery references. Local Windows 688 passed, one platform skip, no failures; 246/246 smoke and bilingual Chromium passed. Exact-source CI and external evidence pending.
+
+- **CG-208 — published verification:** Published source 455619c passed Windows, Ubuntu and macOS in CI 48811361232, with 246/246 smoke checks each and CG-208 bilingual Chromium. Authorized external evidence remains pending.
+
 - **CG-208 — local engineering verified:** Offline paired IPv4/IPv6 intent evidence, dual-stack coverage and explicit RA Guard/Neighbor Discovery states. Local 687 passed, 0 failed, 1 platform-only skip; 246/246 smoke and bilingual Chromium passed. No effective enforcement claim. CI and external evidence pending. See docs/engineering/CG-208_CHECKPOINT_AR.md.
 
 - **CG-181 clock validation (2026-12-11):** Reused the application clock when validating Windows portal evidence. Focused 9/9 and full Windows 685 pass, 0 fail, 1 Linux-only skip. CI 48808982428 passed all three platforms and the new test on each. No authorized enrolled Windows endpoint or matching Machines export available. No new acceptance.

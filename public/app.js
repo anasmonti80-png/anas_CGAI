@@ -924,9 +924,26 @@ function orchestrationPanel(d,assets){
     <h3>${tr('عمليات التشغيل','Runs')}</h3>${table([tr('الخطة','Playbook'),tr('الحالة','Status'),tr('الخطوات','Steps'),tr('آخر تحديث','Updated')],d.runs.map(r=>[h(r.playbook_id),`<span class="pill ${(orchStatus[r.status]||['info'])[0]}">${(orchStatus[r.status]||[0,r.status])[1]}</span>`,r.steps.map(s=>`<div>${s.index+1}. ${intentNames[s.intent]||h(s.intent)} · ${h(s.provider||'—')} · ${stepStatus[s.status]||h(s.status)}${s.attempts>1?` (${s.attempts} ${tr('محاولات','attempts')})`:''}</div>`).join(''),date(r.updated_at)]),tr('لا توجد عمليات تشغيل بعد.','No runs yet.'),{total:d.runs.length,limit:d.runs.length,offset:0})}
   </div></section>`;}
 const rlStatus={pending:tr('بانتظار الاعتماد','Pending approval'),approved:tr('معتمد — بانتظار التثبيت على الجهاز','Approved — awaiting device install'),installed:tr('مثبت بانتهاء مفروض على الجهاز','Installed with device-side expiry'),'expiry-not-enforced':tr('مثبت دون انتهاء مفروض على الجهاز','Installed without device-side expiry'),'revoke-requested':tr('طُلب الإلغاء','Revocation requested'),expired:tr('انتهى على الجهاز','Expired on the device'),revoked:tr('أُلغي على الجهاز','Revoked on the device'),'removed-early':tr('أُزيل مبكرًا','Removed early'),overdue:tr('تجاوز موعد الإلغاء','Past revocation deadline')};
+function leaseLifetimeCell(lifetime) {
+  if (!lifetime) return '—';
+  const label = {
+    'closure-unverified': tr('إغلاق المسار غير مثبت','Path closure unverified'),
+    'reported-open': tr('المسار مفتوح بحسب البلاغ','Path reported open'),
+    'reported-closed-within-ttl': tr('أُبلغ عن الإغلاق ضمن المهلة','Closure reported within TTL'),
+    'reported-closed-after-ttl': tr('أُبلغ عن الإغلاق بعد مدة التصريح','Closure reported after TTL'),
+    'reported-closed-late': tr('أُبلغ عن إغلاق متأخر','Closure reported late')
+  };
+  const impact = {healthy:tr('سليم','Healthy'),affected:tr('متأثر','Affected'),
+    'not-applicable':tr('غير منطبق','Not applicable'),unknown:tr('غير معروف','Unknown')};
+  const review = lifetime.review;
+  return h(label[lifetime.path_state] || lifetime.path_state) + (review ? '<div class="secondary">' +
+    ['voip','dns','ad'].map(k => h(k.toUpperCase()) + ': ' + h(impact[review.services[k]])).join(' · ') +
+    ' · ' + tr('دليل المسار','Path evidence') + ': ' + h(review.path_evidence_ref) +
+    ' · ' + tr('مرجع الاستعادة','Recovery reference') + ': ' + h(review.recovery_ref || '—') + '</div>' : '');
+}
 function ruleLeasePanel(d){if(!d.items.length)return '';
-  return `<div class="divider"></div><section class="panel" data-rule-leases><div class="panel-head"><h2>${tr('محرك تأجير القواعد المؤقتة','Just-in-time rule leases')} · CG-172</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
-  ${table([tr('النطاق','Scope'),tr('المالك والتذكرة','Owner / ticket'),tr('الانتهاء المعتمد','Approved expiry'),tr('مؤقت الجهاز','Device timer'),tr('موعد الإلغاء','Revocation deadline'),tr('الحالة','Status')],d.items.map(x=>[`<span dir="ltr">${h(x.scope.asset_ref)} · ${h(x.scope.source)} → ${h(x.scope.destination)} ${h(x.scope.protocol)}/${x.scope.port}</span>`,`${h(x.owner_ref)} · <span dir="ltr">${h(x.ticket_ref)}</span>`,x.expires_at?date(x.expires_at):'—',x.enforcement_expires_at?date(x.enforcement_expires_at):'—',x.revocation_deadline?date(x.revocation_deadline):'—',`<span class="pill ${['overdue','expiry-not-enforced'].includes(x.status)?'danger':['installed','expired','revoked'].includes(x.status)?'success':'warning'}">${rlStatus[x.status]||h(x.status)}</span>`]),'',{total:d.items.length,limit:d.items.length,offset:0})}
+  return `<div class="divider"></div><section class="panel" data-rule-leases><div class="panel-head"><h2>${tr('محرك تأجير القواعد المؤقتة','Just-in-time rule leases')} · CG-172 / CG-209</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
+  ${table([tr('النطاق','Scope'),tr('المالك والتذكرة','Owner / ticket'),tr('الانتهاء المعتمد','Approved expiry'),tr('مؤقت الجهاز','Device timer'),tr('موعد الإلغاء','Revocation deadline'),tr('الحالة','Status'),tr('إغلاق المسار وأثر الخدمات','Path closure and service impact')],d.items.map(x=>[`<span dir="ltr">${h(x.scope.asset_ref)} · ${h(x.scope.source)} → ${h(x.scope.destination)} ${h(x.scope.protocol)}/${x.scope.port}</span>`,`${h(x.owner_ref)} · <span dir="ltr">${h(x.ticket_ref)}</span>`,x.expires_at?date(x.expires_at):'—',x.enforcement_expires_at?date(x.enforcement_expires_at):'—',x.revocation_deadline?date(x.revocation_deadline):'—',`<span class="pill ${['overdue','expiry-not-enforced'].includes(x.status)?'danger':['installed','expired','revoked'].includes(x.status)?'success':'warning'}">${rlStatus[x.status]||h(x.status)}</span>`,leaseLifetimeCell(x.lifetime)]),'',{total:d.items.length,limit:d.items.length,offset:0})}
   <p class="secondary"><span dir="ltr">POST /api/rule-leases · /api/rule-leases/&lt;id&gt;/approve · /revoke</span> · ${tr('بلاغ الجهاز','Device report')}: <span dir="ltr">response.lease_state</span></p></div></section>`;}
 const alTrigger={'ai-proposal':tr('مقترح ذكاء اصطناعي','AI proposal'),'manual-request':tr('طلب يدوي','Manual request')};
 function actionLedgerPanel(d){if(!d.entries.length)return '';

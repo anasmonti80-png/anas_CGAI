@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Store } from '../lib/store.js';
 import { Domain } from '../lib/domain.js';
-import { RuleLeases } from '../lib/rule-lease.js';
+import { RuleLeases, assessLeaseLifetime } from '../lib/rule-lease.js';
 
 test('leases are exact, ticketed and second-approved, expire on the enforcement layer, and reconciliation finds overdue, unenforced, orphan and early-removed rules after an outage (CG-172)', t => {
   const s = new Store(':memory:'); t.after(() => s.close()); let now = Date.now() - 6 * 3600000; const c = () => now, d = new Domain(s, { clock: c }), rl = new RuleLeases(s, { clock: c, domain: d });
@@ -33,5 +33,24 @@ test('leases are exact, ticketed and second-approved, expire on the enforcement 
   assert.equal(rl.get(a.id).status, 'overdue', 'no removal was reported before the deadline either');
   report('r1', { lease_id: a.id, rule_ref: 'acl-172-1', state: 'removed' }); assert.equal(rl.get(a.id).status, 'expired', 'the device confirms removal; its own timer did the work');
   assert.throws(() => report('x', { lease_id: a.id, connector_id: 'OTHER', rule_ref: 'acl-172-1', state: 'removed' }), /lease_connector_mismatch/);
-  assert.equal(rl.view().items.length, 3);
+  const entries = rl.view().items;
+  assert.equal(entries.length, 3);
+  assert.equal(entries.find(x => x.id === a.id).lifetime.path_state, 'closure-unverified');
+  report('r1-reviewed', { lease_id: a.id, rule_ref: 'acl-172-1', state: 'removed', path_review: {
+    path: 'closed', path_evidence_ref: 'SYNTH-PATH-209', recovery_ref: 'SYNTH-RECOVERY-209',
+    services: { voip: 'affected', dns: 'healthy', ad: 'unknown' }
+  } });
+  const review = rl.view().items.find(x => x.id === a.id).lifetime;
+  assert.equal(review.path_state, 'reported-closed-late');
+  assert.equal(review.review.services.voip, 'affected');
+  assert.equal(review.enforcement_verified, false);
+});
+
+test('CG-209 distinguishes TTL from grace and reported removal without closure evidence', () => {
+ const lease = { approved_at:'2026-01-01T10:00:00.000Z', installed_at:'2026-01-01T10:01:00.000Z',
+   expires_at:'2026-01-01T10:30:00.000Z', revocation_deadline:'2026-01-01T10:45:00.000Z' };
+ const closed = { path:'closed' };
+ assert.equal(assessLeaseLifetime({...lease, removed_at:lease.expires_at}, closed).path_state, 'reported-closed-within-ttl');
+ assert.equal(assessLeaseLifetime({...lease, removed_at:lease.revocation_deadline}, closed).path_state, 'reported-closed-after-ttl');
+ assert.equal(assessLeaseLifetime({...lease, removed_at:lease.expires_at}).path_state, 'closure-unverified');
 });
