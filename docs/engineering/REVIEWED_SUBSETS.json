@@ -1124,7 +1124,14 @@
     "reason": "Offline importer for Prowler 5.3.0 AWS OCSF 1.3.0 with exact account scope, minimized output and bilingual display. Synthetic local validation only.",
     "code": ["lib/prowler-posture.js", "scripts/prowler-posture.js", "lib/domain.js", "server.js", "public/app.js"],
     "tests": ["tests/prowler-posture.test.js", "scripts/qa-requirement-traceability.js"],
-    "remaining": ["Published source CI.", "Authorized AWS export and actual isolation evidence. Separate validation for additional providers."],
+    "remaining": ["Authorized AWS export and actual isolation evidence. Separate validation for additional providers."],
     "evidence": ["docs/engineering/CG-211_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-212": {
+    "reason": "AWS account and Region service enablement, workload inventory observations and official pricing links. Withholds the ratio for incomplete scope and refuses stale, revoked or inconsistent source pairs.",
+    "code": ["lib/aws-completeness.js", "public/app.js"],
+    "tests": ["tests/aws-completeness.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized workload control, coverage and actual cost evidence."],
+    "evidence": ["docs/engineering/CG-212_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -781,7 +781,27 @@ function awsCompletenessPanel(d){if(!d.available)return '';
       ${a.regions.length?table([tr('المنطقة','Region'),...['Security Hub CSPM','AWS Config','GuardDuty','CloudTrail'],tr('Security Hub منذ','Security Hub since'),tr('ملاحظات','Notes')],a.regions.map(r=>[`<span dir="ltr">${h(r.region)}</span>`,...['security-hub','config','guardduty','cloudtrail'].map(k=>`<span class="pill ${r.services[k]==='enabled'?'success':'warning'}">${awsSvcState[r.services[k]]||h(r.services[k])}</span>`),r.security_hub_since?`${date(r.security_hub_since)}<div class="secondary">${tr('لا نتائج قبل هذا التاريخ','No findings before this date')}</div>`:'—',r.notes.map(n=>h(tr(n.includes('AWS Config')?'Security Hub CSPM دون تسجيل AWS Config لا ينتج نتائج ضوابط هنا.':'تبقى النتائج في هذه المنطقة: ليست الرئيسية ولا مرتبطة.',n))).join('<br>')||'—']),'',{total:a.regions.length,limit:a.regions.length,offset:0}):''}
       ${a.disabled_regions.length||a.changing_regions.length?`<p class="secondary">${tr('مناطق غير مفعّلة','Regions not enabled')}: <span dir="ltr">${h(a.disabled_regions.join(', ')||'—')}</span>${a.changing_regions.length?` · ${tr('قيد التغيير','Changing')}: <span dir="ltr">${h(a.changing_regions.join(', '))}</span>`:''}</p>`:''}`).join('')}
   </div></section>`;}
-const awsCompCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([awsCompCloudView(),optionalApi('/api/aws-completeness')]);return base+(d?awsCompletenessPanel(d):'');};
+const awsCompCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([awsCompCloudView(),optionalApi('/api/aws-completeness')]);return base+(d?awsCompletenessPanel(d)+awsBaselinePanel(d.baseline):'');};
+function awsBaselinePanel(b) {
+  if (!b) return '';
+  const display = value=>value??'—';
+  const stateLabel = v=>v==='recording-gap'?tr('فجوة تسجيل AWS Config','AWS Config recording gap'):
+    ({enabled:tr('مفعّل','Enabled'),disabled:tr('معطّل','Disabled'),'access-denied':tr('الوصول مرفوض','Access denied'),
+      'not-available':tr('غير متاح','Not available'),'not-checked':tr('لم يُفحص','Not checked')})[v]||v;
+  return `<section class="panel" data-aws-baseline><div class="panel-head"><h2>CG-212 · ${tr('خط أساس AWS','AWS security baseline')}</h2></div>
+    <div class="panel-body">
+    <p>${b.percent===null?tr('نسبة التغطية غير معروفة','Coverage percentage unknown'):`${b.percent}% ${tr('تفعيل الخدمات','service enablement')}`}
+      · ${display(b.enabled)} / ${display(b.expected)} ${tr('خدمات مفعّلة في النطاق المُقيّم','services enabled in assessed scope')}</p>
+    <p class="hint">${tr('أعداد EKS وS3 وRDS من الجرد المرصود فقط. علامة — تعني غياب الدليل.',
+      'EKS, S3 and RDS counts reflect observed inventory only. A dash means evidence is missing.')}</p>
+    ${table([tr('الحساب','Account'),tr('المنطقة','Region'),'Security Hub CSPM','AWS Config','GuardDuty','CloudTrail','EKS','S3','RDS'],
+      b.items.map(r=>[h(r.account_id),h(r.region),...Object.values(r.services).map(s=>h(stateLabel(s))),
+        ...['eks','s3','rds'].map(k=>display(r.workloads[k]))]),tr('لا تتوفر بيانات حديثة متطابقة للحسابات والمناطق.',
+          'Matching current account and Region evidence is unavailable.'),{total:b.items.length,limit:b.items.length,offset:0})}
+    <p class="secondary">${tr('مراجع تسعير AWS حسب الاستخدام والمنطقة','AWS pricing by usage and Region')}
+      · ${b.cost_sources.map(([label,url])=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)}</a>`).join(' · ')}</p>
+    </div></section>`;
+}
 const jitPlan={'plan-2':'Defender for Servers Plan 2','plan-1':tr('Plan 1 (لا يشمل JIT)','Plan 1 (no JIT)'),free:tr('مجاني (لا JIT)','Free (no JIT)'),'standard-unknown-subplan':tr('Standard — الخطة الفرعية غير معروفة','Standard — sub-plan unknown'),unknown:tr('غير معروف','Unknown')};
 function azureJitPanel(d){if(!d.available)return '';
   return `<div class="divider"></div><section class="panel" data-azure-jit><div class="panel-head"><h2>${tr('الوصول المؤقت لأجهزة Azure (JIT)','Azure VM just-in-time access')} · CG-156</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>

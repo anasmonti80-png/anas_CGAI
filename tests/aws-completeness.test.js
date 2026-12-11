@@ -7,9 +7,22 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Store } from '../lib/store.js';
 import { Domain } from '../lib/domain.js';
-import { assessCompleteness, parseListRegions, completenessView, STATEMENTS } from '../lib/aws-completeness.js';
+import { assessCompleteness, baselineSummary, parseListRegions, completenessView, STATEMENTS } from '../lib/aws-completeness.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url)), F = n => path.join(ROOT, 'tests/fixtures/aws/regions', n), read = n => JSON.parse(fs.readFileSync(F(n), 'utf8'));
+
+test('CG-212 coverage keeps service gaps, account scope and workload observations distinct',()=>{
+  const account_id='111122223333',region='us-east-1';
+  const accounts=[{account_id,assessed:true,in_inventory:true,access:'assumed',changing_regions:[],
+    regions:[{region,services:{'security-hub':'enabled',config:'not-checked',guardduty:'disabled',cloudtrail:'enabled'}}]}];
+  const bucket={account_id,region,type:'s3:bucket',resource_id:'synthetic-bucket'};
+  const visibility=baselineSummary(accounts,[bucket,bucket,{...bucket,account_id:'000000000000'}],true);
+  assert.equal(visibility.percent,25);
+  assert.equal(visibility.items[0].services['security-hub'],'recording-gap');
+  assert.deepEqual(visibility.items[0].workloads,{eks:null,s3:1,rds:null});
+  assert.equal(baselineSummary([...accounts,{...accounts[0],access:'denied'}],[bucket],true).percent,null);
+  assert.deepEqual(baselineSummary(accounts,[bucket],false).items,[]);
+});
 
 test('every enabled Region of every account is checked for Security Hub CSPM, Config, GuardDuty and CloudTrail and unassessed accounts are never complete (CG-155)', () => {
   const c = assessCompleteness({ inventory: read('inventory.json'), accountsRegions: [parseListRegions(read('list-regions-111122223333.json'), '111122223333'), parseListRegions(read('list-regions-444455556666.json'), '444455556666')], hubs: read('hubs.json'), aggregation: read('aggregation.json') });
@@ -38,4 +51,10 @@ test('Region gaps and unassessed accounts raise alerts from the import joined wi
   const titles = s.all("SELECT title,severity FROM alerts WHERE rule_id='CG-AWS-REGION-GAP-155'").map(x => `${x.severity}:${x.title.split(' / ')[0]}`).sort();
   assert.deepEqual(titles, ['high:AWS 111122223333 me-central-1: enabled Region without security-hub, config, guardduty, cloudtrail', 'medium:AWS 111122223333 eu-west-1: enabled Region without config', 'medium:AWS account 777788889999 not assessed (access denied)']);
   assert.equal(completenessView(s).summary.complete, 1);
+  assert.equal(completenessView(s).baseline.current,true);
+  assert.equal(completenessView(s).baseline.percent,null);
+  assert.equal(completenessView(s).baseline.items.length,4);
+  assert.equal(completenessView(s,Date.now()+86_401_000).baseline.current,false);
+  s.run('UPDATE sources SET revoked=1 WHERE id=?',src.id);
+  assert.deepEqual(completenessView(s).baseline.items,[]);
 });

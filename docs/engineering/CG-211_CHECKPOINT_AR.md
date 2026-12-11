@@ -8,6 +8,8 @@
 
 **التحقق المحلي** — Unit Tested لاختبار الملف التعريفي، رفض النطاق المختلط، وإخراج CLI. عُرضت نتيجة اصطناعية من المصدر المحلي في Chromium بالعربية والإنجليزية.
 
+نجحت مصفوفة [GitHub Actions للتحديث المنشور](https://github.com/anasmonti80-png/anas_CGAI/actions/runs/48818742413) على Windows وUbuntu وmacOS.
+
 يبقى القبول مفتوحًا حتى توفر تصدير AWS مخوّل من تشغيل فعلي ودليل عزل الحساب والهوية المقيدة والمؤقتة. Azure وGCP وKubernetes تتطلب ملفات تعريف وأدلة مستقلة.
 
 [توثيق Prowler الرسمي لتقارير OCSF](https://docs.prowler.com/user-guide/cli/tutorials/reporting)
