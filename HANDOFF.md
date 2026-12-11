@@ -99,6 +99,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - `node scripts/verify-batch.js 1 1440 <new-output.json> --browser` runs full tests, smoke and Chromium concurrently, then regenerates traceability and audits the requested range from the resulting fingerprint. Windows test-file concurrency remains bounded. CG-222, CG-223 and CG-224 exact-source CI runs 48844071673, 48844644441 and 48845289124 succeeded.
 - The combined batch passed 709 tests with zero failures and one Linux-only skip, 249/249 smoke checks and bilingual Chromium. 238 of 1,440 IDs had a linked local pass; 181 accepted, 59 partial and 1,200 planned.
 
+## CG-226 engineering checkpoint (2026-12-12)
+- Bounded same-device ransomware signal correlation using file bursts, nearby protection/service events, reported shadow copy loss and defensive traffic evidence. Stale, revoked, other-host and authorized change data are guarded; output is for review with no automatic isolation. Authorized exercised telemetry remains open.
+- The full local batch with Chromium and audit took 30.9 seconds after single-process syntax parsing, versus 50.5 seconds before that change. 710 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. 239 of 1440 IDs had a linked local pass, with 181 accepted, 60 partial and 1199 planned.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -186,7 +190,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-226 engineering. Check published CG-225 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-227 engineering. Check published CG-225 and CG-226 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -199,6 +203,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-12 | Codex | CG-226 bounded same-asset early ransomware hints with bilingual evidence presentation. | current checkpoint |
 | 2026-12-12 | Codex | CG-225 drill evidence, chronological validation, bilingual Reports and parallel verification command. | current checkpoint |
 | 2026-12-11 | Codex | CG-224 copy-specific restore evidence and repository access lifecycle with bilingual verification. | current checkpoint |
 | 2026-12-11 | Codex | CG-223 NIST ransomware evidence layers, stale-source handling and bilingual UI verification. | current checkpoint |

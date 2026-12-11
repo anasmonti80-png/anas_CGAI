@@ -6,6 +6,9 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-226 — local engineering verified:** Early ransomware signal correlation for the same asset and time window, with evidence links and no automatic isolation. External evidence remains open.
+- **Faster verification:** Syntax now compiles all 420 files without running them in one Node parser process. Observed full local batch dropped from 50.5 to 30.9 seconds. 710 passed, zero failed, one Linux-only skip. The audit covered 1440 IDs with 239 linked local passes.
+
 - **CG-225 — local engineering verified:** Recovery drill evidence with snapshot/boot/directory/key metadata, timestamp validation and stale-state handling. Added reusable concurrent verification, smoke and browser checks followed by traceability/audit. CG-222 through CG-224 published CI succeeded. External restore evidence remains open.
 
 - **CG-224 — local engineering verified:** Backup survivability by copy and access cycle, with reported restore evidence separated from inventory. Local 709 passed, zero failed; 249/249 smoke and bilingual Chromium. External recovery evidence remains open.

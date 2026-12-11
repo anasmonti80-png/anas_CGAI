@@ -1224,5 +1224,12 @@
     "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized actual VM, directory and encryption-key recovery drills."],
     "evidence": ["docs/engineering/CG-225_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-226": {
+    "reason": "Bounded defensive correlation of current same-device file, protection, service, shadow-copy and network records.",
+    "code": ["lib/ransomware-correlation.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/ransomware-correlation.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized exercised endpoint and network telemetry."],
+    "evidence": ["docs/engineering/CG-226_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
