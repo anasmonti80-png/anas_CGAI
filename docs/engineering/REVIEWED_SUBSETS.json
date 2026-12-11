@@ -1119,5 +1119,12 @@
       "docs/engineering/CG-210_CHECKPOINT_AR.md",
       "artifacts/verification.json"
     ]
+  },
+  "CG-211": {
+    "reason": "Offline importer for Prowler 5.3.0 AWS OCSF 1.3.0 with exact account scope, minimized output and bilingual display. Synthetic local validation only.",
+    "code": ["lib/prowler-posture.js", "scripts/prowler-posture.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/prowler-posture.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized AWS export and actual isolation evidence. Separate validation for additional providers."],
+    "evidence": ["docs/engineering/CG-211_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

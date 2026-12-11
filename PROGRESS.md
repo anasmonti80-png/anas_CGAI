@@ -6,6 +6,10 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-211 — local engineering verified:** Local Prowler 5.3.0 AWS OCSF 1.3.0 import, strict account/profile validation, minimized telemetry and bilingual Cloud display. Windows 692 passed, zero failed, one Linux-only skip; 247/247 smoke and local bilingual Chromium. Authorized live evidence and other provider profiles remain open.
+
+- **Published CI (2026-12-11):** CG-210 run 48812637437 passed Windows, Ubuntu and macOS. The CG-209 exact-source run 48811990677 passed Windows and Ubuntu; macOS was cancelled.
+
 - **CG-210 — local engineering verified:** Central asset NAC trust evidence with 802.1X certificate, MDM and EDR results, owner context, and separate emergency review. Scoped read-only API and bilingual Network Map. Local Windows 690 passed, 0 failures, one platform skip; 247/247 smoke and bilingual Chromium passed. CI and authorized external evidence pending.
 
 - **CG-209 — local engineering verified:** Reuses the existing rule lease and connector evidence. Distinguishes reported closure within TTL, within grace, late and unverified; exposes VoIP/DNS/AD and recovery references. Local Windows 688 passed, one platform skip, no failures; 246/246 smoke and bilingual Chromium passed. Exact-source CI and external evidence pending.

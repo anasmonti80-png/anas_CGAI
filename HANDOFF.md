@@ -46,6 +46,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-210 engineering checkpoint (2026-12-11)
 - Central asset NAC trust evidence with 802.1X certificate, MDM and EDR results, owner context, and separate emergency review. Scoped read-only API and bilingual Network Map. Local Windows 690 passed, 0 failures, one platform skip; 247/247 smoke and bilingual Chromium passed. CI and authorized external evidence pending. See docs/engineering/CG-210_CHECKPOINT_AR.md.
 
+## CG-211 current engineering checkpoint (2026-12-11)
+- Offline Prowler 5.3.0 / AWS OCSF 1.3.0 import, strict account/profile validation, minimized telemetry and read-only bilingual Cloud display. Windows 692 passed, zero failed, one Linux-only skip; 247/247 smoke; local bilingual Chromium passed. CI pending publication. Authorized exports and other provider profiles remain open. See docs/engineering/CG-211_CHECKPOINT_AR.md.
+- Published CG-210 CI 48812637437 passed Windows, Ubuntu and macOS. Exact CG-209 run 48811990677 passed Windows and Ubuntu; macOS was cancelled. No new acceptance promoted.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -133,7 +137,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Verify published CI for CG-209 and CG-210, then continue CG-211 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-212 engineering from the existing AWS account/region coverage. Check CG-211 published CI. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -146,6 +150,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-211 pinned Prowler offline import and bilingual display. 692 pass, 247 smoke, local Chromium. Confirmed CG-210 CI and recorded CG-209 macOS cancellation. | current checkpoint |
 | 2026-12-11 | Codex | Revalidated CG-001..CG-100 reference coverage and exercised CG-100 OT safety via local integration and bilingual Chromium. No acceptance promoted. | current checkpoint |
 | 2026-12-05 | Codex | Reproduced and fixed migration-ledger gap, failed-startup file lock, and Hijri collector timestamps; restored missing CG-111 migration tests; 684 pass/1 skip, 245 smoke, actual local collector ingest. No new acceptance; CG-181 external gate remains open. | current checkpoint |
 | 2026-12-04 | Codex | Added CG-207 IDS/IPS and rollback evidence review; 677 local tests, 245 smoke checks and bilingual Chromium passed. Recorded corrected CG-205 and CG-206 cross-platform CI. | current checkpoint |

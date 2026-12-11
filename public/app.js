@@ -556,6 +556,18 @@ function cloudCoveragePanel(d){const dn={identity:tr('الهوية','Identity'),
     ${table([tr('المجال','Domain'),...Object.keys(d.coverage).map(p=>pn[p])],d.domains.map(dom=>[dn[dom],...Object.values(d.coverage).map(c=>{const x=c.domains.find(y=>y.domain===dom);return `<span class="pill ${st[x.state][1]}">${st[x.state][0]}</span><div class="secondary">${tr('عمليات','ops')} ${x.audit_operations} · ${tr('قواعد','rules')} ${x.cyberguard_rules} · ${tr('ملاحظات','findings')} ${x.provider_findings}</div>`;})]),'',{total:d.domains.length,limit:d.domains.length,offset:0})}
     <p class="secondary">${Object.entries(d.coverage).map(([p,c])=>`${pn[p]}: ${tr('سجل تدقيق','audit')} ${c.sources.audit_log} · ${tr('ملاحظات تهديد','threat findings')} ${c.sources.threat_findings} · ${tr('تدفقات','flows')} ${c.sources.flow_logs}`).join('<br>')}</p>
   </div></section>`;}
+function prowlerPanel(result) {
+  if (!result) return '';
+  return '<section class="panel" data-prowler-posture><div class="panel-head"><h2>CG-211 · ' +
+    tr('وضع السحابة من Prowler','Prowler cloud posture') + '</h2></div><div class="panel-body"><p class="hint">' +
+    tr('المستورد المحلي يدعم AWS بهذا الإصدار المحدد. التغطية الفعلية تحتاج أدلة مستقلة.',
+       'The offline importer supports AWS for this specific version. Actual coverage requires separate evidence.') + '</p>' +
+    table([tr('مرجع النطاق','Scope reference'),tr('الإصدار','Profile'),'PASS','FAIL','MANUAL',tr('وقت الاستيراد','Imported at')],
+      result.items.map(r=>[h(r.scope_sha256.slice(0,12)),h(r.profile),r.counts?.PASS??'—',r.counts?.FAIL??'—',
+        r.counts?.MANUAL??'—',date(r.observed_at)]),tr('لا توجد تقارير مخولة','No authorized reports'),result) + '</div></section>';
+}
+const prowlerCloudView=cloudView;
+cloudView=async()=>{const [base,d]=await Promise.all([prowlerCloudView(),optionalApi('/api/cloud-prowler-posture')]);return base+prowlerPanel(d);};
 const coverageCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([coverageCloudView(),api('/api/cloud-detection-coverage')]);return base+cloudCoveragePanel(d);};
 function kubernetesPanel(d){const yes=v=>v?`<span class="pill success">${tr('متوفر','Present')}</span>`:`<span class="pill warning">${tr('غير متوفر','Missing')}</span>`;
   return `<div class="divider"></div><section class="panel" data-kubernetes><div class="panel-head"><h2>${tr('أمان Kubernetes والحاويات','Kubernetes and container security')} · CG-105</h2></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
