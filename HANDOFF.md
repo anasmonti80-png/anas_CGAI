@@ -66,6 +66,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-216 current engineering checkpoint (2026-12-11)
 - Cloud collection budget preview requires explicit account/region rows, scoped and shared quotas, declared temporary read-only credential, regional unit prices and storage/cost ceilings. Blocks incomplete or excessive plans and leaves collection launch separate. Local Windows 697 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. CI and authorized provider quota, credential and billing evidence pending. See docs/engineering/CG-216_CHECKPOINT_AR.md.
 
+## CG-217 engineering and CG-101..CG-200 evidence audit (2026-12-11)
+- Scoped, offline Checkov 3.2.487 JSON pre-deploy check for Terraform, CloudFormation and Kubernetes. Blocks policy violations and incomplete reports; sanitized developer results retain policy IDs, file digests and lines. Synthetic coverage; live CI Checkov export plus Bicep/OpenTofu evidence remain open.
+- A hundred requirements were audited in one batch. Every ID had a cited local test passing. 284 exact named matches, 36 file-level matches and 39 separate evidence references. Fixed one shortened CG-180 title. Formal acceptance in this range is 81; no new acceptance. See artifacts/cg101-200-reference-audit-2026-12-11.json.
+- CG-215/216 exact-source Actions 48821608211 and 48822324850 passed Windows and Ubuntu; macOS was cancelled in both.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -153,7 +158,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Check CG-215/216 published CI. Continue CG-217 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-218 engineering. Check the published CG-217 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -166,6 +171,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-217 offline Checkov report gate and live 100-ID reference audit across CG-101..CG-200; corrected CG-180 trace reference. | current checkpoint |
 | 2026-12-11 | Codex | CG-216 cloud quota, cost, storage and credential preflight for scoped plans. Confirmed CG-213 and CG-214 on three CI platforms. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-215 defensive source freshness and confidence, full-scope read guard, and bilingual review. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-214 scoped cloud data exposure, 695 pass, 249 smoke and bilingual Chromium. No new acceptance. | current checkpoint |

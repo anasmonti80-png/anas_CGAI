@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-217 / 100-ID verification:** Offline Checkov report gate checked with synthetic reports. CG-101..CG-200 all have passing local references. 81 formally accepted in that range, 19 partial; total acceptance remains 181. One CG-180 test name corrected. Exact CG-215/216 Windows and Ubuntu passed; macOS cancelled.
+
 - **CG-216 — local engineering verified:** Cloud collection budget before activation, with explicit scope, quota, declared credentials, unit costs and storage. 697 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and actual quota/credential/billing evidence remain pending.
 
 - **Published CI:** CG-213 (48820452053) and CG-214 (48821067046) passed Windows, Ubuntu and macOS. The native Windows App Control test returned to passing on these published checkpoints.

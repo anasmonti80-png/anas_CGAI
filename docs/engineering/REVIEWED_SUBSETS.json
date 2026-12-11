@@ -1161,5 +1161,12 @@
     "tests": ["tests/collection-preview.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Published source CI.", "Authorized quota, temporary credential and billing evidence. Actual provider-side collector activation remains separate."],
     "evidence": ["docs/engineering/CG-216_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-217": {
+    "reason": "Pinned local Checkov JSON gate, consistent counts, blocked violations and incomplete reports, minimized evidence.",
+    "code": ["lib/checkov-gate.js", "scripts/checkov-gate.js"],
+    "tests": ["tests/checkov-gate.test.js"],
+    "remaining": ["Authorized Checkov run and separately validated Bicep/OpenTofu profiles."],
+    "evidence": ["docs/engineering/CG-217_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -1271,7 +1271,7 @@
         "tests/requirement-traceability.test.js: all CG IDs have source, question, evidence, connector, cost, priority and restrictions without invented answers (CG-180)",
         "tests/http.test.js: authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)",
         "tests/development-prompt.test.js: the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)",
-        "tests/ui-contract.test.js: Achievements dashboard displays all CG traceability states",
+        "tests/ui-contract.test.js: Achievements dashboard displays all CG traceability states and requirement detail fields (CG-180)",
         "scripts/qa-requirement-traceability.js: actual Chromium on GitHub Actions run 46548429242"
       ],
       "evidence": [

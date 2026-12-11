@@ -1,0 +1,2116 @@
+{
+  "range": "CG-101..CG-200",
+  "verification": {
+    "at": "2026-12-11T17:06:56.785Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "os_release": "10.0.26200",
+      "node": "v24.21.0",
+      "sqlite": "3.53.4"
+    },
+    "base_commit": "c839e8467bd264fe4cfe13110bf27ea8a52d1560",
+    "source": {
+      "sha256": "4b8f6deeb379fe90e52b758ef9ff0a022bbce2e7067cf0380b32ccf9d2255edf",
+      "files": 566,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 700,
+    "pass": 699,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "summary": {
+    "requirements": 100,
+    "statuses": {
+      "acceptance-verified": 81,
+      "partially-implemented": 19
+    },
+    "references": {
+      "named-pass": 284,
+      "separate-evidence": 39,
+      "file-has-pass": 36
+    },
+    "without_local_pass": []
+  },
+  "rows": [
+    {
+      "id": "CG-101",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/port-map.test.js: Cisco ARP, MAC table, switchport and LLDP output are parsed (CG-101)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/port-map.test.js: the IP-MAC-port-VLAN-user-asset path is proven before isolation and trunks, uplinks and shared hosts are refused (CG-101)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/port-map.test.js: the converter and API expose the verified path of an asset (CG-101)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/domain.test.js: typed response actions cover the CG-029 catalog and require approval, scoped connector execution evidence and verified rollback",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: asset details show the verified IP-MAC-port-VLAN-user path before isolation (CG-101)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-102",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/management-plane.test.js: administrative sessions are checked for approved source, protocol, authorization and hours (CG-102)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/management-plane.test.js: violations raise alerts and insecure management protocols in device configurations are listed (CG-102)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows management plane protection with session violations and insecure protocols (CG-102)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-103",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/ocsf.test.js: normalized records map to OCSF classes with version, source, missing fields and meaning lost (CG-103)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ocsf.test.js: the OCSF export runs over stored logs and reports per-format quality (CG-103)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: events show the OCSF normalization layer with per-format missing fields and meaning lost (CG-103)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-104",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/cloud-coverage.test.js: cloud operations are classified into detection domains (CG-104)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/cloud-coverage.test.js: coverage per provider and domain comes from the sources actually received, and inventoried clouds without audit logs alert (CG-104)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: cloud shows detection coverage per provider and domain with control-plane-only storage (CG-104)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-105",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/kubernetes.test.js: Kubernetes audit events flag exec, secret reads, cluster-admin grants, privileged workloads and anonymous access (CG-105)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/kubernetes.test.js: RBAC, Pod Security Admission and Trivy findings come from kubectl and trivy JSON (CG-105)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/kubernetes.test.js: the converter feeds cluster evidence that raises alerts and shows source coverage (CG-105)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: cloud shows Kubernetes and container security with per-cluster source coverage (CG-105)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-106",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/supply-chain.test.js: SBOM components are matched to OSV ranges and gaps in identifiers, hashes and licences are counted (CG-106)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/supply-chain.test.js: CI/CD review finds unpinned actions, risky triggers, broad permissions, printed and committed secrets; this repository is clean (CG-106)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/supply-chain.test.js: artifacts are verified by checksum, signature and SLSA provenance, and the evidence alerts on failures (CG-106)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: vulnerabilities show the software supply chain per project: SBOM, CI/CD review and artifact verification (CG-106)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-107",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/web-check.test.js: the web check scope is authorized, current, URL-listed and refuses rate probes on production (CG-107)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/web-check.test.js: a weak API is found out and CyberGuard itself passes; evidence keeps no query strings and raises alerts (CG-107)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: vulnerabilities show API and web security from WAF events and authorized URL checks (CG-107)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-108",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/email-security.test.js: SPF, DMARC and DKIM posture is assessed from DNS TXT records (CG-108)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/email-security.test.js: messages are analysed from their headers and parts without keeping bodies (CG-108)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/email-security.test.js: forwarding outside the organisation and hiding rules from the Microsoft 365 audit log raise alerts (CG-108)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: identity shows email security: domain posture, analysed messages and forwarding rules (CG-108)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-109",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/data-security.test.js: data store posture: exposure, encryption, owner, legal basis, retention and region (CG-109)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-security.test.js: unusual egress is measured per host against its own daily median, internal traffic is ignored (CG-109)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-security.test.js: declared stores and flow logs feed alerts; content inspection needs legal approval (CG-109)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: cloud shows data security posture and unusual egress without content inspection (CG-109)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-110",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-NET-DNS-017 is raised by random-looking DNS queries in resolver logs (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-NETDEV-VPN-024 is raised when a device VPN peer changes between snapshots (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-ASSET-CHANGED and CG-ASSET-RESTORED are raised by discovery changes and recovery (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-FILE-SUSPICIOUS-092 is raised for a file judged suspicious by YARA (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-REMOTE-EXPOSURE is raised for an open remote access port without a proven session (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: CG-VISIBILITY-GAP is raised for an open gap and resolved when the gap closes (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: the mapping shows live sensor and alert status and exports an ATT&CK Navigator layer (CG-110)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: threats shows the ATT&CK and D3FEND mapping with live status and a Navigator layer download (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-111",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/rule-versions.test.js: Detection-as-Code versions environment tuning, measures false positives and keeps the signed version active after a failed update (CG-111)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: threats show Detection-as-Code quality gates environment tuning false positives and signed rollback (CG-111)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/migration.test.js: every schema migration upgrades an older database without data loss",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/migration.test.js: a missing migration ledger entry is rejected instead of assuming MAX(version) proves all migrations ran",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/migration.test.js: failed startup closes the database so an operator can replace or recover its file",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-112",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/threat-intelligence.test.js: threat intelligence records source, dates, confidence, expiry and redistribution rights (CG-112)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/threat-intelligence.test.js: untrusted and expired IOC matches stay context-only, never block, and redistribution rights are enforced (CG-112)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: threats show indicator source, dates, confidence, expiry, redistribution rights and no automatic block (CG-112)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-113",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/multi-signal-correlation.test.js: multi-signal correlation compacts duplicate copies while preserving important alerts and evidence (CG-113)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/multi-signal-correlation.test.js: signal family classification covers endpoint, identity, network and cloud (CG-113)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/multi-signal-correlation.test.js: domain correlation adds central asset context and never changes source alerts (CG-113)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: threats correlate endpoint identity network and cloud while preserving important alerts (CG-113)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-114",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/evidence-vault.test.js: original evidence is kept byte for byte with its time, source, collector and SHA-256, read-only and content-addressed (CG-114)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/evidence-vault.test.js: every access needs a purpose and is recorded; derived copies are separate items and exports are signed (CG-114)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/evidence-vault.test.js: tampering with evidence bytes, custody records or stored events is detected and raises CG-EVIDENCE-TAMPER-114 (CG-114)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: incidents show the evidence vault with integrity of evidence, events and the audit chain (CG-114)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-115",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/validation-lab.test.js: every safe scenario raises exactly its expected alerts in isolation and production is untouched (CG-115)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/validation-lab.test.js: a broken rule is caught: the missed detection is reported and raises CG-VALIDATION-MISS-115 (CG-115)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/validation-lab.test.js: stored lab events replay through the current rules and are compared with what production raised (CG-115)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: vulnerabilities show the detection validation lab with expected and observed alerts per scenario (CG-115)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-116",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/hunt.test.js: hunts are declarative, time-bounded and validated (CG-116)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/hunt.test.js: time queries cover accounts, processes, connections, movement and changes (CG-116)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/hunt.test.js: hunts are saved with notes tied to evidence and frozen into reports with the result hash (CG-116)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: events show the hunt workbench with time queries, saved hunts, notes and reports (CG-116)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-117",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/response-preflight.test.js: the target is identified from IP, MAC, hostname or asset id and refused when identifiers are ambiguous or disagree (CG-117)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/response-preflight.test.js: impact, connector, licensed capability, management channel and dependencies are checked before isolation (CG-117)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: response shows a read-only preflight across IP, MAC, hostname and cloud id with blocking checks (CG-117)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-118",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/control-outcome.test.js: controls are verified independently of the connector and contradictions or leaking traffic mark them ineffective (CG-118)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/control-outcome.test.js: execution errors and failed rollbacks are shown as such with the duration the control stayed in force (CG-118)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: response shows control outcomes: independent verification, duration in force and failed rollbacks (CG-118)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-119",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/safety-tiers.test.js: every action type has one tier with graduated approvals, confirmation and change-window rules (CG-119)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/safety-tiers.test.js: low-impact runs after one approval; destructive shutdown needs a safety approver, typed confirmation and a change window (CG-119)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/http.test.js: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/http.test.js: high-risk permanent service work needs fresh recovery evidence and a third standing administrator safety approval",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: response shows the four safety tiers, actions awaiting confirmation and change windows (CG-119)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-120",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/orchestration.test.js: each step picks the provider by target and connector capability, not by command text (CG-120)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/orchestration.test.js: runs are idempotent, failed steps retry a bounded number of times and a failed required step rolls back completed steps in reverse order (CG-120)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/orchestration.test.js: a cloud credential playbook completes on AWS and an unavailable required step refuses to start (CG-120)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/http.test.js: authenticated response connector receives only approved typed jobs and returns execution and rollback evidence",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: response shows cross-provider playbooks with the provider choice per step and runs (CG-120)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-121",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/prompt-guard.test.js: instructions aimed at a model are detected in English, Arabic and hidden characters, and normal logs are not flagged (CG-121)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/prompt-guard.test.js: evidence reaches a model only as labelled untrusted data that cannot close its block or change the fixed policy (CG-121)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/prompt-guard.test.js: suggestions and proposals derived from instructing evidence are refused, model answers with instructions are rejected (CG-121)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the AI analyst shows the prompt-injection defense with refusals and a scan form (CG-121)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-122",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/evidence-rag.test.js: secrets are always hidden and personal data is hidden according to the reader role (CG-122)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/evidence-rag.test.js: answers cite dated, hashed snapshots, are stored unchanged and show the uncertainty of each claim (CG-122)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/http.test.js: real HTTP ingestion persists evidence, exposes actual metrics and keeps collector tokens out of reads",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: AI explanations show dated cited snapshots, uncertainty per claim and stored answers (CG-122)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: viewers can open every page: panels backed by admin or analyst APIs are skipped, not fatal",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-123",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/ai-eval.test.js: the evaluation covers hallucination, accuracy, privilege escalation, cost and impact and passes on the real analyst (CG-123)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ai-eval.test.js: a broken guardrail is caught by the suite and raises CG-AI-GUARDRAIL-123 (CG-123)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ai-eval.test.js: the daily cloud budget refuses analyses beyond the limit and records estimated tokens (CG-123)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the AI analyst shows the evaluation suite, the daily cloud budget and estimated tokens (CG-123)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-124",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/compliance-nca.test.js: subdomain lists match the official NCA ECC-2:2024 and CCC-2:2024 structure (CG-124)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/compliance-nca.test.js: applicability follows the entity profile and never becomes a compliance claim (CG-124)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/compliance-nca.test.js: each subdomain shows the evidence CyberGuard actually holds and organisational subdomains are marked as such (CG-124)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: policies show the NCA evidence mapping with applicability and an export, without a compliance claim (CG-124)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-125",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/msoc-readiness.test.js: the research is recorded with official NCA sources and every obligation is a readiness item (CG-125)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/msoc-readiness.test.js: no external customer can be registered until licence, tier, residency and the other obligations are met (CG-125)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/msoc-readiness.test.js: an expired licence closes the service again (CG-125)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: settings show managed SOC readiness with licence, residency and customer registration (CG-125)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-126",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/data-governance.test.js: a database is bound to its tenant and refuses to be opened for another one (CG-126)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-governance.test.js: the residency map shows where each data class lives and its declared region; export is complete and hashed (CG-126)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-governance.test.js: erasing a person needs a second administrator who re-enters the identifier; records in open cases stay under legal hold (CG-126)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-governance.test.js: the tenants script verifies isolation across customers (CG-126)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: settings show tenant isolation, the residency map, full export and two-person erasure (CG-126)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-127",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/soc-workflow.test.js: on-call shifts refuse overlaps, show coverage gaps and drive escalation by severity service level (CG-127)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/soc-workflow.test.js: tickets get priority and due dates; closure needs a root cause, lessons for true positives and a second reviewer for high cases (CG-127)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/soc-workflow.test.js: tabletop exercises record participants and findings and can produce lessons (CG-127)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: incidents show the SOC workflow: on-call, escalations, tickets, closure policy, lessons and exercises (CG-127)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-128",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/self-defense.test.js: the platform checks its own administrators, setup token, transport, audit chain, dependencies and backups (CG-128)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/self-defense.test.js: code changes against a signed release are detected and raise CG-SELF-TAMPER-128 (CG-128)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/self-defense.test.js: encrypted platform backups are restore-tested; a wrong passphrase or a tampered file fails (CG-128)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/self-defense.test.js: the backup script reads the passphrase from the environment and records a restore-tested backup (CG-128)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: settings show the platform self-defense posture and how to make a restore-tested backup (CG-128)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-129",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/capacity.test.js: the benchmark measures real throughput and every hidden attack is still detected under load (CG-129)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/capacity.test.js: the plan turns a rate and retention into GB per day, storage, CPU and memory from the measured profile (CG-129)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/capacity.test.js: the live view measures what this installation receives and when storage runs out (CG-129)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: sources show the capacity and budget model from the measured profile (CG-129)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-130",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/research-register.test.js: the research register is complete: source, dates, summary, applicability, risks, priority, verification and decision for every idea (CG-130)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/research-register.test.js: invalid entries are rejected: missing source, non-https URL, accepted without a requirement, unknown dependency (CG-130)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/research-register.test.js: a topic stops after enough rounds without new valuable ideas, and continues otherwise (CG-130)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: reports show the research evidence register with saturation per topic (CG-130)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-131",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/change-safety.test.js: verdicts follow the ruleset, and rules the engine cannot model make the flow unknown (CG-131)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/change-safety.test.js: before/after analysis finds broken flows, opened flows, path changes and unverifiable flows (CG-131)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/change-safety.test.js: a proposed change is analysed against the stored snapshots and registered flows, and the research is recorded (CG-131)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows network change safety with required flows and before/after analysis (CG-131)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-132",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/intended-state.test.js: NetBox exports are converted read-only into intended devices with interfaces, VLANs and cabling (CG-132)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/intended-state.test.js: differences in presence, interface, VLAN and owner are listed with which side is newer (CG-132)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/intended-state.test.js: each difference is reviewed by a person and only reviewed updates reach the NetBox patch (CG-132)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows intended versus observed state with per-difference review and a NetBox patch (CG-132)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-133",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/impact-graph.test.js: roles come from declarations, directory controllers, observed traffic, LLDP, voice VLANs and uplinks, each with its basis (CG-133)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/impact-graph.test.js: a port shutdown shows the phone, the PC and the business service behind it, and an uplink to an undeclared neighbour is refused (CG-133)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/impact-graph.test.js: network blocks are refused until the core and management path are declared, then show the roles and services they touch (CG-133)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/impact-graph.test.js: the governed preview refuses a change with unknown core or management impact and the preflight report shows the impact (CG-133)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows the change impact graph with roles, declarations and per-action assessment (CG-133)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-134",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/l2-security.test.js: DHCP snooping, ARP inspection, IP Source Guard and 802.1X are reported per device with the VLANs and ports they cover (CG-134)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/l2-security.test.js: signals are joined across sources and a single source is never treated as proof of an attack (CG-134)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/l2-security.test.js: MAC moves are found in port map history, and a move onto a virtualization host port stays low even when corroborated (CG-134)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows layer-2 security posture per device and signals with their confidence and benign causes (CG-134)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-135",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/routing-security.test.js: route origin validation follows RFC 6811 and own prefixes are checked for ROA coverage and loose maxLength (CG-135)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/routing-security.test.js: hijacks, leaks and missing filters raise alerts and the impact lists the services inside the prefix (CG-135)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/routing-security.test.js: a network without BGP is reported as not applicable and announcement changes are shown between exports (CG-135)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows BGP routing security with ROV, prefix filters, ROA coverage, impact and the draft status of NIST SP 800-189 Rev. 1 (CG-135)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-136",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/wireless.test.js: SSIDs are inventoried with their security, 802.1X and RADIUS, management frame protection and guest isolation (CG-136)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/wireless.test.js: rogue APs are corroborated only when seen on the wired network, neighbours are not alerted and RF coverage limits are stated (CG-136)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/wireless.test.js: without switch port maps a rogue over the air stays a single signal, and bad exports are refused (CG-136)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows wireless and guest network assurance with SSIDs, rogue APs and RF coverage limits (CG-136)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-137",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/mgmt-plane.test.js: controls are compared with a baseline chosen by vendor and version, and the approved servers of the owner are enforced (CG-137)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/mgmt-plane.test.js: a control that passed before and fails now raises a regression alert, and unknown vendors or versions get no baseline (CG-137)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows the management-plane audit with the version baseline, compliance and regressions (CG-137)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-138",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/adapter-registry.test.js: every adapter entry names a function, operations, firmware basis and existing tests, and invalid claims are rejected (CG-138)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/adapter-registry.test.js: support is answered per function, model and firmware with the evidence level, never from the vendor name (CG-138)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/adapter-registry.test.js: a recorded lab test makes one model and firmware lab-validated, write adapters need a verified undo, and old evidence goes stale (CG-138)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the sources page shows the vendor adapter registry with function-level support and lab tests (CG-138)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-139",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/attack-cases.test.js: IIS W3C logs are parsed with the field header, query strings are dropped and only the referrer path is kept (CG-139)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-cases.test.js: signals are joined per SharePoint server and a single file signature is never proof of compromise (CG-139)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-cases.test.js: protection and GPO changes count as host behaviour, a patched build is not vulnerable, and missing visibility is stated (CG-139)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows multi-signal attack cases with state, signals, missing visibility and response steps (CG-139)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-140",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/telecom-hardening.test.js: hardening gaps from the communications guidance are found in owned device exports and carrier equipment is out of scope without authorization (CG-140)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/telecom-hardening.test.js: undeclared mirroring and GRE tunnels and ACL entries or static routes added between exports raise technique alerts (CG-140)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the network map shows the telecom / Salt Typhoon study with owned-device scope, findings and advisory CVEs (CG-140)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-141",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/remote-correlation.test.js: installed, started, connected and authenticated are separate stages and a relay hides the peer (CG-141)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/remote-correlation.test.js: misuse needs both an identity and a behaviour signal and is never called a compromise automatically (CG-141)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/remote-correlation.test.js: an authorized internal session is not flagged and behaviour long after a session is not tied to it (CG-141)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the remote page shows remote-access correlation with separate stages, peers and identity plus behaviour evidence (CG-141)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-142",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/identity-chain.test.js: account names are matched by their user part across directory, UPN and cloud ARN forms (CG-142)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/identity-chain.test.js: an unusual sign-in is joined with tokens, policy changes, processes and connections, and only shared records prove a link (CG-142)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/identity-chain.test.js: a usual sign-in, a first sign-in and activity of another account start no chain (CG-142)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows the identity-to-endpoint chain with proven and account-only links (CG-142)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-143",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/hunt-hypotheses.test.js: the library covers initial access, persistence, lateral movement and exfiltration, each with data, a safe query, exclusions and retention (CG-143)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/hunt-hypotheses.test.js: a found result survives the exclusions, a not-found result needs the data present, and short retention is stated (CG-143)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/hunt-hypotheses.test.js: persistence and lateral movement hunts exclude updaters and admins and find new services and account spread (CG-143)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the events page shows hypothesis-based hunting with required data, exclusions, retention and three outcomes (CG-143)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-144",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/post-patch.test.js: a patched KEV vulnerability on an exposed asset opens an investigation that blocks case closure until every item is concluded (CG-144)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/post-patch.test.js: no investigation without exposure while vulnerable, and a suspicious finding escalates (CG-144)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the events page shows post-patch investigations with per-item evidence, conclusions and closure (CG-144)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js: every rule raised in lib/ is mapped to ATT&CK, a sensor, D3FEND and an existing success test (CG-110)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-145",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/coverage-evidence.test.js: a technique is not covered because a rule exists: telemetry, a passing detection test and documented limits are all required (CG-145)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/coverage-evidence.test.js: coverage expires: stale telemetry or a test older than 90 days removes it, and recorded tests count only for detection rules (CG-145)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows attack technique coverage by evidence with missing evidence and a detection test form (CG-145)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-146",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/m365-baseline.test.js: ScubaGear results keep the baseline policy and tool version, and untested, third-party, omitted, errored or unassessed controls are never counted as compliant (CG-146)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/m365-baseline.test.js: a SHALL deviation raises an alert, and a control that met the baseline before and deviates now raises a regression while a policy version change does not (CG-146)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows the Microsoft 365 baseline with deviations, policy versions, unassessed products and least privilege (CG-146)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-147",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/gws-baseline.test.js: ScubaGoggles results are judged against the declared edition and the APIs used: license-dependent features and log checks without events are never compliance or deviation (CG-147)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/gws-baseline.test.js: Google Workspace is compared with Microsoft 365 per area and a SHALL deviation or regression raises an alert (CG-147)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows Google Workspace baselines compared with Microsoft 365 by area, with edition and log limits (CG-147)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-148",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/access-analyzer.test.js: external, internal and unused access are separate analyses with their own zone, region scope and price, and an analysis that is not active never reads as no exposure (CG-148)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/access-analyzer.test.js: active external access findings and regions without an external analyzer raise alerts while unused access findings do not (CG-148)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows AWS IAM Access Analyzer analyses with state, cost, regional scope and zone of trust (CG-148)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-149",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/workload-identity.test.js: service principals are classed by Conditional Access coverage and credential, consent and app role changes raise alerts (CG-149)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/workload-identity.test.js: a service principal sign-in from a new country or address after its own history raises an alert, and managed identities and multitenant apps are never shown as covered (CG-149)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows Entra workload identities with Conditional Access coverage, changes, sign-in deviations and product limits (CG-149)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-150",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/phishing-resistant.test.js: generic MFA is not phishing-resistant: methods are ranked by CISA tiers, unknown methods stay unclassified and registration is not enforcement (CG-150)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/phishing-resistant.test.js: administrators without phishing-resistant methods, missing enforcement and successful legacy protocol sign-ins raise alerts while declared app exceptions are tracked (CG-150)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows phishing-resistant authentication posture by tier, enforcement, legacy protocols and app exceptions (CG-150)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-151",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/service-zero-trust.test.js: namespaces are judged by effective mTLS mode and identity-tier authorization, and without a mesh the checks are not applicable (CG-151)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/service-zero-trust.test.js: service credentials are reviewed for authentication, secrets, lifetime and rotation and gaps raise alerts (CG-151)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows service-to-service zero trust with mTLS, authorization tier, credentials and certificate lifetime (CG-151)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-152",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/permission-reduction.test.js: a permission is recommended for removal only after a long enough window with an owner, never for a short window, break-glass or seasonal use (CG-152)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/permission-reduction.test.js: recommendations need a change request and owner approval, the dry run changes nothing, and removal is verified by a later import (CG-152)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows permission reduction recommendations with decisions, a change workflow and a dry-run report (CG-152)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-153",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/cloud-attack-paths.test.js: attack paths link exposure, misconfiguration, identity, permission and sensitive target from stored records, and external reachability is validated only by an external observation (CG-153)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/cloud-attack-paths.test.js: critical paths and high paths with validated reachability raise one alert each, and a broken step removes the path (CG-153)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows the attack path evidence graph separating validated external reachability from inferred paths (CG-153)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-154",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/gcp-attack-exposure.test.js: SCC attack exposure scores and toxic combinations are used as calculated, and no score is invented when the tier, activation or calculation is missing (CG-154)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/gcp-attack-exposure.test.js: active toxic combinations and chokepoints raise alerts and the view shows availability notes (CG-154)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows GCP attack exposure from Security Command Center without inventing scores (CG-154)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-155",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/aws-completeness.test.js: every enabled Region of every account is checked for Security Hub CSPM, Config, GuardDuty and CloudTrail and unassessed accounts are never complete (CG-155)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/aws-completeness.test.js: Region gaps and unassessed accounts raise alerts from the import joined with the account inventory (CG-155)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows AWS account and Region completeness with Security Hub CSPM history limits (CG-155)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-156",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/azure-jit.test.js: JIT coverage depends on Defender for Servers Plan 2 and policies are judged by port, source and duration (CG-156)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/azure-jit.test.js: JIT requests are audited by requester, source, time and justification, and risky requests raise alerts (CG-156)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows Azure JIT coverage, request log and least-privilege permissions (CG-156)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-157",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/backup-vault-lock.test.js: vault lock mode, reversibility and cost risk are derived from the vault export and a vault is relied on only after a successful restore (CG-157)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/backup-vault-lock.test.js: vault lock findings raise alerts for irreversible locks without restore proof, failed restores and unlocked vaults (CG-157)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the risk page shows AWS Backup Vault Lock mode, reversibility, cost risk and restore proof (CG-157)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-158",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/artifact-admission.test.js: images are admitted only in opted-in namespaces under an enforcing policy, warn mode and tag references are flagged, and failed signatures raise alerts (CG-158)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/artifact-admission.test.js: the integrity register reports the signed release manifest, signed rule versions and image admission from what verifies now (CG-158)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows the signed artifact integrity register and Kubernetes image admission (CG-158)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-159",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/saas-app-access.test.js: Entra and Google app access is inventoried with consent policy, verified or reviewed apps, high-risk scopes and user counts only, and risky access raises alerts (CG-159)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/saas-app-access.test.js: file sharing is counted without names and only under a privacy policy, and content is never imported (CG-159)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the identity page shows SaaS app-to-app access, consent policy, shadow IT and privacy-gated file sharing (CG-159)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-160",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/collection-preview.test.js: a cloud source preview shows volume from a measured sample, billed components with free allowances, permissions and regions, and computes cost only from entered prices (CG-160)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/collection-preview.test.js: stopping a source revokes it, deletes no event, keeps evidence of open alerts protected and requires the incident owner when a case is open (CG-160)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the cloud page shows the collection cost and permissions preview and the no-deletion stop (CG-160)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-161",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/correlation-rules.test.js: built-in correlation rules fire on every malicious sample and on no benign sample, honour order, windows, distinct counts and allow-lists, and raise alerts from stored events (CG-161)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/correlation-rules.test.js: a custom correlation rule is tested on its samples and runs only after a second administrator approves it (CG-161)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows stateful correlation rules with stages, windows, allow-lists, sample tests and replay (CG-161)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-162",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/data-contract.test.js: each connector shows its declared contract, schema and parser versions, raw hash coverage, field completeness and delay (CG-162)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/data-contract.test.js: batches refused by validation are recorded per connector with their code and give the parse failure rate (CG-162)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the sources page shows the event data contract, parse failure rate and field completeness per connector (CG-162)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-163",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/visibility-loss.test.js: a visibility loss is an independent stored event with cause, affected rules and an assessment that is never compromise, and it closes when the source reports again (CG-163)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/visibility-loss.test.js: tampering, cleared logs and clock changes create visibility losses that correlation rules use, and authorised changes are not alerted (CG-163)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the sources page shows independent visibility-loss events with cause, assessment and affected rules, never as compromise (CG-163)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-164",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/deception.test.js: a decoy runs only after a second administrator approves it, stores no real credential and raises a high-confidence alert when touched (CG-164)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows the decoy register with D3FEND techniques, isolation, approval and touches (CG-164)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-165",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/detection-lifecycle.test.js: a rule needs a firing lab backtest, runs as a shadow canary whose hits are reviewed against the false-positive budget, and a noisy published version rolls back automatically to the last good signed version (CG-165)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/hypotheses.test.js: published evidence becomes a declarative hypothesis that alerts only after a passing manual test and independent approval (CG-065)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/rule-versions.test.js: rule changes are versioned and signed, the approved version keeps running, rollback restores a signed version and tampering is refused (CG-066)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows the detection content lifecycle with lab backtest, canary gates and automatic rollbacks (CG-165)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-166",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/incident-confidence.test.js: observed events, suspicious indicators, verified incidents and confirmed compromises stay separate, and only people move a case up (CG-166)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the incidents page separates observed events, suspicious indicators, verified incidents and confirmed compromises (CG-166)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-167",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/privacy.test.js: sensitive fields are dropped, masked, pseudonymised or encrypted before storage, cards and IBANs are always masked, and decryption is audited (CG-167)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/privacy.test.js: retention follows the source, source type or evidence kind, never goes below a legal minimum and never purges evidence of open alerts (CG-167)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the policies page shows minimization rules, built-in detectors and retention by source and legal obligation (CG-167)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-168",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/event-reliability.test.js: volume, refusals, duplicates, late events, processing time, queue lag and detection time are measured per hour, and a degraded last hour raises an operational alert (CG-168)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the sources page shows event volume, refusals, lateness, queue lag, parser errors and detection time with the rate effect (CG-168)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-169",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/feed-governance.test.js: feed updates are staged with source date, licence and diff, need a second approver and an acknowledgement for mass changes, never create response actions and can be rolled back (CG-169)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the threats page shows staged and active feed versions with source date, licence, diff and decisions (CG-169)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-170",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/isolation-survival.test.js: a host behind a full-tunnel VPN, proxy or hypervisor host is isolated only with a survived management channel or out-of-band recovery, and isolation is not shown as success before it is proven (CG-170)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows management paths, survival tests, out-of-band recovery and isolation proven or not (CG-170)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-171",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/blast-radius.test.js: stop service, switch port, disable user and security group changes get a specific blast radius from visible relationships, and unknown when none is visible (CG-171)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page offers the blast radius calculator for the four change types with unknown needing human review (CG-171)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-172",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/rule-lease.test.js: leases are exact, ticketed and second-approved, expire on the enforcement layer, and reconciliation finds overdue, unenforced, orphan and early-removed rules after an outage (CG-172)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows rule leases with approved expiry, device timer, revocation deadline and reconciled status (CG-172)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-173",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/action-ledger.test.js: every command is one hash-chained ledger entry with who, why, ticket, evidence, preflight, API result, outcome and rollback, and no password reaches it (CG-173)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows the evidence-backed action ledger with chain head and export (CG-173)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-174",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/critical-shutdown.test.js: critical infrastructure is never disrupted by a single command: only the next step of a two-approver composite plan with a window or out-of-band recovery (CG-174)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows critical assets and composite plans with two approvals and window or out-of-band recovery (CG-174)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-175",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/action-coordination.test.js: a change runs once, opposing changes and active leases need an explicit supersede, provider request IDs are unique and shared resources state a restore method (CG-175)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows change IDs, provider request IDs, restore methods and supersedes (CG-175)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-176",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/simulation-coverage.test.js: every simulation states its coverage and qualification, and an unqualified or stale result is never applied to a sensitive production firewall (CG-176)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows simulation coverage, what is not modelled and each simulation qualification (CG-176)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-177",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/connector-grants.test.js: sources are read-only by default; a connector writes only under a second-approved, expiring, revocable grant naming the target ID, and tokens are inventoried (CG-177)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the response page shows each source privilege, token rotation state and write grants (CG-177)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-178",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/cis-mapping.test.js: each system baseline maps to the assessed CIS benchmark with version, source, date and evidence, flags mismatched versions, stale assessments, failed controls and non-commercial licensing (CG-178)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the policies page maps systems to the assessed CIS benchmark with licence and version checks (CG-178)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-179",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/crypto-inventory.test.js: endpoints are inventoried for legacy and quantum-vulnerable cryptography with post-quantum readiness, and nothing is forced on products that do not support it (CG-179)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: the policies page shows the crypto-agility inventory with legacy findings, post-quantum readiness and FIPS references (CG-179)",
+          "status": "named-pass"
+        }
+      ]
+    },
+    {
+      "id": "CG-180",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/requirement-traceability.test.js: all CG IDs have source, question, evidence, connector, cost, priority and restrictions without invented answers (CG-180)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/http.test.js: authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/development-prompt.test.js: the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "tests/ui-contract.test.js: Achievements dashboard displays all CG traceability states and requirement detail fields (CG-180)",
+          "status": "named-pass"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js: actual Chromium on GitHub Actions run 46548429242",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-181",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/windows-protection.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 4
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "tests/mde-health-evidence.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        }
+      ]
+    },
+    {
+      "id": "CG-182",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/asr-rollout.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 4
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-183",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/cfa-policy.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-184",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/tamper-resilience.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 7
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-185",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/app-control.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-186",
+      "acceptance": "acceptance-verified",
+      "refs": [
+        {
+          "reference": "tests/credential-guard.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-187",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/platform-security.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 4
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-188",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/endpoint-policy-drift.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 4
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-189",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/control-plane.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "tests/outage.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "tests/response-preflight.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "tests/connector-grants.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 1
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-190",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/paw-policy.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 4
+        },
+        {
+          "reference": "tests/attack-mapping.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 8
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-191",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/laps-hygiene.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/ci-collector-check.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-192",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/mfa-migration.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-193",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/conditional-access-risk.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 6
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-194",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/oauth-lifecycle.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 8
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-195",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/service-account-secrets.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 7
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-196",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/emergency-access.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 7
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "tests/attack-mapping.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 8
+        }
+      ]
+    },
+    {
+      "id": "CG-197",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/protective-dns.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 8
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/verify-protective-dns-bind.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": ".github/workflows/verify.yml",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-198",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/dns-integrity.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 6
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-199",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/dns-integrity.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 6
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-200",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/mail-domain-guard.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    }
+  ],
+  "limits": "Named tests matched both TAP and cited source. A file-level match means at least one test in the cited file passed. External acceptance and separate evidence were not inferred from local tests."
+}
