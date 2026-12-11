@@ -1217,5 +1217,12 @@
     "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized backup isolation, repository access and recovery-exercise evidence."],
     "evidence": ["docs/engineering/CG-224_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-225": {
+    "reason": "Recovery drill evidence preflight and reporting, non-production scope metadata and chronology/freshness protections.",
+    "code": ["lib/recovery-drill.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized actual VM, directory and encryption-key recovery drills."],
+    "evidence": ["docs/engineering/CG-225_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

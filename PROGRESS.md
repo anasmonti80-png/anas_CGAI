@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-225 — local engineering verified:** Recovery drill evidence with snapshot/boot/directory/key metadata, timestamp validation and stale-state handling. Added reusable concurrent verification, smoke and browser checks followed by traceability/audit. CG-222 through CG-224 published CI succeeded. External restore evidence remains open.
+
 - **CG-224 — local engineering verified:** Backup survivability by copy and access cycle, with reported restore evidence separated from inventory. Local 709 passed, zero failed; 249/249 smoke and bilingual Chromium. External recovery evidence remains open.
 
 - **CG-223 — local engineering verified:** NIST ransomware evidence layers in Threats, with source freshness and unknown permissions, response, and restore evidence shown. 709 passed, zero failed, 249/249 smoke and bilingual Chromium. Authorized environment evidence remains open.
