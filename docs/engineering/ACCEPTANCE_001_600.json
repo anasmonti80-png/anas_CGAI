@@ -778,7 +778,7 @@
     "CG-111": {
       "reason": "Detection-as-Code extends the signed hypothesis lifecycle with environment tuning and measured quality gates. Every revision stores its target environment, bounded declarative exclusions and false-positive budget inside the signed version content. Labelled unit samples and a 30-day replay must pass before independent approval; the API reports analyst-disposition false positives against the declared budget. A failed revision remains a non-running draft, so the last approved signed version continues to match evidence, and rollback restores only a verified signed version including its tuning. The threats page exposes the running and latest versions, signature, environment, exclusions, measured false-positive state and unit/replay result in Arabic and English.",
       "code": ["lib/hypotheses.js", "lib/store.js", "server.js", "public/app.js"],
-      "tests": ["tests/rule-versions.test.js: Detection-as-Code versions environment tuning, measures false positives and keeps the signed version active after a failed update (CG-111)", "tests/ui-contract.test.js: threats show Detection-as-Code quality gates environment tuning false positives and signed rollback (CG-111)", "tests/migration.test.js: every schema migration upgrades an older database without data loss", "tests/migration.test.js: missing migration history and failed-startup file recovery regressions"],
+      "tests": ["tests/rule-versions.test.js: Detection-as-Code versions environment tuning, measures false positives and keeps the signed version active after a failed update (CG-111)", "tests/ui-contract.test.js: threats show Detection-as-Code quality gates environment tuning false positives and signed rollback (CG-111)", "tests/migration.test.js: every schema migration upgrades an older database without data loss", "tests/migration.test.js: a missing migration ledger entry is rejected instead of assuming MAX(version) proves all migrations ran", "tests/migration.test.js: failed startup closes the database so an operator can replace or recover its file"],
       "evidence": ["artifacts/verification.json", "artifacts/tests.tap", "artifacts/browser-qa.json", "docs/engineering/BROWSER_QA_AR.md", "artifacts/revalidation-2026-12-05.json", "docs/engineering/REVALIDATION_2026-12-05_AR.md"],
       "restrictions": ["Unit Tested with an isolated local Chromium instance; not Production Validated. Environment tuning uses declared field exclusions rather than vendor-specific rule compilers. False-positive quality is measured only after analysts disposition alerts in this installation and remains not measured when there are no dispositions."]
     },
@@ -1268,9 +1268,9 @@
         "docs/engineering/REQUIREMENT_METADATA.json"
       ],
       "tests": [
-        "tests/requirement-traceability.test.js: all 1440 requirements and explicit evidence states",
-        "tests/http.test.js: authenticated requirement traceability dashboard (CG-180)",
-        "tests/development-prompt.test.js: CG-180 metadata approval gate",
+        "tests/requirement-traceability.test.js: all CG IDs have source, question, evidence, connector, cost, priority and restrictions without invented answers (CG-180)",
+        "tests/http.test.js: authenticated requirement traceability dashboard paginates all IDs, shows gaps and keeps execution prompt blocked (CG-180)",
+        "tests/development-prompt.test.js: the final development prompt is refused until every requirement is reviewed and accepted, then built only from approved text (CG-063)",
         "tests/ui-contract.test.js: Achievements dashboard displays all CG traceability states",
         "scripts/qa-requirement-traceability.js: actual Chromium on GitHub Actions run 46548429242"
       ],

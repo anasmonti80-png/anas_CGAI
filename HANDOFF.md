@@ -28,6 +28,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Corrected stale test titles and added CG-100 bilingual smoke coverage to the recurring browser suite. See docs/engineering/REVALIDATION_CG001_100_2026-12-11_AR.md.
 - First open acceptance remains CG-181. The current Windows host lacks active MDE/Entra lab prerequisites. Use authorized registered lab evidence before advancing. Do not start CG-208 under the current strict order.
 
+## CG-101..CG-180 reference audit (2026-12-11)
+- Matched 284 declared references across 80 IDs to 274 passing named tests and checked each test against its referenced source file. Corrected four descriptive references for CG-111 and CG-180, including the two separate migration regressions. Full Windows verification passed 684, failed 0, skipped 1 Linux-only. Evidence: artifacts/cg101-180-reference-audit-2026-12-11.json.
+- The reference audit adds no acceptance. CG-181 remains first open and requires authorized enrolled Windows evidence.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600

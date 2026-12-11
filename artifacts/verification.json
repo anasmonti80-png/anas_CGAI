@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T14:54:09.550Z",
+  "at": "2026-12-11T14:59:55.790Z",
   "level": "Unit Tested",
   "environment": {
     "platform": "win32",
@@ -8,7 +8,7 @@
     "node": "v24.21.0",
     "sqlite": "3.53.4"
   },
-  "base_commit": "7d83f2340ad8c33ba8def96503c9949c43d25c34",
+  "base_commit": "bbce327133d1f7f3f3b9e6aff109a87a7dc5ef6a",
   "source": {
     "sha256": "0f8f8bc238c7c6b001e534cbaf25c0e702a6d83207ea80cf2920cc9ed0168d5d",
     "files": 550,
