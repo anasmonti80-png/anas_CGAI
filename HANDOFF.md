@@ -33,7 +33,7 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - The reference audit adds no acceptance. CG-181 remains first open and requires authorized enrolled Windows evidence.
 
 ## CG-181 timestamp validation (2026-12-11)
-- Portal timestamps now use the same clock as Windows telemetry. The regression failed before the fix and passed after it. Targeted 9/9; Windows full verification 685 passed, 0 failed, 1 Linux-only skip. Current host is not Entra joined and its SENSE service is stopped. Authorized lab evidence remains required.
+- Portal timestamps now use the same clock as Windows telemetry. The regression failed before the fix and passed after it. Targeted 9/9; Windows full verification 685 passed, 0 failed, 1 Linux-only skip. CI 48808982428 passed on Windows, Ubuntu and macOS; the new clock regression passed on all three and smoke passed 245/245 each. Current host is not Entra joined and its SENSE service is stopped. Authorized lab evidence remains required.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
