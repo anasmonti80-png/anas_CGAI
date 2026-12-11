@@ -1203,5 +1203,12 @@
     "tests": ["tests/scanner-sandbox.test.js"],
     "remaining": ["Actual approved image/engine run, resource enforcement and additional scanner profiles."],
     "evidence": ["docs/engineering/CG-222_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-223": {
+    "reason": "Device evidence layers mapped to NIST ransomware profile outcomes with clear provenance and stale/unknown states.",
+    "code": ["lib/ransomware-profile.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized device telemetry and independent operational evidence for privilege, incident response and restoration."],
+    "evidence": ["docs/engineering/CG-223_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -64,6 +64,20 @@ try{
  const actor=app.store.get('SELECT id FROM users WHERE username=?','admin').id;
  const source=app.domain.createSource(actor,{name:'CG-181 synthetic UI fixture',stale_seconds:3600});
  {
+   const observed_at=new Date().toISOString();
+   app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[{
+     event_id:'CG223-UI',kind:'endpoint.ransomware_posture',observed_at,
+     asset:{external_id:'CG223-UI',hostname:'CG223-FIXTURE',os_family:'windows',device_type:'workstation',addresses:[]},
+     details:{posture_id:'SYNTH-223',platform_controls:{controlled_folder_access:'audit',asr_rules:[],evidence_ref:'SYNTH-CFA-223'},
+       file_activity:{starts_at:new Date(Date.parse(observed_at)-3600000).toISOString(),ends_at:observed_at,
+         baseline_modifications_per_hour:25,observed_modifications:10,renamed_extensions:0,high_entropy_writes:0,ransom_note_files:0,
+         top_process_ref:null,evidence_ref:'SYNTH-FILE-ACTIVITY-223'},
+       backup_integrity:{last_backup_at:null,last_verified_at:null,verification_result:'not-verified',immutable:false,evidence_ref:null},
+       recovery_store:{store_ref:'synthetic',separate_credentials:false,network_isolated:false,
+         deletion_protection:'unknown',shadow_copies:'unknown',evidence_ref:null}}
+   }]});
+ }
+ {
    const asset={external_id:'cg213-fixture',hostname:null,os_family:'unknown',device_type:'unknown',addresses:[]};
    const observed_at=new Date().toISOString();
    app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[
@@ -352,10 +366,20 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await budget.filter({hasText:'حد التخزين متجاوز'}).waitFor();
  await page.locator('.sidebar [data-action="language"]').click();
  await prowler.filter({hasText:'Prowler cloud posture'}).waitFor();
+ await page.locator('.sidebar [data-action="nav"][data-id="threats"]').click();
+ const nist=page.locator('[data-ransomware-nist]');
+ await nist.filter({hasText:'Ransomware defense layers'}).waitFor();
+ for(const phrase of ['CG223-FIXTURE','Evidence needed','PR.AA-05','DE.CM-09'])
+   assert.ok((await nist.innerText()).includes(phrase),phrase);
+ await page.locator('.sidebar [data-action="language"]').click();
+ await nist.filter({hasText:'طبقات مكافحة الفدية'}).waitFor();
+ assert.ok((await nist.innerText()).includes('تحتاج دليلًا'));
+ await page.locator('.sidebar [data-action="language"]').click();
+ await nist.filter({hasText:'Ransomware defense layers'}).waitFor();
  await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
  await page.setViewportSize({width:390,height:844});
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg223_ransomware_profile_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-223 — local engineering verified:** NIST ransomware evidence layers in Threats, with source freshness and unknown permissions, response, and restore evidence shown. 709 passed, zero failed, 249/249 smoke and bilingual Chromium. Authorized environment evidence remains open.
+
 - **CG-222 — local contract tested:** Checkov container template preflight, restricted resources and safe refusal with Docker engine down. 709 passed, zero failed, 249/249 smoke. Actual container execution NOT_TESTED.
 
 - **CG-221 — local engineering verified:** Version-specific dependency review with security policy, release cadence, license and advisory evidence; stale or incomplete evidence stays in review. 708 passed, zero failed, 249/249 smoke. GitHub Actions succeeded for CG-219 and CG-220.
