@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-219 — local engineering verified:** Scanner artifact recovery check with advisory, immutable pin, signature/provenance binding and exposure/rotation review. 703 passed, zero failed, one Linux-only skip; 249/249 smoke. Authorized incident evidence still needed.
+
 - **CG-218 / second 100-ID audit:** Local Trivy SchemaVersion 2 minimization and optional SBOM. Batch CG-201..CG-300 shows 18 partial with passing references, 82 planned without one; no acceptance promoted.
 
 - **CG-217 / 100-ID verification:** Offline Checkov report gate checked with synthetic reports. CG-101..CG-200 all have passing local references. 81 formally accepted in that range, 19 partial; total acceptance remains 181. One CG-180 test name corrected. Exact CG-215/216 Windows and Ubuntu passed; macOS cancelled.

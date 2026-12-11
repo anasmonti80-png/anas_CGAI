@@ -1175,5 +1175,12 @@
     "tests": ["tests/trivy-evidence.test.js", "tests/kubernetes.test.js"],
     "remaining": ["Authorized Trivy run with exact artifact binding and freshness evidence."],
     "evidence": ["docs/engineering/CG-218_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-219": {
+    "reason": "Advisory-specific scanner recovery evidence review for immutable pins, signature/provenance, exposure and rotation.",
+    "code": ["lib/scanner-recovery.js", "scripts/scanner-recovery.js"],
+    "tests": ["tests/scanner-recovery.test.js"],
+    "remaining": ["Published source CI and authorized actual incident, signature, provenance and rotation evidence."],
+    "evidence": ["docs/engineering/CG-219_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

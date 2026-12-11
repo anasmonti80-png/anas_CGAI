@@ -75,6 +75,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - Trivy SchemaVersion 2 offline report minimization for image, filesystem and repository, with optional SBOM digest/count. Secret findings remain counts only; coverage and artifact binding unverified. Fixture-based validation and local CLI only.
 - The next 100-ID batch classifies 18 partial requirements with a passing local test reference and 82 planned without one. See artifacts/cg201-300-reference-audit-2026-12-11.json. Formal acceptance stays 181.
 
+## CG-219 current engineering checkpoint (2026-12-11)
+- Read-only scanner recovery review for the Trivy advisory, requiring an immutable pin, subject-bound signature and provenance evidence, a documented exposure review and rotation evidence when exposure is possible. Local 703 passed, zero failed, one platform skip; 249/249 smoke. Authorized incident and actual credential rotation evidence remain open. CG-217 published CI 48832658179 succeeded.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -162,7 +165,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-219 engineering. Check published CG-217/218 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-220 engineering. Check published CG-218/219 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -175,6 +178,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-219 scanner recovery evidence review, tests and CLI. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-218 Trivy/SBOM evidence minimization and CG-201..CG-300 batch audit. | current checkpoint |
 | 2026-12-11 | Codex | CG-217 offline Checkov report gate and live 100-ID reference audit across CG-101..CG-200; corrected CG-180 trace reference. | current checkpoint |
 | 2026-12-11 | Codex | CG-216 cloud quota, cost, storage and credential preflight for scoped plans. Confirmed CG-213 and CG-214 on three CI platforms. No new acceptance. | current checkpoint |
