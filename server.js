@@ -37,6 +37,7 @@ import { attackPathView } from './lib/cloud-attack-paths.js';
 import { gcpExposureView } from './lib/gcp-attack-exposure.js';
 import { completenessView } from './lib/aws-completeness.js';
 import { identityPolicyView } from './lib/cloud-identity-policy.js';
+import { cloudDataExposureView } from './lib/cloud-data-exposure.js';
 import { jitView } from './lib/azure-jit.js';
 import { vaultLockView } from './lib/backup-vault-lock.js';
 import { ArtifactAdmission } from './lib/artifact-admission.js';
@@ -539,6 +540,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
         if((m=p.match(/^\/api\/evidence\/([\w-]+)\/custody-export$/))&&method==='POST'){roles(['admin','analyst']);return send(res,200,evidenceVault.exportCustody(user.id,m[1],(await body(req)).purpose));}
       }
       if(p==='/api/data-security'&&method==='GET') return send(res,200,domain.dataSecurity({allowedRegions:(url.searchParams.get('allowed_regions')||'').split(',').filter(Boolean)}));
+      if(p==='/api/cloud-data-exposure'&&method==='GET'){
+        auth.require(user,['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'cloud_data_exposure_full_scope_required');
+        return send(res,200,cloudDataExposureView(store,page(url.searchParams),domain.clock()));
+      }
       if (p === '/api/phishing-exposure' && method === 'GET') {
         auth.require(user, ['admin', 'analyst']);
         fail(!scope.restricted && scope.domains.includes('*'), 403, 'phishing_exposure_full_scope_required');

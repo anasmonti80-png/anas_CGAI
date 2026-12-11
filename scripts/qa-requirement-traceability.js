@@ -1,5 +1,6 @@
 import { nacTrustFixture } from '../tests/helpers/nac-trust-fixture.js';
 import { policyGrants } from '../tests/helpers/cloud-identity-policy-fixture.js';
+import { cloudStore } from '../tests/helpers/cloud-data-exposure-fixture.js';
 import { prowlerReport,prowlerScope } from '../tests/helpers/prowler-fixture.js';
 import { importProwlerPosture } from '../lib/prowler-posture.js';
 import { RuleLeases } from '../lib/rule-lease.js';
@@ -66,6 +67,7 @@ try{
    const observed_at=new Date().toISOString();
    app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[
      {kind:'cloud.access_grant',event_id:'cg213-grants',observed_at,asset,details:policyGrants},
+     {kind:'data.store',event_id:'cg214-store',observed_at,asset,details:cloudStore},
      {kind:'identity.workload_identities',event_id:'cg213-principal',observed_at,asset,details:{
        tenant_id:'00000000-0000-0000-0000-000000000213',authorization_ref:'synthetic-only',
        service_principals:[{id:'synthetic-principal',app_id:'synthetic-app',name:'Synthetic app',kind:'single-tenant',enabled:true}],
@@ -326,6 +328,10 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('.sidebar [data-action="nav"][data-id="cloud"]').click();
  const prowler=page.locator('[data-prowler-posture]');
  const awsBaseline=page.locator('[data-aws-baseline]');
+ const cloudData=page.locator('[data-cloud-data-exposure]');
+ await cloudData.filter({hasText:'Cloud data exposure'}).waitFor();
+ for (const phrase of ['Encryption bypass reported','Synthetic data owner','synthetic-resource'])
+   assert.ok((await cloudData.innerText()).includes(phrase),phrase);
  await awsBaseline.filter({hasText:'Coverage percentage unknown'}).waitFor();
  assert.ok((await awsBaseline.innerText()).includes('us-east-1'));
  await prowler.filter({hasText:'Prowler cloud posture'}).waitFor();
@@ -333,6 +339,7 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('.sidebar [data-action="language"]').click();
  await prowler.filter({hasText:'وضع السحابة من Prowler'}).waitFor();
  await awsBaseline.filter({hasText:'نسبة التغطية غير معروفة'}).waitFor();
+ await cloudData.filter({hasText:'تجاوز التشفير بحسب المصدر'}).waitFor();
  await page.locator('.sidebar [data-action="language"]').click();
  await prowler.filter({hasText:'Prowler cloud posture'}).waitFor();
  await page.locator('.sidebar [data-action="nav"][data-id="achievements"]').click();
@@ -340,5 +347,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

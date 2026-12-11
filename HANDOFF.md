@@ -54,8 +54,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - AWS baseline reuses account/Region inventory. It shows four service evidence states, observed EKS/S3/RDS counts and official pricing references. The service enablement ratio stays unknown for incomplete scope; stale and inconsistent imports cannot produce a ratio. Local Windows 693 passed, zero failed, one Linux-only skip; 247/247 smoke and bilingual Chromium. Pending published CI and authorized AWS control and cost evidence. See docs/engineering/CG-212_CHECKPOINT_AR.md.
 - Exact-source CI 48819401588 passed Ubuntu and macOS. Windows CG-185 native collector failed at the 25-second command limit. CG-213 verification caps Windows test file concurrency at four while retaining the actual collector test. Verify the published Windows result before concluding the CI failure is resolved.
 
-## CG-213 current engineering checkpoint (2026-12-11)
-- Shared read-only review of Entra Conditional Access, service principals, OAuth bindings and AWS/GCP IAM grants with provider and scope isolation. Local Windows 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. Published CI and authorized provider enforcement evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
+## CG-213 engineering checkpoint (2026-12-11)
+- Shared read-only review of Entra Conditional Access, service principals, OAuth bindings and AWS/GCP IAM grants with provider and scope isolation. Local Windows 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. CI 48820452053 passed Windows and Ubuntu; macOS queued when checked. Authorized provider enforcement evidence pending. See docs/engineering/CG-213_CHECKPOINT_AR.md.
+
+## CG-214 current engineering checkpoint (2026-12-11)
+- Scoped metadata for cloud databases, object stores and secret stores. Owner and classification, public access, encryption and bypass status distinguish conflicting, stale and revoked evidence. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and authorized provider evidence pending. See docs/engineering/CG-214_CHECKPOINT_AR.md.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
@@ -144,7 +147,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Check CG-213 published CI, particularly the real Windows App Control collector. Continue CG-214 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Check CG-213/214 published CI, particularly the real Windows App Control collector. Continue CG-215 engineering. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -157,6 +160,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-214 scoped cloud data exposure, 695 pass, 249 smoke and bilingual Chromium. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-213 cloud identity policy review. 694 pass, 248 smoke and bilingual Chromium. Limited Windows test concurrency after CG-212 Windows CI collector failure. | current checkpoint |
 | 2026-12-11 | Codex | CG-212 AWS baseline and scoped workload observations, 693 pass, 247 smoke and bilingual Chromium. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-211 pinned Prowler offline import and bilingual display. 692 pass, 247 smoke, local Chromium. Confirmed CG-210 CI and recorded CG-209 macOS cancellation. | current checkpoint |

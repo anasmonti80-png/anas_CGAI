@@ -1140,5 +1140,12 @@
     "tests": ["tests/cloud-identity-policy.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Published source CI.", "Authorized provider enforcement results and separately validated resource-specific execution."],
     "evidence": ["docs/engineering/CG-213_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-214": {
+    "reason": "Scoped metadata-only cloud data exposure review with explicit conflicts and stale evidence. Owner/classification are tracked separately from exposure and encryption.",
+    "code": ["lib/cloud-data-exposure.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/cloud-data-exposure.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized provider exports and independent public access and encryption policy evidence."],
+    "evidence": ["docs/engineering/CG-214_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

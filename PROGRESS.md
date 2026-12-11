@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-214 — local engineering verified:** Scoped cloud data metadata for databases, buckets and secret stores. Shows public access, owner/classification, encryption bypass reports and conflict/staleness. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Authorized provider evidence pending.
+
 - **CG-213 — local engineering verified:** Entra risk policies, service principals, OAuth bindings and AWS/GCP IAM evidence in a common read-only view. 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. CG-212 CI passed Ubuntu and macOS; Windows hit the pre-existing CG-185 collector timeout. CG-213 caps parallel Windows suites while retaining the native test and requires published confirmation.
 
 - **CG-212 — local engineering verified:** AWS service enablement by account and Region, observed EKS/S3/RDS counts and pricing sources. Withholds the percentage for incomplete scope. 693 passed, zero failed, one Linux-only skip; 247/247 smoke and bilingual Chromium passed. Authorized AWS controls and billing evidence remain pending.

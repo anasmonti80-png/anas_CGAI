@@ -860,6 +860,27 @@ document.addEventListener('submit',e=>{const form=e.target.closest('form[data-fo
 const capCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([capCloudView(),optionalApi('/api/cloud-attack-paths')]);return base+(d?cloudAttackPathPanel(d):'');};
 const s2sCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([s2sCloudView(),optionalApi('/api/service-zero-trust')]);return base+(d?s2sPanel(d):'');};
 const dataCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([dataCloudView(),api('/api/data-security')]);return base+dataSecurityPanel(d);};
+function cloudDataExposurePanel(d) {
+  if (!d) return '';
+  const labels={
+    public:tr('عام','Public'),restricted:tr('مقيّد','Restricted'),unknown:tr('غير معروف','Unknown'),
+    conflicting:tr('أدلة متعارضة','Conflicting evidence'),required:tr('التشفير مطلوب','Encryption required'),
+    'bypass-reported':tr('تجاوز التشفير بحسب المصدر','Encryption bypass reported'),enabled:tr('مفعّل','Enabled'),
+    disabled:tr('معطّل','Disabled'),internal:tr('داخلي','Internal'),confidential:tr('سري','Confidential'),
+    'stale-or-revoked':tr('قديم أو مُلغى','Stale or revoked'),'source-reported':tr('بحسب المصدر','Source reported')
+  };
+  const label = value=>h(labels[value]||value);
+  return `<section class="panel" data-cloud-data-exposure><div class="panel-head"><h2>CG-214 · ${tr('انكشاف البيانات السحابية','Cloud data exposure')}</h2></div><div class="panel-body">
+    <p class="hint">${tr('مراجعة بيانات وصفية فقط. تحقّق من المالك والتصنيف قبل طلب أي تغيير.',
+      'Metadata review only. Verify the owner and classification before requesting a change.')}</p>
+    ${table([tr('المورد','Resource'),tr('الحساب أو المشروع','Cloud scope'),tr('المالك','Owner'),tr('التصنيف','Classification'),
+      tr('الوصول','Access'),tr('التشفير في التخزين','Encryption at rest'),tr('سياسة التشفير','Encryption policy'),tr('الدليل','Evidence')],
+      d.items.map(r=>[h(r.resource_ref),`${h(r.provider.toUpperCase())} · ${h(r.scope_ref)}`,
+      r.owner_and_classification_known?h(r.owner):label(r.owner),label(r.classification),label(r.access),
+      label(r.encryption_at_rest),label(r.encryption_policy),label(r.visibility)]),tr('لا يوجد جرد سحابي مخوّل','No authorized cloud inventory'),d)}
+    </div></section>`;
+}
+const exposureCloudView=cloudView;cloudView=async()=>{const [base,d]=await Promise.all([exposureCloudView(),optionalApi('/api/cloud-data-exposure'+query())]);return base+cloudDataExposurePanel(d);};
 function attackMappingPanel(d){const s=d.summary,st={'sensor-active':tr('الحساس يعمل','Sensor active'),'no-sensor-data':tr('لا بيانات من الحساس','No sensor data'),'built-in':tr('داخلي','Built-in')},cat={detection:tr('كشف','Detection'),posture:tr('وضع أمني','Posture'),operational:tr('تشغيلي','Operational')};
   return `<div class="divider"></div><section class="panel" data-attack-mapping><div class="panel-head"><h2>${tr('خريطة ATT&CK وD3FEND','ATT&CK and D3FEND mapping')} · CG-110</h2><a class="button small ghost" href="/api/attack-mapping/navigator-layer" download="cyberguard-attack-layer.json">${tr('تنزيل طبقة ATT&CK Navigator','Download ATT&CK Navigator layer')}</a></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     <div class="stats">${[[tr('قواعد مربوطة','Mapped rules'),s.rules],[tr('تقنيات ATT&CK','ATT&CK techniques'),s.techniques],[tr('تقنيات بحساس يعمل','Techniques with sensor data'),s.techniques_with_sensor_data],[tr('تقنيات D3FEND','D3FEND techniques'),s.d3fend_techniques],[tr('قواعد أطلقت تنبيهات','Rules that fired'),s.rules_fired]].map(([l,v])=>`<div class="stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('')}</div>

@@ -72,6 +72,7 @@ test('tenant, site and domain scope are enforced on every API call on top of rol
   const fullAnalyst=await login('full-analyst'),fullViewer=await login('full-viewer');
   for (const [user,status] of [[admin,200],[fullAnalyst,200],[fullViewer,403],[idn,403],[ryd,403]]) {
     assert.equal((await req('/api/identity-cloud-policy',{user})).status,status);
+    assert.equal((await req('/api/cloud-data-exposure',{user})).status,status);
   }
   assert.equal((await req('/api/service-account-secrets',{user:fullAnalyst})).status,200);
   assert.equal((await req('/api/service-account-secrets',{user:fullViewer})).status,403);
