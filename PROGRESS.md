@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-231 — local engineering verified:** Legacy asset evidence for segmentation, allowlisting, jump host, monitoring and replacement plan. Residual risk remains open. Authorized deployment evidence pending.
+
 - **CG-230 — locally verified research status:** Rev. 4 initial public draft, publication and comment-close dates from NIST. The policy baseline remains Rev. 3. API and bilingual Chromium checked.
 
 - **CG-229 — local engineering verified:** OT ownership and process impact, direct/connected-port shutdown guards, dispatch revalidation and rejection of superseded safety approval. Authorized OT records remain pending.

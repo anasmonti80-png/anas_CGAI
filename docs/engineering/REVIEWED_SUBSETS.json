@@ -1259,5 +1259,12 @@
     "tests": ["tests/ot-safety.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Sequential formal acceptance and re-review when NIST changes the publication status."],
     "evidence": ["docs/engineering/CG-230_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-231": {
+    "reason": "Unifies current same-asset legacy isolation and compensating control evidence without clearing residual risk.",
+    "code": ["lib/legacy-isolation.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/legacy-isolation.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized operational segmentation, allowlisting, monitoring and replacement evidence."],
+    "evidence": ["docs/engineering/CG-231_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
