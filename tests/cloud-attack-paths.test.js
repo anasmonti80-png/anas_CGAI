@@ -13,6 +13,19 @@ function fixture(t, events) {
   d.ingest('a', src.id, { schema_version: 'cg.telemetry/1', events: events.map(e => ({ ...e, observed_at: new Date().toISOString(), asset })) }); return { s, d, src };
 }
 
+test('CG-215 limits confidence to entry observations and ignores unverified, revoked and stale evidence',t=>{
+  const authorized=fixture(t,EVENTS), observed=attackPathView(authorized.s).paths.find(p=>p.status==='validated-external-reachability');
+  assert.equal(observed.confidence_basis,'entry-observation-only');
+  assert.equal(observed.compromise_confirmed,false);
+  assert.equal(attackPathView(authorized.s,Date.now()+86_401_000).summary.total,0);
+  authorized.d.revokeSource('a',authorized.src.id);
+  assert.equal(attackPathView(authorized.s).summary.total,0);
+  const unverified=fixture(t,EVENTS.map(event=>event.kind==='easm.observation'?
+    {...event,details:{...event.details,ownership:'unverified'}}:event));
+  assert.equal(attackPathView(unverified.s).summary.validated,0);
+  assert.ok(attackPathView(unverified.s).paths.every(p=>p.confidence_basis==='inferred-from-records'&&!p.compromise_confirmed));
+});
+
 test('attack paths link exposure, misconfiguration, identity, permission and sensitive target from stored records, and external reachability is validated only by an external observation (CG-153)', t => {
   const { s } = fixture(t, EVENTS), paths = attackPaths(s);
   const web = paths.find(p => p.entry_name === 'web-frontend' && p.target_name === 'customer-exports');

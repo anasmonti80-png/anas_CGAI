@@ -1147,5 +1147,12 @@
     "tests": ["tests/cloud-data-exposure.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Published source CI.", "Authorized provider exports and independent public access and encryption policy evidence."],
     "evidence": ["docs/engineering/CG-214_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-215": {
+    "reason": "Defensive evidence freshness and source confidence, full-scope read guard, and explicit limits of entry reachability evidence.",
+    "code": ["lib/cloud-attack-paths.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/cloud-attack-paths.test.js", "tests/access-scope.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Published source CI.", "Authorized current evidence covering independently validated source and resource scope."],
+    "evidence": ["docs/engineering/CG-215_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -432,7 +432,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/azure-jit'&&method==='GET'){roles(['admin','analyst']);return send(res,200,jitView(store));}
       if(p==='/api/aws-completeness'&&method==='GET'){roles(['admin','analyst']);return send(res,200,completenessView(store));}
       if(p==='/api/gcp-attack-exposure'&&method==='GET'){roles(['admin','analyst']);return send(res,200,gcpExposureView(store));}
-      if(p==='/api/cloud-attack-paths'&&method==='GET'){roles(['admin','analyst']);return send(res,200,attackPathView(store));}
+      if(p==='/api/cloud-attack-paths'&&method==='GET'){
+        roles(['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'cloud_path_review_full_scope_required');
+        return send(res,200,attackPathView(store,domain.clock()));
+      }
       if(p==='/api/service-zero-trust'&&method==='GET'){roles(['admin','analyst']);return send(res,200,s2sView(store));}
       if(p==='/api/auth-strength'&&method==='GET'){roles(['admin','analyst']);return send(res,200,authPostureView(store));}
       if(p==='/api/workload-identities'&&method==='GET'){roles(['admin','analyst']);return send(res,200,workloadView(store));}

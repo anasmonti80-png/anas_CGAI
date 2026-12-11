@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-215 — local engineering verified:** Requires current source evidence and full read scope for the defensive cloud evidence graph. External observation supports entry reachability only. 696 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Published CI and authorized external evidence pending.
+
 - **CG-214 — local engineering verified:** Scoped cloud data metadata for databases, buckets and secret stores. Shows public access, owner/classification, encryption bypass reports and conflict/staleness. 695 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. Authorized provider evidence pending.
 
 - **CG-213 — local engineering verified:** Entra risk policies, service principals, OAuth bindings and AWS/GCP IAM evidence in a common read-only view. 694 passed, zero failed, one Linux-only skip; 248/248 smoke and bilingual Chromium. CG-212 CI passed Ubuntu and macOS; Windows hit the pre-existing CG-185 collector timeout. CG-213 caps parallel Windows suites while retaining the native test and requires published confirmation.
