@@ -331,6 +331,21 @@ test('backup security keeps multiple separated copies, platform immutability, ch
   advance(1);ingest([event('backup-security-2','resilience.backup_security',{...details,permissions:{...details.permissions,privileged_principal_count:1}},{device_type:'server'})]);matrix=d.backupSecurity({q:'BACKUP-SET-078'});assert.equal(matrix.items[0].permissions.privileged_principal_count,1);assert.equal(matrix.items[0].event_id,d.list('events').items[0].id);
   assert.throws(()=>ingest([event('bad-backup-count','resilience.backup_security',{...details,copies:[details.copies[0]]})]),/backup_security_requires_multiple_copies/);
   assert.throws(()=>ingest([event('bad-backup-monitor','resilience.backup_security',{...details,monitoring:{...details.monitoring,evidence_ref:null}})]),/monitored_backup_changes_require_signal_and_evidence/);
+  assert.equal(matrix.items[0].survivability_assessment.copies[1].restore_state,'job-only');
+  const restore={copy_id:'offline',checkpoint_at:'2026-11-10T08:00:00Z',tested_at:'2026-11-11T09:00:00Z',
+    outcome:'passed',scope:'isolated-lab',evidence_ref:'SYNTHETIC-224-RESTORE'};
+  const repository_access={granted_at:'2026-11-11T08:00:00Z',expires_at:'2026-11-11T10:00:00Z',closed_at:'2026-11-11T09:30:00Z',
+    approval_ref:'SYNTHETIC-APPROVAL',evidence_ref:'SYNTHETIC-224-ACCESS'};
+  const survivability={restores:[restore],repository_access};
+  assert.throws(()=>ingest([event('backup-224-wrong-copy','resilience.backup_security',
+    {...details,survivability:{...survivability,restores:[{...restore,copy_id:'other'}]}})]),/invalid_backup_restore_copy/);
+  advance(1);ingest([event('backup-224','resilience.backup_security',{...details,survivability})]);
+  const assessment=d.backupSecurity().items[0].survivability_assessment;
+  assert.equal(assessment.protected_restore_reported,true);
+  assert.equal(assessment.recovery_validated,false);
+  assert.equal(assessment.copies[0].restore_state,'job-only');
+  advance(120000);
+  assert.equal(d.backupSecurity().items[0].survivability_assessment.protected_restore_reported,false);
 });
 test('restore readiness keeps periodic tests, service RPO and RTO, integrity and backup presence independent',t=>{
   const {d,event,ingest,advance}=fixture(t),base={service:{service_id:'SERVICE-079',name:'Synthetic critical service',owner_id:'service-owner'},objectives:{rpo_minutes:60,rto_minutes:120},backup_presence:'present',integrity:{status:'intact',checked_at:'2026-11-10T00:00:00.000Z',evidence_ref:'SYNTHETIC-INTEGRITY-079'},schedule:{frequency_days:30,next_due_at:'2027-01-01T00:00:00.000Z'},restore_tests:[{test_id:'RESTORE-079-A',scheduled_at:'2026-11-12T00:00:00.000Z',executed_at:null,status:'not-run',scope:'Synthetic service restore',recovered_to_time:null,duration_minutes:null,evidence_ref:null}]};

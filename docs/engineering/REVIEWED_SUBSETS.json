@@ -1210,5 +1210,12 @@
     "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized device telemetry and independent operational evidence for privilege, incident response and restoration."],
     "evidence": ["docs/engineering/CG-223_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-224": {
+    "reason": "Backup copy evidence distinguishes inventory from a reported restore and verifies the relationship to the repository access cycle.",
+    "code": ["lib/backup-survivability.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized backup isolation, repository access and recovery-exercise evidence."],
+    "evidence": ["docs/engineering/CG-224_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

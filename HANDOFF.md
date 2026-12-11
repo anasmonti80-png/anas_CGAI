@@ -91,6 +91,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-223 engineering checkpoint (2026-12-11)
 - Device-level NIST IR 8374 Rev. 1 evidence layers in Threats, with explicit missing, unavailable and stale states and no conformity claim. Local 709 passed, zero failed, one Linux-only skip; 249/249 smoke and bilingual Chromium. CG-221 CI 48843589308 succeeded. Authorized operational evidence remains needed.
 
+## CG-224 engineering checkpoint (2026-12-11)
+- Backup survivability by copy, separating reported restore from inventory, isolation/encryption/immutability, and repository access closure. Local 709 passed, zero failed, 249/249 smoke and bilingual Chromium. Authorized recovery exercises remain needed.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -178,7 +181,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-224 engineering. Check published CG-222 and CG-223 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-225 engineering. Check published CG-222 through CG-224 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -191,6 +194,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-224 copy-specific restore evidence and repository access lifecycle with bilingual verification. | current checkpoint |
 | 2026-12-11 | Codex | CG-223 NIST ransomware evidence layers, stale-source handling and bilingual UI verification. | current checkpoint |
 | 2026-12-11 | Codex | CG-222 bounded local Checkov container launcher and fail-closed contract tests; actual engine unavailable. | current checkpoint |
 | 2026-12-11 | Codex | CG-221 version-bound OSS maintenance, advisory and licensing evidence preflight. | current checkpoint |
