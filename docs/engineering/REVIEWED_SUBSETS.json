@@ -1266,5 +1266,12 @@
     "tests": ["tests/legacy-isolation.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized operational segmentation, allowlisting, monitoring and replacement evidence."],
     "evidence": ["docs/engineering/CG-231_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-232": {
+    "reason": "Critical infrastructure dispatch safeguards with role-based windows, independent approvals and out-of-band recovery evidence.",
+    "code": ["lib/critical-shutdown.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/critical-shutdown.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized physical/provider infrastructure recovery and change validation."],
+    "evidence": ["docs/engineering/CG-232_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

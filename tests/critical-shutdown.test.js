@@ -40,7 +40,16 @@ test('critical infrastructure is never disrupted by a single command: only the n
   const dcPreview = plan_id => d.previewAction('admin-a', { type: 'endpoint.isolate-device', asset_id: dcId, target: dcTarget, connector_id: 'MGMT-DC', authorization_ref: 'IR-174', reason: 'Contain', ttl_seconds: 600, ...(plan_id ? { plan_id } : {}) });
   assert.throws(() => dcPreview(), /protected_infrastructure_disruption_prohibited/);
   s.run("INSERT INTO change_windows(id,asset_ref,starts_at,ends_at,change_ref,created_by,created_at) VALUES ('w174','dc-174',?,?,'CHG-DC','admin-a',?)", new Date(now - 60000).toISOString(), new Date(now + 3600000).toISOString(), new Date(now).toISOString());
-  const dp = cs.plan('admin-a', { asset_ref: 'dc-174', steps: ['endpoint.isolate-device', 'endpoint.shutdown-host'], change_ref: 'CHG-DC', reason: 'Demote and rebuild', window_id: 'w174' }); cs.approve('admin-b', dp.id); cs.approve('admin-c', dp.id);
-  assert.ok(dcPreview(dp.id).id, 'with an approved plan inside its maintenance window the step is accepted');
+  const request={asset_ref:'dc-174',steps:['endpoint.isolate-device','endpoint.shutdown-host'],
+    change_ref:'CHG-DC',reason:'Synthetic exercise',window_id:'w174'};
+  assert.throws(()=>cs.plan('admin-a',request),/critical_plan_requires_out_of_band_recovery/);
+  const dp=cs.plan('admin-a',{...request,oob:{method:'console-server',owner:'synthetic-owner',evidence_ref:'SYNTH-OOB-232'}});
+  cs.approve('admin-b',dp.id);cs.approve('admin-c',dp.id);
+  const dcAction=dcPreview(dp.id);
+  assert.ok(dcAction.id,'approved critical step with both recovery evidence and window');
+  assert.doesNotThrow(()=>cs.checkDispatch(dc,{id:dcAction.id,type:'endpoint.isolate-device'}));
+  assert.throws(()=>cs.checkDispatch(dc,{id:'unbound',type:'endpoint.isolate-device'}),/critical_dispatch_requires_bound_plan/);
+  s.run("UPDATE change_windows SET revoked_at=? WHERE id='w174'",new Date(now).toISOString());
+  assert.throws(()=>cs.checkDispatch(dc,{id:dcAction.id,type:'endpoint.isolate-device'}),/composite_plan_outside_maintenance_window/);
   assert.equal(cs.view().assets.length, 2);
 });

@@ -118,6 +118,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-231 engineering checkpoint (2026-12-12)
 - Unsupported or agent-incompatible asset review uses same-asset source evidence for segmentation, allowlist, jump host, monitoring and replacement roadmap. Reported safeguards leave residual risk open. Local and bilingual checks; actual deployment evidence remains open.
 
+## CG-232 engineering checkpoint (2026-12-12)
+- Critical dispatch requires the bound plan, two valid independent admin approvals and out-of-band recovery. Domain controller, DNS, core and OT roles require a valid maintenance window too; dispatch rechecks policy and revoked windows. Bilingual Response panel checked. Authorized recovery and change evidence remain open. CG-229 and CG-231 exact-source CI 48887474066 and 48888185049 succeeded.
+- Current full local batch completed in 31.2 seconds with 712 pass, zero fail, one Linux-only skip, 249/249 smoke and bilingual Chromium. Full 1,440-ID audit found 245 linked local passes, 181 accepted, 66 partial and 1,193 planned.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -205,7 +209,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-232 with the existing CriticalShutdown plan safeguards. Check CG-229 through CG-231 published workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-233 engineering. Check published CG-230 and CG-232 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -218,6 +222,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-12 | Codex | CG-232 revalidates critical infrastructure change approvals, recovery and windows at dispatch. | current checkpoint |
 | 2026-12-12 | Codex | CG-231 legacy isolation and explicit residual risk, using current same-asset evidence. | current checkpoint |
 | 2026-12-12 | Codex | CG-230 official draft status and bilingual research-watch entry. | current checkpoint |
 | 2026-12-12 | Codex | CG-229 strengthened passive OT ownership, physical shutdown guards and independent safety approval checks. | current checkpoint |

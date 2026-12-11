@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-232 — local engineering verified:** Critical infrastructure dispatch requires a current bound composite plan with dual approval and out-of-band evidence; selected roles also require a maintenance window. CG-229 and CG-231 published CI succeeded.
+
 - **CG-231 — local engineering verified:** Legacy asset evidence for segmentation, allowlisting, jump host, monitoring and replacement plan. Residual risk remains open. Authorized deployment evidence pending.
 
 - **CG-230 — locally verified research status:** Rev. 4 initial public draft, publication and comment-close dates from NIST. The policy baseline remains Rev. 3. API and bilingual Chromium checked.
