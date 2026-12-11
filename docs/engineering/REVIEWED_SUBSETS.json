@@ -1245,5 +1245,12 @@
     "tests": ["tests/backup-integrity.test.js", "tests/domain.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized real backup manifests, provider lock and key-change exports, and recovery validation."],
     "evidence": ["docs/engineering/CG-228_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-229": {
+    "reason": "Strengthened OT passive-first safeguards with owner, physical shutdown guard and current independent authorization checks.",
+    "code": ["lib/ot-safety.js", "lib/access-scope.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/ot-safety.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized actual OT inventory and independent safety/physical topology evidence."],
+    "evidence": ["docs/engineering/CG-229_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -641,7 +641,17 @@ function otSafetyPanel(d){const cn={plc:'PLC',rtu:'RTU','scada-hmi':'SCADA/HMI',
     <p class="secondary">${tr('عناوين مستثناة من أي مسح نشط','Addresses excluded from any active scan')}: <span class="mono" dir="ltr">${h(d.exclusions.join(', ')||'—')}</span> · ${tr('معتمدو السلامة','Safety approvers')}: ${d.approvers.length} · ${tr('إجراءات بانتظار موافقة السلامة','Actions awaiting safety approval')}: ${d.pending_safety_approvals.length}</p>
     <h3>${h(d.guidance.reference)}</h3><ul>${d.guidance.guidance.map(([en,ar])=>`<li>${h(tr(ar,en))}</li>`).join('')}</ul>
   </div></section>`;}
-const otDiscoveryView=discoveryView;discoveryView=async()=>{const [base,d]=await Promise.all([otDiscoveryView(),optionalApi('/api/ot-safety')]);return base+(d?otSafetyPanel(d):'');};
+function otOwnerPanel(d){
+  const impacts={safety:tr('حرج للسلامة','Safety critical'),production:tr('يؤثر في الإنتاج','Production impact'),
+    monitoring:tr('مراقبة','Monitoring')};
+  return `<section class="panel" data-ot-owners><div class="panel-head"><h2>CG-229 · ${tr('مسؤولية وسلامة أجهزة التشغيل','OT ownership and safety')}</h2></div>
+    <div class="panel-body"><p>${tr('تعطيل منافذ وحدات التحكم وإيقافها محجوب من مسار الاستجابة.',
+      'Controller shutdown and connected-port shutdown are blocked in the response workflow.')}</p>
+    ${table([tr('الجهاز','Device'),tr('المالك','Owner'),tr('تأثير العملية','Process impact')],
+      d.profiles.map(p=>[h(p.hostname||p.external_id),h(p.owner_ref||tr('غير معروف','Unknown')),h(impacts[p.process_impact]||p.process_impact)]),
+      tr('لا توجد أجهزة تشغيل مسجلة','No OT devices registered'))}</div></section>`;
+}
+const otDiscoveryView=discoveryView;discoveryView=async()=>{const [base,d]=await Promise.all([otDiscoveryView(),optionalApi('/api/ot-safety')]);return base+(d?otSafetyPanel(d)+otOwnerPanel(d):'');};
 function managementPlanePanel(d){
   return `<div class="divider"></div><section class="panel" data-management-plane><div class="panel-head"><h2>${tr('حماية مستوى الإدارة','Management plane protection')} · CG-102</h2><span class="pill ${d.violations?'warning':'success'}">${tr(`${d.violations} جلسة مخالفة`,`${d.violations} violating sessions`)}</span></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     ${table([tr('الجهاز','Device'),tr('البروتوكول','Protocol'),tr('المصدر','Source'),tr('المرجع','Reference'),tr('المخالفات','Violations')],d.sessions.slice(0,100).map(s=>[`${h(s.hostname||s.external_id)}<div class="secondary">${h(date(s.observed_at))}</div>`,`<span class="mono">${h(s.protocol)}</span>`,`<span class="mono" dir="ltr">${h(s.source||'—')}</span>${s.account?`<div class="secondary">${h(s.account)}</div>`:''}`,h(s.authorization_ref||'—'),s.violations.map(v=>`<div>${pill(v.severity)} ${h(tr(v.title_ar,v.title))}</div>`).join('')||(s.covered?tr('ضمن الإجراء المعتمد','Within the approved procedure'):tr('غير مشمول بسياسة','Not covered by a policy'))]),tr('لا جلسات إدارية مرصودة خلال 7 أيام.','No administrative sessions observed in 7 days.'),{total:d.sessions.length,limit:100,offset:0})}

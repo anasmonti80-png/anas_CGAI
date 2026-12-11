@@ -109,6 +109,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-228 engineering checkpoint (2026-12-12)
 - Backup file SHA-256 and Ed25519 verification, snapshot and key-change metadata, Object Lock reported separately, and conflicting integrity evidence suppresses the composite restore indication. Published CG-226/227 Actions 48885909957 and 48886321237 succeeded. Authorized backup originals and recovery evidence remain open.
 
+## CG-229 engineering checkpoint (2026-12-12)
+- OT passive-first guard now exposes ownership and process impact, blocks controller shutdown and known OT-connected port shutdown, revalidates port evidence at dispatch, and respects the latest independent safety decision. Synthetic unit/integration and bilingual UI. Authorized operational OT evidence remains open.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -196,7 +199,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-229 engineering from the existing CG-100 passive OT safeguards. Check published CG-225 and CG-228 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-230 with official NIST publication status and draft research metadata. Check published CG-225 and CG-228/229 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -209,6 +212,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-12 | Codex | CG-229 strengthened passive OT ownership, physical shutdown guards and independent safety approval checks. | current checkpoint |
 | 2026-12-12 | Codex | CG-228 signed backup digest and independent lock/integrity/key history review. | current checkpoint |
 | 2026-12-12 | Codex | CG-227 clean-room recovery evidence and approval review in Reports. | current checkpoint |
 | 2026-12-12 | Codex | CG-226 bounded same-asset early ransomware hints with bilingual evidence presentation. | current checkpoint |

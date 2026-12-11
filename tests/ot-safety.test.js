@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import { createApp } from '../server.js';
 import { totpCode } from '../lib/auth.js';
 import { collect } from '../lib/easm.js';
+import { OtSafety } from '../lib/ot-safety.js';
 
 const profile = over => ({ ot_class: 'plc', vendor: 'Synthetic', model: 'PLC-5000', firmware: '2.1.0', purdue_level: 1, protocols: ['modbus', 's7'], process_impact: 'production', reachable_from_it: true, remote_access: 'direct', passive_monitoring: false, logic_backup: 'none', evidence_ref: 'OT-SURVEY-2026-11', ...over });
 
@@ -50,6 +51,14 @@ test('OT safety mode: passive first, no active scanning or validation of OT, sep
   assert.equal((await req('/api/ot-safety/approvals', { method: 'POST', data: { ...approval, operator_on_site: false }, user: safety })).data.error, 'ot_approval_requires_operator_and_manual_fallback');
   assert.equal((await req('/api/ot-safety/approvals', { method: 'POST', data: approval, user: safety })).data.decision, 'approved');
   assert.throws(() => app.domain.dispatchResponseAction(adminId, actionId), e => e.code !== 'ot_safety_approval_required', 'after the safety approval the normal response checks apply');
+  const portMap={switch_ref:'OT-FIXTURE-SWITCH',switchports:[{interface:'Gi1',mode:'access'}],lldp:[],
+    mac_table:[{interface:'Gi1',mac:'00:00:00:00:00:12'}],arp:[{mac:'00:00:00:00:00:12',ip:'192.0.2.120'}]};
+  const guard=new OtSafety(app.store,{clock:()=>now,domain:{portMaps:()=>[portMap]}});
+  assert.throws(()=>guard.checkPreview({external_id:plc.external_id},'endpoint.shutdown-host'),/ot_controller_disruption_blocked/);
+  assert.throws(()=>guard.checkPreview({external_id:portMap.switch_ref},'network.switch-port-admin-down',{interface_ref:'Gi1'}),
+    /ot_connected_port_shutdown_blocked/);
+  assert.equal((await req('/api/ot-safety/approvals',{method:'POST',data:{...approval,decision:'rejected'},user:safety})).data.decision,'rejected');
+  assert.throws(()=>app.domain.dispatchResponseAction(adminId,actionId),/ot_safety_approval_required/);
   assert.ok(app.store.all("SELECT action FROM audit WHERE action LIKE 'ot.%'").map(r => r.action).includes('ot.safety_approved'));
   assert.ok(ov.claim_ar.includes('قراءة سلبية أولًا'));
 });
