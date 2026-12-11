@@ -112,6 +112,9 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-229 engineering checkpoint (2026-12-12)
 - OT passive-first guard now exposes ownership and process impact, blocks controller shutdown and known OT-connected port shutdown, revalidates port evidence at dispatch, and respects the latest independent safety decision. Synthetic unit/integration and bilingual UI. Authorized operational OT evidence remains open.
 
+## CG-230 engineering checkpoint (2026-12-12)
+- Official NIST research watch records Rev. 4 as an initial public draft issued 2026-09-21 and comments closed 2026-11-30, checked 2026-12-12. Rev. 3 stays the operational baseline. Bilingual Chromium and API contract checked. CG-228 exact source Actions 48886849780 passed; formal acceptance remains evidence-gated.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -199,7 +202,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-230 with official NIST publication status and draft research metadata. Check published CG-225 and CG-228/229 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-231 by reusing the existing legacy compatibility and compensating-control records. Check CG-229/230 published workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -212,6 +215,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-12 | Codex | CG-230 official draft status and bilingual research-watch entry. | current checkpoint |
 | 2026-12-12 | Codex | CG-229 strengthened passive OT ownership, physical shutdown guards and independent safety approval checks. | current checkpoint |
 | 2026-12-12 | Codex | CG-228 signed backup digest and independent lock/integrity/key history review. | current checkpoint |
 | 2026-12-12 | Codex | CG-227 clean-room recovery evidence and approval review in Reports. | current checkpoint |

@@ -29,6 +29,11 @@ test('OT safety mode: passive first, no active scanning or validation of OT, sep
   assert.equal(app.store.get("SELECT COUNT(*) n FROM alerts WHERE rule_id='CG-OT-SAFETY-100'").n, 2, 'IT-reachable controller and direct remote access');
   const ov = (await req('/api/ot-safety', { user: admin })).data; assert.equal(ov.mode, 'passive-first'); assert.deepEqual(ov.exclusions.sort(), ['192.0.2.120', '192.0.2.121']); assert.match(ov.guidance.reference, /SP 800-82 Rev\. 3/);
   assert.deepEqual(ov.profiles.find(p => p.ot_class === 'plc').findings.map(f => f.id), ['it-reaches-control', 'direct-remote-access', 'no-passive-monitoring', 'no-logic-backup', 'cleartext-control-protocol']);
+  assert.equal(ov.research_watch.publication_status,'initial-public-draft');
+  assert.equal(ov.research_watch.published_on,'2026-09-21');
+  assert.equal(ov.research_watch.comments_due_on,'2026-11-30');
+  assert.equal(ov.research_watch.comment_period,'closed');
+  assert.equal(ov.research_watch.policy_baseline,false);
   // Active validation of OT in production is refused; passive or lab plans are allowed.
   const plan = (id, tier, environment) => ({ event_id: `plan-${id}`, kind: 'validation.test_plan', observed_at: at(), asset: plc, details: { plan_id: id, tier, title: 'OT check', authorization_ref: 'CHG-OT-100', approved_by: 'plant-manager', second_approver: tier === 'adversary-emulation' ? 'ciso' : null, window_start: at(), window_end: new Date(now + 3600000).toISOString(), environment, targets: { asset_refs: [], networks: ['192.0.2.112/28'] }, techniques: tier === 'passive' ? [{ id: 'log-analysis', name: null }] : [{ id: 'safe-port-reachability', name: 'Port reachability' }], safeguards: { rate_limit_per_minute: tier === 'passive' ? null : 6, stop_conditions: tier === 'passive' ? [] : ['process alarm'], rollback: null, isolation_evidence_ref: null }, status: 'approved' } });
   assert.throws(() => ingest([plan('OT-ACTIVE', 'low-impact-validation', 'production')]), /ot_active_validation_blocked/);

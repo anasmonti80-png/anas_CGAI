@@ -651,7 +651,19 @@ function otOwnerPanel(d){
       d.profiles.map(p=>[h(p.hostname||p.external_id),h(p.owner_ref||tr('غير معروف','Unknown')),h(impacts[p.process_impact]||p.process_impact)]),
       tr('لا توجد أجهزة تشغيل مسجلة','No OT devices registered'))}</div></section>`;
 }
-const otDiscoveryView=discoveryView;discoveryView=async()=>{const [base,d]=await Promise.all([otDiscoveryView(),optionalApi('/api/ot-safety')]);return base+(d?otSafetyPanel(d)+otOwnerPanel(d):'');};
+function otResearchWatch(d) {
+  const draft=d.research_watch;
+  if(!draft)return '';
+  return `<section class="panel" data-ot-research-watch><div class="panel-head"><h2>CG-230 · ${tr('متابعة أبحاث NIST للتشغيل','NIST OT research watch')}</h2></div>
+    <div class="panel-body">
+      <a href="${h(draft.url)}" target="_blank" rel="noopener noreferrer">${h(draft.reference)}</a>
+      <p>${tr('مسودة أولية منشورة في','Initial public draft published')}: <span dir="ltr">${h(draft.published_on)}</span> ·
+      ${tr('أُغلق التعليق في','Comments closed')}: <span dir="ltr">${h(draft.comments_due_on)}</span></p>
+      <p>${tr('آخر مراجعة للمصدر','Source reviewed')}: <span dir="ltr">${h(draft.reviewed_on)}</span> ·
+      ${tr('مرجع السياسة الحالي','Current policy baseline')}: <a href="${h(d.guidance.url)}" target="_blank" rel="noopener noreferrer">NIST SP 800-82 Rev. 3</a></p>
+    </div></section>`;
+}
+const otDiscoveryView=discoveryView;discoveryView=async()=>{const [base,d]=await Promise.all([otDiscoveryView(),optionalApi('/api/ot-safety')]);return base+(d?otSafetyPanel(d)+otOwnerPanel(d)+otResearchWatch(d):'');};
 function managementPlanePanel(d){
   return `<div class="divider"></div><section class="panel" data-management-plane><div class="panel-head"><h2>${tr('حماية مستوى الإدارة','Management plane protection')} · CG-102</h2><span class="pill ${d.violations?'warning':'success'}">${tr(`${d.violations} جلسة مخالفة`,`${d.violations} violating sessions`)}</span></div><div class="panel-body"><div class="hint">${h(tr(d.claim_ar,d.claim))}</div>
     ${table([tr('الجهاز','Device'),tr('البروتوكول','Protocol'),tr('المصدر','Source'),tr('المرجع','Reference'),tr('المخالفات','Violations')],d.sessions.slice(0,100).map(s=>[`${h(s.hostname||s.external_id)}<div class="secondary">${h(date(s.observed_at))}</div>`,`<span class="mono">${h(s.protocol)}</span>`,`<span class="mono" dir="ltr">${h(s.source||'—')}</span>${s.account?`<div class="secondary">${h(s.account)}</div>`:''}`,h(s.authorization_ref||'—'),s.violations.map(v=>`<div>${pill(v.severity)} ${h(tr(v.title_ar,v.title))}</div>`).join('')||(s.covered?tr('ضمن الإجراء المعتمد','Within the approved procedure'):tr('غير مشمول بسياسة','Not covered by a policy'))]),tr('لا جلسات إدارية مرصودة خلال 7 أيام.','No administrative sessions observed in 7 days.'),{total:d.sessions.length,limit:100,offset:0})}

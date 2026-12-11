@@ -1252,5 +1252,12 @@
     "tests": ["tests/ot-safety.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized actual OT inventory and independent safety/physical topology evidence."],
     "evidence": ["docs/engineering/CG-229_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-230": {
+    "reason": "Official NIST Rev. 4 draft record reviewed and displayed separately from the operative Rev. 3 baseline.",
+    "code": ["lib/ot-safety.js", "public/app.js"],
+    "tests": ["tests/ot-safety.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Sequential formal acceptance and re-review when NIST changes the publication status."],
+    "evidence": ["docs/engineering/CG-230_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
