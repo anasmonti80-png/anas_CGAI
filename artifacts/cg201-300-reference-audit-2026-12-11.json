@@ -1,0 +1,874 @@
+{
+  "range": "CG-201..CG-300",
+  "verification": {
+    "at": "2026-12-11T17:09:23.189Z",
+    "level": "Unit Tested",
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "os_release": "10.0.26200",
+      "node": "v24.21.0",
+      "sqlite": "3.53.4"
+    },
+    "base_commit": "69dfc44497b820808cf6a42c3e91fd6670ff69c8",
+    "source": {
+      "sha256": "4ca6871b0343ac051395423fb05fb5ca91d04ba436854144149355c370d19ef3",
+      "files": 569,
+      "normalization": "UTF-8 text with LF"
+    },
+    "includes_uncommitted_work": true,
+    "command": "node scripts/verify.js",
+    "passed": true,
+    "tests": 702,
+    "pass": 701,
+    "fail": 0,
+    "skipped": 1,
+    "coverage_scope": "Synthetic unit/integration/HTTP and pagination tests; not production or real endpoint validation"
+  },
+  "summary": {
+    "requirements": 100,
+    "statuses": {
+      "partially-implemented": 18,
+      "planned": 82
+    },
+    "references": {
+      "file-has-pass": 26,
+      "separate-evidence": 25
+    },
+    "without_local_pass": [
+      "CG-219",
+      "CG-220",
+      "CG-221",
+      "CG-222",
+      "CG-223",
+      "CG-224",
+      "CG-225",
+      "CG-226",
+      "CG-227",
+      "CG-228",
+      "CG-229",
+      "CG-230",
+      "CG-231",
+      "CG-232",
+      "CG-233",
+      "CG-234",
+      "CG-235",
+      "CG-236",
+      "CG-237",
+      "CG-238",
+      "CG-239",
+      "CG-240",
+      "CG-241",
+      "CG-242",
+      "CG-243",
+      "CG-244",
+      "CG-245",
+      "CG-246",
+      "CG-247",
+      "CG-248",
+      "CG-249",
+      "CG-250",
+      "CG-251",
+      "CG-252",
+      "CG-253",
+      "CG-254",
+      "CG-255",
+      "CG-256",
+      "CG-257",
+      "CG-258",
+      "CG-259",
+      "CG-260",
+      "CG-261",
+      "CG-262",
+      "CG-263",
+      "CG-264",
+      "CG-265",
+      "CG-266",
+      "CG-267",
+      "CG-268",
+      "CG-269",
+      "CG-270",
+      "CG-271",
+      "CG-272",
+      "CG-273",
+      "CG-274",
+      "CG-275",
+      "CG-276",
+      "CG-277",
+      "CG-278",
+      "CG-279",
+      "CG-280",
+      "CG-281",
+      "CG-282",
+      "CG-283",
+      "CG-284",
+      "CG-285",
+      "CG-286",
+      "CG-287",
+      "CG-288",
+      "CG-289",
+      "CG-290",
+      "CG-291",
+      "CG-292",
+      "CG-293",
+      "CG-294",
+      "CG-295",
+      "CG-296",
+      "CG-297",
+      "CG-298",
+      "CG-299",
+      "CG-300"
+    ]
+  },
+  "rows": [
+    {
+      "id": "CG-201",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/phishing-exposure.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-202",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/browser-posture.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-203",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/microsegmentation.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 12
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-204",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/microsegmentation.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 12
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-205",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/microsegmentation.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 12
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-206",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/browser-posture.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 5
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-207",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/microsegmentation.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 12
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-208",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/microsegmentation.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 12
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-209",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/rule-lease.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-210",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/nac-device-trust.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/smoke.js",
+          "status": "separate-evidence"
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-211",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/prowler-posture.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-212",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/aws-completeness.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-213",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/cloud-identity-policy.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 1
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-214",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/cloud-data-exposure.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 1
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-215",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/cloud-attack-paths.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "tests/access-scope.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-216",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/collection-preview.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        },
+        {
+          "reference": "scripts/qa-requirement-traceability.js",
+          "status": "separate-evidence"
+        }
+      ]
+    },
+    {
+      "id": "CG-217",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/checkov-gate.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        }
+      ]
+    },
+    {
+      "id": "CG-218",
+      "acceptance": "partially-implemented",
+      "refs": [
+        {
+          "reference": "tests/trivy-evidence.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 2
+        },
+        {
+          "reference": "tests/kubernetes.test.js",
+          "status": "file-has-pass",
+          "matched_tests": 3
+        }
+      ]
+    },
+    {
+      "id": "CG-219",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-220",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-221",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-222",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-223",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-224",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-225",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-226",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-227",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-228",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-229",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-230",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-231",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-232",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-233",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-234",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-235",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-236",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-237",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-238",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-239",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-240",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-241",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-242",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-243",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-244",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-245",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-246",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-247",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-248",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-249",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-250",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-251",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-252",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-253",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-254",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-255",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-256",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-257",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-258",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-259",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-260",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-261",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-262",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-263",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-264",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-265",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-266",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-267",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-268",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-269",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-270",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-271",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-272",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-273",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-274",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-275",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-276",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-277",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-278",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-279",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-280",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-281",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-282",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-283",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-284",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-285",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-286",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-287",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-288",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-289",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-290",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-291",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-292",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-293",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-294",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-295",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-296",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-297",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-298",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-299",
+      "acceptance": "planned",
+      "refs": []
+    },
+    {
+      "id": "CG-300",
+      "acceptance": "planned",
+      "refs": []
+    }
+  ],
+  "limits": "Named tests matched both TAP and cited source. A file-level match means at least one test in the cited file passed. External acceptance and separate evidence were not inferred from local tests."
+}

@@ -71,6 +71,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - A hundred requirements were audited in one batch. Every ID had a cited local test passing. 284 exact named matches, 36 file-level matches and 39 separate evidence references. Fixed one shortened CG-180 title. Formal acceptance in this range is 81; no new acceptance. See artifacts/cg101-200-reference-audit-2026-12-11.json.
 - CG-215/216 exact-source Actions 48821608211 and 48822324850 passed Windows and Ubuntu; macOS was cancelled in both.
 
+## CG-218 engineering and CG-201..CG-300 evidence audit (2026-12-11)
+- Trivy SchemaVersion 2 offline report minimization for image, filesystem and repository, with optional SBOM digest/count. Secret findings remain counts only; coverage and artifact binding unverified. Fixture-based validation and local CLI only.
+- The next 100-ID batch classifies 18 partial requirements with a passing local test reference and 82 planned without one. See artifacts/cg201-300-reference-audit-2026-12-11.json. Formal acceptance stays 181.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -158,7 +162,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-218 engineering. Check the published CG-217 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-219 engineering. Check published CG-217/218 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -171,6 +175,7 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
+| 2026-12-11 | Codex | CG-218 Trivy/SBOM evidence minimization and CG-201..CG-300 batch audit. | current checkpoint |
 | 2026-12-11 | Codex | CG-217 offline Checkov report gate and live 100-ID reference audit across CG-101..CG-200; corrected CG-180 trace reference. | current checkpoint |
 | 2026-12-11 | Codex | CG-216 cloud quota, cost, storage and credential preflight for scoped plans. Confirmed CG-213 and CG-214 on three CI platforms. No new acceptance. | current checkpoint |
 | 2026-12-11 | Codex | CG-215 defensive source freshness and confidence, full-scope read guard, and bilingual review. No new acceptance. | current checkpoint |

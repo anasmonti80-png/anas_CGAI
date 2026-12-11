@@ -1168,5 +1168,12 @@
     "tests": ["tests/checkov-gate.test.js"],
     "remaining": ["Authorized Checkov run and separately validated Bicep/OpenTofu profiles."],
     "evidence": ["docs/engineering/CG-217_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-218": {
+    "reason": "Local schema-v2 Trivy evidence minimization across image, filesystem and repository. SBOM evidence remains independently scoped; raw secret material stays private.",
+    "code": ["lib/trivy-evidence.js", "scripts/trivy-evidence.js"],
+    "tests": ["tests/trivy-evidence.test.js", "tests/kubernetes.test.js"],
+    "remaining": ["Authorized Trivy run with exact artifact binding and freshness evidence."],
+    "evidence": ["docs/engineering/CG-218_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
