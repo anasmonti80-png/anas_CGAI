@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-233 — local engineering verified:** Windows protection shows six states, with recent matching CFA or ASR observations required for enforcement or audit. Authorized endpoint evidence remains pending.
+
 - **CG-232 — local engineering verified:** Critical infrastructure dispatch requires a current bound composite plan with dual approval and out-of-band evidence; selected roles also require a maintenance window. CG-229 and CG-231 published CI succeeded.
 
 - **CG-231 — local engineering verified:** Legacy asset evidence for segmentation, allowlisting, jump host, monitoring and replacement plan. Residual risk remains open. Authorized deployment evidence pending.

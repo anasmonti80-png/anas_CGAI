@@ -1273,5 +1273,12 @@
     "tests": ["tests/critical-shutdown.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized physical/provider infrastructure recovery and change validation."],
     "evidence": ["docs/engineering/CG-232_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-233": {
+    "reason": "Adds six protection states and requires recent matching source observations for enforcement and audit.",
+    "code": ["lib/protection-status.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/protection-status.test.js", "tests/windows-protection.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized endpoint enforcement evidence and extension to other control providers."],
+    "evidence": ["docs/engineering/CG-233_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
