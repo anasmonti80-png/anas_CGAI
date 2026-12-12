@@ -363,7 +363,7 @@ test('case view reconstructs the incident with proven timeline and graph separat
 
 test('AI analyst shows typed catalog proposals, their human decision state and rejected raw-command attempts',()=>{
   const app=read('app.js');assert.match(app,/\/api\/ai-action-proposals/);
-  for(const marker of ['AI action proposals','Propose to a human','Rejected AI attempts','Promote to request','CG-039']) assert.ok(app.includes(marker),marker);
+  for(const marker of ['AI action proposals','Propose to a human','Rejected AI attempts','Promote to request','Proposal expired','CG-039']) assert.ok(app.includes(marker),marker);
 });
 
 test('vulnerabilities view measures detection during tests and lists detection gaps',()=>{

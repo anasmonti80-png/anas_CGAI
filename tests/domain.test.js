@@ -834,11 +834,29 @@ test('AI may only propose bounded catalog actions as typed targets; raw commands
   // Promotion goes through the normal CG-029 gate: no connector means no request, and the proposal stays open.
   assert.throws(()=>d.promoteAiProposal('admin-a',p1.id,{connector_id:'NONE',authorization_ref:'IR-039'}),/response_connector_capability_unavailable/);assert.equal(d.aiActionProposals({alert_id:alert.id}).items.find(x=>x.id===p1.id).status,'proposed');
   respond([event('cap-039','response.capability',{connector_id:'SYNTHETIC-FW-039',owner_system:'cyberguard-connector',capabilities:['network.block-ip'],target_asset_refs:['synthetic-01'],tested_at:'2026-11-11T09:00:00.000Z',evidence_ref:'SYNTHETIC-CONNECTOR-039',status:'active'}),event('mgmt-039','response.management_preflight',{connector_id:'SYNTHETIC-FW-039',action_type:'network.block-ip',target_hash:digest({ip:'198.51.100.23'}),protected_role:'none',management_channel_impact:'none',alternate_management:{status:'not-applicable',evidence_ref:null},captured_at:'2026-11-11T10:00:00.000Z',evidence_ref:'SYNTHETIC-MGMT-039'})]);
+  s.run('UPDATE alerts SET asset_id=NULL WHERE id=?',alert.id);
+  assert.throws(()=>d.promoteAiProposal('admin-a',p1.id,{connector_id:'SYNTHETIC-FW-039',authorization_ref:'IR-039'}),/ai_target_outside_alert_asset/);
+  assert.equal(s.get('SELECT COUNT(*) n FROM actions').n,0);
+  assert.equal(s.get('SELECT COUNT(*) n FROM response_jobs').n,0);
+  s.run('UPDATE alerts SET asset_id=? WHERE id=?',p1.asset.id,alert.id);
   const promoted=d.promoteAiProposal('admin-a',p1.id,{connector_id:'SYNTHETIC-FW-039',authorization_ref:'IR-039'});
   assert.equal(promoted.proposal.status,'promoted');assert.equal(promoted.action.status,'pending-approval');assert.equal(promoted.action.requested_by,'admin-a');assert.match(promoted.action.reason,/^AI proposal /);
   assert.throws(()=>d.approveAction('admin-a',promoted.action.id),/independent_approver_required/);
   assert.equal(d.approveAction('admin-b',promoted.action.id).status,'approved');
   assert.throws(()=>d.promoteAiProposal('admin-a',p1.id,{connector_id:'SYNTHETIC-FW-039',authorization_ref:'IR-039'}),/ai_proposal_not_open/);
+});
+test('CG-239 expired AI drafts are inert and a new proposal still cannot create a response job',t=>{
+  const {d,s,event,ingest,advance}=fixture(t);
+  ingest(Array.from({length:5},(_,i)=>event(`stale-ai-${i}`,'auth.failed',{account:'LAB',source_ip:'198.51.100.45',protocol:'rdp'})));
+  const alert=s.get("SELECT id FROM alerts WHERE rule_id='CG-AUTH-FAILURES-5-IN-5M'");
+  const p=d.aiProposeAction('analyst',alert.id,{suggestion_id:'s1'});
+  advance(30*60000);
+  assert.equal(d.aiActionProposals({alert_id:alert.id}).items.find(item=>item.id===p.id).status,'expired');
+  assert.throws(()=>d.promoteAiProposal('admin-a',p.id,{connector_id:'fixture',authorization_ref:'CG239-FIXTURE'}),/ai_proposal_expired/);
+  const fresh=d.aiProposeAction('analyst',alert.id,{suggestion_id:'s1'});
+  assert.equal(fresh.status,'proposed');
+  assert.equal(s.get('SELECT COUNT(*) n FROM actions').n,0);
+  assert.equal(s.get('SELECT COUNT(*) n FROM response_jobs').n,0);
 });
 test('incident reconstruction separates a proven timeline and evidence graph from a scored attack-path hypothesis',t=>{
   const {d,s,event,ingest,advance}=fixture(t),other={external_id:'synthetic-02',hostname:'LAB-02',addresses:['10.9.9.9']};

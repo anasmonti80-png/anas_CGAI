@@ -1315,5 +1315,12 @@
     "tests": ["tests/research-register.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Complete factual documentation and evidence for every rule, source and connector."],
     "evidence": ["docs/engineering/CG-238_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-239": {
+    "reason": "AI proposal promotion requires a fresh proposal, eligible human privileges and current alert binding, with atomic request creation and independent approvals.",
+    "code": ["lib/ai-action-gateway.js", "lib/domain.js", "public/app.js"],
+    "tests": ["tests/domain.test.js", "tests/ui-contract.test.js"],
+    "remaining": ["Independent deployed identity and connector privilege-separation verification."],
+    "evidence": ["docs/engineering/CG-239_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
