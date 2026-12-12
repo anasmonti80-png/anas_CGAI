@@ -1964,12 +1964,37 @@ function microsegmentationPanel(result) {
     '</p>' + (exports.join('') || '<p>' + tr('لا يوجد تصدير مخول', 'No authorized export') + '</p>') +
     '</div></section>';
 }
+function telemetryCoveragePanel(report) {
+  if (!report) return '';
+  const labels = [tr('الوكيل','Agent'),tr('مصادر التدفق','Flow sources'),'DNS',tr('الهوية','Identity'),tr('سجلات جدار الحماية','Firewall logs')];
+  const states = {current:tr('حديث','Current'),stale:tr('قديم','Stale'),revoked:tr('مصدر ملغى','Revoked source'),'no-record':tr('لا يوجد سجل','No record')};
+  const unassigned = tr('غير معيّن','Unassigned');
+  const timestamp = value => value ? ' · ' + h(date(value)) : '';
+  const empty = tr('لا توجد أصول مسجلة','No registered assets');
+  function groups(heading, rows, network) {
+    return '<h3>' + heading + '</h3>' + table([tr('الموقع','Site'),...(network?[tr('الشبكة','Network')]:[]),tr('الأصول','Assets'),...labels],rows.map(group=>[
+      h(group.site || unassigned),...(network?[h(group.network || unassigned)]:[]),h(String(group.assets)),
+      ...Object.values(group.channels).map(value=>h(String(value.coverage_percent)+'%')+timestamp(value.last_event_at)+'<br><small>'+
+        h(Object.entries(states).filter(([key])=>value[key]).map(([key,label])=>label+' '+value[key]).join(' · '))+'</small>'),
+    ]),empty);
+  }
+  const assets=table([tr('الأصل','Asset'),tr('الموقع','Site'),tr('الشبكة','Network'),tr('التغطية','Coverage'),...labels],report.items.map(asset=>[
+    h(asset.hostname || asset.external_id),h(asset.site || unassigned),h(asset.network || unassigned),h(String(asset.coverage_percent)+'%'),
+    ...Object.values(asset.channels).map(value=>h(states[value.state])+timestamp(value.last_event_at)),
+  ]),empty,report);
+  return '<details class="panel" data-telemetry-coverage><summary class="panel-head"><h2>'+tr('فجوات تغطية الرصد','Telemetry coverage gaps')+
+    '</h2></summary><div class="panel-body"><p class="hint">'+tr(
+      'النسب تخص قنوات الرصد المرتبطة بالأصول المسجلة. تُعرض أدلة المصدر على الأصل المبلّغ، وتبقى الشبكة غير معيّنة حتى يرد معرّفها.',
+      'Percentages cover evidence attached to registered assets. Source evidence is shown on the reported asset, and network assignment requires a reported network identifier.')+
+    '</p>'+groups(tr('حسب الموقع','By site'),report.sites,false)+groups(tr('حسب الشبكة','By network'),report.networks,true)+assets+'</div></details>';
+}
 const pdnsNetworkView = visibilityGapsView;
 visibilityGapsView = async () => {
-  const [base, protective, integrity, segments] = await Promise.all([
-    pdnsNetworkView(), optionalApi('/api/protective-dns?limit=25'), optionalApi('/api/dns-integrity?limit=25'), optionalApi('/api/network-microsegmentation')
+  const [base, protective, integrity, segments, coverage] = await Promise.all([
+    pdnsNetworkView(), optionalApi('/api/protective-dns?limit=25'), optionalApi('/api/dns-integrity?limit=25'), optionalApi('/api/network-microsegmentation'),
+    optionalApi(`/api/telemetry-coverage?limit=25&offset=${state.offset}&q=${encodeURIComponent(state.q)}`)
   ]);
-  return base + protectiveDnsPanel(protective) + dnsIntegrityPanel(integrity) + microsegmentationPanel(segments);
+  return base + telemetryCoveragePanel(coverage) + protectiveDnsPanel(protective) + dnsIntegrityPanel(integrity) + microsegmentationPanel(segments);
 };
 async function render(){if(!state.user)return;const generation=++state.generation;try{const kind=viewKind();const html=state.user.scope?.restricted?(state.view==='overview'?await scopedOverviewView():['threats','incidents','events','assets','remote'].includes(state.view)?await listView():state.view==='settings'?await usersView():`<section class="panel"><div class="panel-body"><div class="hint">${tr('هذه الواجهة تجمع كل المواقع، ونطاقك مقصور على مواقع محددة.','This view aggregates every site; your access is limited to specific sites.')}</div></div></section>`):kind==='overview'?await overview():kind==='discovery'?await discoveryView():kind==='sources'?await sourcesView():kind==='settings'?await usersView():state.view==='network-map'?await visibilityGapsView():state.view==='policies'?await securityOutcomesView():state.view==='reports'?await riskRegisterView():state.view==='threats'?await threatsView():state.view==='incidents'?await incidentsView():state.view==='ai-analyst'?await aiAnalystView():state.view==='events'?await eventsView():state.view==='identity'?await identityAuditView():state.view==='vulnerabilities'?await vulnerabilitiesView():state.view==='response'?await responseView():state.view==='cloud'?await cloudView():capabilityCatalog[state.view]?await capabilityView():await listView();if(generation===state.generation&&state.user){shell(html);if(['sources','discovery'].includes(kind)&&state.user.role==='admin'){const b=document.createElement('button');b.type='button';b.dataset.action='local-inventory';b.className='small ghost';b.textContent=tr('جرد هذا الجهاز','Inventory this host');document.querySelector('.heading-actions').append(b);}}}catch(e){toast(e.message,true);}}
 function detail(name,value){return `<div class="detail-item"><small>${h(name)}</small><strong>${value}</strong></div>`;}

@@ -696,6 +696,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/network-analysis'&&method==='GET') return send(res,200,domain.networkAnalysis());
       if(p==='/api/normalized-logs'&&method==='GET') return send(res,200,domain.normalizedLogs({...page(url.searchParams),category:String(url.searchParams.get('category')||'').slice(0,20)}));
       if(p==='/api/visibility-gaps'&&method==='GET') return send(res,200,domain.visibilityGaps(page(url.searchParams)));
+      if(p==='/api/telemetry-coverage'&&method==='GET'){
+        auth.require(user,['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'telemetry_coverage_full_scope_required');
+        return send(res,200,domain.telemetryCoverage(page(url.searchParams)));
+      }
       if(p==='/api/discovery'&&method==='GET') return send(res,200,domain.discovery(page(url.searchParams)));
       if(p==='/api/sources') {
         if(method==='GET') return send(res,200,{items:domain.sources()});

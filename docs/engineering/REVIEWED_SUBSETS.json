@@ -1280,5 +1280,12 @@
     "tests": ["tests/protection-status.test.js", "tests/windows-protection.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized endpoint enforcement evidence and extension to other control providers."],
     "evidence": ["docs/engineering/CG-233_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-234": {
+    "reason": "Measures recent telemetry by registered asset, site and reported network with per-channel dates and gap reasons.",
+    "code": ["lib/telemetry-coverage.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/telemetry-coverage.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized coverage denominator inventory, representative provider telemetry and network attribution across collectors."],
+    "evidence": ["docs/engineering/CG-234_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
