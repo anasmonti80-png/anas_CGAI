@@ -415,9 +415,16 @@
       "topic": "governance",
       "title": "NIST Cybersecurity Framework 2.0",
       "source_type": "official",
-      "url": "https://www.nist.gov/cyberframework",
+      "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
       "source_date": "2024-02-26",
-      "reviewed_at": "2026-11-11",
+      "reviewed_at": "2026-12-12",
+      "quality": {
+        "publication": "final",
+        "version": "CSF 2.0 / NIST CSWP 29",
+        "permissions": "Public publication. Deployment permissions depend on the selected control.",
+        "cost": "Public document. Implementation cost is environment-specific.",
+        "support": "NIST CSF Resource Center provides implementation resources."
+      },
       "summary": "Outcome-based framework with Govern, Identify, Protect, Detect, Respond and Recover functions.",
       "applicability": "Security outcomes are reported by CSF function.",
       "dependencies": [],
@@ -501,7 +508,7 @@
       ]
     },
     {
-      "reviewed_at": "2026-11-26",
+      "reviewed_at": "2026-12-12",
       "dependencies": [],
       "evidence_files": [],
       "requirements": [
@@ -512,6 +519,11 @@
       "title": "NIST SP 800-189 Rev. 1 BGP security and resilience",
       "source_type": "official",
       "url": "https://csrc.nist.gov/pubs/sp/800/189/r1/ipd",
+      "quality": {
+        "publication": "draft",
+        "version": "SP 800-189 Rev. 1 initial public draft",
+        "permissions": "Public draft. Routing changes require separate authorization."
+      },
       "source_date": "2025-01-03",
       "summary": "Initial public draft (comments closed February 25, 2025) recommending RPKI, ROAs, ROA-based route origin validation and prefix filtering for BGP, source address validation against spoofing, and RTBH and Flowspec for DDoS.",
       "applicability": "Organisations that run BGP with their own AS or address space; not small LANs without BGP.",

@@ -143,7 +143,11 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-237 engineering checkpoint (2026-12-12)
 - The protection review computes false-positive rate, policy-attributed incidents, median restoration and P95 impact against recorded limits. Exceeding a limit recommends hold and shows a supplied last-known-good reference. Provider promotion enforcement and operational rollback remain open.
 - CG-236 exact-source Actions 48964690142 succeeded.
-- Local Windows batch: 717 passing, zero failing, one Linux-only skip, 253 smoke and bilingual Chromium. Full audit shows 250 linked local passes, 181 formally accepted, 71 partial and 1,188 planned.
+- Local Windows batch: 717 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 250 linked local passes, 181 formally accepted, 71 partial and 1,188 planned.
+
+## CG-238 engineering checkpoint (2026-12-12)
+- Research evidence quality reports publication status, review age and missing metadata for source version, permissions, cost, license, support and tests. The view uses a 90-day local review interval. NIST CSF 2.0 final and SP 800-189 Rev. 1 draft metadata were checked against official sources. Operational approval and complete rule/source/connector metadata remain open.
+- Local Windows batch: 718 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 251 linked local passes, 181 formally accepted, 72 partial and 1,187 planned.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
@@ -232,7 +236,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-238 research evidence quality and review staleness. Check published CG-237 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-239 AI privilege separation. Check published CG-237 and CG-238 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -245,7 +249,8 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-12 | Codex | CG-237 evaluates policy impact budgets and surfaces rollback references. | current checkpoint |
+| 2026-12-12 | Codex | CG-238 reports publication, review freshness and gaps in research records. | current checkpoint |
+| 2026-12-12 | Codex | CG-237 evaluates policy impact budgets and surfaces rollback references. | published |
 | 2026-12-12 | Codex | CG-236 records lab protection event and decision evidence and timing impact. | published |
 | 2026-12-12 | Codex | CG-235 binds Windows preventive controls to evidence-backed passive reviews. | published |
 | 2026-12-12 | Codex | CG-234 reports per-asset, site and network telemetry gaps. | published |

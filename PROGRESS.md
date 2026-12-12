@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-238 — local engineering verified:** Research reports expose drafts, stale reviews, unconfirmed sources and missing metadata. NIST CSF 2.0 final and SP 800-189 Rev. 1 draft references checked.
+
 - **CG-237 — local engineering verified:** Policy review measures false positives, attributed outages, median restoration and latency. Provider promotion enforcement and rollback evidence remain pending. CG-236 published CI succeeded.
 
 - **CG-236 — local engineering verified:** Authorized passive lab and staging protection results separate event, source decision and P95 latency evidence. Actual provider measurements remain pending.

@@ -1308,5 +1308,12 @@
     "tests": ["tests/protection-validation.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Provider-specific promotion blocking, reviewed rollback execution and operational incident/latency evidence."],
     "evidence": ["docs/engineering/CG-237_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-238": {
+    "reason": "Research register reports publication status, missing metadata, unverified sources and overdue reviews.",
+    "code": ["lib/research-register.js", "docs/research/register.json", "public/app.js"],
+    "tests": ["tests/research-register.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Complete factual documentation and evidence for every rule, source and connector."],
+    "evidence": ["docs/engineering/CG-238_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }
