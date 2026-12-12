@@ -136,6 +136,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - CG-234 exact-source Actions 48964041538 succeeded.
 - Local Windows batch: 715 passing, zero failing, one Linux-only skip, 249 smoke and bilingual Chromium. Full audit shows 248 linked local passes, 181 formally accepted, 69 partial and 1,190 planned.
 
+## CG-236 engineering checkpoint (2026-12-12)
+- Authorized passive lab and staging results for ASR, CFA, IDS, firewall and WAF expose reported event, reported decision and P95 timing evidence. Production, non-explicit targets and revoked reporting sources do not enter the dashboard. Actual authorized lab exports remain open.
+- Local Windows batch: 716 passing, zero failing, one Linux-only skip, 249 smoke and bilingual Chromium. Full audit shows 249 linked local passes, 181 formally accepted, 70 partial and 1,189 planned. CG-235 exact-source Actions 48964345561 succeeded.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -223,7 +227,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-236 safe protection validation using source-reported evidence and non-destructive checks. Check published CG-235 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-237 protection false-positive and service impact budget. Check published CG-236 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -236,7 +240,8 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-12 | Codex | CG-235 binds Windows preventive controls to evidence-backed passive reviews. | current checkpoint |
+| 2026-12-12 | Codex | CG-236 records lab protection event and decision evidence and timing impact. | current checkpoint |
+| 2026-12-12 | Codex | CG-235 binds Windows preventive controls to evidence-backed passive reviews. | published |
 | 2026-12-12 | Codex | CG-234 reports per-asset, site and network telemetry gaps. | published |
 | 2026-12-12 | Codex | CG-233 projects six protection states with source and freshness checks. | published |
 | 2026-12-12 | Codex | CG-232 revalidates critical infrastructure change approvals, recovery and windows at dispatch. | published |

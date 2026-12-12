@@ -1294,5 +1294,12 @@
     "tests": ["tests/control-traceability.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Broader control inventory, authorized provider evidence and operational prevention validation."],
     "evidence": ["docs/engineering/CG-235_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-236": {
+    "reason": "Imports authorized passive lab reviews of registered protection controls with independent event, decision and timing fields.",
+    "code": ["lib/protection-validation.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/protection-validation.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Actual authorized lab exports for ASR, CFA, IDS, firewall and WAF, with measured control impact."],
+    "evidence": ["docs/engineering/CG-236_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

@@ -690,6 +690,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       const permitAction=p.match(/^\/api\/temporary-permits\/([a-f0-9-]{36})\/(approve|revoke)$/);
       if(permitAction&&method==='POST'){roles(['admin']);auth.requireRecentMfa(user);return send(res,200,permitAction[2]==='approve'?domain.approveTemporaryPermit(user.id,permitAction[1]):domain.revokeTemporaryPermit(user.id,permitAction[1]));}
       if(p==='/api/validation-program'&&method==='GET') return send(res,200,domain.validationProgram(page(url.searchParams)));
+      if(p==='/api/protection-validation'&&method==='GET'){
+        auth.require(user,['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'protection_validation_full_scope_required');
+        return send(res,200,domain.protectionValidation(page(url.searchParams)));
+      }
       if(p==='/api/vulnerability-risk'&&method==='GET') return send(res,200,domain.vulnerabilityRisk({...page(url.searchParams),band:['critical','high','medium','low'].includes(url.searchParams.get('band'))?url.searchParams.get('band'):''}));
       if(p==='/api/vulnerability-assessments'&&method==='GET') return send(res,200,domain.vulnerabilityAssessments(page(url.searchParams)));
       if(p==='/api/software-vulnerabilities'&&method==='GET') return send(res,200,domain.softwareVulnerabilities(page(url.searchParams)));
