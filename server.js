@@ -336,6 +336,11 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       const pathRoute=p.match(/^\/api\/assets\/([a-f0-9-]{36})\/network-path$/);if(pathRoute&&method==='GET') return send(res,200,domain.networkPath(pathRoute[1]));
       if(p==='/api/attack-mapping'&&method==='GET') return send(res,200,domain.attackMapping());
       if(p==='/api/attack-mapping/navigator-layer'&&method==='GET') return send(res,200,domain.attackNavigatorLayer());
+      if(p==='/api/control-traceability'&&method==='GET'){
+        auth.require(user,['admin','analyst']);
+        fail(!scope.restricted&&scope.domains.includes('*'),403,'control_traceability_full_scope_required');
+        return send(res,200,domain.controlTraceability(page(url.searchParams)));
+      }
       // CG-132 intended (source of truth) versus observed state.
       // CG-145 attack technique coverage by evidence.
       if(p==='/api/coverage-evidence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,coverageEvidence.view());}

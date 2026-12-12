@@ -1085,7 +1085,31 @@ function attackMappingPanel(d){const s=d.summary,st={'sensor-active':tr('الح�
     <div class="stats">${[[tr('قواعد مربوطة','Mapped rules'),s.rules],[tr('تقنيات ATT&CK','ATT&CK techniques'),s.techniques],[tr('تقنيات بحساس يعمل','Techniques with sensor data'),s.techniques_with_sensor_data],[tr('تقنيات D3FEND','D3FEND techniques'),s.d3fend_techniques],[tr('قواعد أطلقت تنبيهات','Rules that fired'),s.rules_fired]].map(([l,v])=>`<div class="stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('')}</div>
     ${table([tr('القاعدة','Rule'),tr('الاستخدام','Use case'),'ATT&CK',tr('الحساس والحدث','Sensor and event'),'D3FEND',tr('الحالة','Status'),tr('اختبار النجاح','Success test')],d.rows.map(r=>[`<span class="mono">${h(r.rule)}</span><div class="secondary">${cat[r.category]}</div>`,h(tr(r.use_case_ar,r.use_case)),`<span class="mono" dir="ltr">${h(r.techniques.join(', ')||'—')}</span>`,tr(`<span class="mono" dir="ltr">${h(r.sensor_kinds.join(", ")||"—")}</span>`,`${h(r.sensor)}<div class="secondary">${h(r.indicator)}</div>`),`<span class="mono" dir="ltr">${h([...r.d3fend_detect,...r.d3fend_respond].join(', ')||'—')}</span>`,`${st[r.status]}<div class="secondary">${r.alerts_total} ${tr('تنبيه','alerts')}</div>`,`<span class="mono secondary" dir="ltr">${h(r.test.split(':')[0])}</span>`]),tr('لا توجد قواعد.','No rules.'),{total:d.rows.length,limit:d.rows.length,offset:0})}
   </div></section>`;}
-const attackThreatsView=threatsView;threatsView=async()=>{const [base,d]=await Promise.all([attackThreatsView(),api('/api/attack-mapping')]);return base+attackMappingPanel(d);};
+function controlTraceabilityPanel(report) {
+  if (!report) return '';
+  const states={tested:tr('مختبَر','Tested'),untested:tr('غير مختبَر','Untested'),unsupported:tr('غير مدعوم','Unsupported')};
+  const evidenceStates={enforced:tr('مطبق حسب المصدر','Source reports enforcement'),audited:tr('تدقيق','Audit'),configured:tr('مهيأ','Configured'),failed:tr('معطّل','Failed'),'not-supported':states.unsupported};
+  const link=(url,label)=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)}</a>`;
+  const headers=[tr('الأصل','Asset'),tr('التقنية','Technique'),tr('الضابط الوقائي','Preventive control'),tr('الدليل','Evidence'),
+    tr('التحقق','Validation'),tr('الإصلاح','Remediation'),tr('المالك','Owner')];
+  const rows=report.items.map(row=>[
+    h(row.hostname || row.asset_ref),link(row.technique_url,row.technique+' '+row.technique_name),
+    link(row.control_url,tr(row.name_ar,row.name))+'<br>'+link(row.csf_url,row.csf_id),
+    row.evidence?h(evidenceStates[row.evidence.state])+'<br>'+h(date(row.evidence.observed_at))+'<br><code>'+h(row.evidence.ref)+'</code>':'—',
+    pill(states[row.state])+(row.validation?'<br>'+h(row.validation.run_id)+' · '+h(row.validation.outcome==='pass'?tr('نجح','Pass'):tr('فشل','Fail')):''),
+    h(tr(row.remediation_ar,row.remediation)),h(row.owner||tr('غير معيّن','Unassigned')),
+  ]);
+  return '<details class="panel" data-control-traceability><summary class="panel-head"><h2>'+tr('ربط الضوابط بالتهديدات','Control-to-threat traceability')+
+    '</h2></summary><div class="panel-body"><p class="hint">'+tr('حالة الاختبار تخص مراجعة التصدير الموثقة للدليل الحالي.',
+      'Test status describes the recorded export review of the current evidence.')+'</p>'+
+    table(headers,rows,tr('لا توجد أصول Windows مسجلة','No registered Windows assets'),report)+'</div></details>';
+}
+const attackThreatsView=threatsView;
+threatsView=async()=>{
+  const [base,mapping,traceability]=await Promise.all([attackThreatsView(),api('/api/attack-mapping'),
+    optionalApi(`/api/control-traceability?limit=25&offset=${state.offset}&q=${encodeURIComponent(state.q)}`)]);
+  return base+attackMappingPanel(mapping)+controlTraceabilityPanel(traceability);
+};
 function evidenceVaultPanel(d,integ){
   return `<div class="divider"></div><section class="panel" data-evidence-vault><div class="panel-head"><h2>${tr('خزنة الأدلة وسلسلة الحيازة','Evidence vault and chain of custody')} · CG-114</h2></div><div class="panel-body"><div class="hint">${h(tr(integ.claim_ar,integ.claim))}</div>
     <div class="stats">${[[tr('أدلة محفوظة','Evidence items'),integ.evidence.items],[tr('سليمة','Intact'),integ.evidence.valid],[tr('أحداث فُحصت بصمتها','Events hash-checked'),integ.events.checked],[tr('أحداث معدلة','Tampered events'),integ.events.tampered.length],[tr('سلسلة التدقيق','Audit chain'),integ.audit_chain.valid?tr('سليمة','Intact'):tr('مكسورة','Broken')]].map(([l,v])=>`<div class="stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('')}</div>

@@ -1287,5 +1287,12 @@
     "tests": ["tests/telemetry-coverage.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Authorized coverage denominator inventory, representative provider telemetry and network attribution across collectors."],
     "evidence": ["docs/engineering/CG-234_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-235": {
+    "reason": "Binds two scoped Windows preventive controls to ATT&CK, CSF, current same-asset evidence, authorized passive reviews and ownership.",
+    "code": ["lib/control-traceability.js", "lib/domain.js", "server.js", "public/app.js"],
+    "tests": ["tests/control-traceability.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Broader control inventory, authorized provider evidence and operational prevention validation."],
+    "evidence": ["docs/engineering/CG-235_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

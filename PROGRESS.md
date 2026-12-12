@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-235 — local engineering verified:** CFA and LSASS ASR mappings include current evidence, passive review outcome and asset owner. CG-234 published CI succeeded.
+
 - **CG-234 — local engineering verified:** Coverage gaps show five telemetry channels, sources' last activity and gaps by asset, site and reported network. CG-230, CG-232 and CG-233 published CI succeeded.
 
 - **CG-233 — local engineering verified:** Windows protection shows six states, with recent matching CFA or ASR observations required for enforcement or audit. Authorized endpoint evidence remains pending.
