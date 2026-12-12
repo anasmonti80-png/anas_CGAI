@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-240 — local engineering verified:** GitHub, HTML, feed and tool evidence remain isolated as untrusted data. Invalid cloud output is rejected and audited without content. CG-237 through CG-239 published CI succeeded.
+
 - **CG-239 — local engineering verified:** AI drafts expire, promotion rechecks current scope and evidence, and a rejected promotion leaves no request or job. Authorized deployment separation remains pending.
 
 - **CG-238 — local engineering verified:** Research reports expose drafts, stale reviews, unconfirmed sources and missing metadata. NIST CSF 2.0 final and SP 800-189 Rev. 1 draft references checked.

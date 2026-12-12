@@ -153,6 +153,10 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - AI proposals expire after 30 minutes. Promotion requires an eligible human with recent MFA, a current alert/asset binding, clean current target evidence and the existing response policy checks. Request creation and proposal promotion share one transaction. Independent approval remains mandatory. Authorized deployment and connector segregation evidence remain open.
 - Local Windows batch: 719 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 252 linked local passes, 181 formally accepted, 73 partial and 1,186 planned.
 
+## CG-240 engineering checkpoint (2026-12-12)
+- GitHub, HTML, threat feed and tool responses are accepted as labelled untrusted evidence. Metadata and content serialize inside one data record. Cloud summaries remain plain text, and rejected responses are recorded by code and count toward the provider budget. Authorized deployed-provider boundary evidence remains open.
+- Local Windows batch: 720 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 253 linked local passes, 181 formally accepted, 74 partial and 1,185 planned. CG-237, CG-238 and CG-239 exact-source Actions 48964973138, 48965212677 and 48965487612 succeeded.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -240,7 +244,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-240 untrusted evidence and tool-response handling. Check published CG-238 and CG-239 workflows. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-241 step-up approval for dangerous actions through the existing authorization flow. Check published CG-240 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -253,7 +257,8 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-12 | Codex | CG-239 expires inert AI proposals and revalidates policy at human promotion. | current checkpoint |
+| 2026-12-12 | Codex | CG-240 isolates untrusted evidence and validates plain-text cloud output. | current checkpoint |
+| 2026-12-12 | Codex | CG-239 expires inert AI proposals and revalidates policy at human promotion. | published |
 | 2026-12-12 | Codex | CG-238 reports publication, review freshness and gaps in research records. | published |
 | 2026-12-12 | Codex | CG-237 evaluates policy impact budgets and surfaces rollback references. | published |
 | 2026-12-12 | Codex | CG-236 records lab protection event and decision evidence and timing impact. | published |

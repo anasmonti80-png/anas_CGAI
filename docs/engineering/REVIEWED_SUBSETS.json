@@ -1322,5 +1322,12 @@
     "tests": ["tests/domain.test.js", "tests/ui-contract.test.js"],
     "remaining": ["Independent deployed identity and connector privilege-separation verification."],
     "evidence": ["docs/engineering/CG-239_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-240": {
+    "reason": "Serializes external evidence as untrusted structured data, rejects unsafe model output, and audits rejected cloud replies without their content.",
+    "code": ["lib/prompt-guard.js", "lib/ai-model-policy.js", "lib/domain.js", "server.js"],
+    "tests": ["tests/prompt-guard.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Authorized deployed connector data-flow and provider boundary validation."],
+    "evidence": ["docs/engineering/CG-240_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

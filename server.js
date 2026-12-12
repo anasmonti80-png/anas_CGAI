@@ -9,7 +9,7 @@ import { ResponsePreflight } from './lib/response-preflight.js';
 import { ControlOutcomes } from './lib/control-outcome.js';
 import { SafetyGate } from './lib/safety-tiers.js';
 import { Orchestrator } from './lib/orchestration.js';
-import { SYSTEM_POLICY, POLICY_SHA256, PATTERNS as INJECTION_PATTERNS, envelope as promptEnvelope } from './lib/prompt-guard.js';
+import { SYSTEM_POLICY, POLICY_SHA256, PATTERNS as INJECTION_PATTERNS, envelope as promptEnvelope, evidenceSourceTypes } from './lib/prompt-guard.js';
 import { EvidenceRag } from './lib/evidence-rag.js';
 import { AiEvaluation } from './lib/ai-eval.js';
 import { NcaCompliance } from './lib/compliance-nca.js';
@@ -309,7 +309,20 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       const aiDecision=p.match(/^\/api\/ai-action-proposals\/([a-f0-9-]{36})\/(promote|dismiss)$/);
       if(aiDecision&&method==='POST'){roles(['admin','analyst']);if(aiDecision[2]==='promote'){auth.requireRecentMfa(user);return send(res,201,domain.promoteAiProposal(user.id,aiDecision[1],await body(req)));}return send(res,200,domain.dismissAiProposal(user.id,aiDecision[1]));}
       const cloudAnalysis=p.match(/^\/api\/ai-analysis\/([a-f0-9-]{36})\/cloud$/);
-      if(cloudAnalysis&&method==='POST'){roles(['admin','analyst']);auth.requireRecentMfa(user);fail(typeof cloudAiInvoke==='function',503,'cloud_ai_connector_unavailable');const prepared=domain.prepareAiCloudAnalysis(user.id,cloudAnalysis[1],await body(req)),raw=await cloudAiInvoke({provider:prepared.consent.provider,payload:prepared.payload}),result=validateCloudResult(raw);return send(res,200,domain.recordAiCloudAnalysis(user.id,prepared,result));}
+      if(cloudAnalysis&&method==='POST'){
+        roles(['admin','analyst']);
+        auth.requireRecentMfa(user);
+        fail(typeof cloudAiInvoke==='function',503,'cloud_ai_connector_unavailable');
+        const prepared=domain.prepareAiCloudAnalysis(user.id,cloudAnalysis[1],await body(req));
+        const raw=await cloudAiInvoke({provider:prepared.consent.provider,payload:prepared.payload});
+        let result;
+        try{result=validateCloudResult(raw);}
+        catch(error){
+          if(error instanceof AppError)store.audit(user.id,'ai.cloud-analysis.rejected',prepared.alert_id,{reason:error.code},domain.now());
+          throw error;
+        }
+        return send(res,200,domain.recordAiCloudAnalysis(user.id,prepared,result));
+      }
       if(p==='/api/hypotheses'&&method==='GET'){roles(['admin','analyst']);return send(res,200,{items:hypotheses.list(),operators:['equals','not-equals','contains','starts-with','ends-with','in','gte','lte','exists'],detection_as_code:{requirement:'CG-111',signed_versions:true,independent_review:true,unit_and_quality_test:true,environment_tuning:true,false_positive_analysis:true,safe_update:true,signed_rollback:true,claim:'A rule update remains a non-running draft until its labelled unit samples and replay quality check pass and a different administrator approves it. Environment exclusions and false-positive budgets are versioned and signed with the rule. A failed update leaves the last signed version active; rollback accepts only a previously signed version.',claim_ar:'يبقى تحديث القاعدة مسودة غير عاملة حتى تنجح عيناته المعلّمة وفحص جودة الإعادة ويعتمده مسؤول مختلف. تُحفظ استثناءات البيئة وميزانية الإيجابيات الكاذبة وتُوقّع مع القاعدة. التحديث الفاشل يترك آخر إصدار موقّع عاملًا، والاستعادة لا تقبل إلا إصدارًا سابقًا موقّعًا.'},claim:'Published evidence becomes a declarative detection hypothesis that cites its source; nothing from the source is executed. It is tested against labelled samples and replayed over 30 days of stored evidence, a person attests the manual review, and a different administrator with recent MFA approves it before it can raise alerts.',claim_ar:'تتحول الأدلة المنشورة إلى فرضية كشف وصفية تذكر مصدرها؛ ولا يُنفذ شيء من المصدر. تُختبر على عينات معلَّمة وتُعاد على أدلة 30 يومًا مخزنة، ويقر شخص بالمراجعة اليدوية، ويعتمدها مسؤول آخر بتحقق MFA حديث قبل أن ترفع أي تنبيه.'});}
       if(p==='/api/threat-intelligence'&&method==='GET'){roles(['admin','analyst']);return send(res,200,{items:threatIntelligence.list(),claim:'Every indicator keeps its source, publication date, confidence, expiry and redistribution rights. A match is investigation context only; CyberGuard never blocks automatically from an indicator.',claim_ar:'يحتفظ كل مؤشر بمصدره وتاريخ نشره وثقته وانتهائه وحقوق إعادة توزيعه. المطابقة سياق للتحقيق فقط؛ لا يحظر CyberGuard تلقائيًا بسبب مؤشر.'});}
       if(p==='/api/threat-intelligence'&&method==='POST'){auth.require(user,['admin']);auth.requireRecentMfa(user);return send(res,201,threatIntelligence.add(user.id,await body(req)));}
@@ -513,7 +526,7 @@ export function createApp({dataDir=process.env.CG_DATA_DIR||path.join(ROOT,'data
       if(p==='/api/ai-evaluation/run'&&method==='POST'){roles(['admin','analyst']);return send(res,200,aiEvaluation.run(user.id));}
       // CG-121 prompt-injection defense: policy, recent refusals and a scan endpoint for connectors.
       if(p==='/api/ai-guard'&&method==='GET'){roles(['admin','analyst']);const refused=store.all("SELECT at,actor,action,target,details FROM audit WHERE action='ai.proposal.rejected' ORDER BY seq DESC LIMIT 50").map(r=>({...r,details:JSON.parse(r.details)}));return send(res,200,{policy_sha256:POLICY_SHA256,policy:SYSTEM_POLICY,patterns:INJECTION_PATTERNS.map(x=>({id:x.id,severity:x.severity})),flagged_alerts:store.get("SELECT COUNT(*) n FROM alerts WHERE rule_id='CG-AI-INJECTION-121'").n,refusals:refused,claim:'Evidence is untrusted data: it is scanned for instructions, cleaned of hidden characters, labelled with its source and hash and kept apart from the fixed system policy. Proposals whose rationale carries instructions or whose target appears only in instructing text, and model answers that carry instructions, are refused.',claim_ar:'الأدلة بيانات غير موثوقة: تُفحص بحثًا عن تعليمات، وتُنظف من الأحرف المخفية، وتُوسم بمصدرها وبصمتها، وتُعزل عن سياسة النظام الثابتة. تُرفض المقترحات التي يحمل مبررها تعليمات أو يظهر هدفها فقط في نص يوجه التعليمات، وتُرفض إجابات النموذج التي تحمل تعليمات.'});}
-      if(p==='/api/ai-guard/scan'&&method==='POST'){roles(['admin','analyst']);const input=object(await body(req),['items'],'ai_guard_scan');fail(Array.isArray(input.items)&&input.items.length>=1&&input.items.length<=50,400,'invalid_ai_guard_items');const env=promptEnvelope(input.items.map((x,i)=>{object(x,['source_type','source_ref','content'],`ai_guard_item_${i}`);return {source_type:choice(x.source_type,['log','email','ticket','search-result','document'],'ai_guard_source_type'),source_ref:text(x.source_ref,'ai_guard_source_ref',300),content:text(x.content,'ai_guard_content',20000)};}));return send(res,200,{policy_sha256:env.policy.sha256,data:env.data});}
+      if(p==='/api/ai-guard/scan'&&method==='POST'){roles(['admin','analyst']);const input=object(await body(req),['items'],'ai_guard_scan');fail(Array.isArray(input.items)&&input.items.length>=1&&input.items.length<=50,400,'invalid_ai_guard_items');const env=promptEnvelope(input.items.map((x,i)=>{object(x,['source_type','source_ref','content'],`ai_guard_item_${i}`);return {source_type:choice(x.source_type,evidenceSourceTypes,'ai_guard_source_type'),source_ref:text(x.source_ref,'ai_guard_source_ref',300),content:text(x.content,'ai_guard_content',20000)};}));return send(res,200,{policy_sha256:env.policy.sha256,data:env.data});}
       // CG-120 cross-provider playbooks.
       if(p==='/api/orchestrations'&&method==='GET'){roles(['admin','analyst']);return send(res,200,orchestrator.view());}
       if(p==='/api/orchestrations/plan'&&method==='POST'){roles(['admin','analyst']);const input=await body(req);return send(res,200,orchestrator.plan(String(input.playbook_id||''),String(input.asset_id||''),input.params||{}));}
