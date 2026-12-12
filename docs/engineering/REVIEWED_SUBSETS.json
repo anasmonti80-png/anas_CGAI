@@ -1301,5 +1301,12 @@
     "tests": ["tests/protection-validation.test.js", "scripts/qa-requirement-traceability.js"],
     "remaining": ["Actual authorized lab exports for ASR, CFA, IDS, firewall and WAF, with measured control impact."],
     "evidence": ["docs/engineering/CG-236_CHECKPOINT_AR.md", "artifacts/verification.json"]
+  },
+  "CG-237": {
+    "reason": "Evaluates reported policy impact budgets, displays hold recommendations and references supplied last-known-good versions.",
+    "code": ["lib/protection-impact.js", "lib/protection-validation.js", "public/app.js"],
+    "tests": ["tests/protection-validation.test.js", "scripts/qa-requirement-traceability.js"],
+    "remaining": ["Provider-specific promotion blocking, reviewed rollback execution and operational incident/latency evidence."],
+    "evidence": ["docs/engineering/CG-237_CHECKPOINT_AR.md", "artifacts/verification.json"]
   }
 }

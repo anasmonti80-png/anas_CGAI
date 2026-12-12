@@ -361,14 +361,24 @@ function protectionValidationPanel(report) {
   const labels={observed:tr('مرصود','Observed'),missing:tr('غائب','Missing'),unknown:tr('غير معروف','Unknown'),
     blocked:tr('محظور','Blocked'),allowed:tr('مسموح','Allowed'),audit:tr('تدقيق','Audit'),block:tr('منع','Block')};
   const withRef=(state,ref)=>h(labels[state])+(ref?'<br><code>'+h(ref)+'</code>':'');
+  const impact=(budget)=>{
+    if(!budget)return '—';
+    const state={hold:tr('تعليق الترقية','Hold promotion'),'within-budget':tr('ضمن الحدود','Within budget'),
+      'insufficient-evidence':tr('أدلة غير كافية','Insufficient evidence')};
+    const fp=budget.false_positive_percent===null?'—':budget.false_positive_percent.toFixed(1)+'%';
+    return h(state[budget.state])+'<br>'+h(budget.policy_ref)+'<br><small>'+
+      h(tr('إيجابيات كاذبة','False positives')+' '+fp+' · '+tr('انقطاعات','Incidents')+' '+budget.policy_incidents+
+      ' · '+tr('وسيط الاستعادة','Median restore')+' '+(budget.restore_median_minutes===null?'—':budget.restore_median_minutes+' min'))+'</small>'+
+      (budget.rollback_candidate_ref?'<br>'+h(tr('مرجع التراجع','Rollback reference')+' '+budget.rollback_candidate_ref):'');
+  };
   const rows=report.items.map(row=>[h(row.target_ref),h(row.control.toUpperCase()),h(row.run_id),h(labels[row.mode]),
     withRef(row.event_state,row.event_ref),withRef(row.decision,row.decision_ref),row.performance?
-      h(row.p95_delta_ms+' ms · '+row.performance.sample_count+' '+tr('عينة','samples'))+'<br>'+h(row.performance.evidence_ref):'—']);
+      h(row.p95_delta_ms+' ms · '+row.performance.sample_count+' '+tr('عينة','samples'))+'<br>'+h(row.performance.evidence_ref):'—',impact(row.impact_budget)]);
   return '<details class="panel" data-protection-validation><summary class="panel-head"><h2>'+tr('التحقق الآمن من الحماية','Safe protection validation')+
     '</h2></summary><div class="panel-body"><p class="hint">'+tr('نتائج مستوردة من مراجعات معتمدة لأصول محددة في المختبر أو بيئة الاختبار.',
       'Results imported from approved reviews of named assets in lab or staging environments.')+'</p>'+
     table([tr('الأصل','Asset'),tr('الضابط','Control'),tr('معرّف الاختبار','Run'),tr('الوضع','Mode'),
-      tr('الحدث','Event'),tr('قرار المصدر','Source decision'),tr('تغيّر تأخير P95','P95 latency change')],rows,
+      tr('الحدث','Event'),tr('قرار المصدر','Source decision'),tr('تغيّر تأخير P95','P95 latency change'),tr('حدود أثر السياسة','Policy impact budget')],rows,
       tr('لا توجد نتائج حماية مخولة','No authorized protection results'),report)+'</div></details>';
 }
 async function vulnerabilitiesView(){

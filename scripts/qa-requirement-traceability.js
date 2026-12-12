@@ -367,11 +367,30 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
    assert.ok((await dnsIntegrity.innerText()).includes(phrase), phrase);
  }
  await page.locator('.sidebar [data-action="language"]').click();await pdnsPanel.waitFor();
+ {
+   const now=Date.now(), at=seconds=>new Date(now+seconds*1000).toISOString();
+   const asset={external_id:'CG237-FIXTURE',hostname:'CG237-FIXTURE',os_family:'unknown',device_type:'unknown',addresses:[]};
+   const record=(event_id,kind,details)=>({event_id,kind,details,asset,observed_at:at(0)});
+   app.domain.ingest(actor,source.id,{schema_version:'cg.telemetry/1',events:[
+     record('test-plan-237','validation.test_plan',{plan_id:'PLAN-237',tier:'passive',title:'Impact review',authorization_ref:'fixture',
+       approved_by:'reviewer',window_start:at(-600),window_end:at(0),environment:'lab',targets:{asset_refs:[asset.external_id],networks:[]},
+       techniques:[{id:'log-analysis'}],safeguards:{},status:'approved'}),
+     record('test-run-237','validation.test_run',{run_id:'RUN-237',plan_id:'PLAN-237',started_at:at(-400),ended_at:at(-60),executed_by:'reviewer',
+       results:[{technique_id:'log-analysis',target_ref:asset.external_id,outcome:'pass',protection_check:{
+         control:'waf',mode:'block',event_state:'observed',event_ref:'TEST-EVENT',decision:'blocked',decision_ref:'TEST-DECISION',
+         performance:{baseline_p95_ms:15,during_p95_ms:30,sample_count:50,evidence_ref:'TEST-PERF'},
+         impact:{policy_ref:'policy-fixture',last_known_good_ref:'known-good-fixture',reviewed_alerts:20,false_positives:8,
+           incidents:[{incident_ref:'fixture-outage',attribution:'confirmed-policy',restore_minutes:12}],evidence_ref:'TEST-IMPACT',
+           limits:{min_reviewed_alerts:10,max_false_positive_percent:15,max_policy_incidents:0,max_restore_median_minutes:10,max_p95_delta_ms:10}},
+       }}]}),
+   ]});
+ }
  await page.locator('.sidebar [data-action="nav"][data-id="vulnerabilities"]').click();
  const protectionValidation=page.locator('[data-protection-validation]');
  await protectionValidation.locator('summary').click();
  assert.ok((await protectionValidation.innerText()).includes('Safe protection validation'));
- assert.ok((await protectionValidation.innerText()).includes('No authorized protection results'));
+ for(const label of ['RUN-237','Observed','Blocked','Hold promotion','40.0%','known-good-fixture'])
+   assert.ok((await protectionValidation.innerText()).includes(label),label);
  const browserPosture = page.locator('[data-browser-posture]');
  await browserPosture.locator('summary').click();
  for (const phrase of ['Web and browser protection', 'public observed', 'isolated review required', 'Secure administrative access', 'review mfa at intermediary']) {
@@ -380,7 +399,8 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('.sidebar [data-action="language"]').click();
  await browserPosture.locator('summary').click();
  await protectionValidation.locator('summary').click();
- assert.ok((await protectionValidation.innerText()).includes('لا توجد نتائج حماية مخولة'));
+ for(const label of ['التحقق الآمن من الحماية','تعليق الترقية','40.0%','known-good-fixture'])
+   assert.ok((await protectionValidation.innerText()).includes(label),label);
  assert.ok((await browserPosture.innerText()).includes('يتطلب مراجعة معزولة'));
  assert.ok((await browserPosture.innerText()).includes('راجع MFA عند البوابة الوسيطة'));
  assert.equal(await browserPosture.locator('a[href]').count(), 0);
@@ -501,5 +521,5 @@ const pdnsMetadata={coverage:{resolvers:'collected',decisions:'collected'},resol
  await page.locator('[data-requirement-traceability]').waitFor();
  const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.equal(widths.client,widths.scroll,'mobile shell must not overflow');assert.deepEqual(errors,[]);
- console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg236_protection_validation_ui:'pass',cg235_control_traceability_ui:'pass',cg234_telemetry_coverage_ui:'pass',cg233_protection_status_ui:'pass',cg232_critical_recovery_ui:'pass',cg231_legacy_isolation_ui:'pass',cg230_ot_draft_ui:'pass',cg229_ot_guard_ui:'pass',cg228_backup_integrity_ui:'pass',cg227_clean_room_ui:'pass',cg226_ransomware_signals_ui:'pass',cg225_recovery_drill_ui:'pass',cg224_backup_survivability_ui:'pass',cg223_ransomware_profile_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
+ console.log(JSON.stringify({at:new Date().toISOString(),level:'Actual local Chromium inspection',checks:{arabic_rtl:'pass',english_ltr:'pass',all_1440:'pass',verified_unverified_details:'pass',prompt_blocked:'pass',mobile_390:'pass',cg100_ot_safety_ui:'pass',cg181_windows_coverage_ui:'pass',cg182_asr_ui:'pass',cg183_cfa_ui:'pass',cg184_tamper_ui:'pass',cg185_app_control_ui:'pass',cg186_credential_guard_ui:'pass',cg187_platform_security_ui:'pass',cg188_policy_drift_ui:'pass',cg189_control_plane_ui:'pass',cg190_paw_policy_ui:'pass',cg191_native_laps_ui:'pass',cg192_mfa_migration_ui:'pass',cg193_conditional_access_risk_ui:'pass',cg194_oauth_lifecycle_ui:'pass',cg195_service_account_secret_ui:'pass',cg196_emergency_access_ui:'pass',cg197_protective_dns_ui:'pass',cg198_dns_integrity_ui:'pass',cg199_encrypted_dns_ui:'pass',cg200_mail_guard_ui:'pass',cg201_phishing_exposure_ui:'pass',cg202_browser_posture_ui:'pass',cg203_microsegmentation_ui:'pass',cg204_default_deny_ui:'pass',cg205_egress_review_ui:'pass',cg206_secure_admin_ui:'pass',cg207_ips_trial_ui:'pass',cg208_ipv6_parity_ui:'pass',cg209_firewall_lifetime_ui:'pass',cg237_impact_budget_ui:'pass',cg236_protection_validation_ui:'pass',cg235_control_traceability_ui:'pass',cg234_telemetry_coverage_ui:'pass',cg233_protection_status_ui:'pass',cg232_critical_recovery_ui:'pass',cg231_legacy_isolation_ui:'pass',cg230_ot_draft_ui:'pass',cg229_ot_guard_ui:'pass',cg228_backup_integrity_ui:'pass',cg227_clean_room_ui:'pass',cg226_ransomware_signals_ui:'pass',cg225_recovery_drill_ui:'pass',cg224_backup_survivability_ui:'pass',cg223_ransomware_profile_ui:'pass',cg216_cloud_budget_ui:'pass',cg215_cloud_evidence_ui:'pass',cg214_cloud_data_ui:'pass',cg213_cloud_identity_ui:'pass',cg212_aws_baseline_ui:'pass',cg211_prowler_posture_ui:'pass',cg210_nac_trust_ui:'pass',page_errors:errors},scope:'Isolated local app, repository evidence and synthetic credentials only'}));
 }finally{if(browser)await browser.close();await app.close();fs.rmSync(dataDir,{recursive:true,force:true});}

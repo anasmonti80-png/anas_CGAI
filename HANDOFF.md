@@ -129,16 +129,21 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 ## CG-234 engineering checkpoint (2026-12-12)
 - Telemetry coverage gives per-asset dates and states and site/network percentages for agents, flow, DNS, identity and firewall. Missing network identifiers stay unassigned. Coverage does not publish a security score. Authorized inventory and cross-collector attribution remain open.
 - CG-230, CG-232 and CG-233 exact-source Actions 48887737919, 48889031700 and 48963692488 succeeded.
-- Local Windows batch: 714 passing, zero failing, one Linux-only skip, 249 smoke and bilingual Chromium. 247 requirement IDs have linked local passes, with 181 formally accepted, 68 partial and 1,191 planned.
+- Local Windows batch: 714 passing, zero failing, one Linux-only skip, 250 smoke and bilingual Chromium. 247 requirement IDs have linked local passes, with 181 formally accepted, 68 partial and 1,191 planned.
 
 ## CG-235 engineering checkpoint (2026-12-12)
 - Threats includes CFA and LSASS ASR preventive mappings with MITRE, NIST CSF and provider references, current evidence, assigned owner and remediation. Tested state requires a recorded authorized passive review bound to the current asset, control and evidence ref. Operational prevention and wider provider coverage remain open.
 - CG-234 exact-source Actions 48964041538 succeeded.
-- Local Windows batch: 715 passing, zero failing, one Linux-only skip, 249 smoke and bilingual Chromium. Full audit shows 248 linked local passes, 181 formally accepted, 69 partial and 1,190 planned.
+- Local Windows batch: 715 passing, zero failing, one Linux-only skip, 251 smoke and bilingual Chromium. Full audit shows 248 linked local passes, 181 formally accepted, 69 partial and 1,190 planned.
 
 ## CG-236 engineering checkpoint (2026-12-12)
 - Authorized passive lab and staging results for ASR, CFA, IDS, firewall and WAF expose reported event, reported decision and P95 timing evidence. Production, non-explicit targets and revoked reporting sources do not enter the dashboard. Actual authorized lab exports remain open.
-- Local Windows batch: 716 passing, zero failing, one Linux-only skip, 249 smoke and bilingual Chromium. Full audit shows 249 linked local passes, 181 formally accepted, 70 partial and 1,189 planned. CG-235 exact-source Actions 48964345561 succeeded.
+- Local Windows batch: 716 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 249 linked local passes, 181 formally accepted, 70 partial and 1,189 planned. CG-235 exact-source Actions 48964345561 succeeded.
+
+## CG-237 engineering checkpoint (2026-12-12)
+- The protection review computes false-positive rate, policy-attributed incidents, median restoration and P95 impact against recorded limits. Exceeding a limit recommends hold and shows a supplied last-known-good reference. Provider promotion enforcement and operational rollback remain open.
+- CG-236 exact-source Actions 48964690142 succeeded.
+- Local Windows batch: 717 passing, zero failing, one Linux-only skip, 253 smoke and bilingual Chromium. Full audit shows 250 linked local passes, 181 formally accepted, 71 partial and 1,188 planned.
 
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
@@ -227,7 +232,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-237 protection false-positive and service impact budget. Check published CG-236 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Continue CG-238 research evidence quality and review staleness. Check published CG-237 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -240,7 +245,8 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-12 | Codex | CG-236 records lab protection event and decision evidence and timing impact. | current checkpoint |
+| 2026-12-12 | Codex | CG-237 evaluates policy impact budgets and surfaces rollback references. | current checkpoint |
+| 2026-12-12 | Codex | CG-236 records lab protection event and decision evidence and timing impact. | published |
 | 2026-12-12 | Codex | CG-235 binds Windows preventive controls to evidence-backed passive reviews. | published |
 | 2026-12-12 | Codex | CG-234 reports per-asset, site and network telemetry gaps. | published |
 | 2026-12-12 | Codex | CG-233 projects six protection states with source and freshness checks. | published |
