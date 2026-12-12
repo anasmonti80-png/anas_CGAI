@@ -6,6 +6,8 @@ Read this file and `AI_CLOUD_HANDOFF.md` before modifying the project. Treat the
 
 ## Current checkpoint
 
+- **CG-181 — strict acceptance recheck:** Live local Windows collection and ingest succeeded. MAPS is configured, but the non-elevated connectivity diagnostic failed and the machine lacks an active enrolled MDE sensor and Entra device binding. Acceptance remains at 181/1,440. Resume with authorized CG-181 lab evidence.
+
 - **CG-240 — local engineering verified:** GitHub, HTML, feed and tool evidence remain isolated as untrusted data. Invalid cloud output is rejected and audited without content. CG-237 through CG-239 published CI succeeded.
 
 - **CG-239 — local engineering verified:** AI drafts expire, promotion rechecks current scope and evidence, and a rejected promotion leaves no request or job. Authorized deployment separation remains pending.

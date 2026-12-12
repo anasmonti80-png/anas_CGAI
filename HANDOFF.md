@@ -157,6 +157,12 @@ Rules, scope and safety live in `AGENTS.md`; do not duplicate them here.
 - GitHub, HTML, threat feed and tool responses are accepted as labelled untrusted evidence. Metadata and content serialize inside one data record. Cloud summaries remain plain text, and rejected responses are recorded by code and count toward the provider budget. Authorized deployed-provider boundary evidence remains open.
 - Local Windows batch: 720 passing, zero failing, one Linux-only skip, 252 smoke and bilingual Chromium. Full audit shows 253 linked local passes, 181 formally accepted, 74 partial and 1,185 planned. CG-237, CG-238 and CG-239 exact-source Actions 48964973138, 48965212677 and 48965487612 succeeded.
 
+## CG-181 acceptance recheck (2026-12-12)
+- Owner restored strict sequential acceptance. CG-181 is the first open requirement. No later acceptance or implementation should be advanced while its required evidence remains open.
+- A fresh read-only Windows report passed collection and ingest. It showed AV and real-time protection active, signatures current, and all three firewall profiles enabled. MAPS was configured. The diagnostic returned failure in a non-elevated session, so actual cloud connectivity remains unverified. The MDE sensor was stopped and no Entra binding or verified portal report was present.
+- CG-240 published workflow 48965700218 succeeded. The current acceptance count remains 181 of 1,440.
+- Fresh local verification on the same application source: 720 passed, zero failed, one Linux-only skip. The focused CG-181 and protection-status checks passed 10/10.
+
 ## Current state (historical engineering checkpoints)
 - Last agent: Codex / ChatGPT
 - Branch: codex/cg001-600
@@ -244,7 +250,7 @@ Docs only, no high-risk functionality. Commit per file, update this file, push t
 Reply in this file under "Log" when done or when your usage limit is near.
 
 ## Next steps (ordered)
-1. Continue CG-241 step-up approval for dangerous actions through the existing authorization flow. Check published CG-240 workflow. Keep acceptance gaps open until authorized evidence is available, starting at CG-181.
+1. Close CG-181 first. Use an authorized Windows lab endpoint with an active MDE sensor and Entra binding, an elevated MAPS connectivity diagnostic and a fresh matching Defender Machines export. Validate the complete evidence before changing acceptance. The next engineering checkpoint after the completed CG-240 work remains CG-241.
 2. Run `node scripts/verify.js`, then `node scripts/requirements.js`, then verify again before committing a promoted requirement.
 3. Keep `artifacts/browser-qa.json` and the browser report current when UI acceptance changes.
 
@@ -257,7 +263,8 @@ Reply in this file under "Log" when done or when your usage limit is near.
 ## Log (newest first)
 | Date | Agent | Summary | Commit |
 |------|-------|---------|--------|
-| 2026-12-12 | Codex | CG-240 isolates untrusted evidence and validates plain-text cloud output. | current checkpoint |
+| 2026-12-12 | Codex | Reviewed CG-181 acceptance against a fresh actual Windows report. Enrolled lab evidence still required. | current checkpoint |
+| 2026-12-12 | Codex | CG-240 isolates untrusted evidence and validates plain-text cloud output. | published |
 | 2026-12-12 | Codex | CG-239 expires inert AI proposals and revalidates policy at human promotion. | published |
 | 2026-12-12 | Codex | CG-238 reports publication, review freshness and gaps in research records. | published |
 | 2026-12-12 | Codex | CG-237 evaluates policy impact budgets and surfaces rollback references. | published |
